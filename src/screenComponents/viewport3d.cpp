@@ -1,18 +1,22 @@
+#include "viewport3d.h"
 #include <graphics/opengl.h>
 #include <ecs/query.h>
-
+#include "math/centerOfMass.h"
+#include "tween.h"
+#include "dynamicLight.h"
 #include "main.h"
 #include "playerInfo.h"
 #include "gameGlobalInfo.h"
-#include "viewport3d.h"
 #include "shaderManager.h"
 #include "soundManager.h"
 #include "textureManager.h"
 #include "random.h"
 #include "preferenceManager.h"
 #include "particleEffect.h"
+#include "engineThrusterEffect.h"
 #include "glObjects.h"
 #include "shaderRegistry.h"
+
 #include "components/collision.h"
 #include "components/target.h"
 #include "components/hull.h"
@@ -23,10 +27,8 @@
 #include "components/beamweapon.h"
 #include "components/utilityBeam.h"
 #include "components/shields.h"
+
 #include "systems/rendering.h"
-#include "math/centerOfMass.h"
-#include "tween.h"
-#include "dynamicLight.h"
 
 #include <glm/glm.hpp>
 #include <glm/ext/matrix_transform.hpp>
@@ -459,10 +461,16 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     glDepthMask(GL_TRUE);
 
     // Emit engine particles.
+    const bool use_engine_thruster_effect = EngineThrusterEffect::isActive();
     for (auto [entity, mrc, ee, transform, impulse] : sp::ecs::Query<MeshRenderComponent, EngineEmitter, sp::Transform, ImpulseEngine>())
     {
+        // Don't bother if using the shader-based cone effect.
+        if (use_engine_thruster_effect) continue;
+
+        // Don't bother if the impulse engines aren't engaged.
         if (impulse.actual != 0.0f)
         {
+            // Don't bother if a particle was recently spawned.
             if (engine->getElapsedTime() - ee.last_engine_particle_time > 0.1f)
             {
                 // Skip if ship is occluded by a nebula
@@ -474,29 +482,38 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                     continue;
                 }
 
-                for (auto ed : ee.emitters)
+                // Emit particles for each emitter, factoring in impulse engine
+                // system state.
+                for (size_t i = 0; i < ee.emitters.size(); i++)
                 {
-                    // Apply banking rotation in local space. Flip the banking
-                    // angle since the emitters effectively face the opposite
-                    // direction.
-                    glm::vec3 local_offset = ed.position;
+                    const auto& ed = ee.emitters[i];
+                    const float time = engine->getElapsedTime();
+                    const float phase_offset = static_cast<float>(entity.getIndex()) * 1.771f + static_cast<float>(i) * 0.371f;
 
-                    if (mrc.bank_angle != 0.0f)
-                    {
-                        glm::mat4 bank_matrix = glm::rotate(
-                            glm::mat4(1.0f),
-                            glm::radians(-mrc.bank_angle),
-                            glm::vec3(1.0f, 0.0f, 0.0f)
-                        );
-                        local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
-                    }
+                    // Calculate impulse engine state effects on particles.
+                    const EngineThrusterScale thruster_scale = calculateEngineThrusterScale(impulse, ed.scale, time, phase_offset);
 
-                    // Rotate by ship's heading and translate to world position.
-                    const glm::vec3 pos3d = glm::vec3(transform.getPosition() + rotateVec2(glm::vec2(local_offset.x, local_offset.y), transform.getRotation()), local_offset.z);
+                    // Don't bother if the emitter has a near-0 radius.
+                    if (thruster_scale.radius <= 0.001f) continue;
 
-                    const float scale = ed.scale * std::abs(impulse.actual);
-                    ParticleEngine::spawn(pos3d, pos3d, ed.color, ed.color, scale, 0.0f, 5.0f);
+                    // Calculate emitter positions, including banking.
+                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, mrc, ed);
+                    // Apply emitter color and alpha modifications.
+                    const glm::vec3 color = ed.color * (thruster_scale.color_intensity * thruster_scale.opacity);
+
+                    // Render the particle.
+                    ParticleEngine::spawn(
+                        pos3d,
+                        pos3d,
+                        color,
+                        color,
+                        thruster_scale.radius * 2.0f,
+                        0.0f,
+                        thruster_scale.particle_lifetime
+                    );
                 }
+
+                // Cache time of last rendered particle.
                 ee.last_engine_particle_time = engine->getElapsedTime();
             }
         }
@@ -614,24 +631,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
 
             for (auto ed : ee.emitters)
             {
-                glm::vec3 local_offset = ed.position;
-
-                if (mrc.bank_angle != 0.0f)
-                {
-                    glm::mat4 bank_matrix = glm::rotate(
-                        glm::mat4(1.0f), glm::radians(-mrc.bank_angle), glm::vec3(1.0f, 0.0f, 0.0f));
-                    local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
-                }
-
-                glm::vec3 pos3d = glm::vec3(
-                    transform.getPosition() + rotateVec2(
-                        glm::vec2(local_offset.x, local_offset.y),
-                        transform.getRotation()
-                    ),
-                    local_offset.z
-                );
                 DynamicLightManager::add({
-                    pos3d,
+                    calculateEngineEmitterPosition(transform, mrc, ed),
                     ed.color,
                     light_radius,
                     std::abs(impulse.actual)

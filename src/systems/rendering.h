@@ -91,6 +91,21 @@ template<typename COMPONENT, bool TRANSPARENT> Render3DInterface<COMPONENT, TRAN
 
 // FIX: This is obviously not the right place to define these utility functions
 glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mesh_offset, float scale);
+glm::vec3 calculateEngineEmitterPosition(
+    const sp::Transform& transform,
+    const MeshRenderComponent& mrc,
+    const EngineEmitter::Emitter& emitter);
+
+class ImpulseEngine;
+struct EngineThrusterScale
+{
+    float radius;
+    float length;
+    float particle_lifetime;
+    float color_intensity;
+    float opacity;
+};
+EngineThrusterScale calculateEngineThrusterScale(ImpulseEngine& impulse, float emitter_scale, float time, float phase_offset);
 ShaderRegistry::ScopedShader lookUpShader(MeshRenderComponent& mrc);
 void activateAndBindMeshTextures(MeshRenderComponent& mrc);
 void drawMesh(MeshRenderComponent& mrc, ShaderRegistry::ScopedShader& shader);

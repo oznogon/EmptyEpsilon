@@ -11,6 +11,7 @@
 #include "dynamicLight.h"
 #include "multiplayer_server.h"
 #include "gameGlobalInfo.h"
+#include "engineThrusterEffect.h"
 #include "featureDefs.h"
 #include "audio/music.h"
 #include "graphics/renderTarget.h"
@@ -672,6 +673,20 @@ void OptionsMenu::setupGraphicsOptions()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
             ->setAttribute("margin", "0, 0, 0, 20");
         (new GuiTextTooltip(nebula_fog_toggle, "NEBULA_FOG_TIP", tr("tooltips", "Toggle visual fog effects that obscure vision inside nebula regions.")))->setWidth();
+
+        // Shader-driven impulse engine thruster effect toggle.
+        auto* engine_thruster_shader_toggle = new GuiToggleButton(graphics_page, "ENGINE_THRUSTER_SHADER", tr("options", "Use shader-based impulse engine effects"),
+            [](bool value)
+            {
+                EngineThrusterEffect::setEnabled(value);
+                PreferencesManager::set("engine_thruster_shader", value ? "1" : "0");
+            }
+        );
+        engine_thruster_shader_toggle
+            ->setValue(EngineThrusterEffect::isEnabled())
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+            ->setAttribute("margin", "0, 0, 0, 20");
+        (new GuiTextTooltip(engine_thruster_shader_toggle, "ENGINE_THRUSTER_SHADER_TIP", tr("tooltips", "Replace impulse-engine particles with an animated exhaust cone. Applies immediately.")))->setWidth();
 
         // GM screen 3D view toggle.
         auto* gm_3d_view_toggle = new GuiToggleButton(graphics_page, "GM_3D_VIEW", tr("options", "Enable GM screen 3D view"),

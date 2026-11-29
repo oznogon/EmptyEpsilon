@@ -3,6 +3,7 @@
 #include <preferenceManager.h>
 #include "windowManager.h"
 #include "shaderRegistry.h"
+#include "engineThrusterEffect.h"
 #include "glObjects.h"
 #include "graphics/opengl.h"
 #include <filesystem>
@@ -66,6 +67,8 @@ bool createDisplayWindows()
             inner = pp;
         }
     }
+    // Shader-driven impulse engine thruster effect.
+    EngineThrusterEffect::setEnabled(PreferencesManager::get("engine_thruster_shader", "1") == "1");
 
     new LuaConsole();
 

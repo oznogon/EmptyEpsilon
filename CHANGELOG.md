@@ -41,6 +41,7 @@
   - `isObjectType()` and GM entity export now use the prefab's identity to determine type, instead of identifying entity type by arbitrary component properties, such as mesh filenames and unique component combinations
   - Engine-spawned entities without prefab identity continue to use the component-based fallback
 - Add optional full-screen cosmetic shaders (i.e. color, CRT effects) in `resources/shaders/cosmetic`, which makes them selectable by filename from the Options menu.
+- Add an optional shader-based engine emitter (default on, Options menu toggle, `engine_thruster_shader` Preference)
 
 ### Changed
 
@@ -62,6 +63,7 @@
 - Entity lifetime countdowns are now handled by a dedicated `LifeTimeSystem` instead of the missile system. The `LifeTime` component now tracks `maximum` and `alive_for` instead of a decrementing `lifetime` field, so scripts that define `lifetime` components directly must use `maximum` instead. Upstream 2855
 - French translations updated from upstream 2935
 - GM screen sidebar refactored to use layout attributes and scrolling GM info container
+- Engine emitter size, color, and length now change with impulse engine system effectiveness, and a damaged impulse system causes emitters to flicker
 
 ### Fixed
 

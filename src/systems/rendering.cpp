@@ -10,8 +10,10 @@
 #include "tween.h"
 #include "random.h"
 #include "components/maneuveringthrusters.h"
+#include "components/impulse.h"
 #include "dynamicLight.h"
 #include <algorithm>
+#include <cmath>
 
 std::vector<RenderSystem::RenderHandler> RenderSystem::render_handlers;
 std::function<void()> RenderSystem::post_opaque_render;
@@ -229,6 +231,70 @@ glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mes
     model_matrix = glm::scale(model_matrix, glm::vec3{scale});
 
     return model_matrix;
+}
+
+glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, const MeshRenderComponent& mrc, const EngineEmitter::Emitter& emitter)
+{
+    glm::vec3 local_offset = emitter.position;
+
+    if (mrc.bank_angle != 0.0f)
+    {
+        glm::mat4 bank_matrix = glm::rotate(
+            glm::mat4(1.0f),
+            glm::radians(-mrc.bank_angle),
+            glm::vec3(1.0f, 0.0f, 0.0f)
+        );
+        local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
+    }
+
+    return glm::vec3(
+        transform.getPosition() + rotateVec2(
+            glm::vec2(local_offset.x, local_offset.y),
+            transform.getRotation()
+        ),
+        local_offset.z
+    );
+}
+
+EngineThrusterScale calculateEngineThrusterScale(ImpulseEngine& impulse, float emitter_scale, float time, float phase_offset)
+{
+    constexpr float nominal_effectiveness = 1.0f;
+    constexpr float nominal_particle_lifetime = 5.0f;
+
+    const float effectiveness = impulse.getSystemEffectiveness();
+    const float effectiveness_ratio = effectiveness / nominal_effectiveness;
+    // Undersized systems make a thinner plume; excess power makes it longer
+    // rather than wider than the nominal engine radius.
+    const float radius_factor = std::clamp(effectiveness_ratio, 0.0f, 1.0f);
+    const float length_factor = std::max(effectiveness_ratio, 1.0f);
+    const float nominal_radius = 0.5f * std::abs(emitter_scale) * std::abs(impulse.actual);
+
+    float opacity = 1.0f;
+    if (impulse.health_max > 0.0f)
+    {
+        const float damage = std::clamp((impulse.health_max - impulse.health) / impulse.health_max, 0.0f, 1.0f);
+        if (damage > 0.0f)
+        {
+            const auto random_unit = [](float seed)
+            {
+                const float value = std::sin(seed * 12.9898f + 4.1414f) * 43758.5453f;
+                return value - std::floor(value);
+            };
+            const float rate_variation = 0.75f + 0.5f * random_unit(phase_offset);
+            const float intensity_variation = 0.75f + 0.5f * random_unit(phase_offset + 19.19f);
+            const float flicker_rate = (3.0f + damage * 4.0f) * rate_variation;
+            const float flicker = std::pow(std::max(0.0f, std::sin((time + phase_offset) * flicker_rate)), 8.0f);
+            opacity = 1.0f - damage * flicker * 0.4f * intensity_variation;
+        }
+    }
+
+    return {
+        nominal_radius * radius_factor,
+        6.0f * nominal_radius * length_factor,
+        nominal_particle_lifetime * length_factor,
+        std::max(effectiveness_ratio, 1.0f),
+        opacity
+    };
 }
 
 ShaderRegistry::ScopedShader lookUpShader(MeshRenderComponent& mrc)

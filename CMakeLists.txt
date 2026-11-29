@@ -242,6 +242,7 @@ set(MAIN_SOURCES
     src/preferenceManager.cpp
     src/epsilonServer.cpp
     src/particleEffect.cpp
+    src/engineThrusterEffect.cpp
     src/dynamicLight.cpp
     src/httpScriptAccess.cpp
     src/prometheusMetrics.cpp
@@ -475,6 +476,8 @@ set(MAIN_SOURCES
     src/systems/pathworker.cpp
     src/systems/rendering.h
     src/systems/rendering.cpp
+    src/systems/engineThruster.h
+    src/systems/engineThruster.cpp
     src/systems/scanning.h
     src/systems/scanning.cpp
     src/systems/planet.h
@@ -652,6 +655,7 @@ set(MAIN_SOURCES
     src/components/missileWeaponData.h
     src/packResourceProvider.h
     src/particleEffect.h
+    src/engineThrusterEffect.h
     src/crewPosition.h
     src/playerInfo.h
     src/preferenceManager.h

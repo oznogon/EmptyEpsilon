@@ -44,6 +44,7 @@
 #include "shaderManager.h"
 #include "glObjects.h"
 #include "particleEffect.h"
+#include "engineThrusterEffect.h"
 #include "script/environment.h"
 
 // Global 3D camera properties.
@@ -347,12 +348,18 @@ int main(int argc, char** argv)
     if (PreferencesManager::get("engine_enabled").empty())
         PreferencesManager::set("engine_enabled", "2");
 
+    // Save options and keybindings unless running headless.
     if (PreferencesManager::get("headless") == "")
     {
         PreferencesManager::save(configuration_path + "/options.ini");
         sp::io::Keybinding::saveKeybindings(configuration_path + "/keybindings.json");
     }
+
+    // Clean up vfx.
     ParticleEngine::cleanup();
+    EngineThrusterEffect::cleanup();
+
+    // Shut down graphics.
     gl::shutdown();
     windows.clear();
 

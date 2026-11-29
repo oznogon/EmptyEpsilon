@@ -64,6 +64,7 @@
 #include "systems/docking.h"
 #include "systems/dronecontrolsystem.h"
 #include "systems/dynamicradarsystem.h"
+#include "systems/engineThruster.h"
 #include "systems/energysystem.h"
 #include "systems/gm.h"
 #include "systems/gravity.h"
@@ -202,6 +203,7 @@ void initSystemsAndComponents()
     engine->registerSystem<PlanetRenderSystem>();
     engine->registerSystem<PlanetTransparentRenderSystem>();
     engine->registerSystem<MeshRenderSystem>();
+    engine->registerSystem<EngineThrusterRenderSystem>();
     engine->registerSystem<ScanningSystem>();
     engine->registerSystem<NebulaRadarRendering>();
     engine->registerSystem<BasicRadarRendering>();
