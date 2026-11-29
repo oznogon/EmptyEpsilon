@@ -16,6 +16,7 @@
 #include "engineThrusterEffect.h"
 #include "glObjects.h"
 #include "shaderRegistry.h"
+#include "decalRenderer.h"
 
 #include "components/collision.h"
 #include "components/target.h"
@@ -456,6 +457,16 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         glBindTexture(GL_TEXTURE_CUBE_MAP, GL_NONE);
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_CUBE_MAP, GL_NONE);
+
+        if (gameGlobalInfo)
+        {
+            DecalRenderer::renderBackgroundSkyboxLayers(
+                projection_matrix,
+                view_matrix,
+                skybox_scale,
+                gameGlobalInfo->background_skybox_layers
+            );
+        }
     }
 
     glDepthMask(GL_TRUE);

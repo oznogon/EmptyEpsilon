@@ -5,9 +5,11 @@
 
 #include <graphics/opengl.h>
 #include <cmath>
+#include <cstring>
 #include <unordered_map>
 #include <SDL3/SDL.h>
 #include <meshoptimizer.h>
+#include <glm/geometric.hpp>
 #include <glm/gtx/norm.hpp>
 
 struct ModelDataVertex
@@ -144,6 +146,102 @@ glm::vec3 Mesh::randomPoint()
     glm::vec3 ret = (v01 * f2) + (v2 * (1.0f - f2));
 
     return ret;
+}
+
+MeshSurfacePoint Mesh::getSurfacePointAtUV(glm::vec2 uv) const
+{
+    uint32_t ux = 0;
+    uint32_t uy = 0;
+    std::memcpy(&ux, &uv.x, sizeof(float));
+    std::memcpy(&uy, &uv.y, sizeof(float));
+    const uint64_t cache_key = (static_cast<uint64_t>(ux) << 32) | uy;
+
+    auto cached = surface_point_cache.find(cache_key);
+    if (cached != surface_point_cache.end())
+        return cached->second;
+
+    MeshSurfacePoint result;
+    float best_area = -1.0f;
+
+    for (uint32_t face = 0; face < face_count; face++)
+    {
+        uint32_t base_indices[3];
+        if (!indices.empty())
+        {
+            base_indices[0] = indices[3 * face + 0];
+            base_indices[1] = indices[3 * face + 1];
+            base_indices[2] = indices[3 * face + 2];
+        }
+        else
+        {
+            base_indices[0] = 3 * face + 0;
+            base_indices[1] = 3 * face + 1;
+            base_indices[2] = 3 * face + 2;
+        }
+
+        const MeshVertex& v0 = vertices[base_indices[0]];
+        const MeshVertex& v1 = vertices[base_indices[1]];
+        const MeshVertex& v2 = vertices[base_indices[2]];
+
+        const glm::vec2 uv0{v0.uv[0], v0.uv[1]};
+        const glm::vec2 uv1{v1.uv[0], v1.uv[1]};
+        const glm::vec2 uv2{v2.uv[0], v2.uv[1]};
+
+        const float area = (uv1.x - uv0.x) * (uv2.y - uv0.y) - (uv1.y - uv0.y) * (uv2.x - uv0.x);
+        if (std::abs(area) < 1.0e-8f)
+            continue;
+
+        const float w0 = ((uv1.x - uv.x) * (uv2.y - uv.y) - (uv1.y - uv.y) * (uv2.x - uv.x)) / area;
+        const float w1 = ((uv2.x - uv.x) * (uv0.y - uv.y) - (uv2.y - uv.y) * (uv0.x - uv.x)) / area;
+        const float w2 = 1.0f - w0 - w1;
+
+        constexpr float epsilon = -1.0e-5f;
+        if (w0 < epsilon || w1 < epsilon || w2 < epsilon)
+            continue;
+
+        const glm::vec3 p0{v0.position[0], v0.position[1], v0.position[2]};
+        const glm::vec3 p1{v1.position[0], v1.position[1], v1.position[2]};
+        const glm::vec3 p2{v2.position[0], v2.position[1], v2.position[2]};
+        const glm::vec3 n0{v0.normal[0], v0.normal[1], v0.normal[2]};
+        const glm::vec3 n1{v1.normal[0], v1.normal[1], v1.normal[2]};
+        const glm::vec3 n2{v2.normal[0], v2.normal[1], v2.normal[2]};
+        const glm::vec3 t0{v0.tangent[0], v0.tangent[1], v0.tangent[2]};
+        const glm::vec3 t1{v1.tangent[0], v1.tangent[1], v1.tangent[2]};
+        const glm::vec3 t2{v2.tangent[0], v2.tangent[1], v2.tangent[2]};
+
+        // When several UV islands overlap, prefer the largest surface. This
+        // keeps the anchor on the main hull rather than a small mirrored piece.
+        const float area_3d = glm::length(glm::cross(p1 - p0, p2 - p0));
+        if (area_3d <= best_area)
+            continue;
+        best_area = area_3d;
+
+        result.position = p0 * w0 + p1 * w1 + p2 * w2;
+        const glm::vec3 interpolated_normal = n0 * w0 + n1 * w1 + n2 * w2;
+        result.normal = glm::length2(interpolated_normal) > 1.0e-8f
+            ? glm::normalize(interpolated_normal)
+            : glm::vec3{0.0f, 0.0f, 1.0f};
+        result.tangent = t0 * w0 + t1 * w1 + t2 * w2;
+
+        float handedness = v0.tangent[3] * w0 + v1.tangent[3] * w1 + v2.tangent[3] * w2;
+        handedness = handedness < 0.0f ? -1.0f : 1.0f;
+
+        if (glm::length2(result.tangent) < 1.0e-8f)
+        {
+            const glm::vec3 axis = std::abs(result.normal.z) < 0.9f
+                ? glm::vec3{0.0f, 0.0f, 1.0f}
+                : glm::vec3{1.0f, 0.0f, 0.0f};
+            result.tangent = glm::cross(result.normal, axis);
+        }
+        result.tangent = glm::normalize(result.tangent);
+        result.bitangent = glm::cross(result.normal, result.tangent) * handedness;
+    }
+
+    if (best_area >= 0.0f)
+        result.valid = true;
+
+    surface_point_cache[cache_key] = result;
+    return result;
 }
 
 float Mesh::greatestDistanceFromCenter(std::vector<MeshVertex>& vertices)

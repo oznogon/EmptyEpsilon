@@ -38,6 +38,7 @@ namespace ShaderRegistry
         Planet,
         Shield,
         Explosion,
+        Decal,
 
         Count
     };
@@ -66,6 +67,11 @@ namespace ShaderRegistry
         FogColor,
         FogDistance,
         Time,
+
+        DecalCount,
+        DecalTransform,
+        DecalMap0,
+        DecalMap1,
 
         Count
     };

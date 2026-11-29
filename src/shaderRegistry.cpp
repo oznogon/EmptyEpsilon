@@ -38,7 +38,8 @@ namespace ShaderRegistry
             "shaders/objectShader:ILLUMINATION:SPECULAR:NORMAL",
             "shaders/planet",
             "shaders/shield",
-            "shaders/explosion"
+            "shaders/explosion",
+            "shaders/decal"
         };
 
         std::array<const char*, Uniforms_t(Uniforms::Count)> uniform_names{
@@ -60,7 +61,12 @@ namespace ShaderRegistry
             "u_specularLightDirection",
             "u_fogColor",
             "u_fogDistance",
-            "u_time"
+            "u_time",
+
+            "u_decalCount",
+            "u_decalTransform[0]",
+            "u_decalMap0",
+            "u_decalMap1"
         };
 
         std::array<const char*, Attributes_t(Attributes::Count)> attribute_names{
@@ -70,12 +76,14 @@ namespace ShaderRegistry
             "a_tangent",
         };
 
-        std::array<std::tuple<Uniforms, int32_t>, 5> texture_units{
+        std::array<std::tuple<Uniforms, int32_t>, 7> texture_units{
             std::make_tuple(Uniforms::TextureMap, 0),
             std::make_tuple(Uniforms::BaseMap, 0),
             std::make_tuple(Uniforms::SpecularMap, 1),
             std::make_tuple(Uniforms::IlluminationMap, 2),
             std::make_tuple(Uniforms::NormalMap, 3),
+            std::make_tuple(Uniforms::DecalMap0, 0),
+            std::make_tuple(Uniforms::DecalMap1, 1),
         };
 
         for (auto i = 0U; i < shader_names.size(); ++i)

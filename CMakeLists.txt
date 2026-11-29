@@ -255,6 +255,7 @@ set(MAIN_SOURCES
     src/playerInfo.cpp
     src/components/missileWeaponData.cpp
     src/mesh.cpp
+    src/decalRenderer.cpp
     src/scenarioInfo.cpp
     src/tutorialGame.cpp
     src/shaderRegistry.cpp
@@ -367,6 +368,7 @@ set(MAIN_SOURCES
     src/components/hull.h
     src/components/rendering.h
     src/components/rendering.cpp
+    src/components/decals.h
     src/components/docking.h
     src/components/coolant.h
     src/components/shipsystem.h
@@ -652,6 +654,7 @@ set(MAIN_SOURCES
     src/menus/tutorialMenu.h
     src/menus/luaConsole.h
     src/mesh.h
+    src/decalRenderer.h
     src/components/missileWeaponData.h
     src/packResourceProvider.h
     src/particleEffect.h

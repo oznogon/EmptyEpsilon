@@ -17,6 +17,9 @@ BASIC_REPLICATION_IMPL(MeshRenderComponentReplication, MeshRenderComponent)
     BASIC_REPLICATION_FIELD(mesh_offset);
     BASIC_REPLICATION_FIELD(scale);
 }
+BASIC_REPLICATION_IMPL(DecalComponentReplication, DecalComponent)
+    REPLICATE_VECTOR_IF_DIRTY(decals, decals_dirty);
+}
 
 BASIC_REPLICATION_IMPL(EngineEmitterReplication, EngineEmitter)
     REPLICATE_VECTOR_IF_DIRTY(emitters, emitters_dirty);

@@ -139,6 +139,7 @@ void initSystemsAndComponents()
     sp::ecs::MultiplayerReplication::registerComponentReplication<NeverRadarBlockedReplication>();
     sp::ecs::MultiplayerReplication::registerComponentReplication<ReactorReplication>();
     sp::ecs::MultiplayerReplication::registerComponentReplication<MeshRenderComponentReplication>();
+    sp::ecs::MultiplayerReplication::registerComponentReplication<DecalComponentReplication>();
     sp::ecs::MultiplayerReplication::registerComponentReplication<EngineEmitterReplication>();
     sp::ecs::MultiplayerReplication::registerComponentReplication<NebulaRendererReplication>();
     sp::ecs::MultiplayerReplication::registerComponentReplication<ExplosionEffectReplication>();

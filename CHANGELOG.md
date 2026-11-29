@@ -4,6 +4,12 @@
 
 ### New features
 
+- Scriptable decal support
+  - `Entity:setDecal(index, texture, center_u, center_v, half_u, half_v, rotation, alpha)` projects an arbitrary texture file from the resources path onto an entity's mesh using world-space coordinates. Decals cross UV seams and maintain proportions regardless of UV stretching.
+  - `Entity:clearDecal(index)` disables a decal slot.
+  - `setBackgroundSkyboxLayer(index, texture, face, center_u, center_v, half_u, half_v, alpha)` projects a texture onto the skybox. Faces are `back`, `left`, `front`, `right`, `top`, or `bottom`, or 0-5 in that order.
+  - `clearBackgroundSkyboxLayer(index)` clears a background skybox layer slot.
+  - Decal sizes are in world units and can be specified or derived from the mesh.
 - New `Teleporter` component that stores destination coordinates, a script callback, and options for triggering on collision and single-use behavior
   - If no custom callback is set, the entity is moved directly to the destination coordinates by default
   - If a Physics component is also assigned to an entity, the callback fires on collision by default

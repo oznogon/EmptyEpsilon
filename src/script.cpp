@@ -12,6 +12,8 @@
 #include "audio/sound.h"
 #include "math/centerOfMass.h"
 
+#include <algorithm>
+
 #include "script/component.h"
 #include "script/crewPosition.h"
 #include "script/damageInfo.h"
@@ -533,6 +535,91 @@ static void luaSetBanner(string banner)
 static void luaSetDefaultSkybox(string skybox)
 {
     gameGlobalInfo->default_skybox = skybox;
+}
+
+static int parseBackgroundSkyboxFace(lua_State* L, int index)
+{
+    if (lua_isnumber(L, index))
+    {
+        int face = static_cast<int>(lua_tonumber(L, index));
+        if (face >= 0 && face <= 5)
+            return face;
+        return -1;
+    }
+
+    if (lua_isstring(L, index))
+    {
+        string name = lua_tostring(L, index);
+        name = name.lower();
+        if (name == "back") return 0;
+        if (name == "left") return 1;
+        if (name == "front") return 2;
+        if (name == "right") return 3;
+        if (name == "top") return 4;
+        if (name == "bottom") return 5;
+    }
+
+    return -1;
+}
+
+static int luaSetBackgroundSkyboxLayer(lua_State* L)
+{
+    const int index = static_cast<int>(luaL_checkinteger(L, 1));
+    const string texture = luaL_checkstring(L, 2);
+    const int face = parseBackgroundSkyboxFace(L, 3);
+    const float center_u = static_cast<float>(luaL_checknumber(L, 4));
+    const float center_v = static_cast<float>(luaL_checknumber(L, 5));
+    const float half_u = static_cast<float>(luaL_optnumber(L, 6, 0.5));
+    const float half_v = static_cast<float>(luaL_optnumber(L, 7, half_u));
+    const float alpha = static_cast<float>(luaL_optnumber(L, 8, 1.0));
+
+    if (!gameGlobalInfo)
+        return 0;
+
+    if (index < 1 || index > static_cast<int>(GameGlobalInfo::MAX_BACKGROUND_SKYBOX_LAYERS))
+    {
+        LOG(Warning, "[decal] Background skybox layer index ", index, " is outside 1..", GameGlobalInfo::MAX_BACKGROUND_SKYBOX_LAYERS, ".");
+        return 0;
+    }
+
+    auto& layer = gameGlobalInfo->background_skybox_layers[index - 1];
+
+    if (texture.empty())
+    {
+        layer.active = false;
+        return 0;
+    }
+
+    if (face < 0)
+    {
+        LOG(Warning, "[decal] Invalid background skybox face for layer ", index, ".");
+        return 0;
+    }
+
+    layer.active = true;
+    layer.texture = texture;
+    layer.face = face;
+    layer.center = glm::vec2{center_u, center_v};
+    layer.half_size = glm::vec2{std::max(half_u, 0.0f), std::max(half_v, 0.0f)};
+    layer.alpha = std::clamp(alpha, 0.0f, 1.0f);
+    return 0;
+}
+
+static int luaClearBackgroundSkyboxLayer(lua_State* L)
+{
+    const int index = static_cast<int>(luaL_checkinteger(L, 1));
+
+    if (!gameGlobalInfo)
+        return 0;
+
+    if (index < 1 || index > static_cast<int>(GameGlobalInfo::MAX_BACKGROUND_SKYBOX_LAYERS))
+    {
+        LOG(Warning, "[decal] Background skybox layer index ", index, " is outside 1..", GameGlobalInfo::MAX_BACKGROUND_SKYBOX_LAYERS, ".");
+        return 0;
+    }
+
+    gameGlobalInfo->background_skybox_layers[index - 1].active = false;
+    return 0;
 }
 
 static float getAudioDuration(const string& filename)
@@ -2637,6 +2724,16 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// Sets the default skybox image set to use in 3D viewports. Each image set is a directory in resources/skybox containing top.png, right.png, left.png, front.png, bottom.png, and back.png images. Defaults to "default".
     /// Example: setDefaultSkybox("simulation")
     env.setGlobal("setDefaultSkybox", &luaSetDefaultSkybox);
+    /// void setBackgroundSkyboxLayer(int index, string texture, string face, float center_u, float center_v [, float half_u [, float half_v [, float alpha]]])
+    /// Places a texture layer on the background skybox at the given 1-based index.
+    /// face is "back", "left", "front", "right", "top", or "bottom", or a number from 0 to 5 in that order.
+    /// half_u and half_v are half-extents in face UV units and default to 0.5 (the full face). alpha defaults to 1.0.
+    /// Example: setBackgroundSkyboxLayer(1, "skybox/planet.png", "front", 0.5, 0.5, 0.2, 0.2, 0.75)
+    env.setGlobal("setBackgroundSkyboxLayer", &luaSetBackgroundSkyboxLayer);
+    /// void clearBackgroundSkyboxLayer(int index)
+    /// Clears the background skybox layer at the given 1-based index.
+    /// Example: clearBackgroundSkyboxLayer(1)
+    env.setGlobal("clearBackgroundSkyboxLayer", &luaClearBackgroundSkyboxLayer);
     /// void setBriefingPage(entity ship, int index, string page_caption, string page_image, string page_audio, float page_duration)
     /// Sets or overwrites the briefing page at the given 1-based index on the specified entity.
     /// If the index is beyond the current page count, intermediate pages are created.

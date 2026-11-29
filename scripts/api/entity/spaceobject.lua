@@ -785,3 +785,45 @@ function Entity:getDroneEnergyDrain()
     end
     return 0.0
 end
+--- Places a world-space projected decal on this entity's mesh, anchored at
+--- the given mesh UV coordinate. The decal is projected onto the mesh surface
+--- in world space, so it can cross UV seams and remains round regardless of UV
+--- stretching. half_u and half_v are in world units; if half_u is omitted or 0,
+--- the decal is sized automatically from the mesh. half_v defaults to half_u.
+--- rotation is in degrees, and alpha ranges from 0 to 1.
+---
+--- The UV coordinate selects a surface from the mesh's UV layout. A coordinate
+--- on the far side or underside places the decal there, where it may not be
+--- visible from the current camera. Transparent areas of the texture remain
+--- transparent, so use an opaque test texture when verifying placement.
+--- Example: ship:setDecal(1, "texture/explosion.png", 0.12, 0.62, 20, 20, 0, 1)
+function Entity:setDecal(index, texture, center_u, center_v, half_u, half_v, rotation, alpha)
+    index = math.floor(index or 0)
+    if index < 1 or index > 8 then
+        return self
+    end
+
+    if not self.components.decals then
+        self.components.decals = {}
+    end
+
+    half_v = half_v or half_u
+    self.components.decals[index] = {
+        enabled = texture ~= nil and texture ~= "",
+        texture = texture or "",
+        center = { center_u or 0.5, center_v or 0.5 },
+        half_size = { half_u or 0, half_v or 0 },
+        rotation = rotation or 0,
+        alpha = math.max(0, math.min(1, alpha or 1)),
+    }
+    return self
+end
+--- Clears the decal at the given 1-based index.
+--- Example: ship:clearDecal(1)
+function Entity:clearDecal(index)
+    index = math.floor(index or 0)
+    if self.components.decals and index >= 1 and index <= #self.components.decals then
+        self.components.decals[index].enabled = false
+    end
+    return self
+end

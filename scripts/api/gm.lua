@@ -402,6 +402,27 @@ function __exportBasics(entity, default_scan_state)
             :gsub("'", "\\'")
         extras = extras .. ":setCallSign('" .. cs .. "')"
     end
+    local decals = entity.components.decals
+    if decals then
+        for i = 1, #decals do
+            local decal = decals[i]
+            if decal.enabled and decal.texture and decal.texture ~= "" then
+                local texture = decal.texture:gsub("\\", "\\\\"):gsub("'", "\\'")
+                extras = extras
+                    .. string.format(
+                        ":setDecal(%d, '%s', %.4f, %.4f, %.3f, %.3f, %.2f, %.3f)",
+                        i,
+                        texture,
+                        decal.center[1],
+                        decal.center[2],
+                        decal.half_size[1],
+                        decal.half_size[2],
+                        decal.rotation,
+                        decal.alpha
+                    )
+            end
+        end
+    end
     local ss = entity.components.scan_state
     if ss then
         local complexity = ss.complexity or 0

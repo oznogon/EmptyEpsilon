@@ -1,6 +1,8 @@
 #include "systems/rendering.h"
 #include "components/rendering.h"
 #include "components/radarblock.h"
+#include "components/decals.h"
+#include "decalRenderer.h"
 #include "textureManager.h"
 #include "vectorUtils.h"
 #include "shaderRegistry.h"
@@ -409,6 +411,9 @@ void MeshRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Mes
 
     // Draw.
     drawMesh(mrc, shader);
+
+    if (auto decals = e.getComponent<DecalComponent>())
+        DecalRenderer::renderMeshDecals(model_matrix, mrc.getMesh(), decals->decals);
 }
 
 void NebulaRenderSystem::update(float delta)

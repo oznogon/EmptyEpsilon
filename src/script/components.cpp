@@ -18,6 +18,7 @@
 #include "components/coolant.h"
 #include "components/customshipfunction.h"
 #include "components/database.h"
+#include "components/decals.h"
 #include "components/destroy.h"
 #include "components/docking.h"
 #include "components/dockingbaysystem.h"
@@ -291,6 +292,14 @@ void initComponentScriptBindings()
     BIND_MEMBER(MeshRenderComponent, mesh_offset);
     BIND_MEMBER(MeshRenderComponent, scale);
     BIND_MEMBER(MeshRenderComponent, illumination_modulation);
+    sp::script::ComponentHandler<DecalComponent>::name("decals");
+    BIND_ARRAY_DIRTY_FLAG(DecalComponent, decals, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, enabled, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, texture, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, center, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, half_size, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, rotation, decals_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(DecalComponent, decals, alpha, decals_dirty);
     sp::script::ComponentHandler<BillboardRenderer>::name("billboard_render");
     BIND_MEMBER(BillboardRenderer, texture);
     BIND_MEMBER(BillboardRenderer, size);

@@ -46,6 +46,9 @@ GameGlobalInfo::GameGlobalInfo()
     registerMemberReplication(&gm_control_code);
     registerMemberReplication(&elapsed_time, 0.1f);
     registerMemberReplication(&default_skybox);
+
+    background_skybox_layers.resize(MAX_BACKGROUND_SKYBOX_LAYERS);
+    registerMemberReplication(&background_skybox_layers);
 }
 
 // Due to a suspected compiler bug, this deconstructor needs to be explicitly
@@ -338,6 +341,8 @@ void GameGlobalInfo::reset()
     global_message_timeout = 0.0f;
     banner_string = "";
     default_skybox = "default";
+    for (auto& layer : background_skybox_layers)
+        layer = BackgroundSkyboxLayer{};
 
     // Pause the game.
     engine->setGameSpeed(0.0f);

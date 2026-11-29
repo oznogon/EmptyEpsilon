@@ -10,6 +10,7 @@
 #include <optional>
 #include <unordered_map>
 
+#include "components/decals.h"
 #include "components/faction.h"
 #include "components/radar.h"
 
@@ -64,6 +65,8 @@ public:
     bool allow_main_screen_long_range_radar = true;
     bool allow_main_screen_strategic_map = true;
     string default_skybox = "default";
+    static constexpr size_t MAX_BACKGROUND_SKYBOX_LAYERS = 16;
+    std::vector<BackgroundSkyboxLayer> background_skybox_layers;
     string gm_control_code = "";
     float elapsed_time = 0.0f;
     float elapsed_delta = 0.0f;
