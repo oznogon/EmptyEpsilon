@@ -17,11 +17,10 @@
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 [vertex]
-attribute vec2 a_position;
-attribute vec2 a_texcoords;
-
-varying vec2 v_texcoords;
-
+#version 450
+layout(location = 0) in vec2 a_position;
+layout(location = 1) in vec2 a_texcoords;
+layout(location = 0) out vec2 v_texcoords;
 void main()
 {
     v_texcoords = a_texcoords;
@@ -29,10 +28,18 @@ void main()
 }
 
 [fragment]
-uniform sampler2D u_texture;
-uniform vec2 u_screenSize;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_texture;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec2 u_screenSize;
+    vec2 _pad;
+};
 
-varying vec2 v_texcoords;
+layout(location = 0) in vec2 v_texcoords;
+layout(location = 0) out vec4 o_color;
+
+
 
 #define HARD_SCAN -8.0
 #define CURVATURE vec2(0.031, 0.041)
@@ -64,7 +71,7 @@ vec4 delinearize(vec4 color)
 
 vec3 nearest_emulated_sample(vec2 pos, vec2 off)
 {
-    vec3 color = BRIGHTNESS_BOOST * texture2D(u_texture, pos).rgb;
+    vec3 color = BRIGHTNESS_BOOST * texture(u_texture, pos).rgb;
     return linearize(vec4(color, 1.0)).rgb;
 }
 
@@ -253,5 +260,5 @@ void main()
 #endif
 
     float in_bounds = 0.0 <= pos.x && pos.x <= 1.0 && 0.0 <= pos.y && pos.y <= 1.0 ? 1.0 : 0.0;
-    gl_FragColor = in_bounds * delinearize(vec4(color, 1.0));
+    o_color = in_bounds * delinearize(vec4(color, 1.0));
 }

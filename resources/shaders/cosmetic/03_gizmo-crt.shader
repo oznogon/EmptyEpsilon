@@ -50,11 +50,10 @@
 // uses gold noise shader from dcerisano https://www.shadertoy.com/view/ltB3zD
 
 [vertex]
-attribute vec2 a_position;
-attribute vec2 a_texcoords;
-
-varying vec2 v_texcoords;
-
+#version 450
+layout(location = 0) in vec2 a_position;
+layout(location = 1) in vec2 a_texcoords;
+layout(location = 0) out vec2 v_texcoords;
 void main()
 {
     v_texcoords = a_texcoords;
@@ -62,10 +61,18 @@ void main()
 }
 
 [fragment]
-uniform sampler2D u_texture;
-uniform vec2 u_screenSize;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_texture;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec2 u_screenSize;
+    vec2 _pad;
+};
 
-varying vec2 v_texcoords;
+layout(location = 0) in vec2 v_texcoords;
+layout(location = 0) out vec4 o_color;
+
+
 
 #define CURVATURE_X 0.1
 #define CURVATURE_Y 0.15
@@ -122,20 +129,20 @@ vec4 textureVertical(in vec2 uv)
     if (HORIZONTAL_BLUR == 1.0) {
         vec2 uv1 = vec2(uv + vec2(-0.5, -0.5)) / texSize.xy;
         vec2 uv2 = vec2(uv + vec2(-0.5 + BLUR_OFFSET, -0.5)) / texSize.xy;
-        vec4 col1 = linearize(texture2D(u_texture, uv1));
-        vec4 col2 = linearize(texture2D(u_texture, uv2));
+        vec4 col1 = linearize(texture(u_texture, uv1));
+        vec4 col2 = linearize(texture(u_texture, uv2));
         vec4 col = (col1 + col2) / vec4(2.0);
         if (VERTICAL_BLUR == 1.0) {
             vec2 uv3 = vec2(uv + vec2(-0.5, -0.5 + BLUR_OFFSET)) / texSize.xy;
             vec2 uv4 = vec2(uv + vec2(-0.5 + BLUR_OFFSET, -0.5 + BLUR_OFFSET)) / texSize.xy;
-            vec4 col3 = linearize(texture2D(u_texture, uv3));
-            vec4 col4 = linearize(texture2D(u_texture, uv4));
+            vec4 col3 = linearize(texture(u_texture, uv3));
+            vec4 col4 = linearize(texture(u_texture, uv4));
             col = ((col3 + col4) / vec4(2.0) + col) / vec4(2.0);
         }
         return col;
     } else {
         uv = vec2(uv + vec2(-0.5, -0.5)) / texSize.xy;
-        return linearize(texture2D(u_texture, uv));
+        return linearize(texture(u_texture, uv));
     }
 }
 
@@ -219,7 +226,7 @@ void main()
     }
     texcoord = Distort(texcoord);
     if (texcoord.x < 0.0) {
-        gl_FragColor = vec4(0.0);
+        o_color = vec4(0.0);
         return;
     }
     vec2 fragCoord = texcoord.xy * u_screenSize;
@@ -233,5 +240,5 @@ void main()
     color = AddNoise(color, fragCoord);
     color = AddScanlines(color, coord_r);
     color.a = 1.0;
-    gl_FragColor = delinearize(color);
+    o_color = delinearize(color);
 }

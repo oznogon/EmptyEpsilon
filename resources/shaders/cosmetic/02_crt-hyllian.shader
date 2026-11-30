@@ -22,11 +22,10 @@
 // THE SOFTWARE.
 
 [vertex]
-attribute vec2 a_position;
-attribute vec2 a_texcoords;
-
-varying vec2 v_texcoords;
-
+#version 450
+layout(location = 0) in vec2 a_position;
+layout(location = 1) in vec2 a_texcoords;
+layout(location = 0) out vec2 v_texcoords;
 void main()
 {
     v_texcoords = a_texcoords;
@@ -34,10 +33,18 @@ void main()
 }
 
 [fragment]
-uniform sampler2D u_texture;
-uniform vec2 u_screenSize;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_texture;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec2 u_screenSize;
+    vec2 _pad;
+};
 
-varying vec2 v_texcoords;
+layout(location = 0) in vec2 v_texcoords;
+layout(location = 0) out vec4 o_color;
+
+
 
 #define BEAM_PROFILE 0.0
 #define HFILTER_PROFILE 0.0
@@ -83,14 +90,14 @@ void main()
     vec2 pix_coord = v_texcoords.xy * TextureSize + vec2(-0.5, 0.5);
     vec2 tc = mix((floor(pix_coord) + vec2(0.5, 0.5)) / TextureSize, (floor(pix_coord) + vec2(1.5, -0.5)) / TextureSize, VSCANLINES);
     vec2 fp = mix(fract(pix_coord), fract(pix_coord.yx), VSCANLINES);
-    vec3 c00 = pow(linearize(texture2D(u_texture, tc - dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c01 = pow(linearize(texture2D(u_texture, tc - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c02 = pow(linearize(texture2D(u_texture, tc + dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c03 = pow(linearize(texture2D(u_texture, tc + 2.0 * dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c10 = pow(linearize(texture2D(u_texture, tc - dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c11 = pow(linearize(texture2D(u_texture, tc)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c12 = pow(linearize(texture2D(u_texture, tc + dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
-    vec3 c13 = pow(linearize(texture2D(u_texture, tc + 2.0 * dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c00 = pow(linearize(texture(u_texture, tc - dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c01 = pow(linearize(texture(u_texture, tc - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c02 = pow(linearize(texture(u_texture, tc + dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c03 = pow(linearize(texture(u_texture, tc + 2.0 * dx - dy)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c10 = pow(linearize(texture(u_texture, tc - dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c11 = pow(linearize(texture(u_texture, tc)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c12 = pow(linearize(texture(u_texture, tc + dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
+    vec3 c13 = pow(linearize(texture(u_texture, tc + 2.0 * dx)).xyz, vec3(InputGamma, InputGamma, InputGamma));
 
     float bf = 0.0;
     float cf = 0.0;
@@ -253,5 +260,5 @@ void main()
 
     color.rgb *= mask_weight;
     color = pow(color, vec3(1.0 / OutputGamma, 1.0 / OutputGamma, 1.0 / OutputGamma));
-    gl_FragColor = delinearize(vec4(color, 1.0));
+    o_color = delinearize(vec4(color, 1.0));
 }

@@ -1,7 +1,11 @@
 #include "gpuShaderRegistry.h"
 
-#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <deque>
+#include <string>
 #include <utility>
+#include <vector>
 
 #include "logging.h"
 
@@ -30,14 +34,6 @@
 #include "gpu_spv_decal.h"
 #include "gpu_spv_skyboxLayer.h"
 #include "gpu_spv_engineThruster.h"
-// TODO: Cosmetic post-processing shaders should be dynamically compiled and
-// loaded.
-#include "gpu_spv_cosmetic_00_grayscale.h"
-#include "gpu_spv_cosmetic_01_dot.h"
-#include "gpu_spv_cosmetic_02_crt_hyllian.h"
-#include "gpu_spv_cosmetic_03_gizmo_crt.h"
-#include "gpu_spv_cosmetic_04_crt_gdv_mini_ultra_trinitron.h"
-#include "gpu_spv_cosmetic_05_crt_lottes.h"
 // SP-owned 2D batch shaders (SeriousProton generated include dir).
 #include "gpu_spv_batch_textured.h"
 #include "gpu_spv_batch_color.h"
@@ -48,20 +44,25 @@ namespace GpuShaderRegistry
     {
         struct Entry
         {
-            const char* name;
-            const uint32_t* vert;
-            size_t vert_words;
-            const uint32_t* frag;
-            size_t frag_words;
+            std::string name;
+            std::vector<uint32_t> vert;
+            std::vector<uint32_t> frag;
             sp::gpu::ShaderStages stages;
             bool compiled = false;
+            // Build-time shaders are required for the game to run, cosmetic
+            // shaders are optional and discovered at runtime.
+            bool required = true;
         };
 
 #define EE_GPU_SHADER_ENTRY(key, sym) \
-    {#key, kSpv_##sym##_vert, kSpv_##sym##_vert_word_count, \
-        kSpv_##sym##_frag, kSpv_##sym##_frag_word_count, {}, false}
+    {#key, \
+        std::vector<uint32_t>(kSpv_##sym##_vert, kSpv_##sym##_vert + kSpv_##sym##_vert_word_count), \
+        std::vector<uint32_t>(kSpv_##sym##_frag, kSpv_##sym##_frag + kSpv_##sym##_frag_word_count), \
+        {}, false, true}
 
-        std::array<Entry, 30> entries{{
+        // A deque keeps references to entries (and their compiled stages)
+        // stable when runtime shaders are appended.
+        std::deque<Entry> entries{
             EE_GPU_SHADER_ENTRY(batch_textured, batch_textured),
             EE_GPU_SHADER_ENTRY(batch_color, batch_color),
             EE_GPU_SHADER_ENTRY(basic, basic),
@@ -86,15 +87,25 @@ namespace GpuShaderRegistry
             EE_GPU_SHADER_ENTRY(decal, decal),
             EE_GPU_SHADER_ENTRY(skyboxLayer, skyboxLayer),
             EE_GPU_SHADER_ENTRY(engineThruster, engineThruster),
-            // TODO: Cosmetic post-processing shaders should be dynamically
-	    // compiled and loaded.
-            EE_GPU_SHADER_ENTRY(cosmetic_00_grayscale, cosmetic_00_grayscale),
-            EE_GPU_SHADER_ENTRY(cosmetic_01_dot, cosmetic_01_dot),
-            EE_GPU_SHADER_ENTRY(cosmetic_02_crt-hyllian, cosmetic_02_crt_hyllian),
-            EE_GPU_SHADER_ENTRY(cosmetic_03_gizmo-crt, cosmetic_03_gizmo_crt),
-            EE_GPU_SHADER_ENTRY(cosmetic_04_crt-gdv-mini-ultra-trinitron, cosmetic_04_crt_gdv_mini_ultra_trinitron),
-            EE_GPU_SHADER_ENTRY(cosmetic_05_crt-lottes, cosmetic_05_crt_lottes),
-        }};
+        };
+    }
+
+    bool addDynamic(std::string_view name,
+        const uint32_t* vert, size_t vert_words,
+        const uint32_t* frag, size_t frag_words)
+    {
+        if (name.empty() || !vert || !frag || vert_words == 0 || frag_words == 0)
+            return false;
+        for (const auto& entry : entries)
+            if (entry.name == name) return false;
+
+        Entry entry;
+        entry.name = std::string(name);
+        entry.vert.assign(vert, vert + vert_words);
+        entry.frag.assign(frag, frag + frag_words);
+        entry.required = false;
+        entries.push_back(std::move(entry));
+        return true;
     }
 
     bool compileAll(SDL_GPUDevice* device)
@@ -102,26 +113,33 @@ namespace GpuShaderRegistry
         if (!device) return false;
         if (!sp::gpu::initShaderCompiler()) return false;
 
-	bool ok = true;
+        bool ok = true;
 
-	for (auto& entry : entries)
+        for (auto& entry : entries)
         {
             if (entry.compiled) continue;
-            if (!sp::gpu::compileShaderStages(device, entry.name,
-                    entry.vert, entry.vert_words, entry.frag, entry.frag_words, entry.stages))
+            if (!sp::gpu::compileShaderStages(device, entry.name.c_str(),
+                    entry.vert.data(), entry.vert.size(),
+                    entry.frag.data(), entry.frag.size(), entry.stages))
             {
-                LOG(Error, "[gpu-shaders] Failed to compile: ", entry.name);
-                ok = false;
+                if (entry.required)
+                {
+                    LOG(Error, "[gpu-shaders] Failed to compile: ", entry.name);
+                    ok = false;
+                }
+                // Log and skip invalid or incomplete pairs.
+                else
+                    LOG(Warning, "[gpu-shaders] Skipping optional shader: ", entry.name);
             }
             else entry.compiled = true;
         }
 
-	unsigned int done = 0;
+        unsigned int done = 0;
 
-	for (auto& entry : entries)
-            if (entry.compiled) done++;
+        // Report compiled shader count.
+        for (auto& entry : entries) if (entry.compiled) done++;
+        LOG(Info, "[gpu-shaders] Compiled ", done, "/", entries.size(), " shader variants.");
 
-	LOG(Info, "[gpu-shaders] Compiled ", done, "/", entries.size(), " shader variants.");
         return ok;
     }
 

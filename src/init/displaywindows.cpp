@@ -3,7 +3,7 @@
 #include <preferenceManager.h>
 #include "windowManager.h"
 #include "engineThrusterEffect.h"
-#include <filesystem>
+#include "cosmeticShaders.h"
 
 #include "menus/luaConsole.h"
 #include "menus/shipSelectionScreen.h"
@@ -41,42 +41,39 @@ bool createDisplayWindows()
     glitchPostProcessor->enabled = false;
     warpPostProcessor = new PostProcessor("shaders/warp", glitchPostProcessor);
     warpPostProcessor->enabled = false;
-    // Map cosmetic shader names ("shaders/cosmetic/<stem>") to their GPU
-    // registry entries ("cosmetic_<stem>").
+
+    // Map cosmetic shader filenames to their GPU registry entries.
     PostProcessor::setShaderLookup([](const string& name) -> const sp::gpu::ShaderStages* {
         string key = name;
         const string prefix = "shaders/";
+
         if (key.substr(0, prefix.size()) == prefix)
             key = key.substr(prefix.size());
-        for (auto& c : key)
-            if (c == '/') c = '_';
+        for (auto& c : key) if (c == '/') c = '_';
+
         return GpuShaderRegistry::get(key);
     });
-    // Cosmetic full-screen shaders: auto-discover from resources/shaders/cosmetic/.
+
+    // Discover cosmetic full-screen shaders as precompiled SPIR-V pairs in the
+    // resource provider.
     cosmeticShaders.clear();
-    namespace fs = std::filesystem;
-    fs::path cosmetic_dir = "resources/shaders/cosmetic";
-    if (fs::exists(cosmetic_dir))
     {
-        std::vector<std::string> shader_names;
-        for (auto& entry : fs::directory_iterator(cosmetic_dir))
-        {
-            if (entry.path().extension() == ".shader")
-                shader_names.push_back(entry.path().stem().string());
-        }
-        std::sort(shader_names.begin(), shader_names.end());
         RenderChain* inner = warpPostProcessor;
-        for (const auto& stem : shader_names)
+        for (auto& shader : CosmeticShaders::discover())
         {
-            string name = stem.c_str();
+            string name = shader.name;
             string pref_key = "cosmetic_shader_" + name;
             bool enabled = PreferencesManager::get(pref_key, "0").toInt() != 0;
             auto* pp = new PostProcessor("shaders/cosmetic/" + name, inner);
             pp->enabled = enabled;
             cosmeticShaders.push_back({name, pp});
             inner = pp;
+            GpuShaderRegistry::addDynamic("cosmetic_" + name,
+                shader.vert.data(), shader.vert.size(),
+                shader.frag.data(), shader.frag.size());
         }
     }
+
     // Shader-driven impulse engine thruster effect.
     EngineThrusterEffect::setEnabled(PreferencesManager::get("engine_thruster_shader", "1") == "1");
 
@@ -160,6 +157,15 @@ bool createDisplayWindows()
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Failed to compile GPU shaders", nullptr);
             return false;
         }
+    }
+    // Cosmetic shaders are optional data. If one failed to load or compile,
+    // keep its PostProcessor in the chain (disabled) so the chain stays valid,
+    // but hide it from the options menu and never let it render.
+    for (auto& shader : cosmeticShaders)
+    {
+        shader.available = GpuShaderRegistry::get("cosmetic_" + shader.name) != nullptr;
+        if (!shader.available)
+            shader.processor->enabled = false;
     }
 
     return true;

@@ -22,11 +22,10 @@
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 [vertex]
-attribute vec2 a_position;
-attribute vec2 a_texcoords;
-
-varying vec2 v_texcoords;
-
+#version 450
+layout(location = 0) in vec2 a_position;
+layout(location = 1) in vec2 a_texcoords;
+layout(location = 0) out vec2 v_texcoords;
 void main()
 {
     v_texcoords = a_texcoords;
@@ -34,10 +33,18 @@ void main()
 }
 
 [fragment]
-uniform sampler2D u_texture;
-uniform vec2 u_screenSize;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_texture;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec2 u_screenSize;
+    vec2 _pad;
+};
 
-varying vec2 v_texcoords;
+layout(location = 0) in vec2 v_texcoords;
+layout(location = 0) out vec4 o_color;
+
+
 
 #define CGWG 1.0
 #define beam_max 2.0
@@ -239,27 +246,27 @@ vec3 glow_func(vec2 texcoord, vec3 col)
 {
     vec3 sum = vec3(0.0);
     vec2 blurSize = 1.0 / u_screenSize;
-    vec3 c20 = linearize(texture2D(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y))).rgb;
-    vec3 c10 = linearize(texture2D(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y))).rgb;
-    vec3 c11 = linearize(texture2D(u_texture, vec2(texcoord.x, texcoord.y))).rgb;
-    vec3 c12 = linearize(texture2D(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y))).rgb;
-    vec3 c21 = linearize(texture2D(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y))).rgb;
-    vec3 c22 = linearize(texture2D(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y - blurSize.y))).rgb;
-    vec3 c23 = linearize(texture2D(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y - 2.0 * blurSize.y))).rgb;
-    vec3 c13 = linearize(texture2D(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y - blurSize.y))).rgb;
-    vec3 c14 = linearize(texture2D(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y + blurSize.y))).rgb;
-    vec3 c24 = linearize(texture2D(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y + 2.0 * blurSize.y))).rgb;
-    vec3 c25 = linearize(texture2D(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y + blurSize.y))).rgb;
-    vec3 c26 = linearize(texture2D(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y + blurSize.y))).rgb;
-    vec3 c27 = linearize(texture2D(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y + 2.0 * blurSize.y))).rgb;
-    vec3 c15 = linearize(texture2D(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y + blurSize.y))).rgb;
-    vec3 c16 = linearize(texture2D(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y - blurSize.y))).rgb;
-    vec3 c28 = linearize(texture2D(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y - 2.0 * blurSize.y))).rgb;
-    vec3 c29 = linearize(texture2D(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y - blurSize.y))).rgb;
-    vec3 c30 = linearize(texture2D(u_texture, vec2(texcoord.x, texcoord.y - 2.0 * blurSize.y))).rgb;
-    vec3 c17 = linearize(texture2D(u_texture, vec2(texcoord.x, texcoord.y - blurSize.y))).rgb;
-    vec3 c18 = linearize(texture2D(u_texture, vec2(texcoord.x, texcoord.y + blurSize.y))).rgb;
-    vec3 c31 = linearize(texture2D(u_texture, vec2(texcoord.x, texcoord.y + 2.0 * blurSize.y))).rgb;
+    vec3 c20 = linearize(texture(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y))).rgb;
+    vec3 c10 = linearize(texture(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y))).rgb;
+    vec3 c11 = linearize(texture(u_texture, vec2(texcoord.x, texcoord.y))).rgb;
+    vec3 c12 = linearize(texture(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y))).rgb;
+    vec3 c21 = linearize(texture(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y))).rgb;
+    vec3 c22 = linearize(texture(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y - blurSize.y))).rgb;
+    vec3 c23 = linearize(texture(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y - 2.0 * blurSize.y))).rgb;
+    vec3 c13 = linearize(texture(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y - blurSize.y))).rgb;
+    vec3 c14 = linearize(texture(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y + blurSize.y))).rgb;
+    vec3 c24 = linearize(texture(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y + 2.0 * blurSize.y))).rgb;
+    vec3 c25 = linearize(texture(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y + blurSize.y))).rgb;
+    vec3 c26 = linearize(texture(u_texture, vec2(texcoord.x - 2.0 * blurSize.x, texcoord.y + blurSize.y))).rgb;
+    vec3 c27 = linearize(texture(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y + 2.0 * blurSize.y))).rgb;
+    vec3 c15 = linearize(texture(u_texture, vec2(texcoord.x - blurSize.x, texcoord.y + blurSize.y))).rgb;
+    vec3 c16 = linearize(texture(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y - blurSize.y))).rgb;
+    vec3 c28 = linearize(texture(u_texture, vec2(texcoord.x + blurSize.x, texcoord.y - 2.0 * blurSize.y))).rgb;
+    vec3 c29 = linearize(texture(u_texture, vec2(texcoord.x + 2.0 * blurSize.x, texcoord.y - blurSize.y))).rgb;
+    vec3 c30 = linearize(texture(u_texture, vec2(texcoord.x, texcoord.y - 2.0 * blurSize.y))).rgb;
+    vec3 c17 = linearize(texture(u_texture, vec2(texcoord.x, texcoord.y - blurSize.y))).rgb;
+    vec3 c18 = linearize(texture(u_texture, vec2(texcoord.x, texcoord.y + blurSize.y))).rgb;
+    vec3 c31 = linearize(texture(u_texture, vec2(texcoord.x, texcoord.y + 2.0 * blurSize.y))).rgb;
     sum = (3.0 * c11 + 2.5 * (c10 + c12 + c13 + c14 + c15 + c16 + c17 + c18) + 1.5 * (c20 + c21 + c22 + c23 + c24 + c25 + c26 + c27 + c28 + c29 + c30 + c31)) / 45.0;
     return sum * glow;
 }
@@ -274,10 +281,10 @@ void main()
     vec2 dx = vec2(ps.x, 0.0);
     vec2 dy = vec2(0.0, ps.y);
     vec2 pC4 = floor(OGL2Pos) * ps + 0.5 * ps;
-    vec3 ul = linearize(texture2D(u_texture, pC4)).xyz;
-    vec3 ur = linearize(texture2D(u_texture, pC4 + dx)).xyz;
-    vec3 dl = linearize(texture2D(u_texture, pC4 + dy)).xyz;
-    vec3 dr = linearize(texture2D(u_texture, pC4 + ps)).xyz;
+    vec3 ul = linearize(texture(u_texture, pC4)).xyz;
+    vec3 ur = linearize(texture(u_texture, pC4 + dx)).xyz;
+    vec3 dl = linearize(texture(u_texture, pC4 + dy)).xyz;
+    vec3 dr = linearize(texture(u_texture, pC4 + ps)).xyz;
     float lx = fp.x;
     lx = pow(lx, h_sharp);
     float rx = 1.0 - fp.x;
@@ -309,5 +316,5 @@ void main()
         vec3 c = vec3(gdv_R, gdv_G, gdv_B);
         color = colorize(col1, c);
     }
-    gl_FragColor = delinearize(vec4(color, 1.0));
+    o_color = delinearize(vec4(color, 1.0));
 }

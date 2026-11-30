@@ -3,11 +3,10 @@
 // https://github.com/hhirtz/mpv-retro-shaders/blob/master/dot.glsl
 
 [vertex]
-attribute vec2 a_position;
-attribute vec2 a_texcoords;
-
-varying vec2 v_texcoords;
-
+#version 450
+layout(location = 0) in vec2 a_position;
+layout(location = 1) in vec2 a_texcoords;
+layout(location = 0) out vec2 v_texcoords;
 void main()
 {
     v_texcoords = a_texcoords;
@@ -15,10 +14,18 @@ void main()
 }
 
 [fragment]
-uniform sampler2D u_texture;
-uniform vec2 u_screenSize;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_texture;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec2 u_screenSize;
+    vec2 _pad;
+};
 
-varying vec2 v_texcoords;
+layout(location = 0) in vec2 v_texcoords;
+layout(location = 0) out vec4 o_color;
+
+
 
 vec4 linearize(vec4 color)
 {
@@ -61,7 +68,7 @@ vec3 lookup(vec2 pixel_no, float offset_x, float offset_y, vec3 color)
 void main()
 {
     vec2 pixel_no = v_texcoords * u_screenSize;
-    vec3 base = linearize(texture2D(u_texture, v_texcoords)).rgb;
+    vec3 base = linearize(texture(u_texture, v_texcoords)).rgb;
 
     vec3 mid_color = lookup(pixel_no, 0.0, 0.0, base);
     vec3 color = vec3(0.0, 0.0, 0.0);
@@ -75,5 +82,5 @@ void main()
     color += lookup(pixel_no, 0.0, 1.0, base);
     color += lookup(pixel_no, 1.0, 1.0, base);
     vec3 out_color = mix(1.2 * mid_color, color, 0.65);
-    gl_FragColor = delinearize(vec4(out_color, 1.0));
+    o_color = delinearize(vec4(out_color, 1.0));
 }

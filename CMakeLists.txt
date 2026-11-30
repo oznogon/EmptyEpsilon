@@ -100,18 +100,14 @@ endif()
 # SeriousProton
 add_subdirectory("${SERIOUS_PROTON_DIR}" "${PROJECT_BINARY_DIR}/SeriousProton" EXCLUDE_FROM_ALL)
 
-# GPU shader variants (SDL3 GPU migration, Phase 2). sp_gpu_shaders() is defined
-# by SeriousProton's cmake/GpuShaders.cmake. WITH_SDL_GPU is shared with the
-# SeriousProton sub-build (same CMake run).
+# GPU shader variants. sp_gpu_shaders() is defined by SeriousProton's
+# cmake/GpuShaders.cmake.
 if(WITH_SDL_GPU)
     sp_gpu_shaders(ee_gpu_headers
         SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
         OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
         SHADERS basic basicColor billboard objectShader planet shield explosion
                 starbox particles spacedust warp glitch decal skyboxLayer engineThruster
-                cosmetic_00_grayscale cosmetic_01_dot cosmetic_02_crt-hyllian
-                cosmetic_03_gizmo-crt cosmetic_04_crt-gdv-mini-ultra-trinitron
-                cosmetic_05_crt-lottes
         PERMS "objectShader:SPECULAR"
               "objectShader:ILLUMINATION"
               "objectShader:ILLUMINATION+SPECULAR"
@@ -124,6 +120,48 @@ if(WITH_SDL_GPU)
     # Generated headers must exist before any source that includes them is
     # compiled; a target-level dependency makes Ninja order parallel builds.
     add_custom_target(ee_gpu_headers_target DEPENDS ${ee_gpu_headers})
+
+    # Cosmetic post-processing shaders are discovered at runtime in
+    # <name>.vert/frag.spv SPIR-V pairs in the resource provider, typically
+    # resources/shaders/cosmetic.
+    # This cosmetic-shaders target regenerates those SPIR-V files from GLSL
+    # sources in the same directory. Run it manually after editing a cosmetic
+    # shader:
+    #   cmake --build <build-dir> --target cosmetic-shaders
+    if(TARGET glslang-standalone)
+        get_filename_component(_sp_cmake_dir "${SERIOUS_PROTON_DIR}/cmake" ABSOLUTE
+            BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+        file(GLOB _ee_cosmetic_shader_sources CONFIGURE_DEPENDS
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic/*.shader")
+        set(_ee_cosmetic_shader_outputs "")
+        foreach(_src IN LISTS _ee_cosmetic_shader_sources)
+            get_filename_component(_name "${_src}" NAME_WE)
+            set(_vert_glsl "${CMAKE_CURRENT_BINARY_DIR}/cosmetic_shaders/${_name}.vert")
+            set(_frag_glsl "${CMAKE_CURRENT_BINARY_DIR}/cosmetic_shaders/${_name}.frag")
+            set(_vert_spv "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic/${_name}.vert.spv")
+            set(_frag_spv "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic/${_name}.frag.spv")
+            add_custom_command(
+                OUTPUT "${_vert_spv}" "${_frag_spv}"
+                COMMAND ${CMAKE_COMMAND}
+                    -DSHADER=${_src}
+                    -DVERT_OUT=${_vert_glsl}
+                    -DFRAG_OUT=${_frag_glsl}
+                    -P "${_sp_cmake_dir}/SplitShader.cmake"
+                COMMAND $<TARGET_FILE:glslang-standalone>
+                    -V -S vert --target-env vulkan1.0
+                    -o "${_vert_spv}" "${_vert_glsl}"
+                COMMAND $<TARGET_FILE:glslang-standalone>
+                    -V -S frag --target-env vulkan1.0
+                    -o "${_frag_spv}" "${_frag_glsl}"
+                MAIN_DEPENDENCY "${_src}"
+                DEPENDS "${_sp_cmake_dir}/SplitShader.cmake" glslang-standalone
+                COMMENT "Compiling cosmetic shader ${_name} to SPIR-V"
+                VERBATIM
+            )
+            list(APPEND _ee_cosmetic_shader_outputs "${_vert_spv}" "${_frag_spv}")
+        endforeach()
+        add_custom_target(cosmetic-shaders DEPENDS ${_ee_cosmetic_shader_outputs})
+    endif()
 endif()
 
 set(EXTERNALS_DIR "${PROJECT_BINARY_DIR}/externals")
@@ -312,6 +350,8 @@ set(MAIN_SOURCES
     src/shaderRegistry.cpp
     src/gpuShaderRegistry.cpp
     src/gpuShaderRegistry.h
+    src/cosmeticShaders.cpp
+    src/cosmeticShaders.h
     src/gpuRender3D.cpp
     src/gpuRender3D.h
     src/stdinLuaConsole.h

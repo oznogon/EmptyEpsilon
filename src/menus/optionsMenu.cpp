@@ -905,8 +905,19 @@ void OptionsMenu::setupGraphicsOptions()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel);
     }
 
-    // Cosmetic shaders section.
-    if (!cosmeticShaders.empty())
+    // Cosmetic shaders section. List only shaders that were discovered and
+    // compiled successfully.
+    bool any_cosmetic_available = false;
+    for (const auto& shader : cosmeticShaders)
+    {
+        if (shader.available)
+        {
+            any_cosmetic_available = true;
+            break;
+        }
+    }
+
+    if (any_cosmetic_available)
     {
         (new GuiLabel(graphics_page, "COSMETIC_LABEL", tr("options_section", "Cosmetic shaders"), GuiElement::GuiSizeLabel))
             ->addBackground()
@@ -915,6 +926,8 @@ void OptionsMenu::setupGraphicsOptions()
 
         for (size_t i = 0; i < cosmeticShaders.size(); i++)
         {
+            if (!cosmeticShaders[i].available) continue;
+
             string pref_key = "cosmetic_shader_" + cosmeticShaders[i].name;
             auto* toggle = new GuiToggleButton(graphics_page, "COSMETIC_" + cosmeticShaders[i].name,
                 cosmeticShaders[i].name,

@@ -24,6 +24,10 @@ struct CosmeticShader
 {
     string name;
     PostProcessor* processor;
+    // False when the shader could not be discovered/compiled. Unavailable
+    // shaders stay in the render chain (disabled) but are hidden from the
+    // options menu.
+    bool available = false;
 };
 extern std::vector<CosmeticShader> cosmeticShaders;
 
