@@ -40,7 +40,9 @@ Shaders must include
   - `set = 2, binding = 0`: `sampler2D u_texture` (the rendered scene)
 - Fragment uniform buffer:
   - `set = 3, binding = 0`
-  - 16 bytes: `(screen_width, screen_height, 0, 0)`
+  - 16 bytes: `(screen_width, screen_height, time_seconds, 0)`
+  - `time_seconds` increases monotonically while the game runs. Shaders that
+    don't need animation can ignore it.
 
 The GLSL sources use `#version 450` and Vulkan GLSL syntax (`in`/`out`, `texture()`, explicit `layout(location=...)`). These files follow EmptyEpsilon's traditional and non-standard method of combining vertex and fragment shaders in a single file, delineated by `[vertex]` and `[fragment]` markers.
 
