@@ -70,6 +70,7 @@ set(SERIOUS_PROTON_DIR "../SeriousProton" CACHE PATH "Path to SeriousProton")
 # SDL3 GPU is the sole rendering backend.
 set(WITH_SDL_GPU ON)
 option(WITH_SSL "Enable SSL/TLS support via OpenSSL (required for Hue V2 hardware)" OFF)
+option(WITH_GPU_TESTS "Build headless GPU test executables (gpu_shader_smoke, gpu_asteroid_sweep)" OFF)
 if(NOT ANDROID)
     option(WITH_DISCORD "Build with Discord support" ${WITH_DISCORD_DEFAULT})
 else()
@@ -884,8 +885,9 @@ target_include_directories(${PROJECT_NAME}
         "$<$<BOOL:${WITH_SDL_GPU}>:$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv>>"
 )
 
-# Headless GPU smoke test (Phase 2): device + compile-all + fence, no window.
-if(WITH_SDL_GPU AND NOT ANDROID)
+# Headless GPU test executables (WITH_GPU_TESTS): device + compile-all + fence
+# smoke test (no window), plus the asteroid angle-sweep repro.
+if(WITH_SDL_GPU AND NOT ANDROID AND WITH_GPU_TESTS)
     add_executable(gpu_shader_smoke src/gpuShaderSmoke.cpp src/gpuShaderRegistry.cpp
         src/gpuRender3D.cpp src/shaderRegistry.cpp ${ee_gpu_headers})
     target_include_directories(gpu_shader_smoke PRIVATE
