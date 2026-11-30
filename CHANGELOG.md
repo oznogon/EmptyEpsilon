@@ -51,6 +51,7 @@
 
 ### Changed
 
+- Vendored SDL3 updated from 3.4.12 to 3.4.20
 - Large tables and functions copied and pasted across multiple scenarios have been moved to `..._scenario_utility.lua` modules, reducing scenario code complexity and centralizing changes and fixes to several scenarios' comms, ship spawning, difficulty scaling, stats collection and reporting, and cargo/inventory functionalities
 - Gravity component `wormhole_target` and `on_teleportation` fields are deprecated. Wormhole destination and teleportation behavior now use the Teleporter component and Lua API
 - Server creation screen displays an error when the server fails to start, such as when the port is in use, instead of only logging it
