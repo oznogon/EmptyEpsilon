@@ -120,7 +120,7 @@ function Entity:setTexture(texture_file)
         if self.components.radar_trace then
             self.components.radar_trace.icon = texture_file
         end
-    else if self.components.beam_effect then
+    elseif self.components.beam_effect then
         self.components.beam_effect.beam_texture = texture_file
     end
     return self
