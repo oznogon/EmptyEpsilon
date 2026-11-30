@@ -34,8 +34,19 @@ DatabaseScreen::DatabaseScreen(GuiContainer* owner)
         ->setAttribute("padding", "20");
 
     // Render Database View custom ship functions.
-    (new GuiCustomShipFunctions(this, CrewPosition::databaseView, "DB_CUSTOM_SHIP_FUNCTIONS"))
+    custom_function_sidebar = new GuiCustomShipFunctions(this, CrewPosition::databaseView, "DB_CUSTOM_SHIP_FUNCTIONS");
+    custom_function_sidebar
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setPosition(0.0f, 0.0f, sp::Alignment::TopRight)
         ->setAttribute("padding", "0, 20, 120, 0");
+    custom_function_sidebar->setVisible(custom_function_sidebar->hasEntries());
+}
+
+void DatabaseScreen::onUpdate()
+{
+    // The custom ship functions sidebar reserves room for a scrollbar even
+    // when there are no entries, so only show it when it has something to
+    // display.
+    if (custom_function_sidebar)
+        custom_function_sidebar->setVisible(custom_function_sidebar->hasEntries());
 }

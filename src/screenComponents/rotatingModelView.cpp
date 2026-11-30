@@ -1,7 +1,7 @@
-
+#include "rotatingModelView.h"
+#include <i18n.h>
 #include "engine.h"
 #include "featureDefs.h"
-#include "rotatingModelView.h"
 
 #include "shaderRegistry.h"
 #include "systems/rendering.h"
@@ -290,31 +290,31 @@ GuiRotatingModelDebugView::GuiRotatingModelDebugView(GuiContainer* owner, string
 
     // Toggles the normal map off so its contribution can be judged against the
     // flat-shaded model. State is shown by the toggle style, not the text.
-    (new GuiToggleButton(addCell(top_row, id + "_NM", ""), id + "_NM_BTN", "Normal map",
+    (new GuiToggleButton(addCell(top_row, id + "_NM", ""), id + "_NM_BTN", tr("debug", "Normal"),
         [this](bool active) { setDebugShowNormalMap(active); }))
         ->setValue(true)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     // Off reverts minification to the base level for this draw only, which is
     // how the model looked before textures carried mip chains.
-    (new GuiToggleButton(addCell(top_row, id + "_MIP", ""), id + "_MIP_BTN", "Mipmaps",
+    (new GuiToggleButton(addCell(top_row, id + "_MIP", ""), id + "_MIP_BTN", tr("debug", "Mipmap"),
         [this](bool active) { setDebugMipmapFiltering(active); }))
         ->setValue(true)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
-    (new GuiSelector(addCell(top_row, id + "_TEX", "Base map"), id + "_TEX_SELECTOR",
+    (new GuiSelector(addCell(top_row, id + "_TEX", tr("debug", "Base map")), id + "_TEX_SELECTOR",
         [this](int index, string) { setDebugBaseTexture(static_cast<DebugBaseTexture>(index)); }))
-        ->setOptions({"Model", "Checker", "Mip chart"})
+        ->setOptions({"Model", "Checker", "Mipmap"})
         ->setSelectionIndex(0)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     auto* bottom_row = addRow(id + "_ROW_BOTTOM", 0.f);
 
-    (new GuiSlider(addCell(bottom_row, id + "_AZ", "Light azimuth"), id + "_AZ_SLIDER", -180.f, 180.f, 45.f,
+    (new GuiSlider(addCell(bottom_row, id + "_AZ", tr("debug", "Light azimuth")), id + "_AZ_SLIDER", -180.f, 180.f, 45.f,
         [this](float value) { setDebugLightAzimuth(value); }))
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
-    (new GuiSlider(addCell(bottom_row, id + "_EL", "Light elevation"), id + "_EL_SLIDER", -90.f, 90.f, 45.f,
+    (new GuiSlider(addCell(bottom_row, id + "_EL", tr("debug", "Light elevation")), id + "_EL_SLIDER", -90.f, 90.f, 45.f,
         [this](float value) { setDebugLightElevation(value); }))
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 }
