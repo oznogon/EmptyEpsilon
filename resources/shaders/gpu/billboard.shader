@@ -24,7 +24,10 @@ void main()
     float c = cos(u_rotation);
     float s = sin(u_rotation);
     vec2 rotated = vec2(c * corner.x - s * corner.y, s * corner.x + c * corner.y);
-    v_texcoords = rotated + vec2(0.5);
+    // Rotate the quad only. Rotating the texture coordinates as well cancels
+    // the rotation visually and makes the quad corners sample outside the
+    // texture, which repeats wrapped cloud fragments with repeat sampling.
+    v_texcoords = a_texcoords;
     vec4 modelview_pos = u_view * u_model * vec4(a_position, 1.0);
     v_distance = length(modelview_pos.xyz);
     gl_Position = u_projection * (modelview_pos + vec4(rotated * u_color.a, 0.0, 0.0));

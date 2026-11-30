@@ -504,6 +504,14 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
     // Fade billboards out as the visibility origin approaches them (mirrors GL).
     const glm::vec2 proximity_fade{nr.visibility_distance * 0.1f, nr.visibility_distance * 0.33f};
 
+    // Seeded clouds carry their own random rotation; clouds supplied directly
+    // by scripts fall back to a deterministic angle derived from the offset.
+    auto cloudRotation = [](const NebulaRenderer::Cloud& cloud)
+    {
+        if (cloud.rotation >= 0.0f) return cloud.rotation;
+        return glm::mod(cloud.offset.x * 1.73f + cloud.offset.y * 3.14f, 360.0f);
+    };
+
     if (shell_alpha > 0.001f)
     {
         for (int v = 0; v < 6; v++)
@@ -534,7 +542,7 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
             if (!cloud.texture.ptr)
                 continue;
 
-            float rotation = glm::mod(nebula_pos.x * 1.37f + nebula_pos.y * 2.71f + v * 59.0f, 360.0f);
+            float rotation = glm::mod(cloudRotation(cloud) + v * 59.0f, 360.0f);
             drawBillboardAt(ring_center, glm::radians(rotation), cloud.texture.ptr,
                 glm::vec4(volume_color_val, volume_alpha, 0.0f, volume_size), ring_light, proximity_fade);
         }
@@ -561,7 +569,7 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
         if (per_cloud_alpha <= 0.0f)
             continue;
 
-        const float rotation = glm::mod(cloud.offset.x * 1.73f + cloud.offset.y * 3.14f, 360.0f);
+        const float rotation = cloudRotation(cloud);
 
         if (!cloud.texture.ptr)
             cloud.texture.ptr = textureManager.getTexture(cloud.texture.name);

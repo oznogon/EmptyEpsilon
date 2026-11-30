@@ -81,6 +81,7 @@
 
 ### Fixed
 
+- Nebula cloud billboards no longer render as if unrotated, and their transparent corners no longer show wrapped copies of the cloud texture
 - When a Wormhole is selected, right-clicking on the GM Screen retargets the selected wormhole. (upstream 2962)
 - Engineering screen custom ship functions no longer overlap the system effects panel
 - Fullscreen multimonitor mode no longer attempts to create more windows than there are connected displays

@@ -69,6 +69,9 @@ public:
         glm::vec2 offset{0, 0};
         TextureRef texture;
         float size = 512.0f;
+        // Billboard rotation in degrees. Negative values fall back to a
+        // deterministic angle derived from the offset.
+        float rotation = -1.0f;
     };
 
     float render_range = 10000.0f;
@@ -110,6 +113,7 @@ public:
             const float angle_rad = angle_deg / 180.0f * glm::pi<float>();
             const float dist = sqrt_factor * (radius - size * 0.75f);
             cloud.offset = glm::vec2(std::cos(angle_rad) * dist, std::sin(angle_rad) * dist);
+            cloud.rotation = std::uniform_real_distribution<float>(0.0f, 360.0f)(rng);
         }
     }
 };
