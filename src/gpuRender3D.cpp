@@ -29,6 +29,26 @@ namespace Gpu3D
             int, int, int, int, int, unsigned int, unsigned int, unsigned int, int>;
         std::map<PipelineKey, SDL_GPUGraphicsPipeline*> pipeline_cache;
 
+        // Most 3D draws repeat the same pipeline state (nebula billboards,
+        // particles, etc.). A one-entry cache avoids the expensive tuple map
+        // lookup for every consecutive draw.
+        struct LastPipelineCache
+        {
+            const sp::gpu::ShaderStages* stages = nullptr;
+            const VertexInputLayout* layout = nullptr;
+            int blend = -1;
+            int depth_write = -1;
+            int depth_test = -1;
+            int cull = -1;
+            int topology = -1;
+            unsigned int color_format = 0;
+            unsigned int depth_format = 0;
+            unsigned int sample_count = 0;
+            int bias_key = -1;
+            SDL_GPUGraphicsPipeline* pipeline = nullptr;
+        };
+        LastPipelineCache last_pipeline;
+
         Blend pass_blend = Blend::Opaque;
         DepthWrite pass_depth_write = DepthWrite::On;
     }
@@ -61,9 +81,24 @@ namespace Gpu3D
         if (!color_format)
             return nullptr;
         int bias_key = depth_bias == 0.0f ? 0 : 1;
+        const unsigned int sample_count = sp::RenderTarget::getGpuSampleCount();
+        if (last_pipeline.pipeline
+            && last_pipeline.stages == stages
+            && last_pipeline.layout == layout
+            && last_pipeline.blend == static_cast<int>(blend)
+            && last_pipeline.depth_write == static_cast<int>(depth_write)
+            && last_pipeline.depth_test == static_cast<int>(depth_test)
+            && last_pipeline.cull == static_cast<int>(cull)
+            && last_pipeline.topology == static_cast<int>(topology)
+            && last_pipeline.color_format == color_format
+            && last_pipeline.depth_format == depth_format
+            && last_pipeline.sample_count == sample_count
+            && last_pipeline.bias_key == bias_key)
+            return last_pipeline.pipeline;
+
         PipelineKey key{stages, layout, static_cast<int>(blend), static_cast<int>(depth_write),
             static_cast<int>(depth_test), static_cast<int>(cull), static_cast<int>(topology),
-            color_format, depth_format, sp::RenderTarget::getGpuSampleCount(), bias_key};
+            color_format, depth_format, sample_count, bias_key};
         auto it = pipeline_cache.find(key);
         if (it != pipeline_cache.end())
             return it->second;
@@ -176,6 +211,10 @@ namespace Gpu3D
             return nullptr;
         }
         pipeline_cache[key] = pipeline;
+        last_pipeline = {stages, layout, static_cast<int>(blend),
+            static_cast<int>(depth_write), static_cast<int>(depth_test),
+            static_cast<int>(cull), static_cast<int>(topology), color_format,
+            depth_format, sample_count, bias_key, pipeline};
         return pipeline;
     }
 
@@ -186,6 +225,7 @@ namespace Gpu3D
         for (auto& [key, pipeline] : pipeline_cache)
             SDL_ReleaseGPUGraphicsPipeline(device, pipeline);
         pipeline_cache.clear();
+        last_pipeline.pipeline = nullptr;
     }
 
     SDL_GPUBuffer* createStaticBuffer(SDL_GPUDevice* device, const void* data,
