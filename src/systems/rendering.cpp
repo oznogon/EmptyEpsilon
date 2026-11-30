@@ -23,6 +23,7 @@ void renderExplosionGpu(sp::ecs::Entity e, sp::Transform& transform, ExplosionEf
 #include "dynamicLight.h"
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 std::vector<RenderSystem::RenderHandler> RenderSystem::render_handlers;
 std::function<void()> RenderSystem::post_opaque_render;
@@ -550,20 +551,21 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
         }
     }
 
-    std::vector<int> sorted_indices;
-    sorted_indices.reserve(nr.clouds.size());
+    // Precompute the sort keys once instead of recalculating length2() for
+    // every comparison.
+    std::vector<std::pair<float, int>> sorted_clouds;
+    sorted_clouds.reserve(nr.clouds.size());
     for (int i = 0; i < static_cast<int>(nr.clouds.size()); i++)
-        sorted_indices.push_back(i);
-    std::sort(sorted_indices.begin(), sorted_indices.end(),
-        [&](int a, int b)
-        {
-            glm::vec3 pos_a = glm::vec3(nebula_pos.x, nebula_pos.y, 0) + glm::vec3(nr.clouds[a].offset.x, nr.clouds[a].offset.y, 0);
-            glm::vec3 pos_b = glm::vec3(nebula_pos.x, nebula_pos.y, 0) + glm::vec3(nr.clouds[b].offset.x, nr.clouds[b].offset.y, 0);
-            return glm::length2(camera_position - pos_a) > glm::length2(camera_position - pos_b);
-        });
-
-    for (int idx : sorted_indices)
     {
+        glm::vec3 pos = ring_center + glm::vec3(nr.clouds[i].offset.x, nr.clouds[i].offset.y, 0.0f);
+        sorted_clouds.emplace_back(glm::length2(camera_position - pos), i);
+    }
+    std::sort(sorted_clouds.begin(), sorted_clouds.end(),
+        [](const auto& a, const auto& b) { return a.first > b.first; });
+
+    for (const auto& entry : sorted_clouds)
+    {
+        const int idx = entry.second;
         auto& cloud = nr.clouds[idx];
         glm::vec3 cloud_pos = ring_center + glm::vec3(cloud.offset.x, cloud.offset.y, 0.0f);
 
