@@ -30,7 +30,14 @@
 
 #define STB_IMAGE_STATIC
 #define STB_IMAGE_IMPLEMENTATION
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-function"
+#endif
 #include <stb/stb_image.h>
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 namespace
 {
@@ -358,7 +365,8 @@ int main(int argc, char** argv)
         return true;
     };
 
-    std::printf("SWEEP-INFO: coarse orbit sweep (rock at origin, cam dist %.0f h %.0f):\n", cam_dist, cam_h);
+    std::printf("SWEEP-INFO: coarse orbit sweep (rock at origin, cam dist %.0f h %.0f):\n",
+        static_cast<double>(cam_dist), static_cast<double>(cam_h));
     std::printf("SWEEP-INFO: deg | mean_lum | dark_frac | light_dir\n");
     float darkest = 1e9, darkest_deg = 0;
     float prev_mean = -1;
@@ -376,11 +384,13 @@ int main(int argc, char** argv)
         prev_mean = mean;
         if (mean < darkest) { darkest = mean; darkest_deg = deg; }
         std::printf("SWEEP-INFO: %6.1f | %8.4f | %9.4f | (%.3f,%.3f,%.3f)\n",
-            deg, mean, darkfrac, L.x, L.y, L.z);
+            static_cast<double>(deg), static_cast<double>(mean), static_cast<double>(darkfrac),
+            static_cast<double>(L.x), static_cast<double>(L.y), static_cast<double>(L.z));
     }
     std::printf("SWEEP-INFO: coarse max adjacent(5deg) jump=%f at %.1f, darkest=%.4f at %.1f\n",
-        max_jump, max_jump_deg, darkest, darkest_deg);
-    std::printf("SWEEP-INFO: fine sweep +-2deg step 0.1 around %.1f:\n", darkest_deg);
+        static_cast<double>(max_jump), static_cast<double>(max_jump_deg),
+        static_cast<double>(darkest), static_cast<double>(darkest_deg));
+    std::printf("SWEEP-INFO: fine sweep +-2deg step 0.1 around %.1f:\n", static_cast<double>(darkest_deg));
     prev_mean = -1;
     max_jump = 0; max_jump_deg = 0;
     for (float d = -2.0f; d <= 2.001f; d += 0.1f)
@@ -396,9 +406,11 @@ int main(int argc, char** argv)
         }
         prev_mean = mean;
         std::printf("SWEEP-INFO: %8.3f | %8.4f | %9.4f | (%.4f,%.4f,%.4f)\n",
-            deg, mean, darkfrac, L.x, L.y, L.z);
+            static_cast<double>(deg), static_cast<double>(mean), static_cast<double>(darkfrac),
+            static_cast<double>(L.x), static_cast<double>(L.y), static_cast<double>(L.z));
     }
-    std::printf("SWEEP-INFO: fine max adjacent(0.1deg) jump=%f at %.3f\n", max_jump, max_jump_deg);
+    std::printf("SWEEP-INFO: fine max adjacent(0.1deg) jump=%f at %.3f\n",
+        static_cast<double>(max_jump), static_cast<double>(max_jump_deg));
     std::printf("SWEEP-DONE\n");
     return 0;
 }
