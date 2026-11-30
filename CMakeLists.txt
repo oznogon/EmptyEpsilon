@@ -48,6 +48,15 @@ endforeach()
 
 project(EmptyEpsilon LANGUAGES CXX C  VERSION ${MAJOR}.${MINOR}.${PATCH})
 
+# An empty CMAKE_BUILD_TYPE means CMake adds no optimization flags at all,
+# which makes the CPU-side 3D render path several times slower. Default to an
+# optimized build with symbols unless the caller explicitly chose a type.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
+    set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
+    message(STATUS "No build type specified; defaulting to ${CMAKE_BUILD_TYPE}")
+endif()
+
 # Normalize again post-project(): PROJECT_VERSION_* may come from -D defines
 # or a CMAKE_PROJECT_EmptyEpsilon_INCLUDE override with zero-padded values.
 foreach(_v PROJECT_VERSION_MAJOR PROJECT_VERSION_MINOR PROJECT_VERSION_PATCH)
