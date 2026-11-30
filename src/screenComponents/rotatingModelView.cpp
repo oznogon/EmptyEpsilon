@@ -91,6 +91,9 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
     auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.f, mrc->mesh_offset, mrc->scale);
 
     MeshDrawOptions options;
+    // The preview view matrix mirrors Z, which flips triangle winding. Keep
+    // backface culling off so models don't disappear on Metal.
+    options.cull_backfaces = false;
 #ifdef DEBUG
     mrc->getNormalTexture();
     mrc->getSpecularTexture();

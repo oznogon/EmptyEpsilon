@@ -371,9 +371,11 @@ void drawMeshGpu(MeshRenderComponent& mrc, ShaderRegistry::Shaders shader_id,
         return;
     const sp::gpu::ShaderStages* stages =
         GpuShaderRegistry::get(Gpu3D::shaderName(static_cast<int>(shader_id)));
+    const Gpu3D::Cull cull = (options && !options->cull_backfaces)
+        ? Gpu3D::Cull::None : Gpu3D::Cull::Back;
     SDL_GPUGraphicsPipeline* pipeline = stages ? Gpu3D::getPipeline(device, stages,
         &Gpu3D::meshLayout(), blend, depth_write, Gpu3D::DepthTest::On,
-        Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
+        cull, Gpu3D::Topology::Triangles) : nullptr;
     if (!pipeline)
         return;
     Mesh* mesh = mrc.getMesh();

@@ -118,8 +118,12 @@ bool GuiRenderedModelSprite::renderToTexture(sp::RenderTarget& renderer, glm::iv
     }
     ShaderRegistry::updateProjectionView(projection_matrix, view_matrix);
     auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.0f, mrc->mesh_offset, mrc->scale);
+    // The preview view matrix mirrors Z, which flips triangle winding. Keep
+    // backface culling off so ships don't disappear on Metal.
+    MeshDrawOptions options;
+    options.cull_backfaces = false;
     renderMeshGpu(*mrc, model_matrix, static_cast<int>(Gpu3D::Blend::Opaque),
-        static_cast<int>(Gpu3D::DepthWrite::On), engine->getElapsedTime());
+        static_cast<int>(Gpu3D::DepthWrite::On), engine->getElapsedTime(), &options);
     renderer.endGpuFrame();
     sp::RenderTarget::popGpuTarget();
     sp::RenderTarget::resumeGpuPass();

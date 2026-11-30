@@ -136,6 +136,9 @@ struct MeshDrawOptions
     bool override_light_directions = false;
     glm::vec3 ambient_light_direction{0.0f};
     glm::vec3 specular_light_direction{0.0f};
+    // Model previews use a mirrored view matrix; that reverses triangle
+    // winding, so backface culling must be disabled for them.
+    bool cull_backfaces = true;
 };
 
 // Variant selection for the GPU pipeline path.
