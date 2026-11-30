@@ -23,6 +23,7 @@ private:
     GuiElement* graphics_page;
     GuiElement* audio_page;
     GuiElement* interface_page;
+    GuiElement* autoconnect_page;
 
     GuiToggleButton* helms_radar_lock_toggle;
     GuiToggleButton* weapons_radar_lock_toggle;
@@ -47,6 +48,7 @@ private:
     void setupInterfaceOptions(OptionsMenu::ReturnTo return_to);
     void setupGraphicsOptions();
     void setupAudioOptions();
+    void setupAutoconnectOptions();
     void setTabOptions();
 public:
     OptionsMenu(ReturnTo return_to=ReturnTo::Main);

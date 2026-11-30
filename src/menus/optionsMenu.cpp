@@ -17,6 +17,8 @@
 #include "gameGlobalInfo.h"
 #include "engineThrusterEffect.h"
 #include "featureDefs.h"
+#include "crewPosition.h"
+#include "playerInfo.h"
 #include "init/textureFiltering.h"
 #include "audio/music.h"
 #include "graphics/renderTarget.h"
@@ -35,6 +37,7 @@
 #include "gui/gui2_slider.h"
 #include "gui/gui2_listbox.h"
 #include "gui/gui2_keyvaluedisplay.h"
+#include "gui/gui2_textentry.h"
 #include "gui/gui2_tooltip.h"
 
 void exitOptionsMenu(OptionsMenu::ReturnTo return_to, RenderLayer* render_layer)
@@ -79,12 +82,13 @@ OptionsMenu::OptionsMenu(OptionsMenu::ReturnTo return_to)
             graphics_page->setVisible(index == 0);
             audio_page->setVisible(index == 1);
             interface_page->setVisible(index == 2);
+            autoconnect_page->setVisible(index == 3);
         }
     );
     options_selector
         ->setSize(300.0f, GuiElement::GuiSizeMax)
         ->setPosition(0.0f, 0.0f, sp::Alignment::TopCenter);
-    (new GuiTextTooltip(options_selector, "OPTIONS_PAGER_TIP", tr("tooltips", "Switch between graphics, audio, and interface settings.")))->setWidth();
+    (new GuiTextTooltip(options_selector, "OPTIONS_PAGER_TIP", tr("tooltips", "Switch between graphics, audio, interface, and autoconnect settings.")))->setWidth();
 
     setTabOptions();
 
@@ -125,9 +129,17 @@ OptionsMenu::OptionsMenu(OptionsMenu::ReturnTo return_to)
         ->setAttribute("layout", "vertical");
     interface_page->getLayout().match_content_y = true;
 
+    autoconnect_page = new GuiElement(page_row, "OPTIONS_AUTOCONNECT");
+    autoconnect_page
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->hide()
+        ->setAttribute("layout", "vertical");
+    autoconnect_page->getLayout().match_content_y = true;
+
     setupInterfaceOptions(return_to);
     setupGraphicsOptions();
     setupAudioOptions();
+    setupAutoconnectOptions();
 
     // Bottom GUI.
     // Back button.
@@ -187,8 +199,9 @@ void OptionsMenu::setTabOptions()
     auto graphics_label = tr("options_tab", "Graphics");
     auto audio_label = tr("options_tab", "Audio");
     auto interface_label = tr("options_tab", "Interface");
+    auto autoconnect_label = tr("options_tab", "Autoconnect");
     options_selector
-        ->setOptions({graphics_label, audio_label, interface_label})
+        ->setOptions({graphics_label, audio_label, interface_label, autoconnect_label})
         ->setSelectionIndex(old_index);
 }
 
@@ -1078,4 +1091,303 @@ void OptionsMenu::setupAudioOptions()
 
     music_list->setSize(GuiElement::GuiSizeMax, 500.0f);
     (new GuiTextTooltip(music_list, "MUSIC_PREVIEW_TIP", tr("tooltips", "Click a music track to play it.")))->setWidth();
+}
+
+void OptionsMenu::setupAutoconnectOptions()
+{
+    (new GuiLabel(autoconnect_page, "AUTOCONNECT_LABEL", tr("options", "Automatic connection")))
+        ->addBackground()
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("margin", "0, 0, 0, 10");
+
+    (new GuiLabel(autoconnect_page, "AUTOCONNECT_DESCRIPTION",
+        tr("options", "Automatically connect this client to a server and crew station when EmptyEpsilon starts."), 20.0f))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel)
+        ->setAttribute("margin", "0, 0, 0, 20");
+
+    // Crew station selector.
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_SCREEN_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 10");
+
+        (new GuiLabel(row, "AUTOCONNECT_SCREEN_LABEL", tr("options", "Crew station:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        std::vector<string> station_labels = {tr("options", "Disabled")};
+        std::vector<string> station_values = {""};
+        for (int n = 0; n < static_cast<int>(CrewPosition::MAX); n++)
+        {
+            station_labels.push_back(getCrewPositionName(static_cast<CrewPosition>(n)));
+            station_values.push_back(string(n + 1));
+        }
+
+        string saved_station = PreferencesManager::get("autoconnect", "");
+        if (saved_station.find(";") != -1)
+            saved_station = saved_station.substr(0, saved_station.find(";"));
+        saved_station = saved_station.strip();
+
+        int selected_station = 0;
+        for (size_t n = 0; n < station_values.size(); n++)
+        {
+            if (station_values[n] == saved_station)
+            {
+                selected_station = static_cast<int>(n);
+                break;
+            }
+        }
+
+        // Accept the textual station names used by older preference files.
+        if (selected_station == 0 && !saved_station.empty())
+        {
+            auto parsed_station = tryParseCrewPosition(saved_station.lower());
+            if (parsed_station.has_value())
+            {
+                string station_value = string(static_cast<int>(*parsed_station) + 1);
+                for (size_t n = 0; n < station_values.size(); n++)
+                {
+                    if (station_values[n] == station_value)
+                    {
+                        selected_station = static_cast<int>(n);
+                        break;
+                    }
+                }
+            }
+        }
+
+        auto* station_selector = new GuiSelector(row, "AUTOCONNECT_SCREEN",
+            [](int index, string value)
+            {
+                PreferencesManager::set("autoconnect", value);
+            }
+        );
+        station_selector
+            ->setOptions(station_labels, station_values)
+            ->setSelectionIndex(selected_station)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        (new GuiTextTooltip(station_selector, "AUTOCONNECT_SCREEN_TIP", tr("tooltips", "Select the crew station this client connects to automatically. Choose Disabled to return to the main menu.")))->setWidth();
+    }
+
+    // Server name.
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_SERVERNAME_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 10");
+
+        (new GuiLabel(row, "AUTOCONNECT_SERVERNAME_LABEL", tr("options", "Server name:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        auto* server_name_entry = new GuiTextEntry(row, "AUTOCONNECT_SERVERNAME", PreferencesManager::get("autoconnect_servername", ""));
+        server_name_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        server_name_entry->callback([](string value)
+        {
+            PreferencesManager::set("autoconnect_servername", value);
+        });
+        (new GuiTextTooltip(server_name_entry, "AUTOCONNECT_SERVERNAME_TIP", tr("tooltips", "Connect to a server with this name on the local network. Ignored when a server address is set.")))->setWidth();
+    }
+
+    // Server address.
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_ADDRESS_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 10");
+
+        (new GuiLabel(row, "AUTOCONNECT_ADDRESS_LABEL", tr("options", "Server address:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        auto* address_entry = new GuiTextEntry(row, "AUTOCONNECT_ADDRESS", PreferencesManager::get("autoconnect_address", ""));
+        address_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        address_entry->callback([](string value)
+        {
+            PreferencesManager::set("autoconnect_address", value);
+        });
+        (new GuiTextTooltip(address_entry, "AUTOCONNECT_ADDRESS_TIP", tr("tooltips", "Connect directly to this address, optionally with a port (for example 192.168.1.2:35666).")))->setWidth();
+    }
+
+    // Server password.
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_PASSWORD_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 20");
+
+        (new GuiLabel(row, "AUTOCONNECT_PASSWORD_LABEL", tr("options", "Server password:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        auto* password_entry = new GuiTextEntry(row, "AUTOCONNECT_PASSWORD", PreferencesManager::get("autoconnect_password", ""));
+        password_entry->setHidePassword();
+        password_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        password_entry->callback([](string value)
+        {
+            PreferencesManager::set("autoconnect_password", value);
+        });
+        (new GuiTextTooltip(password_entry, "AUTOCONNECT_PASSWORD_TIP", tr("tooltips", "Password used when the autoconnected server requires one. Passwords are case-insensitive.")))->setWidth();
+    }
+
+    // Main screen control.
+    {
+        auto* control_main_screen_toggle = new GuiToggleButton(autoconnect_page, "AUTOCONTROLMAINSCREEN",
+            tr("options", "Allow this station to control the main screen"),
+            [](bool value)
+            {
+                PreferencesManager::set("autocontrolmainscreen", value ? "1" : "0");
+            }
+        );
+        control_main_screen_toggle
+            ->setValue(PreferencesManager::get("autocontrolmainscreen", "0").toInt() != 0)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+            ->setAttribute("margin", "0, 0, 0, 20");
+        (new GuiTextTooltip(control_main_screen_toggle, "AUTOCONTROLMAINSCREEN_TIP", tr("tooltips", "Allow the automatically connected crew station to also control the main screen.")))->setWidth();
+    }
+
+    // Ship selection filter.
+    (new GuiLabel(autoconnect_page, "AUTOCONNECT_SHIP_LABEL", tr("options", "Ship selection")))
+        ->addBackground()
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("margin", "0, 0, 0, 10");
+
+    (new GuiLabel(autoconnect_page, "AUTOCONNECT_SHIP_DESCRIPTION",
+        tr("options", "Connect to the first ship that matches these filters. Leave a field empty to ignore it."), 20.0f))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel)
+        ->setAttribute("margin", "0, 0, 0, 20");
+
+    string ship_filter = PreferencesManager::get("autoconnectship", "solo");
+    bool solo = false;
+    string ship_faction;
+    string ship_callsign;
+    string ship_type;
+    for (string part : ship_filter.split(";"))
+    {
+        auto key_value = part.split("=", 1);
+        string key = key_value[0].strip().lower();
+        if (key.empty())
+            continue;
+
+        string value = key_value.size() > 1 ? key_value[1].strip() : "";
+        if (key == "solo")
+            solo = true;
+        else if (key == "faction")
+            ship_faction = value;
+        else if (key == "callsign")
+            ship_callsign = value;
+        else if (key == "type")
+            ship_type = value;
+    }
+
+    // Solo filter.
+    GuiElement* solo_row = new GuiElement(autoconnect_page, "AUTOCONNECT_SHIP_SOLO_ROW");
+    solo_row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+    solo_row->setAttribute("layout", "horizontal");
+    solo_row->setAttribute("margin", "0, 0, 0, 10");
+
+    (new GuiLabel(solo_row, "AUTOCONNECT_SHIP_SOLO_LABEL", tr("options", "Solo:")))
+        ->setAlignment(sp::Alignment::CenterRight)
+        ->setSize(250.0f, GuiElement::GuiSizeMax)
+        ->setAttribute("margin", "0, 10, 0, 0");
+
+    // Faction filter.
+    GuiTextEntry* faction_entry;
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_SHIP_FACTION_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 10");
+
+        (new GuiLabel(row, "AUTOCONNECT_SHIP_FACTION_LABEL", tr("options", "Faction:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        faction_entry = new GuiTextEntry(row, "AUTOCONNECT_SHIP_FACTION", ship_faction);
+        faction_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    }
+
+    // Callsign filter.
+    GuiTextEntry* callsign_entry;
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_SHIP_CALLSIGN_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 10");
+
+        (new GuiLabel(row, "AUTOCONNECT_SHIP_CALLSIGN_LABEL", tr("options", "Callsign:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        callsign_entry = new GuiTextEntry(row, "AUTOCONNECT_SHIP_CALLSIGN", ship_callsign);
+        callsign_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    }
+
+    // Ship type filter.
+    GuiTextEntry* type_entry;
+    {
+        GuiElement* row = new GuiElement(autoconnect_page, "AUTOCONNECT_SHIP_TYPE_ROW");
+        row->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        row->setAttribute("layout", "horizontal");
+        row->setAttribute("margin", "0, 0, 0, 20");
+
+        (new GuiLabel(row, "AUTOCONNECT_SHIP_TYPE_LABEL", tr("options", "Ship type:")))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(250.0f, GuiElement::GuiSizeMax)
+            ->setAttribute("margin", "0, 10, 0, 0");
+
+        type_entry = new GuiTextEntry(row, "AUTOCONNECT_SHIP_TYPE", ship_type);
+        type_entry->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    }
+
+    auto write_ship_filter = [faction_entry, callsign_entry, type_entry](bool solo_value)
+    {
+        string filter = solo_value ? "solo" : "";
+        auto add_filter = [&filter](const string& key, const string& value)
+        {
+            string trimmed = value.strip();
+            if (trimmed.empty())
+                return;
+
+            if (!filter.empty())
+                filter += ";";
+            filter += key + "=" + trimmed;
+        };
+
+        add_filter("faction", faction_entry->getText());
+        add_filter("callsign", callsign_entry->getText());
+        add_filter("type", type_entry->getText());
+        PreferencesManager::set("autoconnectship", filter);
+    };
+
+    auto* solo_toggle = new GuiToggleButton(solo_row, "AUTOCONNECT_SHIP_SOLO", tr("options", "Only join uncrewed ships"),
+        [write_ship_filter](bool value)
+        {
+            write_ship_filter(value);
+        }
+    );
+    solo_toggle
+        ->setValue(solo)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    (new GuiTextTooltip(solo_toggle, "AUTOCONNECT_SHIP_SOLO_TIP", tr("tooltips", "Only join a ship if this crew station is not already occupied.")))->setWidth();
+
+    faction_entry->callback([solo_toggle, write_ship_filter](string value)
+    {
+        write_ship_filter(solo_toggle->getValue());
+    });
+    callsign_entry->callback([solo_toggle, write_ship_filter](string value)
+    {
+        write_ship_filter(solo_toggle->getValue());
+    });
+    type_entry->callback([solo_toggle, write_ship_filter](string value)
+    {
+        write_ship_filter(solo_toggle->getValue());
+    });
 }
