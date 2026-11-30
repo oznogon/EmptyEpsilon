@@ -21,7 +21,8 @@ However, each such group has needed to implement features to facilitate this usa
 - Reduces backward compatiblity with EE 2024.12.08 from a hardline to best-effort; scenarios written for EE 2024.12.08 are not guaranteed to work on this fork.
 - Has a weaker emphasis on localization during the process of updating the primary English interface.
 - Migrates from SDL2 to SDL3. SDL3 is now vendored via FetchContent in SeriousProton.
-  - Replaces SeriousProton's OpenGL renderer with SDL3 GPU rendering, which uses  SDL-selected Metal, Direct3D, or Vulkan drivers. GLSL shader sources compile to SPIR-V at build time, and SDL_shadercross creates backend shaders at runtime.
+  - Replaces SeriousProton's OpenGL renderer with SDL3 GPU rendering, which uses  SDL-selected Metal, Direct3D, or Vulkan drivers. GLSL shader sources compile to SPIR-V at build time, and `SDL_shadercross` creates backend shaders at runtime.
+  - This steeply increases the minimum requirements for this fork over upstream. Only Windows 10+, macOS 10.14+, and Vulkan-supported GPUs on Android 7+ (10+ preferred) and Linux are now supported.
 - Improves build support for macOS, Android, and Linux and Windows on architectures beyond `x86_64`.
 
 ## Download and install

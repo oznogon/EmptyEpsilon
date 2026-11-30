@@ -146,6 +146,8 @@ namespace Gpu3D
         info.rasterizer_state.cull_mode =
             cull == Cull::Back ? SDL_GPU_CULLMODE_BACK : SDL_GPU_CULLMODE_NONE;
         info.rasterizer_state.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE;
+        // Required when the depthClamp device feature is disabled (Android).
+        info.rasterizer_state.enable_depth_clip = sp::gpu::depthClampDisabled();
         if (bias_key)
         {
             info.rasterizer_state.enable_depth_bias = true;
