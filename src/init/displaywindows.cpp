@@ -2,10 +2,7 @@
 #include "main.h"
 #include <preferenceManager.h>
 #include "windowManager.h"
-#include "shaderRegistry.h"
 #include "engineThrusterEffect.h"
-#include "glObjects.h"
-#include "graphics/opengl.h"
 #include <filesystem>
 
 #include "menus/luaConsole.h"
@@ -15,6 +12,8 @@
 #include "gui/hotkeyConfig.h"
 #include "gui/mouseRenderer.h"
 #include "gui/gui2_canvas.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
 
 class DebugVisibilityToggle : public Renderable
 {
@@ -42,6 +41,17 @@ bool createDisplayWindows()
     glitchPostProcessor->enabled = false;
     warpPostProcessor = new PostProcessor("shaders/warp", glitchPostProcessor);
     warpPostProcessor->enabled = false;
+    // Map cosmetic shader names ("shaders/cosmetic/<stem>") to their GPU
+    // registry entries ("cosmetic_<stem>").
+    PostProcessor::setShaderLookup([](const string& name) -> const sp::gpu::ShaderStages* {
+        string key = name;
+        const string prefix = "shaders/";
+        if (key.substr(0, prefix.size()) == prefix)
+            key = key.substr(prefix.size());
+        for (auto& c : key)
+            if (c == '/') c = '_';
+        return GpuShaderRegistry::get(key);
+    });
     // Cosmetic full-screen shaders: auto-discover from resources/shaders/cosmetic/.
     cosmeticShaders.clear();
     namespace fs = std::filesystem;
@@ -127,22 +137,6 @@ bool createDisplayWindows()
         }
     }
 
-#if defined(DEBUG)
-    // Synchronous gl debug output always in debug.
-    constexpr bool wants_gl_debug = true;
-    constexpr bool wants_gl_debug_synchronous = true;
-#else
-    auto wants_gl_debug = !PreferencesManager::get("gl_debug").empty();
-    auto wants_gl_debug_synchronous = !PreferencesManager::get("gl_debug_synchronous").empty();
-#endif
-    if (wants_gl_debug)
-    {
-        if (sp::gl::enableDebugOutput(wants_gl_debug_synchronous))
-            LOG(Info, "[displaywin] GL Debug output enabled.");
-        else
-            LOG(Warning, "[displaywin] GL Debug output requested but not available on this system.");
-    }
-
     for (size_t n = 0; n < windows.size(); n++)
     {
         P<Window> window = windows[n];
@@ -158,12 +152,12 @@ bool createDisplayWindows()
         window->setIcon("logo_icon.png");
     }
 
-    if (gl::isAvailable())
+    if (sp::gpu::isAvailable())
     {
-        if (!ShaderRegistry::Shader::initialize())
+        if (!GpuShaderRegistry::compileAll(sp::gpu::getDevice()))
         {
-            LOG(Error, "[displaywin] Failed to initialize shaders, exiting.");
-            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Failed to initialize shaders (possible cause: cannot find shader files)", nullptr);
+            LOG(Error, "[displaywin] Failed to compile GPU shaders, exiting.");
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Failed to compile GPU shaders", nullptr);
             return false;
         }
     }

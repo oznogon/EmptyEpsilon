@@ -3,14 +3,16 @@
 #include "ecs/query.h"
 #include "main.h"
 #include "textureManager.h"
-#include "glObjects.h"
-#include "shaderRegistry.h"
 #include "tween.h"
 #include "random.h"
 #include "playerInfo.h"
+#include "gpuRender3D.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <graphics/renderTarget.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <graphics/opengl.h>
 
 #include "components/beamweapon.h"
 #include "components/beamWeaponTarget.h"
@@ -208,89 +210,54 @@ void BeamWeaponSystem::update(float delta)
 
 void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, BeamEffect& be)
 {
-    // Prep drawing the BeamEffect.
+    SDL_GPUDevice* device = sp::gpu::getDevice();
+    SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+    SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+    if (!device || !commands || !pass)
+        return;
     glm::vec3 startPoint(transform.getPosition().x, transform.getPosition().y, be.source_offset.z);
     glm::vec3 endPoint(be.target_location.x, be.target_location.y, be.target_offset.z);
     glm::vec3 eyeNormal = glm::normalize(glm::cross(camera_position - startPoint, endPoint - startPoint));
-
-    textureManager.getTexture(be.beam_texture)->bind();
-
-    ShaderRegistry::ScopedShader beamShader(ShaderRegistry::Shaders::Basic);
-
-    auto model_matrix = glm::identity<glm::mat4>();
-
-    glUniform4f(beamShader.get().uniform(ShaderRegistry::Uniforms::Color), be.lifetime, be.lifetime, be.lifetime, 1.0f);
-    glUniformMatrix4fv(beamShader.get().uniform(ShaderRegistry::Uniforms::Model), 1, false, glm::value_ptr(model_matrix));
-
-    gl::ScopedVertexAttribArray positions(beamShader.get().attribute(ShaderRegistry::Attributes::Position));
-    gl::ScopedVertexAttribArray texcoords(beamShader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-
-    struct VertexAndTexCoords
+    const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
+    auto drawBeamQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,
+        const glm::vec4& color, Gpu3D::Blend blend)
     {
-        glm::vec3 vertex;
-        glm::vec2 texcoords;
+        SDL_GPUTexture* texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (!stages || !Gpu3D::resolveTexture(device, textureManager.getTexture(texture_name), texture, sampler))
+            return;
+        struct QuadVert { glm::vec3 position; glm::vec2 uv; };
+        const QuadVert vertices[4] = {
+            {quad[0], {0, 0}}, {quad[1], {0, 1}}, {quad[2], {1, 1}}, {quad[3], {1, 0}}};
+        Gpu3D::pushVertexModel(commands, glm::mat4(1.0f));
+        Gpu3D::pushBasic(commands, color);
+        Gpu3D::drawQuad(device, stages, vertices, texture, sampler,
+            blend, Gpu3D::currentDepthWrite());
     };
+    const glm::vec3 beam_quad[4] = {
+        startPoint + eyeNormal * 4.0f,
+        endPoint + eyeNormal * 4.0f,
+        endPoint - eyeNormal * 4.0f,
+        startPoint - eyeNormal * 4.0f};
+    drawBeamQuad(beam_quad, be.beam_texture,
+        glm::vec4(be.lifetime, be.lifetime, be.lifetime, 1.0f), Gpu3D::currentBlend());
 
-    std::array<VertexAndTexCoords, 4> quad;
-    // Draw the beam.
-    {
-        glm::vec3 v0 = startPoint + eyeNormal * 4.0f;
-        glm::vec3 v1 = endPoint + eyeNormal * 4.0f;
-        glm::vec3 v2 = endPoint - eyeNormal * 4.0f;
-        glm::vec3 v3 = startPoint - eyeNormal * 4.0f;
-        quad[0].vertex = v0;
-        quad[0].texcoords = {0.0f, 0.0f};
-        quad[1].vertex = v1;
-        quad[1].texcoords = {0.0f, 1.0f};
-        quad[2].vertex = v2;
-        quad[2].texcoords = {1.0f, 1.0f};
-        quad[3].vertex = v3;
-        quad[3].texcoords = {1.0f, 0.0f};
-
-        glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)quad.data());
-        glVertexAttribPointer(texcoords.get(), 2, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)((char*)quad.data() + sizeof(glm::vec3)));
-        // Draw the beam
-        std::initializer_list<uint16_t> indices = { 0, 1, 2, 2, 3, 0 };
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, std::begin(indices));
-
-    }
-
-    // Draw the fire ring.
     if (be.fire_ring)
     {
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-        { float fire_val = Tween<float>::easeInCubic(be.lifetime, 1.0f, 0.0f, 1.0f, 0.0f); glUniform4f(beamShader.get().uniform(ShaderRegistry::Uniforms::Color), fire_val, fire_val, fire_val, fire_val); }
-
         glm::vec3 side = glm::cross(be.hit_normal, glm::vec3(0, 0, 1));
         glm::vec3 up = glm::cross(side, be.hit_normal);
-
-        glm::vec3 v0(be.target_location.x, be.target_location.y, be.target_offset.z);
-
+        glm::vec3 center(be.target_location.x, be.target_location.y, be.target_offset.z);
         float ring_size = Tween<float>::easeOutCubic(be.lifetime, 1.0, 0.0, 10.0f, 80.0f);
-        auto v1 = v0 + side * ring_size + up * ring_size;
-        auto v2 = v0 - side * ring_size + up * ring_size;
-        auto v3 = v0 - side * ring_size - up * ring_size;
-        auto v4 = v0 + side * ring_size - up * ring_size;
-
-        quad[0].vertex = v1;
-        quad[0].texcoords = {0.0f, 0.0f};
-        quad[1].vertex = v2;
-        quad[1].texcoords = {1.0f, 0.0f};
-        quad[2].vertex = v3;
-        quad[2].texcoords = {1.0f, 1.0f};
-        quad[3].vertex = v4;
-        quad[3].texcoords = {0.0f, 1.0f};
-
-        textureManager.getTexture("texture/fire_ring.png")->bind();
-        glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)quad.data());
-        glVertexAttribPointer(texcoords.get(), 2, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)((char*)quad.data() + sizeof(glm::vec3)));
-
-        // Draw two quads with opposite winding order for double-sided rendering
-        std::initializer_list<uint16_t> indices = { 0, 1, 2, 2, 3, 0, 0, 3, 2, 2, 1, 0 };
-        glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_SHORT, std::begin(indices));
-
-        glBlendFunc(GL_ONE, GL_ONE);
+        const glm::vec3 ring_quad[4] = {
+            center + side * ring_size + up * ring_size,
+            center - side * ring_size + up * ring_size,
+            center - side * ring_size - up * ring_size,
+            center + side * ring_size - up * ring_size};
+        float fire_val = Tween<float>::easeInCubic(be.lifetime, 1.0f, 0.0f, 1.0f, 0.0f);
+        drawBeamQuad(ring_quad, "texture/fire_ring.png",
+            glm::vec4(fire_val, fire_val, fire_val, fire_val), Gpu3D::Blend::Alpha);
     }
+    return;
 }
 
 void drawArc(sp::RenderTarget& renderer, glm::vec2 arc_center, float angle0, float arc_angle, float arc_radius, glm::u8vec4 color)

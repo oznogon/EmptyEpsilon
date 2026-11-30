@@ -2,7 +2,6 @@
 
 #include "nonCopyable.h"
 #include "stringImproved.h"
-#include "glObjects.h"
 
 #include <cstdint>
 #include <unordered_map>
@@ -10,6 +9,10 @@
 
 #include <glm/vec2.hpp>
 #include <glm/vec3.hpp>
+
+struct SDL_GPUBuffer;
+struct SDL_GPURenderPass;
+struct SDL_GPUDevice;
 
 struct MeshVertex
 {
@@ -33,14 +36,18 @@ class Mesh : sp::NonCopyable
 {
     std::vector<MeshVertex> vertices;
     std::vector<uint16_t> indices;
-    gl::Buffers<2> vbo_ibo{ gl::Unitialized{} };
     uint32_t face_count{};
     mutable std::unordered_map<uint64_t, MeshSurfacePoint> surface_point_cache;
+    // GPU mirrors, uploaded at construction when the shared device is up.
+    SDL_GPUBuffer* gpu_vertex_buffer = nullptr;
+    SDL_GPUBuffer* gpu_index_buffer = nullptr;
 public:
     float greatest_distance_from_center{};
     explicit Mesh(std::vector<MeshVertex>&& vertices);
+    ~Mesh();
+    // Bind buffers and draw (pipeline bound by the caller).
+    void renderGpu(SDL_GPURenderPass* pass);
 
-    void render(int32_t position_attrib, int32_t texcoords_attrib, int32_t normal_attrib, int32_t tangent_attrib);
     glm::vec3 randomPoint();
 
     // Find the surface point whose UV triangle contains the given coordinate.

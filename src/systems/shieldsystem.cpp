@@ -13,8 +13,12 @@
 #include "mesh.h"
 #include "shaderRegistry.h"
 #include "textureManager.h"
-#include "graphics/opengl.h"
-#include <glm/gtc/type_ptr.hpp>
+#include "gpuRender3D.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <graphics/renderTarget.h>
+#include <SDL3/SDL_gpu.h>
 
 
 void ShieldSystem::update(float delta)
@@ -102,61 +106,50 @@ void ShieldSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Shields
                 shield_matrix = glm::translate(shield_matrix, ship_offset);
                 shield_matrix = glm::scale(shield_matrix, glm::vec3(ship_scale));
 
-                // Use custom shield shader with vertex displacement
-                ShaderRegistry::ScopedShader shieldShader(ShaderRegistry::Shaders::Shield);
-
-                // Set standard uniforms
-                glUniformMatrix4fv(shieldShader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(shield_matrix));
-                glUniform4f(shieldShader.get().uniform(ShaderRegistry::Uniforms::Color), 0.5f, 0.7f, 1.0f, alpha);
-                glUniform3fv(shieldShader.get().uniform(ShaderRegistry::Uniforms::CameraPosition), 1, glm::value_ptr(ShaderRegistry::getActiveCamera()));
-
-                // Set shell offset for vertex displacement along normals
-                auto shellOffsetLoc = shieldShader.get().get()->getUniformLocation("shellOffset");
-                if (shellOffsetLoc != -1) {
-                    // Calculate offset based on ship size
-                    float shellOffset = radius * 0.02f / ship_scale;
-                    glUniform1f(shellOffsetLoc, shellOffset);
+                SDL_GPUDevice* device = sp::gpu::getDevice();
+                SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+                SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+                const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("shield");
+                SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+                    stages, &Gpu3D::meshLayout(), Gpu3D::currentBlend(), Gpu3D::currentDepthWrite(),
+                    Gpu3D::DepthTest::On, Gpu3D::Cull::None, Gpu3D::Topology::Triangles,
+                    -1.0f) : nullptr;
+                SDL_GPUTexture* gpu_texture = nullptr;
+                SDL_GPUSampler* sampler = nullptr;
+                if (pipeline && Gpu3D::resolveTexture(device,
+                        textureManager.getTexture("texture/shield_hit_effect.png"), gpu_texture, sampler))
+                {
+                    // Polygon offset (-1,-1) becomes depth bias; cull off for shell.
+                    SDL_BindGPUGraphicsPipeline(pass, pipeline);
+                    Gpu3D::pushShield(commands, glm::vec4(0.5f, 0.7f, 1.0f, alpha),
+                        ShaderRegistry::getActiveCamera(), radius * 0.02f / ship_scale, shield_matrix);
+                    Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+                    ship_mesh->renderGpu(pass);
                 }
-
-                // Bind shield texture
-                textureManager.getTexture("texture/shield_hit_effect.png")->bind();
-
-                // Enable polygon offset to prevent z-fighting with ship mesh
-                glEnable(GL_POLYGON_OFFSET_FILL);
-                glPolygonOffset(-1.0f, -1.0f);
-
-                // Disable backface culling to render a proper shell
-                glDisable(GL_CULL_FACE);
-
-                // Setup vertex attributes and render
-                gl::ScopedVertexAttribArray positions(shieldShader.get().attribute(ShaderRegistry::Attributes::Position));
-                gl::ScopedVertexAttribArray texcoords(shieldShader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-                gl::ScopedVertexAttribArray normals(shieldShader.get().attribute(ShaderRegistry::Attributes::Normal));
-                gl::ScopedVertexAttribArray tangents(shieldShader.get().attribute(ShaderRegistry::Attributes::Tangent));
-
-                ship_mesh->render(positions.get(), texcoords.get(), normals.get(), tangents.get());
-
-                // Restore OpenGL state
-                glEnable(GL_CULL_FACE);
-                glDisable(GL_POLYGON_OFFSET_FILL);
             } else {
                 // Fallback to sphere rendering with basic shader
                 auto shield_matrix = glm::rotate(model_matrix, glm::radians(angle), glm::vec3(0.f, 0.f, 1.f));
                 shield_matrix = glm::scale(shield_matrix, 1.2f * glm::vec3(radius));
                 auto mesh = shields.entries.size() > 1 ? Mesh::getMesh("mesh/half_sphere.obj") : Mesh::getMesh("mesh/sphere.obj");
 
-                ShaderRegistry::ScopedShader basicShader(ShaderRegistry::Shaders::Basic);
-
-                glUniform4f(basicShader.get().uniform(ShaderRegistry::Uniforms::Color), alpha, alpha, alpha, 1.f);
-                glUniformMatrix4fv(basicShader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(shield_matrix));
-                textureManager.getTexture("texture/shield_hit_effect.png")->bind();
-
-                gl::ScopedVertexAttribArray positions(basicShader.get().attribute(ShaderRegistry::Attributes::Position));
-                gl::ScopedVertexAttribArray texcoords(basicShader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-                gl::ScopedVertexAttribArray normals(basicShader.get().attribute(ShaderRegistry::Attributes::Normal));
-                gl::ScopedVertexAttribArray tangents(basicShader.get().attribute(ShaderRegistry::Attributes::Tangent));
-
-                mesh->render(positions.get(), texcoords.get(), normals.get(), tangents.get());
+                SDL_GPUDevice* device = sp::gpu::getDevice();
+                SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+                SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+                const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
+                SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+                    stages, &Gpu3D::meshLayout(), Gpu3D::currentBlend(), Gpu3D::currentDepthWrite(),
+                    Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
+                SDL_GPUTexture* gpu_texture = nullptr;
+                SDL_GPUSampler* sampler = nullptr;
+                if (pipeline && mesh && Gpu3D::resolveTexture(device,
+                        textureManager.getTexture("texture/shield_hit_effect.png"), gpu_texture, sampler))
+                {
+                    SDL_BindGPUGraphicsPipeline(pass, pipeline);
+                    Gpu3D::pushVertexModel(commands, shield_matrix);
+                    Gpu3D::pushBasic(commands, glm::vec4(alpha, alpha, alpha, 1.0f));
+                    Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+                    mesh->renderGpu(pass);
+                }
             }
         }
         angle += arc;

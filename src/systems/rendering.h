@@ -41,8 +41,17 @@ public:
                                    const std::vector<NebulaOccluder>& occluders);
     static std::function<void()> post_opaque_render;
 private:
-    float depth_cutoff_near;
-    float depth_cutoff_far;
+    // Cotangents of the steepest (bottom-edge) and shallowest (top-edge) view
+    // rays. The per-object tests fold the object radius in as a height margin:
+    // a radius-r object reaches r above the plane, so the plane-only cutoff
+    // (which wrongly culled tall close objects, making them pop as the camera
+    // tilts) is adjusted per object instead of precomputed.
+    float near_depth_cot;
+    float far_depth_cot;
+    // False when the corresponding edge looks past the plane (nothing to cull
+    // on that side) or the camera is at/below the plane.
+    bool cull_near;
+    bool cull_far;
     glm::vec2 view_vector;
     struct RenderEntry {
         sp::ecs::Entity entity;
@@ -62,9 +71,17 @@ private:
             float radius = 5000.0f;
             if (auto physics = entity.template getComponent<sp::Physics>())
                 radius = physics->getSize().x;
-            if (depth + radius < depth_cutoff_near)
+            // Near/bottom-edge test with object height: the bottom ray meets
+            // the plane at depth z * cot, but an object of radius r reaches r
+            // above the plane, so it stays visible while
+            // depth + r >= (z - r) * cot. Objects at least as tall as the
+            // camera is high can never hide fully below the frustum.
+            if (cull_near && camera_position.z > radius
+                && depth + radius < (camera_position.z - radius) * near_depth_cot)
                 continue;
-            if (depth - radius > depth_cutoff_far)
+            // Far/top-edge test, symmetric: tall objects beyond the
+            // plane-only cutoff can still poke up into the frustum.
+            if (cull_far && depth - radius > (camera_position.z + radius) * far_depth_cot)
                 continue;
             if (depth > 0 && radius / depth < 1.0f / 500)
                 continue;
@@ -106,9 +123,26 @@ struct EngineThrusterScale
     float opacity;
 };
 EngineThrusterScale calculateEngineThrusterScale(ImpulseEngine& impulse, float emitter_scale, float time, float phase_offset);
-ShaderRegistry::ScopedShader lookUpShader(MeshRenderComponent& mrc);
-void activateAndBindMeshTextures(MeshRenderComponent& mrc);
-void drawMesh(MeshRenderComponent& mrc, ShaderRegistry::ScopedShader& shader);
+
+// Per-draw overrides for the GPU mesh path. World rendering passes none.
+struct MeshDrawOptions
+{
+    // Replaces the component's base map for this draw (debug model view).
+    sp::Texture* base_texture = nullptr;
+    bool use_normal_map = true;
+    bool use_mipmaps = true;
+    // Debug model view supplies its own light directions; world rendering
+    // derives them from the scene light offsets.
+    bool override_light_directions = false;
+    glm::vec3 ambient_light_direction{0.0f};
+    glm::vec3 specular_light_direction{0.0f};
+};
+
+// Variant selection for the GPU pipeline path.
+ShaderRegistry::Shaders lookUpShaderId(MeshRenderComponent& mrc,
+    bool use_normal_map = true, bool has_base_texture = true);
+void renderMeshGpu(MeshRenderComponent& mrc, const glm::mat4& model_matrix,
+    int blend, int depth_write, float time, const MeshDrawOptions* options = nullptr);
 
 class MeshRenderSystem : public sp::ecs::System, public Render3DInterface<MeshRenderComponent, false>
 {

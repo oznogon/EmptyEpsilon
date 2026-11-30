@@ -1,16 +1,27 @@
 [vertex]
-uniform mat4 u_model;
-uniform mat4 u_view;
-uniform mat4 u_projection;
-uniform vec4 u_color;
-uniform float u_time;
+#version 450
+layout(set = 1, binding = 0) uniform VertUBO
+{
+    mat4 u_model;
+    mat4 u_view;
+    mat4 u_projection;
+    float u_time;
+    float _pad0;
+    float _pad1;
+    float _pad2;
+};
 
-attribute vec3 a_position;
-attribute vec3 a_normal;
-attribute vec2 a_texcoords;
 
-varying vec2 v_fragtexcoords;
-varying float v_noise;
+
+
+
+
+layout(location = 0) in vec3 a_position;
+layout(location = 2) in vec3 a_normal;
+layout(location = 1) in vec2 a_texcoords;
+
+layout(location = 0) out vec2 v_fragtexcoords;
+layout(location = 1) out float v_noise;
 
 // GLSL textureless classic 3D noise "cnoise",
 // with an RSL-style periodic variant "pnoise".
@@ -221,15 +232,21 @@ void main()
 }
 
 [fragment]
-uniform vec4 u_color;
-uniform sampler2D u_textureMap;
+#version 450
+layout(set = 2, binding = 0) uniform sampler2D u_textureMap;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    vec4 u_color;
+};
 
-varying vec2 v_fragtexcoords;
-varying float v_noise;
+layout(location = 0) in vec2 v_fragtexcoords;
+layout(location = 1) in float v_noise;
 
 float random(vec3 scale, float seed) {
   return fract(sin(dot(gl_FragCoord.xyz + seed, scale)) * 43758.5453 + seed);
 }
+
+layout(location = 0) out vec4 o_color;
 
 void main() {
   // Get a random offset.
@@ -238,7 +255,7 @@ void main() {
   // Lookup vertically in the texture, using noise and offset to get the right
   // RGB color.
   vec2 tPos = vec2(0.0, 1.3 * v_noise + r);
-  vec4 color = texture2D(u_textureMap, tPos);
+  vec4 color = texture(u_textureMap, tPos);
 
   // Disintegrate during last 20% of lifetime (u_color.w = lifetime fraction).
   float f = u_color.w;
@@ -248,5 +265,5 @@ void main() {
       discard;
   }
 
-  gl_FragColor = vec4(color.rgb * u_color.rgb, 1.0);
+  o_color = vec4(color.rgb * u_color.rgb, 1.0);
 }

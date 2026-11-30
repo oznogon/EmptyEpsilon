@@ -11,11 +11,6 @@
 #include <glm/vec4.hpp>
 #include <glm/mat4x4.hpp>
 
-namespace sp
-{
-    class Shader;
-}
-
 namespace ShaderRegistry
 {
     // Lights position, expressed as offset from the camera (world space).
@@ -101,22 +96,6 @@ namespace ShaderRegistry
 
     using Attributes_t = std::underlying_type<Attributes>::type;
 
-    struct Shader
-    {
-        sp::Shader* get() const { return shader; }
-        int32_t uniform(Uniforms id) const { return uniforms[Uniforms_t(id)]; }
-        int32_t attribute(Attributes id) const { return attributes[Attributes_t(id)]; }
-        static bool initialize();
-    private:
-        sp::Shader* shader = nullptr;
-        std::array<int32_t, Uniforms_t(Uniforms::Count)> uniforms;
-        std::array<int32_t, Uniforms_t(Attributes::Count)> attributes;
-    };
-
-
-
-    const Shader& get(Shaders id);
-
     void updateProjectionView(std::optional<std::reference_wrapper<const glm::mat4>> projection, std::optional<std::reference_wrapper<const glm::mat4>> view, float time = 0.0f);
     glm::mat4 getActiveView();
     glm::mat4 getActiveProjection();
@@ -124,29 +103,4 @@ namespace ShaderRegistry
     void setFog(glm::vec3 color, float distance);
     glm::vec3 getFogColor();
     float getFogDistance();
-
-    void setupLights(const Shader& shader, const glm::vec3& target_worldspace);
-    inline void setupLights(const Shader& shader, const glm::mat4& model)
-    {
-        // Target center of model.
-        setupLights(shader, model * glm::vec4{ glm::vec3{0.f}, 1.f });
-    }
-
-
-    class ScopedShader final
-    {
-    public:
-        explicit ScopedShader(Shaders id) noexcept;
-        ~ScopedShader() noexcept;
-
-        ScopedShader(const ScopedShader&) = delete;
-        ScopedShader& operator = (const ScopedShader&) = delete;
-
-        ScopedShader(ScopedShader&&) noexcept;
-        ScopedShader& operator = (ScopedShader&&) noexcept;
-
-        const Shader& get() const { return *shader; }
-    private:
-        const Shader* shader = nullptr;
-    };
 }

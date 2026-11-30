@@ -9,7 +9,7 @@ if(APPLE)
   message(STATUS "Mac deployment target is: $ENV{MACOSX_DEPLOYMENT_TARGET}")
 endif()
 
-cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22 FATAL_ERROR)
 
 # Force C++17 across all compilers
 set(CMAKE_CXX_STANDARD 17)
@@ -36,7 +36,26 @@ else()
     string(TIMESTAMP PATCH "%d")
 endif()
 
+# Banish leading zeros: TIMESTAMP date parts are zero-padded, and a leading 0
+# would make the C++ compiler read the component as octal in config.h
+# (hard error on 08/09).
+foreach(_v MAJOR MINOR PATCH)
+    string(REGEX REPLACE "^0+" "" ${_v} "${${_v}}")
+    if("${${_v}}" STREQUAL "")
+        set(${_v} 0)
+    endif()
+endforeach()
+
 project(EmptyEpsilon LANGUAGES CXX C  VERSION ${MAJOR}.${MINOR}.${PATCH})
+
+# Normalize again post-project(): PROJECT_VERSION_* may come from -D defines
+# or a CMAKE_PROJECT_EmptyEpsilon_INCLUDE override with zero-padded values.
+foreach(_v PROJECT_VERSION_MAJOR PROJECT_VERSION_MINOR PROJECT_VERSION_PATCH)
+    string(REGEX REPLACE "^0+" "" ${_v} "${${_v}}")
+    if("${${_v}}" STREQUAL "")
+        set(${_v} 0)
+    endif()
+endforeach()
 
 include(GNUInstallDirs)
 
@@ -48,6 +67,8 @@ endif()
 
 # User-settings
 set(SERIOUS_PROTON_DIR "../SeriousProton" CACHE PATH "Path to SeriousProton")
+# SDL3 GPU is the sole rendering backend.
+set(WITH_SDL_GPU ON)
 option(WITH_SSL "Enable SSL/TLS support via OpenSSL (required for Hue V2 hardware)" OFF)
 if(NOT ANDROID)
     option(WITH_DISCORD "Build with Discord support" ${WITH_DISCORD_DEFAULT})
@@ -77,6 +98,32 @@ endif()
 
 # SeriousProton
 add_subdirectory("${SERIOUS_PROTON_DIR}" "${PROJECT_BINARY_DIR}/SeriousProton" EXCLUDE_FROM_ALL)
+
+# GPU shader variants (SDL3 GPU migration, Phase 2). sp_gpu_shaders() is defined
+# by SeriousProton's cmake/GpuShaders.cmake. WITH_SDL_GPU is shared with the
+# SeriousProton sub-build (same CMake run).
+if(WITH_SDL_GPU)
+    sp_gpu_shaders(ee_gpu_headers
+        SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
+        OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
+        SHADERS basic basicColor billboard objectShader planet shield explosion
+                starbox particles spacedust warp glitch decal skyboxLayer engineThruster
+                cosmetic_00_grayscale cosmetic_01_dot cosmetic_02_crt-hyllian
+                cosmetic_03_gizmo-crt cosmetic_04_crt-gdv-mini-ultra-trinitron
+                cosmetic_05_crt-lottes
+        PERMS "objectShader:SPECULAR"
+              "objectShader:ILLUMINATION"
+              "objectShader:ILLUMINATION+SPECULAR"
+              "objectShader:NORMAL"
+              "objectShader:ILLUMINATION+NORMAL"
+              "objectShader:SPECULAR+NORMAL"
+              "objectShader:ILLUMINATION+SPECULAR+NORMAL"
+    )
+    list(APPEND MAIN_SOURCES ${ee_gpu_headers})
+    # Generated headers must exist before any source that includes them is
+    # compiled; a target-level dependency makes Ninja order parallel builds.
+    add_custom_target(ee_gpu_headers_target DEPENDS ${ee_gpu_headers})
+endif()
 
 set(EXTERNALS_DIR "${PROJECT_BINARY_DIR}/externals")
 set(DOWNLOADS_DIR "${PROJECT_BINARY_DIR}/downloads")
@@ -236,6 +283,8 @@ set(MAIN_SOURCES
     src/init/displaywindows.cpp
     src/init/ecs.h
     src/init/ecs.cpp
+    src/init/textureFiltering.h
+    src/init/textureFiltering.cpp
 
     src/main.cpp
     src/threatLevelEstimate.cpp
@@ -256,10 +305,14 @@ set(MAIN_SOURCES
     src/components/missileWeaponData.cpp
     src/mesh.cpp
     src/decalRenderer.cpp
+    src/debugTextures.cpp
     src/scenarioInfo.cpp
     src/tutorialGame.cpp
     src/shaderRegistry.cpp
-    src/glObjects.cpp
+    src/gpuShaderRegistry.cpp
+    src/gpuShaderRegistry.h
+    src/gpuRender3D.cpp
+    src/gpuRender3D.h
     src/stdinLuaConsole.h
     src/stdinLuaConsole.cpp
     src/menus/joinServerMenu.cpp
@@ -625,7 +678,6 @@ set(MAIN_SOURCES
     src/featureDefs.h
     src/format.h
     src/gameGlobalInfo.h
-    src/glObjects.h
     src/GMActions.h
     src/hardware/devices/dmx512SerialDevice.h
     src/hardware/devices/enttecDMXProDevice.h
@@ -793,6 +845,9 @@ if(ANDROID)
 else()
     add_executable(${PROJECT_NAME} MACOSX_BUNDLE ${MAIN_SOURCES})
 endif()
+if(WITH_SDL_GPU)
+    add_dependencies(${PROJECT_NAME} ee_gpu_headers_target)
+endif()
 
 if(WIN32 AND WITH_SSL)
     # Add OpenSSL, required for Hue V2 control
@@ -826,7 +881,38 @@ target_compile_definitions(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME}
     PUBLIC
         "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src;${CMAKE_CURRENT_BINARY_DIR}/include>"
+        "$<$<BOOL:${WITH_SDL_GPU}>:$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv>>"
 )
+
+# Headless GPU smoke test (Phase 2): device + compile-all + fence, no window.
+if(WITH_SDL_GPU AND NOT ANDROID)
+    add_executable(gpu_shader_smoke src/gpuShaderSmoke.cpp src/gpuShaderRegistry.cpp
+        src/gpuRender3D.cpp src/shaderRegistry.cpp ${ee_gpu_headers})
+    target_include_directories(gpu_shader_smoke PRIVATE
+        "${PROJECT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
+    )
+    target_link_libraries(gpu_shader_smoke PRIVATE seriousproton
+        "$<$<PLATFORM_ID:Darwin>:-framework Foundation>"
+    )
+    target_compile_features(gpu_shader_smoke PRIVATE cxx_std_17)
+    add_dependencies(gpu_shader_smoke ee_gpu_headers_target)
+
+    # Headless asteroid angle-sweep repro: renders a real asteroid mesh through
+    # the objectShader:SPECULAR:NORMAL pipeline at fine camera steps.
+    add_executable(gpu_asteroid_sweep src/gpuAsteroidSweep.cpp src/gpuShaderRegistry.cpp
+        src/gpuRender3D.cpp src/shaderRegistry.cpp ${ee_gpu_headers})
+    target_include_directories(gpu_asteroid_sweep PRIVATE
+        "${PROJECT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
+        "${CMAKE_CURRENT_SOURCE_DIR}/${SERIOUS_PROTON_DIR}/libs"
+    )
+    target_link_libraries(gpu_asteroid_sweep PRIVATE seriousproton
+        "$<$<PLATFORM_ID:Darwin>:-framework Foundation>"
+    )
+    target_compile_features(gpu_asteroid_sweep PRIVATE cxx_std_17)
+    add_dependencies(gpu_asteroid_sweep ee_gpu_headers_target)
+endif()
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC

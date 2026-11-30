@@ -1,0 +1,212 @@
+#pragma once
+
+// 3D GPU draw helpers (Phase 5 of the OpenGL -> SDL3 GPU migration).
+// Pipeline cache keyed by (shader, blend, depth-write, cull, topology),
+// uniform-block pushes mirroring graphics/gpuUniforms.h, static/dynamic
+// buffer helpers, cubemap loading, and viewport helpers.
+
+#include <cstddef>
+#include <cstdint>
+#include <glm/mat4x4.hpp>
+#include <glm/vec2.hpp>
+#include <glm/vec3.hpp>
+#include <glm/vec4.hpp>
+
+struct SDL_GPUDevice;
+struct SDL_GPUCommandBuffer;
+struct SDL_GPURenderPass;
+struct SDL_GPUGraphicsPipeline;
+struct SDL_GPUBuffer;
+struct SDL_GPUTexture;
+struct SDL_GPUSampler;
+
+namespace sp {
+namespace gpu {
+struct ShaderStages;
+}
+class Texture;
+}
+
+namespace Gpu3D
+{
+    enum class Blend
+    {
+        Opaque,   // no blending (opaque 3D)
+        Alpha,    // SRC_ALPHA, 1-SRC_ALPHA (nebula, UI-like)
+        PremultipliedAlpha, // ONE, 1-SRC_ALPHA (decals, skybox layers)
+        Additive, // ONE, ONE (engine glows, transparent pass)
+    };
+    enum class DepthWrite
+    {
+        Off,
+        On,
+    };
+    enum class DepthTest
+    {
+        Off,
+        On,
+    };
+    enum class Cull
+    {
+        None,
+        Back,
+    };
+    enum class Topology
+    {
+        Triangles,
+        Lines,
+        Points,
+    };
+
+    // Vertex layouts shared by the 3D draws (locations match the .gpu shaders).
+    // Split layouts (particles, fire ring, spacedust) use two buffer slots.
+    struct VertexInputLayout
+    {
+        unsigned int attribute_count;
+        // Parallel arrays, attribute_count long.
+        const unsigned int* locations;
+        const unsigned int* buffer_slots;
+        const unsigned int* offsets;
+        const unsigned int* formats; // SDL_GPUVertexElementFormat values.
+        unsigned int buffer_count;
+        const unsigned int* buffer_strides; // per buffer slot.
+    };
+
+    SDL_GPUGraphicsPipeline* getPipeline(SDL_GPUDevice* device,
+        const sp::gpu::ShaderStages* stages, const VertexInputLayout* layout,
+        Blend blend, DepthWrite depth_write, DepthTest depth_test, Cull cull,
+        Topology topology, float depth_bias = 0.0f);
+    void releaseAll(SDL_GPUDevice* device);
+
+    // Ambient pass state mirroring the GL blend/depth-mask choreography in
+    // RenderSystem::render3D (opaque: Opaque+On; transparent: Additive+Off;
+    // nebula: Alpha+Off; post-opaque: Alpha+Off). Draw sites use the current
+    // state unless they set explicit state like their GL counterparts.
+    void setPassState(Blend blend, DepthWrite depth_write);
+    Blend currentBlend();
+    DepthWrite currentDepthWrite();
+
+    // Static buffer upload (own command buffer + wait; safe inside passes).
+    SDL_GPUBuffer* createStaticBuffer(SDL_GPUDevice* device, const void* data,
+        unsigned int bytes, bool index_buffer);
+
+    // MeshVertex: pos3(0) uv2(1) normal3(2) tangent4(3), stride 48.
+    const VertexInputLayout& meshLayout();
+    // {vec3, vec2} billboard-style quads: pos3(0) uv2(1), stride 20.
+    const VertexInputLayout& quadLayout();
+    // Split position/uv (fire ring, explosion particles): vec3 @ binding 0,
+    // vec2 @ binding 1.
+    const VertexInputLayout& splitQuadLayout();
+    // Fullscreen post triangle: pos2(0) uv2(1), stride 16.
+    const VertexInputLayout& postLayout();
+    // Starbox cube: pos3(0), stride 12.
+    const VertexInputLayout& positionLayout();
+    // Particles: ParticleData @ binding 0, uv2 @ binding 1.
+    const VertexInputLayout& particlesLayout();
+    // Spacedust: vec3 @ binding 0, float @ binding 1.
+    const VertexInputLayout& spacedustLayout();
+    // Spacedust/particles are uploaded via custom two-block layouts inline.
+
+    // Uniform pushes (vertex slot 0 / fragment slot 0). View/projection come
+    // from ShaderRegistry's active matrices.
+    void pushVertexModel(SDL_GPUCommandBuffer* commands, const glm::mat4& model);
+    void pushBillboard(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
+        const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
+        float rotation = 0.0f);
+    void pushBasic(SDL_GPUCommandBuffer* commands, const glm::vec4& color);
+    void pushObject(SDL_GPUCommandBuffer* commands, const glm::vec3& ambient_dir,
+        const glm::vec3& specular_dir, float time, const glm::vec4& illumination_modulation);
+    void pushPlanet(SDL_GPUCommandBuffer* commands, const glm::vec3& specular_dir,
+        const glm::vec4& color, const glm::vec4& atmosphere, float time);
+    void pushShield(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
+        const glm::vec3& camera_position, float shell_offset, const glm::mat4& model);
+    void pushExplosion(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
+        float time, const glm::vec4& color);
+    void pushStarbox(SDL_GPUCommandBuffer* commands, const glm::mat4& projection,
+        const glm::mat4& view, float scale, float lerp);
+    void pushSpacedust(SDL_GPUCommandBuffer* commands, const glm::mat4& projection,
+        const glm::mat4& rotation, const glm::mat4& rotation_previous,
+        const glm::vec3& camera_position, const glm::vec3& box_size,
+        const glm::vec3& camera_delta, const glm::vec2& pixel_size,
+        float min_streak, float max_streak,
+        const glm::vec2& near_fade, const glm::vec2& far_fade);
+    void pushParticles(SDL_GPUCommandBuffer* commands, const glm::mat4& projection,
+        const glm::mat4& view);
+    void pushWarp(SDL_GPUCommandBuffer* commands, float amount);
+    void pushGlitch(SDL_GPUCommandBuffer* commands, float magtitude, float delta);
+
+    // Lighting helpers (ambient/specular light direction math).
+    glm::vec3 ambientDirection(const glm::vec3& target_worldspace);
+    glm::vec3 specularDirection(const glm::vec3& target_worldspace);
+
+    void bindOneSampler(SDL_GPURenderPass* pass, SDL_GPUTexture* texture, SDL_GPUSampler* sampler);
+    void bindSamplers(SDL_GPURenderPass* pass, SDL_GPUTexture* const* textures,
+        SDL_GPUSampler* sampler, unsigned int count);
+    // Resolve a TextureManager/BasicTexture to its GPU texture + matching
+    // sampler (smooth/repeat/mipmap/anisotropy state mirrored from the texture).
+    // use_mipmaps=false forces base-level minification for debug views.
+    bool resolveTexture(struct SDL_GPUDevice* device, class sp::Texture* texture,
+        SDL_GPUTexture*& out_texture, SDL_GPUSampler*& out_sampler,
+        bool use_mipmaps = true);
+    // ShaderRegistry::Shaders id -> GpuShaderRegistry name ("objectShader:...").
+    const char* shaderName(int shader_id);
+    void bindBuffersAndDraw(SDL_GPURenderPass* pass,
+        SDL_GPUBuffer* const* vertex_buffers, unsigned int vertex_buffer_count,
+        SDL_GPUBuffer* index_buffer, unsigned int index_count, unsigned int vertex_count);
+    void setViewportFromPixels(int x, int y, int w, int h);
+
+    // Interleaved {vec3,vec2} quad draw (nebula, billboards, reticule):
+    // pipeline + shared dynamic upload + draw. Caller pushes uniforms; the
+    // texture/sampler are bound after the upload because the dynamic upload
+    // suspends and resumes the render pass.
+    void drawQuad(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        const void* quad_verts, SDL_GPUTexture* texture, SDL_GPUSampler* sampler,
+        Blend blend, DepthWrite depth_write);
+    void drawBillboard(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        SDL_GPUTexture* texture, SDL_GPUSampler* sampler, const glm::vec3& center,
+        const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
+        float rotation, Blend blend, DepthWrite depth_write);
+    void drawPostQuad(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        SDL_GPUTexture* texture, SDL_GPUSampler* sampler, bool glitch,
+        float value0, float value1);
+
+    // Split-buffer dynamic geometry (particles, fire ring, spacedust):
+    // caller-owned buffers, grown as needed, uploaded per draw.
+    struct DynamicSplitDraw
+    {
+        SDL_GPUBuffer* positions = nullptr;
+        SDL_GPUBuffer* uvs = nullptr;
+        SDL_GPUBuffer* indices = nullptr;
+        unsigned int position_bytes = 0;
+        unsigned int uv_bytes = 0;
+        unsigned int index_bytes = 0;
+    };
+    bool ensureSplitBuffers(SDL_GPUDevice* device, DynamicSplitDraw& buffers,
+        unsigned int position_bytes, unsigned int uv_bytes, unsigned int index_bytes);
+    bool uploadSplitBuffers(SDL_GPUDevice* device, DynamicSplitDraw& buffers,
+        const void* positions, unsigned int position_bytes,
+        const void* uvs, unsigned int uv_bytes,
+        const void* indices, unsigned int index_bytes);
+    void drawSplitBuffers(SDL_GPURenderPass* pass, const sp::gpu::ShaderStages* stages,
+        const VertexInputLayout* layout, const DynamicSplitDraw& buffers,
+        unsigned int index_count, unsigned int vertex_count,
+        Blend blend, DepthWrite depth_write, Topology topology = Topology::Triangles);
+
+    // Cube-map texture (skybox files "<dir>/{right,left,top,bottom,front,back}.png").
+    class GpuCubemap
+    {
+    public:
+        GpuCubemap() = default;
+        explicit GpuCubemap(const char* directory);
+        ~GpuCubemap();
+
+        GpuCubemap(const GpuCubemap&) = delete;
+        GpuCubemap& operator=(const GpuCubemap&) = delete;
+
+        SDL_GPUTexture* get() const { return texture; }
+
+    private:
+        SDL_GPUDevice* device = nullptr;
+        SDL_GPUTexture* texture = nullptr;
+    };
+}

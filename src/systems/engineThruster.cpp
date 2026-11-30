@@ -4,7 +4,6 @@
 
 #include "components/impulse.h"
 
-#include <graphics/opengl.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
 
@@ -28,10 +27,6 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
     // Don't bother if the impulse engine isn't engaged.
     const float power = std::abs(impulse->actual);
     if (power <= 0.001f) return;
-
-    // Don't cull thruster faces.
-    const bool cull_enabled = glIsEnabled(GL_CULL_FACE);
-    glDisable(GL_CULL_FACE);
 
     // Render each emitter as a cone and pass impulse engine properties to the
     // shader.
@@ -61,7 +56,4 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
             thruster_scale.opacity
         );
     }
-
-    // Re-enable culling if necessary.
-    if (cull_enabled) glEnable(GL_CULL_FACE);
 }

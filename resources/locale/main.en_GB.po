@@ -1,3 +1,38 @@
+#: src/init/textureFiltering.cpp:63
+msgctxt "options"
+msgid "{amount}x anisotropic"
+msgstr "{amount}x anisotropic"
+
+#: src/init/textureFiltering.cpp:66
+msgctxt "options"
+msgid "no mipmaps"
+msgstr "no mipmaps"
+
+#: src/init/textureFiltering.cpp:67
+msgctxt "options"
+msgid "bilinear"
+msgstr "bilinear"
+
+#: src/init/textureFiltering.cpp:70
+msgctxt "options"
+msgid "trilinear"
+msgstr "trilinear"
+
+#: src/menus/optionsMenu.cpp:648
+msgctxt "options"
+msgid "Textures: {filtering}"
+msgstr "Textures: {filtering}"
+
+#: src/menus/optionsMenu.cpp:661
+msgctxt "options"
+msgid "Restart EmptyEpsilon to apply texture filtering change"
+msgstr "Restart EmptyEpsilon to apply texture filtering change"
+
+#: src/menus/optionsMenu.cpp:668
+msgctxt "options"
+msgid "Texture filtering reduced to {filtering} by your graphics driver"
+msgstr "Texture filtering reduced to {filtering} by your graphics driver"
+
 #: src/crewPositionRequirements.cpp:120
 msgctxt "helms"
 msgid "No helms controls"

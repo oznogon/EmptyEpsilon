@@ -1,5 +1,9 @@
 #include "optionsMenu.h"
 #include <i18n.h>
+
+#include <algorithm>
+#include <vector>
+
 #include "engine.h"
 #include "format.h"
 #include "hotkeyMenu.h"
@@ -13,8 +17,12 @@
 #include "gameGlobalInfo.h"
 #include "engineThrusterEffect.h"
 #include "featureDefs.h"
+#include "init/textureFiltering.h"
 #include "audio/music.h"
 #include "graphics/renderTarget.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <SDL3/SDL_gpu.h>
 
 #include "gui/theme.h"
 #include "gui/gui2_overlay.h"
@@ -604,8 +612,15 @@ void OptionsMenu::setupGraphicsOptions()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
         // Don't show FSAA options that aren't available.
-        int actual_samples;
-        SDL_GL_GetAttribute(SDL_GL_MULTISAMPLESAMPLES, &actual_samples);
+        int actual_samples = 0;
+        if (sp::gpu::isAvailable())
+        {
+            auto* device = sp::gpu::getDevice();
+            const auto format = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM;
+            if (SDL_GPUTextureSupportsSampleCount(device, format, SDL_GPU_SAMPLECOUNT_8)) actual_samples = 8;
+            else if (SDL_GPUTextureSupportsSampleCount(device, format, SDL_GPU_SAMPLECOUNT_4)) actual_samples = 4;
+            else if (SDL_GPUTextureSupportsSampleCount(device, format, SDL_GPU_SAMPLECOUNT_2)) actual_samples = 2;
+        }
         if (actual_samples < 8)
         {
             fsaa_selector->removeEntry(3);
@@ -622,6 +637,38 @@ void OptionsMenu::setupGraphicsOptions()
         (new GuiLabel(graphics_page, "THEME_APPLICATION_LABEL", tr("options", "Restart EmptyEpsilon to apply full-screen antialiasing changes"), 20.0f))
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel)
             ->setAttribute("margin", "0, 0, 0, 20");
+
+        // Texture filtering selector, offering only the anisotropic levels the
+        // driver supports.
+        std::vector<string> filtering_labels;
+        std::vector<string> filtering_values;
+        for (const auto& mode : textureFilteringModes())
+        {
+            if (mode.anisotropy > sp::gpu::maxTextureAnisotropy())
+                break;
+            filtering_labels.push_back(tr("options", "Textures: {filtering}").format({{"filtering", textureFilteringModeLabel(mode)}}));
+            filtering_values.push_back(mode.key);
+        }
+        // A saved level above the driver maximum is clamped at load, which is
+        // the last offered level.
+        const auto filtering_index = std::min(savedTextureFilteringIndex(), filtering_values.size() - 1);
+        (new GuiSelector(graphics_page, "TEXTURE_FILTERING", [](int index, string value) {
+            PreferencesManager::set("texture_filtering", value);
+        }))
+            ->setOptions(filtering_labels, filtering_values)
+            ->setSelectionIndex(static_cast<int>(filtering_index))
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+        (new GuiLabel(graphics_page, "TEXTURE_FILTERING_APPLICATION_LABEL", tr("options", "Restart EmptyEpsilon to apply texture filtering change"), 20.0f))
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel)
+            ->setAttribute("margin", "0, 0, 0, 20");
+
+        // A saved mode above the driver maximum is applied at the highest
+        // supported level; say so instead of silently downgrading.
+        if (textureFilteringReduced())
+            (new GuiLabel(graphics_page, "TEXTURE_FILTERING_REDUCED_LABEL", tr("options", "Texture filtering reduced to {filtering} by your graphics driver").format({{"filtering", textureFilteringModeLabel(textureFilteringAppliedMode())}}), 20.0f))
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeLabel)
+                ->setAttribute("margin", "0, 0, 0, 20");
 
         // Line drawing mode selector.
         int line_mode_index = (sp::RenderTarget::getLineDrawingMode() == sp::RenderTarget::LineDrawingMode::GL) ? 0 : 1;

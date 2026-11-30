@@ -7,6 +7,8 @@
 #include "mesh.h"
 #include "shaderRegistry.h"
 
+struct SDL_GPUBuffer;
+
 struct MeshRef
 {
     string name;
@@ -126,7 +128,10 @@ public:
 
     // Fit elements in a uint8 - at 4 vertices per quad, that's (256 / 4 =) 64 quads.
     static constexpr size_t max_quad_count = particle_count * 4;
-    std::shared_ptr<gl::Buffers<2>> particles_buffers;
+    // GPU mirrors (split position/uv/index buffers, sized for max_quad_count).
+    SDL_GPUBuffer* gpu_vertex_buffer = nullptr;
+    SDL_GPUBuffer* gpu_uv_buffer = nullptr;
+    SDL_GPUBuffer* gpu_index_buffer = nullptr;
 };
 
 

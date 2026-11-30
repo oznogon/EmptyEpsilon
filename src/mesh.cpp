@@ -2,8 +2,10 @@
 #include "resources.h"
 #include "random.h"
 #include "preferenceManager.h"
+#include "gpuRender3D.h"
+#include <graphics/gpuContext.h>
+#include <SDL3/SDL_gpu.h>
 
-#include <graphics/opengl.h>
 #include <cmath>
 #include <cstring>
 #include <unordered_map>
@@ -28,7 +30,6 @@ inline int32_t readInt(const P<ResourceStream>& stream)
     return SDL_Swap32BE(ret);
 }
 
-constexpr uint32_t NO_BUFFER = 0;
 std::unordered_map<string, Mesh*> meshMap;
 }
 
@@ -37,8 +38,6 @@ Mesh::Mesh(std::vector<MeshVertex>&& unindexed_vertices)
 {
     if (!unindexed_vertices.empty())
     {
-        vbo_ibo = gl::Buffers<2>{};
-
         auto index_count = 3 * face_count;
         std::vector<uint32_t> remap_indices;
         {
@@ -64,50 +63,51 @@ Mesh::Mesh(std::vector<MeshVertex>&& unindexed_vertices)
             }
         }
 
-        glBindBuffer(GL_ARRAY_BUFFER, vbo_ibo[0]);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(MeshVertex) * vertices.size(), vertices.data(), GL_STATIC_DRAW);
-        glBindBuffer(GL_ARRAY_BUFFER, GL_NONE);
-
-        if (!indices.empty())
+        // GPU mirror: immutable device buffers, uploaded once.
+        if (sp::gpu::isAvailable())
         {
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vbo_ibo[1]);
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count * sizeof(uint16_t), indices.data(), GL_STATIC_DRAW);
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_NONE);
+            SDL_GPUDevice* device = sp::gpu::getDevice();
+            gpu_vertex_buffer = Gpu3D::createStaticBuffer(device, vertices.data(),
+                static_cast<unsigned int>(vertices.size() * sizeof(MeshVertex)), false);
+            if (!indices.empty())
+                gpu_index_buffer = Gpu3D::createStaticBuffer(device, indices.data(),
+                    static_cast<unsigned int>(indices.size() * sizeof(uint16_t)), true);
         }
 
         greatest_distance_from_center = greatestDistanceFromCenter(vertices);
     }
 }
 
-void Mesh::render(int32_t position_attrib, int32_t texcoords_attrib, int32_t normal_attrib, int32_t tangent_attrib)
+static_assert(sizeof(MeshVertex) == 48, "MeshVertex packing");
+
+Mesh::~Mesh()
 {
-    if (vertices.empty() || vbo_ibo[0] == NO_BUFFER || (!indices.empty() && vbo_ibo[1] == NO_BUFFER))
-        return;
-
-    glBindBuffer(GL_ARRAY_BUFFER, vbo_ibo[0]);
-
-    if (position_attrib != -1)
-        glVertexAttribPointer(position_attrib, 3, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, position));
-
-    if (normal_attrib != -1)
-        glVertexAttribPointer(normal_attrib, 3, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, normal));
-
-    if (texcoords_attrib != -1)
-        glVertexAttribPointer(texcoords_attrib, 2, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, uv));
-
-    if (tangent_attrib != -1)
-        glVertexAttribPointer(tangent_attrib, 4, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, tangent));
-
-    if (!indices.empty())
+    if (sp::gpu::isAvailable())
     {
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vbo_ibo[1]);
-        glDrawElements(GL_TRIANGLES, face_count * 3, GL_UNSIGNED_SHORT, nullptr);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_NONE);
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        if (gpu_vertex_buffer)
+            SDL_ReleaseGPUBuffer(device, gpu_vertex_buffer);
+        if (gpu_index_buffer)
+            SDL_ReleaseGPUBuffer(device, gpu_index_buffer);
+    }
+}
+
+void Mesh::renderGpu(SDL_GPURenderPass* pass)
+{
+    if (vertices.empty() || !gpu_vertex_buffer || !pass)
+        return;
+    SDL_GPUBufferBinding vertex_binding{gpu_vertex_buffer, 0};
+    SDL_BindGPUVertexBuffers(pass, 0, &vertex_binding, 1);
+    if (!indices.empty() && gpu_index_buffer)
+    {
+        SDL_GPUBufferBinding index_binding{gpu_index_buffer, 0};
+        SDL_BindGPUIndexBuffer(pass, &index_binding, SDL_GPU_INDEXELEMENTSIZE_16BIT);
+        SDL_DrawGPUIndexedPrimitives(pass, face_count * 3, 1, 0, 0, 0);
     }
     else
-        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
-
-    glBindBuffer(GL_ARRAY_BUFFER, GL_NONE);
+    {
+        SDL_DrawGPUPrimitives(pass, static_cast<Uint32>(vertices.size()), 1, 0, 0);
+    }
 }
 
 glm::vec3 Mesh::randomPoint()

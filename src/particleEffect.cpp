@@ -1,11 +1,14 @@
-#include <graphics/opengl.h>
+#include "gpuRender3D.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <graphics/renderTarget.h>
+#include <SDL3/SDL_gpu.h>
 #include "main.h"
 #include "featureDefs.h"
 #include "particleEffect.h"
-#include "shaderManager.h"
 #include "textureManager.h"
 #include "tween.h"
-#include "shaderRegistry.h"
 #include "systems/rendering.h"
 
 #include <SDL3/SDL.h>
@@ -14,14 +17,6 @@
 #include <glm/gtc/type_ptr.hpp>
 
 ParticleEngine* ParticleEngine::particleEngine = nullptr;
-
-// Helper function, to avoid verbose casting.
-template<typename Enum>
-static constexpr typename std::underlying_type<Enum>::type as_index(Enum entry)
-{
-    return static_cast<typename std::underlying_type<Enum>::type>(entry);
-}
-
 
 void ParticleEngine::render(const glm::mat4& projection, const glm::mat4& view)
 {
@@ -44,7 +39,16 @@ void ParticleEngine::cleanup()
 {
     if (particleEngine)
     {
-        particleEngine->buffers = gl::Buffers<static_cast<size_t>(Buffers::Count)>{ gl::Unitialized{} };
+        if (sp::gpu::isAvailable())
+        {
+            SDL_GPUDevice* device = sp::gpu::getDevice();
+            if (particleEngine->gpu_vertex_buffer)
+                SDL_ReleaseGPUBuffer(device, particleEngine->gpu_vertex_buffer);
+            if (particleEngine->gpu_uv_buffer)
+                SDL_ReleaseGPUBuffer(device, particleEngine->gpu_uv_buffer);
+            if (particleEngine->gpu_index_buffer)
+                SDL_ReleaseGPUBuffer(device, particleEngine->gpu_index_buffer);
+        }
         particleEngine = nullptr;
     }
 }
@@ -68,79 +72,107 @@ ParticleEngine::ParticleEngine()
 
 void ParticleEngine::doRender(const glm::mat4& projection, const glm::mat4& view)
 {
-    if (!buffers[0])
-        initialize();
-
-    shader->bind();
-
-    // Setup shared state:
-    // - Texture
-    textureManager.getTexture("particle.png")->bind();
-
-    // - Matrices
-    glUniformMatrix4fv(uniforms[as_index(Uniforms::Projection)], 1, GL_FALSE, glm::value_ptr(projection));
-    glUniformMatrix4fv(uniforms[as_index(Uniforms::View)], 1, GL_FALSE, glm::value_ptr(view));
+    SDL_GPUDevice* device = sp::gpu::getDevice();
+    SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+    SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+    const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("particles");
+    if (!device || !pass || !commands || !stages)
+        return;
+    if (!gpu_vertex_buffer)
     {
-        auto fc = ShaderRegistry::getFogColor();
-        auto fd = ShaderRegistry::getFogDistance();
-        glUniform3fv(uniforms[as_index(Uniforms::FogColor)], 1, glm::value_ptr(fc));
-        glUniform1f(uniforms[as_index(Uniforms::FogDistance)], fd);
+        SDL_GPUBufferCreateInfo vertex_info{};
+        vertex_info.usage = SDL_GPU_BUFFERUSAGE_VERTEX;
+        vertex_info.size = static_cast<Uint32>(max_vertex_count * sizeof(ParticleData));
+        gpu_vertex_buffer = SDL_CreateGPUBuffer(device, &vertex_info);
+        SDL_GPUBufferCreateInfo uv_info{};
+        uv_info.usage = SDL_GPU_BUFFERUSAGE_VERTEX;
+        uv_info.size = static_cast<Uint32>(max_vertex_count * sizeof(glm::vec2));
+        gpu_uv_buffer = SDL_CreateGPUBuffer(device, &uv_info);
+        SDL_GPUBufferCreateInfo index_info{};
+        index_info.usage = SDL_GPU_BUFFERUSAGE_INDEX;
+        index_info.size = static_cast<Uint32>(instances_per_draw * elements_per_instance * sizeof(uint16_t));
+        gpu_index_buffer = SDL_CreateGPUBuffer(device, &index_info);
+        if (!gpu_vertex_buffer || !gpu_uv_buffer || !gpu_index_buffer)
+            return;
+        std::vector<uint16_t> elements(instances_per_draw * elements_per_instance);
+        std::vector<glm::vec2> texcoords(max_vertex_count);
+        for (auto quad = 0U; quad < instances_per_draw; ++quad)
+        {
+            auto base_vertex = static_cast<uint16_t>(vertices_per_instance * quad);
+            auto base_element = elements_per_instance * quad;
+            elements[base_element + 0] = base_vertex + 0;
+            elements[base_element + 1] = base_vertex + 3;
+            elements[base_element + 2] = base_vertex + 2;
+            elements[base_element + 3] = base_vertex + 0;
+            elements[base_element + 4] = base_vertex + 2;
+            elements[base_element + 5] = base_vertex + 1;
+            texcoords[base_vertex + 0] = {0.f, 1.f};
+            texcoords[base_vertex + 1] = {1.f, 1.f};
+            texcoords[base_vertex + 2] = {1.f, 0.f};
+            texcoords[base_vertex + 3] = {0.f, 0.f};
+        }
+        if (!sp::gpu::uploadBufferDynamic(device, gpu_uv_buffer, 0, texcoords.data(),
+                static_cast<unsigned int>(texcoords.size() * sizeof(glm::vec2))))
+            return;
+        if (!sp::gpu::uploadBufferDynamic(device, gpu_index_buffer, 0, elements.data(),
+                static_cast<unsigned int>(elements.size() * sizeof(uint16_t))))
+            return;
+        pass = sp::RenderTarget::getGpuPass();
+        if (!pass)
+            return;
     }
 
+    SDL_GPUGraphicsPipeline* pipeline = Gpu3D::getPipeline(device, stages,
+        &Gpu3D::particlesLayout(), Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off,
+        Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles);
+    SDL_GPUTexture* gpu_texture = nullptr;
+    SDL_GPUSampler* sampler = nullptr;
+    if (!pipeline || !Gpu3D::resolveTexture(device,
+            textureManager.getTexture("particle.png"), gpu_texture, sampler))
+        return;
+    Gpu3D::pushParticles(commands, projection, view);
+    Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+
+    if (particles_renderdata.size() < max_vertex_count)
+        particles_renderdata.resize(max_vertex_count);
+    size_t live_particle_count = first_expired - std::begin(particles);
+    for (size_t n = 0U; n < live_particle_count;)
     {
-        gl::ScopedVertexAttribArray centers(attributes[as_index(Attributes::Center)]);
-        gl::ScopedVertexAttribArray texcoords(attributes[as_index(Attributes::TexCoords)]);
-        gl::ScopedVertexAttribArray colors(attributes[as_index(Attributes::Color)]);
-        gl::ScopedVertexAttribArray sizes(attributes[as_index(Attributes::Size)]);
-        gl::ScopedBufferBinding element_buffer(GL_ELEMENT_ARRAY_BUFFER, buffers[as_index(Buffers::Element)]);
-        gl::ScopedBufferBinding vertex_buffer(GL_ARRAY_BUFFER, buffers[as_index(Buffers::Vertex)]);
-
-        glVertexAttribPointer(centers.get(), 3, GL_FLOAT, GL_FALSE, sizeof(ParticleData), reinterpret_cast<const GLvoid *>(offsetof(ParticleData, position)));
-        glVertexAttribPointer(texcoords.get(), 2, GL_FLOAT, GL_FALSE, sizeof(glm::vec2), reinterpret_cast<const GLvoid*>(max_vertex_count * sizeof(ParticleData)));
-        glVertexAttribPointer(colors.get(), 3, GL_FLOAT, GL_FALSE, sizeof(ParticleData), reinterpret_cast<const GLvoid*>(offsetof(ParticleData, color)));
-        glVertexAttribPointer(sizes.get(), 1, GL_FLOAT, GL_FALSE, sizeof(ParticleData), reinterpret_cast<const GLvoid*>(offsetof(ParticleData, size)));
-
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-        // Process only non-expired
-        size_t live_particle_count = first_expired - std::begin(particles);
-
-        for (size_t n = 0U; n < live_particle_count;)
+        auto instance_count = std::min(live_particle_count - n, instances_per_draw);
+        for (auto instance = 0U; instance < instance_count; ++instance)
         {
-            auto instance_count = std::min(live_particle_count - n, instances_per_draw);
+            const auto& p = particles[n + instance];
+            auto position = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.position, p.end.position);
+            auto color = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.color, p.end.color);
+            auto size = Tween<float>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.size, p.end.size);
 
-            // setup the instances (individual particles)
-            for (auto instance = 0U; instance < instance_count; ++instance)
+            // Hide particles occluded by nebulae (rendered after the 3D scene, so not covered by cloud billboards)
+            if (size > 0.0f && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), glm::vec2(position.x, position.y)))
+                size = 0.0f;
+
+            auto base_vertex = vertices_per_instance * instance;
+            for (auto v = 0U; v < vertices_per_instance; ++v)
             {
-                const auto& p = particles[n + instance];
-                auto position = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.position, p.end.position);
-                auto color = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.color, p.end.color);
-                auto size = Tween<float>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.size, p.end.size);
-
-                // Hide particles occluded by nebulae (rendered after the 3D scene, so not covered by cloud billboards)
-                if (size > 0.0f && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), glm::vec2(position.x, position.y)))
-                    size = 0.0f;
-
-                auto base_vertex = vertices_per_instance * instance;
-                for (auto v = 0U; v < vertices_per_instance; ++v)
-                {
-                    particles_renderdata[base_vertex + v].position = position;
-                    particles_renderdata[base_vertex + v].color = color;
-                    particles_renderdata[base_vertex + v].size = size;
-                }
+                particles_renderdata[base_vertex + v].position = position;
+                particles_renderdata[base_vertex + v].color = color;
+                particles_renderdata[base_vertex + v].size = size;
             }
-
-            // Send instances to shader.
-            glBufferSubData(GL_ARRAY_BUFFER, 0, instance_count * vertices_per_instance * sizeof(ParticleData), particles_renderdata.data());
-
-            // Draw our instances
-            glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(elements_per_instance * instance_count), GL_UNSIGNED_SHORT, nullptr);
-
-            n += instance_count;
         }
 
-        glBlendFunc(GL_ONE, GL_ONE);
+        if (!sp::gpu::uploadBufferDynamic(device, gpu_vertex_buffer, 0, particles_renderdata.data(),
+                static_cast<unsigned int>(instance_count * vertices_per_instance * sizeof(ParticleData))))
+            return;
+        pass = sp::RenderTarget::getGpuPass();
+        if (!pass)
+            return;
+        SDL_BindGPUGraphicsPipeline(pass, pipeline);
+        Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+        SDL_GPUBuffer* vbos[2] = {gpu_vertex_buffer, gpu_uv_buffer};
+        Gpu3D::bindBuffersAndDraw(pass, vbos, 2, gpu_index_buffer,
+            static_cast<unsigned int>(elements_per_instance * instance_count), 0);
+        n += instance_count;
     }
+    return;
 }
 
 void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
@@ -164,66 +196,4 @@ void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::ve
     first_expired->max_life_time = life_time;
 
     ++first_expired;
-}
-
-void ParticleEngine::initialize()
-{
-    buffers = gl::Buffers<static_cast<size_t>(Buffers::Count)>{};
-    // Cache shader info.
-    shader = ShaderManager::getShader("shaders/particles");
-
-    shader->bind();
-
-    uniforms[as_index(Uniforms::Projection)] = shader->getUniformLocation("u_projection");
-    uniforms[as_index(Uniforms::View)] = shader->getUniformLocation("u_view");
-    uniforms[as_index(Uniforms::FogColor)] = shader->getUniformLocation("u_fogColor");
-    uniforms[as_index(Uniforms::FogDistance)] = shader->getUniformLocation("u_fogDistance");
-
-    attributes[as_index(Attributes::Center)] = shader->getAttributeLocation("a_center");
-    attributes[as_index(Attributes::TexCoords)] = shader->getAttributeLocation("a_texcoords");
-    attributes[as_index(Attributes::Color)] = shader->getAttributeLocation("a_color");
-    attributes[as_index(Attributes::Size)] = shader->getAttributeLocation("a_size");
-
-    std::vector<uint16_t> elements(instances_per_draw * elements_per_instance);
-
-    std::vector<glm::vec2> texcoords(max_vertex_count);
-    particles_renderdata.resize(max_vertex_count);
-
-    // Hitting this means needing to lower the number of instances / vertices per instance.
-    SDL_assert((texcoords.size() - 1) <= std::numeric_limits<uint16_t>::max());
-
-    for (auto quad = 0U; quad < instances_per_draw; ++quad)
-    {
-        auto base_vertex = static_cast<uint16_t>(vertices_per_instance * quad);
-        auto base_element = elements_per_instance * quad;
-
-        // Each quad is two triangles
-        elements[base_element + 0] = base_vertex + 0;
-        elements[base_element + 1] = base_vertex + 3;
-        elements[base_element + 2] = base_vertex + 2;
-        elements[base_element + 3] = base_vertex + 0;
-        elements[base_element + 4] = base_vertex + 2;
-        elements[base_element + 5] = base_vertex + 1;
-
-        // Setup texcoords.
-        // OpenGL origin is bottom left.
-        texcoords[base_vertex + 0] = { 0.f, 1.f };
-        texcoords[base_vertex + 1] = { 1.f, 1.f };
-        texcoords[base_vertex + 2] = { 1.f, 0.f };
-        texcoords[base_vertex + 3] = { 0.f, 0.f };
-    }
-
-    // Hand off to the GPU.
-    gl::ScopedBufferBinding element_buffer(GL_ELEMENT_ARRAY_BUFFER, buffers[as_index(Buffers::Element)]);
-    gl::ScopedBufferBinding vertex_buffer(GL_ARRAY_BUFFER, buffers[as_index(Buffers::Vertex)]);
-
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, elements.size() * sizeof(uint16_t), elements.data(), GL_STATIC_DRAW);
-    glBufferData(GL_ARRAY_BUFFER, max_vertex_count * (sizeof(ParticleData) + sizeof(glm::vec2)), nullptr, GL_DYNAMIC_DRAW);
-    {
-        // Ensure zero-initialization of the particle data.
-        glBufferSubData(GL_ARRAY_BUFFER, 0, particles_renderdata.size() * sizeof(ParticleData), particles_renderdata.data());
-
-        // Upload texcoords once.
-        glBufferSubData(GL_ARRAY_BUFFER, particles_renderdata.size() * sizeof(ParticleData), texcoords.size() * sizeof(glm::vec2), texcoords.data());
-    }
 }

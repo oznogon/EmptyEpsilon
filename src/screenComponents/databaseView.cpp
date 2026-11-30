@@ -268,8 +268,16 @@ void DatabaseViewComponent::display()
         // Images use GuiImageContain to scale with column widths if necessary.
         if (mrc)
         {
+#ifdef DEBUG
+            // Extra weight in the details column: the debug view spends the
+            // bottom of its rect on the control panel.
+            visual_element->setAttribute("height", "2.5");
+            model_view = new GuiRotatingModelDebugView(visual_element, "DB_MODEL_VIEW", selected_entry);
+            model_view->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+#else
             model_view = new GuiRotatingModelView(visual_element, "DB_MODEL_VIEW", selected_entry);
             model_view->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+#endif
 
             if (database->image != "")
             {

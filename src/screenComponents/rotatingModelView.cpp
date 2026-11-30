@@ -1,21 +1,26 @@
-#include <graphics/opengl.h>
 
 #include "engine.h"
 #include "featureDefs.h"
 #include "rotatingModelView.h"
 
-#include "textureManager.h"
-
-#include "glObjects.h"
 #include "shaderRegistry.h"
 #include "systems/rendering.h"
-
-#include <array>
+#include "gpuRender3D.h"
+#include <graphics/renderTarget.h>
 
 #include <glm/glm.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/matrix_clip_space.hpp>
-#include <glm/gtc/type_ptr.hpp>
+
+#include <algorithm>
+
+#ifdef DEBUG
+#include "gui/gui2_label.h"
+#include "gui/gui2_panel.h"
+#include "gui/gui2_selector.h"
+#include "gui/gui2_slider.h"
+#include "gui/gui2_togglebutton.h"
+#endif
 
 GuiRotatingModelView::GuiRotatingModelView(GuiContainer* owner, string id, sp::ecs::Entity& entity)
 : GuiElement(owner, id), entity(entity)
@@ -31,25 +36,22 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
 
     renderer.finish();
 
+    // The model gets the element minus whatever a subclass reserved at the
+    // bottom for its own controls.
+    auto view_rect = rect;
+    view_rect.size.y = rect.size.y - bottom_inset;
+    if (view_rect.size.y <= 0.f) return;
+
     float camera_fov = 60.0f;
-    auto p0 = renderer.virtualToPixelPosition(rect.position);
-    auto p1 = renderer.virtualToPixelPosition(rect.position + rect.size);
-    glViewport(p0.x, renderer.getPhysicalSize().y - p1.y, p1.x - p0.x, p1.y - p0.y);
+    auto p0 = renderer.virtualToPixelPosition(view_rect.position);
+    auto p1 = renderer.virtualToPixelPosition(view_rect.position + view_rect.size);
+    Gpu3D::setViewportFromPixels(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
 
-    if (GLAD_GL_ES_VERSION_2_0)
-        glClearDepthf(1.f);
-    else
-        glClearDepth(1.0);
-
-    glClear(GL_DEPTH_BUFFER_BIT);
-    glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CCW);
-
+    if (!mrc->getMesh()) return;
     auto mesh_radius = mrc->getMesh()->greatest_distance_from_center * mrc->scale;
     float near_clip_boundary = 1.f;
 
-    float aspect_ratio = rect.size.x / rect.size.y;
+    float aspect_ratio = view_rect.size.x / view_rect.size.y;
     auto projection_matrix = glm::perspective(glm::radians(camera_fov), aspect_ratio, near_clip_boundary, 25000.f);
 
     // Calculate distance needed to fit the model in both dimensions based on
@@ -59,7 +61,7 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
 
     float view_distance = glm::max(mesh_radius / glm::tan(vertical_fov_rad), mesh_radius / glm::tan(horizontal_fov_rad)) / (desired_fill_percentage * zoom_level);
 
-    // OpenGL standard: X across (left-to-right), Y up, Z "towards".
+    // Camera coordinates: X across (left-to-right), Y up, Z towards.
     auto view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.f), glm::vec3(1.f, 0.f, 0.f));
     view_matrix = glm::scale(view_matrix, glm::vec3(1.f, 1.f, -1.f));
     // TODO: This could be better
@@ -82,57 +84,41 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
             view_matrix = glm::rotate(view_matrix, glm::radians(angle), glm::vec3(0.f, 0.f, 1.f));
     }
 
-    glDisable(GL_BLEND);
-    glBindTexture(GL_TEXTURE_2D, 0);
-    glEnable(GL_DEPTH_TEST);
+    Gpu3D::setPassState(Gpu3D::Blend::Opaque, Gpu3D::DepthWrite::On);
 
     ShaderRegistry::updateProjectionView(projection_matrix, view_matrix);
 
     auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.f, mrc->mesh_offset, mrc->scale);
 
-    auto shader = lookUpShader(*mrc);
-    glUniformMatrix4fv(shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(model_matrix));
+    MeshDrawOptions options;
+#ifdef DEBUG
+    mrc->getNormalTexture();
+    mrc->getSpecularTexture();
+    mrc->getIlluminationTexture();
+    mrc->getTexture();
 
-    auto modeldata_matrix = glm::rotate(model_matrix, glm::radians(180.f), {0.f, 0.f, 1.f});
-    modeldata_matrix = glm::scale(modeldata_matrix, glm::vec3{mrc->scale});
+    // Compute light direction once; used for model shading.
+    const float debug_az = glm::radians(debug_light_azimuth);
+    const float debug_el = glm::radians(debug_light_elevation);
+    const glm::vec3 debug_light_dir = glm::normalize(glm::vec3{
+        glm::cos(debug_el) * glm::sin(debug_az),
+        glm::cos(debug_el) * glm::cos(debug_az),
+        glm::sin(debug_el)
+    });
 
-    // Lights setup.
-    ShaderRegistry::setupLights(shader.get(), modeldata_matrix);
-
-    // Textures
-    activateAndBindMeshTextures(*mrc);
-
-    // Draw
-    drawMesh(*mrc, shader);
-
-#if 0
-    {
-        ShaderRegistry::ScopedShader color_shader(ShaderRegistry::Shaders::BasicColor);
-        glDisable(GL_DEPTH_TEST);
-        auto model_matrix = glm::identity<glm::mat4>();
-        glUniformMatrix4fv(color_shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(model_matrix));
-        glUniform4f(color_shader.get().uniform(ShaderRegistry::Uniforms::Color), 1.0f, 1.0f, 1.0f, .5f);
-        gl::ScopedVertexAttribArray positions(color_shader.get().attribute(ShaderRegistry::Attributes::Position));
-        constexpr size_t point_count = 50;
-        std::vector<glm::vec3> vertices;
-        std::vector<uint16_t> indices;
-        auto radius = mesh_radius;
-        for(size_t idx=0; idx<point_count; idx++) {
-            float f = float(idx) / float(point_count) * static_cast<float>(M_PI) * 2.0f;
-            vertices.push_back({std::sin(f) * radius, std::cos(f) * radius, 0.0f});
-            indices.push_back(idx);
-        }
-        glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, 0, reinterpret_cast<GLvoid*>(&vertices[0]));
-        glDrawElements(GL_LINE_LOOP, point_count, GL_UNSIGNED_SHORT, reinterpret_cast<GLvoid*>(&indices[0]));
-    }
+    options.base_texture = debugBaseTexture(mrc->getTexture(), debug_base_texture);
+    options.use_normal_map = debug_show_normal_map;
+    options.use_mipmaps = debug_mipmap_filtering;
+    options.override_light_directions = true;
+    options.ambient_light_direction = debug_light_dir;
+    options.specular_light_direction = debug_light_dir;
 #endif
 
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    renderMeshGpu(*mrc, model_matrix, static_cast<int>(Gpu3D::currentBlend()),
+        static_cast<int>(Gpu3D::currentDepthWrite()), engine->getElapsedTime(), &options);
 
-    glViewport(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
+    Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
+    Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 }
 
 bool GuiRotatingModelView::onMouseWheelScroll(glm::vec2 position, float value)
@@ -161,6 +147,12 @@ GuiRotatingModelView* GuiRotatingModelView::setZoom(float zoom)
 GuiRotatingModelView* GuiRotatingModelView::setManualRotationAllowed(bool allowed)
 {
     manual_rotation_allowed = allowed;
+    return this;
+}
+
+GuiRotatingModelView* GuiRotatingModelView::setBottomInset(float height)
+{
+    bottom_inset = std::max(0.0f, height);
     return this;
 }
 
@@ -247,3 +239,83 @@ void GuiRotatingModelView::setCameraHeight(float new_height)
 {
     height = new_height;
 }
+
+#ifdef DEBUG
+GuiRotatingModelDebugView::GuiRotatingModelDebugView(GuiContainer* owner, string id, sp::ecs::Entity& entity)
+: GuiRotatingModelView(owner, id, entity)
+{
+    constexpr float label_h = 20.f;
+    constexpr float row_h = 56.f;
+    constexpr float row_gap = 10.f;
+    constexpr float panel_margin = 8.f;
+    constexpr float panel_h = row_h * 2.f + row_gap + panel_margin * 2.f;
+
+    // Two rows of equal-width cells, laid out by the gui layout engine so the
+    // controls follow the width of whatever container the view sits in.
+    auto* panel = (new GuiPanel(this, id + "_DEBUG_PANEL"))
+        ->setPosition(0.f, 0.f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeMax, panel_h);
+    auto* rows = new GuiElement(panel, id + "_DEBUG_ROWS");
+    rows->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+    rows->setAttribute("margin", string(static_cast<int>(panel_margin)));
+
+    // Keep the 3D viewport above the panel.
+    setBottomInset(panel_h);
+
+    const auto addRow = [&](const string& row_id, float gap_below)
+    {
+        auto* row = new GuiElement(rows, row_id);
+        row->setSize(GuiElement::GuiSizeMax, row_h)->setAttribute("layout", "horizontal");
+        // margin: left/right, top, bottom
+        row->setAttribute("margin", "0, 0, " + string(static_cast<int>(gap_below)));
+        return row;
+    };
+
+    // Cells share the row width evenly; each holds an optional caption above
+    // its control.
+    const auto addCell = [&](GuiElement* row, const string& cell_id, const string& caption)
+    {
+        auto* cell = new GuiElement(row, cell_id);
+        cell->setSize(GuiElement::GuiSizeMax, row_h)->setAttribute("layout", "vertical");
+        cell->setAttribute("margin", "4");
+        if (caption.empty())
+            (new GuiElement(cell, cell_id + "_SPACER"))->setSize(GuiElement::GuiSizeMax, label_h);
+        else
+            (new GuiLabel(cell, cell_id + "_LABEL", caption, label_h))->setSize(GuiElement::GuiSizeMax, label_h);
+        return cell;
+    };
+
+    auto* top_row = addRow(id + "_ROW_TOP", row_gap);
+
+    // Toggles the normal map off so its contribution can be judged against the
+    // flat-shaded model. State is shown by the toggle style, not the text.
+    (new GuiToggleButton(addCell(top_row, id + "_NM", ""), id + "_NM_BTN", "Normal map",
+        [this](bool active) { setDebugShowNormalMap(active); }))
+        ->setValue(true)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+    // Off reverts minification to the base level for this draw only, which is
+    // how the model looked before textures carried mip chains.
+    (new GuiToggleButton(addCell(top_row, id + "_MIP", ""), id + "_MIP_BTN", "Mipmaps",
+        [this](bool active) { setDebugMipmapFiltering(active); }))
+        ->setValue(true)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+    (new GuiSelector(addCell(top_row, id + "_TEX", "Base map"), id + "_TEX_SELECTOR",
+        [this](int index, string) { setDebugBaseTexture(static_cast<DebugBaseTexture>(index)); }))
+        ->setOptions({"Model", "Checker", "Mip chart"})
+        ->setSelectionIndex(0)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+    auto* bottom_row = addRow(id + "_ROW_BOTTOM", 0.f);
+
+    (new GuiSlider(addCell(bottom_row, id + "_AZ", "Light azimuth"), id + "_AZ_SLIDER", -180.f, 180.f, 45.f,
+        [this](float value) { setDebugLightAzimuth(value); }))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+    (new GuiSlider(addCell(bottom_row, id + "_EL", "Light elevation"), id + "_EL_SLIDER", -90.f, 90.f, 45.f,
+        [this](float value) { setDebugLightElevation(value); }))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+}
+#endif

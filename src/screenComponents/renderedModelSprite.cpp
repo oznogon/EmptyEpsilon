@@ -1,4 +1,3 @@
-#include <graphics/opengl.h>
 
 #include "engine.h"
 #include "featureDefs.h"
@@ -6,9 +5,13 @@
 
 #include "textureManager.h"
 
-#include "glObjects.h"
 #include "shaderRegistry.h"
 #include "systems/rendering.h"
+#include "gpuRender3D.h"
+#include <graphics/gpuContext.h>
+#include <graphics/renderTarget.h>
+#include <graphics/texture.h>
+#include <SDL3/SDL_gpu.h>
 
 #include <array>
 
@@ -22,7 +25,17 @@ GuiRenderedModelSprite::GuiRenderedModelSprite(GuiContainer* owner, string id, s
 {
 }
 
-bool GuiRenderedModelSprite::renderToTexture(glm::ivec2 size)
+GuiRenderedModelSprite::~GuiRenderedModelSprite()
+{
+    if (sp::gpu::isAvailable())
+    {
+        auto* device = sp::gpu::getDevice();
+        if (gpu_render_texture) SDL_ReleaseGPUTexture(device, gpu_render_texture);
+        if (gpu_depth_texture) SDL_ReleaseGPUTexture(device, gpu_depth_texture);
+    }
+}
+
+bool GuiRenderedModelSprite::renderToTexture(sp::RenderTarget& renderer, glm::ivec2 size)
 {
     if (rect.size.x <= 0) return false;
     if (rect.size.y <= 0) return false;
@@ -30,129 +43,87 @@ bool GuiRenderedModelSprite::renderToTexture(glm::ivec2 size)
     auto mrc = entity.getComponent<MeshRenderComponent>();
     if (!mrc) return false;
 
-    // Create or resize render texture if needed
-    if (!render_texture || render_texture->getSize() != size)
+    SDL_GPUDevice* device = sp::gpu::getDevice();
+    SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+    if (!device || !commands)
+        return false;
+    unsigned int color_format = sp::RenderTarget::getGpuTargetFormat();
+    unsigned int depth_format = sp::RenderTarget::getGpuDepthFormat();
+    if (!gpu_render_texture || gpu_texture_reference->getGpuSize() != size
+        || gpu_color_format != color_format)
     {
-        render_texture = std::make_unique<sp::RenderTexture>(size);
-
-        // Set texture parameters to prevent edge artifacts
-        render_texture->bind();
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        if (gpu_render_texture) SDL_ReleaseGPUTexture(device, gpu_render_texture);
+        if (gpu_depth_texture) SDL_ReleaseGPUTexture(device, gpu_depth_texture);
+        SDL_GPUTextureCreateInfo color_info{};
+        color_info.type = SDL_GPU_TEXTURETYPE_2D;
+        color_info.format = static_cast<SDL_GPUTextureFormat>(color_format);
+        color_info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
+        color_info.width = static_cast<Uint32>(size.x);
+        color_info.height = static_cast<Uint32>(size.y);
+        color_info.layer_count_or_depth = 1;
+        color_info.num_levels = 1;
+        color_info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+        gpu_render_texture = SDL_CreateGPUTexture(device, &color_info);
+        SDL_GPUTextureCreateInfo depth_info{};
+        depth_info.type = SDL_GPU_TEXTURETYPE_2D;
+        depth_info.format = static_cast<SDL_GPUTextureFormat>(depth_format);
+        depth_info.usage = SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET;
+        depth_info.width = static_cast<Uint32>(size.x);
+        depth_info.height = static_cast<Uint32>(size.y);
+        depth_info.layer_count_or_depth = 1;
+        depth_info.num_levels = 1;
+        depth_info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+        gpu_depth_texture = SDL_CreateGPUTexture(device, &depth_info);
+        gpu_color_format = color_format;
+        gpu_depth_format = depth_format;
+        gpu_texture_reference = std::make_unique<sp::GpuTextureReference>(gpu_render_texture, size);
     }
+    if (!gpu_render_texture || !gpu_depth_texture)
+        return false;
 
-    // Save scissor test state before switching to the offscreen framebuffer.
-    // We must disable it so glClear covers the full offscreen buffer. The
-    // saved state is restored at the end so the 2D renderer's clip region
-    // remains active on the main buffer.
-    GLboolean scissor_saved = glIsEnabled(GL_SCISSOR_TEST);
-    GLint scissor_box[4];
-    if (scissor_saved) glGetIntegerv(GL_SCISSOR_BOX, scissor_box);
-    glDisable(GL_SCISSOR_TEST);
+    glm::mat4 projection_matrix = glm::perspective(glm::radians(60.0f),
+        static_cast<float>(size.x) / static_cast<float>(size.y), 1.0f, 25000.0f);
+    auto mesh_radius = mrc->getMesh()->greatest_distance_from_center * mrc->scale;
+    float view_distance = zoom_factor * ((mesh_radius * 2.0f) / glm::tan(glm::radians(30.0f)));
+    auto view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), glm::vec3(1, 0, 0));
+    view_matrix = glm::scale(view_matrix, glm::vec3(1, 1, -1));
+    if (height) view_matrix = glm::translate(view_matrix, glm::vec3(0, height, height));
+    view_matrix = glm::translate(view_matrix, glm::vec3(0, -view_distance - 1.0f, 0));
+    view_matrix = glm::rotate(view_matrix, glm::radians(-30.0f), glm::vec3(1, 0, 0));
+    if (angle) view_matrix = glm::rotate(view_matrix, glm::radians(angle), glm::vec3(0, 0, 1));
 
-    // Activate the render texture.
-    if (!render_texture->activateRenderTarget())
+    renderer.finish();
+    sp::RenderTarget::endGpuPass();
+    sp::RenderTarget::pushGpuTarget(gpu_render_texture, gpu_depth_texture, size,
+        gpu_color_format, gpu_depth_format);
+    SDL_GPUColorTargetInfo color{};
+    color.texture = gpu_render_texture;
+    color.clear_color = {0, 0, 0, 0};
+    color.load_op = SDL_GPU_LOADOP_CLEAR;
+    color.store_op = SDL_GPU_STOREOP_STORE;
+    SDL_GPUDepthStencilTargetInfo depth{};
+    depth.texture = gpu_depth_texture;
+    depth.clear_depth = 1.0f;
+    depth.load_op = SDL_GPU_LOADOP_CLEAR;
+    depth.store_op = SDL_GPU_STOREOP_STORE;
+    depth.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+    depth.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
+    SDL_GPURenderPass* pass = SDL_BeginGPURenderPass(commands, &color, 1, &depth);
+    if (!pass || !renderer.beginGpuFrame(commands, pass))
     {
-        if (scissor_saved)
-        {
-            glEnable(GL_SCISSOR_TEST);
-            glScissor(scissor_box[0], scissor_box[1], scissor_box[2], scissor_box[3]);
-        }
-        LOG(Error, "[rms] Failed to activate render texture.");
+        if (pass) SDL_EndGPURenderPass(pass);
+        sp::RenderTarget::popGpuTarget();
+        sp::RenderTarget::resumeGpuPass();
         return false;
     }
-
-    // Set up viewport for the render texture size.
-    glViewport(0, 0, size.x, size.y);
-
-    // Configure OpenGL state for 3D rendering with transparent background.
-    if (GLAD_GL_ES_VERSION_2_0) glClearDepthf(1.0f);
-    else glClearDepth(1.0);
-
-    // Clear with transparent background, necessary to clear the entire buffer.
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CCW);
-
-    auto mesh_radius = mrc->getMesh()->greatest_distance_from_center * mrc->scale;
-    float mesh_diameter = mesh_radius * 2.0f;
-    float near_clip_boundary = 1.0f;
-
-    float camera_fov = 60.0f;
-    auto projection_matrix = glm::perspective(glm::radians(camera_fov), static_cast<float>(size.x) /static_cast<float>(size.y), near_clip_boundary, 25000.0f);
-    float view_distance = zoom_factor * (mesh_diameter / glm::tan(glm::radians(camera_fov * 0.5f)));
-
-    // OpenGL standard: X across (left-to-right), Y up, Z "towards".
-    auto view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-    view_matrix = glm::scale(view_matrix, glm::vec3(1.0f, 1.0f, -1.0f));
-    // TODO: This could be better
-    if (height)
-        view_matrix = glm::translate(view_matrix, glm::vec3(0.0f, height, height));
-    view_matrix = glm::translate(view_matrix, glm::vec3(0.0f, -1.0f * view_distance - near_clip_boundary, 0.0f));
-    view_matrix = glm::rotate(view_matrix, glm::radians(-30.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-    if (angle)
-        view_matrix = glm::rotate(view_matrix, glm::radians(angle), glm::vec3(0.0f, 0.0f, 1.0f));
-
-    glDisable(GL_BLEND);
-    glBindTexture(GL_TEXTURE_2D, 0);
-    glEnable(GL_DEPTH_TEST);
-
     ShaderRegistry::updateProjectionView(projection_matrix, view_matrix);
-
     auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.0f, mrc->mesh_offset, mrc->scale);
-
-    auto shader = lookUpShader(*mrc);
-    glUniformMatrix4fv(shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(model_matrix));
-
-    auto modeldata_matrix = glm::rotate(model_matrix, glm::radians(180.0f), {0.0f, 0.0f, 1.0f});
-    modeldata_matrix = glm::scale(modeldata_matrix, glm::vec3{mrc->scale});
-
-    // Lights setup.
-    ShaderRegistry::setupLights(shader.get(), modeldata_matrix);
-
-    // Textures
-    activateAndBindMeshTextures(*mrc);
-
-    // Draw
-    drawMesh(*mrc, shader);
-
-    // Restore OpenGL state to what the 2D renderer expects
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_STENCIL_TEST);
-    glDepthMask(GL_TRUE);
-    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    // Restore clear color to default
-    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-
-    // Deactivate render target (return to default framebuffer)
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-    // Restore scissor test state so the 2D renderer's clip region remains active.
-    if (scissor_saved)
-    {
-        glEnable(GL_SCISSOR_TEST);
-        glScissor(scissor_box[0], scissor_box[1], scissor_box[2], scissor_box[3]);
-    }
-    else
-        glDisable(GL_SCISSOR_TEST);
-
-    // Unbind any textures we might have bound, and reset all texture units
-    for (int i = 0; i < 8; i++) {
-        glActiveTexture(GL_TEXTURE0 + i);
-        glBindTexture(GL_TEXTURE_2D, 0);
-    }
-    glActiveTexture(GL_TEXTURE0);
-
-    // Reset ShaderRegistry to 2D state (empty matrices for 2D rendering)
-    ShaderRegistry::updateProjectionView({}, {});
-
+    renderMeshGpu(*mrc, model_matrix, static_cast<int>(Gpu3D::Blend::Opaque),
+        static_cast<int>(Gpu3D::DepthWrite::On), engine->getElapsedTime());
+    renderer.endGpuFrame();
+    sp::RenderTarget::popGpuTarget();
+    sp::RenderTarget::resumeGpuPass();
+    needs_rerender = false;
     return true;
 }
 
@@ -177,11 +148,10 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
     if (needs_rerender || pixel_size != last_render_size)
     {
         renderer.finish(); // Flush any pending 2D rendering
-        bool render_success = renderToTexture(pixel_size);
+        bool render_success = renderToTexture(renderer, pixel_size);
         last_render_size = pixel_size;
 
-        // Restore viewport after rendering to texture
-        glViewport(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
+        Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 
         // If render failed, don't try to draw
         if (!render_success)
@@ -189,7 +159,7 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
     }
 
     // Draw the rendered texture as a sprite
-    if (render_texture)
+    if (gpu_texture_reference)
     {
         // Flush any pending 2D rendering before drawing our custom buffer
         renderer.finish();
@@ -211,12 +181,8 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
         index_data = {0, 1, 2, 1, 3, 2};
 
         // Use applyBuffer to draw with our RenderTexture
-        renderer.applyBuffer(render_texture.get(), vertex_data, index_data, GL_TRIANGLES);
-
-        // Ensure buffers are unbound to not affect subsequent rendering
-        glBindBuffer(GL_ARRAY_BUFFER, 0);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-        glBindTexture(GL_TEXTURE_2D, 0);
+        renderer.applyBuffer(gpu_texture_reference.get(), vertex_data, index_data, 0);
+        renderer.finish();
     }
 }
 

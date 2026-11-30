@@ -48,10 +48,15 @@
   - Engine-spawned entities without prefab identity continue to use the component-based fallback
 - Add optional full-screen cosmetic shaders (i.e. color, CRT effects) in `resources/shaders/cosmetic`, which makes them selectable by filename from the Options menu.
 - Add an optional shader-based engine emitter (default on, Options menu toggle, `engine_thruster_shader` Preference)
+- In debug builds, the model viewer in Database view gains a mipmap toggle, procedural checker and mip-level chart base maps, and light azimuth/elevation controls for inspecting texture filtering.
 
 ### Changed
 
-- Vendored SDL3 updated from 3.4.12 to 3.4.20
+- SDL3 GPU replaces SeriousProton's renderer
+  - GLSL shaders are now compiled during the build to SPIR-V using shadercross and translated to platforms at runtime
+  - Renderer now uses Vulkan, Metal, or D3D12 drivers instead of OpenGL
+  - Vendored SDL3 updated from 3.4.12 to 3.4.20
+- Textures now carry generated mipmaps, with an options-menu filtering selector for off, bilinear, trilinear, and 2x through 16x anisotropic filtering. This adapts kzsh's upstream EE 2963/SP 322
 - Large tables and functions copied and pasted across multiple scenarios have been moved to `..._scenario_utility.lua` modules, reducing scenario code complexity and centralizing changes and fixes to several scenarios' comms, ship spawning, difficulty scaling, stats collection and reporting, and cargo/inventory functionalities
 - Gravity component `wormhole_target` and `on_teleportation` fields are deprecated. Wormhole destination and teleportation behavior now use the Teleporter component and Lua API
 - Server creation screen displays an error when the server fails to start, such as when the port is in use, instead of only logging it

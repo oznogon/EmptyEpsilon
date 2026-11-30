@@ -1,7 +1,6 @@
 #include "shipSelectionScreen.h"
 #include "i18n.h"
 #include "featureDefs.h"
-#include "glObjects.h"
 #include "soundManager.h"
 #include "random.h"
 #include "multiplayer_client.h"

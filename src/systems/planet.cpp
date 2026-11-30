@@ -2,8 +2,12 @@
 #include "components/rendering.h"
 #include "engine.h"
 #include "textureManager.h"
-#include <graphics/opengl.h>
-#include <glm/gtc/type_ptr.hpp>
+#include "gpuRender3D.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <graphics/renderTarget.h>
+#include <SDL3/SDL_gpu.h>
 
 
 static Mesh* planet_mesh[16];
@@ -119,22 +123,25 @@ void PlanetRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, P
         auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, pr.distance_from_movement_plane });
         model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3{ 0.f, 0.f, 1.f });
 
-        ShaderRegistry::ScopedShader shader(ShaderRegistry::Shaders::Planet);
-        auto planet_matrix = glm::scale(model_matrix, glm::vec3(pr.size));
-        glUniformMatrix4fv(shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(planet_matrix));
-        glUniform4f(shader.get().uniform(ShaderRegistry::Uniforms::Color), 1.f, 1.f, 1.f, 1.f);
-        glUniform4fv(shader.get().uniform(ShaderRegistry::Uniforms::AtmosphereColor), 1, glm::value_ptr(glm::vec4(pr.atmosphere_color, 1.f)));
-
-        ShaderRegistry::setupLights(shader.get(), planet_matrix);
-
-        textureManager.getTexture(pr.texture)->bind();
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("planet");
+        SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+            stages, &Gpu3D::meshLayout(), Gpu3D::currentBlend(), Gpu3D::currentDepthWrite(),
+            Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
+        SDL_GPUTexture* gpu_texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (pipeline && Gpu3D::resolveTexture(device, textureManager.getTexture(pr.texture), gpu_texture, sampler))
         {
-            gl::ScopedVertexAttribArray positions(shader.get().attribute(ShaderRegistry::Attributes::Position));
-            gl::ScopedVertexAttribArray texcoords(shader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-            gl::ScopedVertexAttribArray normals(shader.get().attribute(ShaderRegistry::Attributes::Normal));
-            gl::ScopedVertexAttribArray tangents(shader.get().attribute(ShaderRegistry::Attributes::Tangent));
-
-            planet_mesh[level_of_detail]->render(positions.get(), texcoords.get(), normals.get(), tangents.get());
+            auto planet_matrix = glm::scale(model_matrix, glm::vec3(pr.size));
+            SDL_BindGPUGraphicsPipeline(pass, pipeline);
+            Gpu3D::pushVertexModel(commands, planet_matrix);
+            Gpu3D::pushPlanet(commands,
+                Gpu3D::specularDirection(planet_matrix * glm::vec4{glm::vec3{0.f}, 1.f}),
+                glm::vec4(1.0f), glm::vec4(pr.atmosphere_color, 1.0f), engine->getElapsedTime());
+            Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+            planet_mesh[level_of_detail]->renderGpu(pass);
         }
     }
 }
@@ -177,58 +184,41 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
             planet_mesh[level_of_detail] = new Mesh(std::move(planet_mesh_generator.vertices));
         }
 
-        ShaderRegistry::ScopedShader shader(ShaderRegistry::Shaders::Planet);
-        auto cloud_matrix = glm::scale(model_matrix, glm::vec3(pr.cloud_size));
-        cloud_matrix = glm::rotate(cloud_matrix, glm::radians(engine->getElapsedTime() * 1.0f), glm::vec3(0.f, 0.f, 1.f));
-
-        glUniformMatrix4fv(shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(cloud_matrix));
-        glUniform4f(shader.get().uniform(ShaderRegistry::Uniforms::Color), 1.f, 1.f, 1.f, 1.f);
-        glUniform4fv(shader.get().uniform(ShaderRegistry::Uniforms::AtmosphereColor), 1, glm::value_ptr(glm::vec4(0.f)));
-
-        ShaderRegistry::setupLights(shader.get(), cloud_matrix);
-
-        textureManager.getTexture(pr.cloud_texture)->bind();
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("planet");
+        SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+            stages, &Gpu3D::meshLayout(), Gpu3D::currentBlend(), Gpu3D::currentDepthWrite(),
+            Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
+        SDL_GPUTexture* gpu_texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (pipeline && Gpu3D::resolveTexture(device, textureManager.getTexture(pr.cloud_texture), gpu_texture, sampler))
         {
-            gl::ScopedVertexAttribArray positions(shader.get().attribute(ShaderRegistry::Attributes::Position));
-            gl::ScopedVertexAttribArray texcoords(shader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-            gl::ScopedVertexAttribArray normals(shader.get().attribute(ShaderRegistry::Attributes::Normal));
-            gl::ScopedVertexAttribArray tangents(shader.get().attribute(ShaderRegistry::Attributes::Tangent));
-
-            planet_mesh[level_of_detail]->render(positions.get(), texcoords.get(), normals.get(), tangents.get());
+            auto cloud_matrix = glm::scale(model_matrix, glm::vec3(pr.cloud_size));
+            cloud_matrix = glm::rotate(cloud_matrix, glm::radians(engine->getElapsedTime() * 1.0f), glm::vec3(0.f, 0.f, 1.f));
+            SDL_BindGPUGraphicsPipeline(pass, pipeline);
+            Gpu3D::pushVertexModel(commands, cloud_matrix);
+            Gpu3D::pushPlanet(commands,
+                Gpu3D::specularDirection(cloud_matrix * glm::vec4{glm::vec3{0.f}, 1.f}),
+                glm::vec4(1.0f), glm::vec4(0.0f), engine->getElapsedTime());
+            Gpu3D::bindOneSampler(pass, gpu_texture, sampler);
+            planet_mesh[level_of_detail]->renderGpu(pass);
         }
     }
     if (pr.atmosphere_texture != "" && pr.atmosphere_size > 0)
     {
-        struct VertexAndTexCoords
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("billboard");
+        SDL_GPUTexture* gpu_texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (device && stages
+            && Gpu3D::resolveTexture(device, textureManager.getTexture(pr.atmosphere_texture), gpu_texture, sampler))
         {
-            glm::vec3 vertex;
-            glm::vec2 texcoords;
-        };
-        static std::array<VertexAndTexCoords, 4> quad{
-            VertexAndTexCoords{glm::vec3(), {0.f, 1.f}},
-            VertexAndTexCoords{glm::vec3(), {1.f, 1.f}},
-            VertexAndTexCoords{glm::vec3(), {1.f, 0.f}},
-            VertexAndTexCoords{glm::vec3(), {0.f, 0.f}}
-        };
-
-        ShaderRegistry::ScopedShader shader(ShaderRegistry::Shaders::Billboard);
-        // Don't fade nearby billboard visibility. To change this behavior, set
-        // min/max fade distance range values in u_proximityFade.
-        if (auto loc = shader.get().get()->getUniformLocation("u_proximityFade"); loc != -1)
-            glUniform2f(loc, 0.0f, 0.0f);
-
-        textureManager.getTexture(pr.atmosphere_texture)->bind();
-        glm::vec4 color(pr.atmosphere_color, pr.atmosphere_size * 2.0f);
-        glUniform4fv(shader.get().uniform(ShaderRegistry::Uniforms::Color), 1, glm::value_ptr(color));
-        glUniformMatrix4fv(shader.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(model_matrix));
-
-        gl::ScopedVertexAttribArray positions(shader.get().attribute(ShaderRegistry::Attributes::Position));
-        gl::ScopedVertexAttribArray texcoords(shader.get().attribute(ShaderRegistry::Attributes::Texcoords));
-
-        glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)quad.data());
-        glVertexAttribPointer(texcoords.get(), 2, GL_FLOAT, GL_FALSE, sizeof(VertexAndTexCoords), (GLvoid*)((char*)quad.data() + sizeof(glm::vec3)));
-
-        std::initializer_list<uint16_t> indices = { 0, 2, 1, 0, 3, 2 };
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, std::begin(indices));
+            glm::vec4 color(pr.atmosphere_color, pr.atmosphere_size * 2.0f);
+            Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
+                glm::vec3(position, 0.0f), color, 0.0f, {0.0f, 0.0f}, 0.0f,
+                Gpu3D::currentBlend(), Gpu3D::currentDepthWrite());
+        }
     }
 }

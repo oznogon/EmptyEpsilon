@@ -2,14 +2,20 @@
 
 #include "gui/gui2_element.h"
 #include "components/rendering.h"
-#include <graphics/renderTexture.h>
 #include <memory>
+
+struct SDL_GPUTexture;
+namespace sp { class GpuTextureReference; }
 
 class GuiRenderedModelSprite : public GuiElement
 {
 private:
     sp::ecs::Entity &entity;
-    std::unique_ptr<sp::RenderTexture> render_texture;
+    SDL_GPUTexture* gpu_render_texture = nullptr;
+    SDL_GPUTexture* gpu_depth_texture = nullptr;
+    std::unique_ptr<sp::GpuTextureReference> gpu_texture_reference;
+    unsigned int gpu_color_format = 0;
+    unsigned int gpu_depth_format = 0;
     float zoom_factor = 1.0f;
     float height = -1.0f;
     float angle = 90.0f;
@@ -17,6 +23,7 @@ private:
     glm::ivec2 last_render_size{0, 0};
 public:
     GuiRenderedModelSprite(GuiContainer* owner, string id, sp::ecs::Entity& entity);
+    ~GuiRenderedModelSprite() override;
 
     virtual void onDraw(sp::RenderTarget& target) override;
 
@@ -27,5 +34,5 @@ public:
     void setCameraHeight(float new_height);
     float getCameraHeight() { return height; }
 private:
-    bool renderToTexture(glm::ivec2 size);
+    bool renderToTexture(sp::RenderTarget& renderer, glm::ivec2 size);
 };

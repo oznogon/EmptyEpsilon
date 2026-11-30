@@ -1,12 +1,11 @@
 #pragma once
 
 #include "Updatable.h"
-#include "graphics/shader.h"
-
-#include "glObjects.h"
 
 #include <glm/vec3.hpp>
 #include <glm/mat4x4.hpp>
+
+struct SDL_GPUBuffer;
 
 struct ParticleData
 {
@@ -32,34 +31,6 @@ class ParticleEngine : public Updatable
     static constexpr size_t instances_per_draw = (std::numeric_limits<uint16_t>::max() + 1) / vertices_per_instance; // Number of particles that a single draw can handle.
     static constexpr size_t max_vertex_count = instances_per_draw * vertices_per_instance; // Maximum number of vertices per draw call.
 
-    enum class Uniforms : uint8_t
-    {
-        Projection = 0,
-        View,
-        FogColor,
-        FogDistance,
-
-        Count
-    };
-
-    enum class Buffers : uint8_t
-    {
-        Element = 0,
-        Vertex,
-
-        Count
-    };
-
-    enum class Attributes : uint8_t
-    {
-        Center = 0,
-        TexCoords,
-        Color,
-        Size,
-
-        Count
-    };
-
 public:
     static void render(const glm::mat4& projection, const glm::mat4& view);
     virtual void update(float delta) override;
@@ -71,15 +42,14 @@ private:
     ParticleEngine();
     void doRender(const glm::mat4& projection, const glm::mat4& view);
     void doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
-    void initialize();
 
-    std::array<uint32_t, static_cast<size_t>(Uniforms::Count)> uniforms;
-    std::array<uint32_t, static_cast<size_t>(Attributes::Count)> attributes{};
-    gl::Buffers<static_cast<size_t>(Buffers::Count)> buffers{ gl::Unitialized{} };
+    // GPU mirrors: interleaved ParticleData block + uv block + indices.
+    SDL_GPUBuffer* gpu_vertex_buffer = nullptr;
+    SDL_GPUBuffer* gpu_uv_buffer = nullptr;
+    SDL_GPUBuffer* gpu_index_buffer = nullptr;
 
     std::vector<Particle> particles;
     std::vector<Particle>::iterator first_expired;
 
     std::vector<ParticleData> particles_renderdata;
-    sp::Shader* shader = nullptr;
 };

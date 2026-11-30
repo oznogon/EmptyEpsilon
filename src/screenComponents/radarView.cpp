@@ -30,25 +30,7 @@
 #include "systems/radar.h"
 #include "systems/radarblock.h"
 
-#include <graphics/opengl.h>
 #include <unordered_set>
-
-namespace
-{
-    enum class RadarStencil : uint8_t
-    {
-        None = 0,
-        RadarBounds = 1 << 0,
-        VisibleSpace = 1 << 1,
-        InBoundsAndVisible = RadarBounds | VisibleSpace,
-        All = InBoundsAndVisible
-    };
-
-    constexpr std::underlying_type_t<RadarStencil> as_mask(RadarStencil mask)
-    {
-        return static_cast<std::underlying_type_t<RadarStencil>>(mask);
-    }
-}
 
 GuiRadarView::GuiRadarView(GuiContainer* owner, string id, TargetsContainer* targets)
 : GuiElement(owner, id),
@@ -119,11 +101,7 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
     // We use scissoring to define a "box" in which all draw operations can
     // happen. This allows the side main screen to work correctly even when
     // falling back in the non-render texture path.
-    auto origin = renderer.virtualToPixelPosition(rect.position);
-    auto extents = renderer.virtualToPixelPosition(rect.position + rect.size);
-
-    glEnable(GL_SCISSOR_TEST);
-    glScissor(origin.x, renderer.getPhysicalSize().y - extents.y, extents.x - origin.x, extents.y - origin.y);
+    renderer.pushClipRegion(rect);
 
     // Draw the initial background 'clear' color.
     if (style == Rectangular) drawBackground(renderer);
@@ -134,66 +112,28 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
     if (style == CircularMasked || style == Circular)
         renderer.drawCircleOutline(getCenterPoint(), std::min(rect.size.x, rect.size.y) * 0.5f, radar_outline_thickness, radar_outline_style->get(getState()).color);
 
-    // Stencil setup.
+    // Set up visibility masks.
     renderer.finish();
-    glEnable(GL_STENCIL_TEST);
-    glStencilMask(as_mask(RadarStencil::InBoundsAndVisible));
-
-    // By default, nothing's visible.
-    auto clear_mask = as_mask(RadarStencil::None);
-    if (style == Rectangular)
+    const bool circular_clip = style == CircularMasked || style == Circular;
+    if (circular_clip)
     {
-        // Rectangular shape, radar bounds is the entire texture target.
-        clear_mask |= as_mask(RadarStencil::RadarBounds);
-
-        // Without fog of war (i.e. GM, Spectator), everything is visible.
-        if (fog_style == NoFogOfWar)
-            clear_mask |= as_mask(RadarStencil::VisibleSpace);
-    }
-    glClearStencil(clear_mask);
-    glClear(GL_STENCIL_BUFFER_BIT);
-
-    glDepthMask(GL_FALSE); // Nothing in this process writes in the depth.
-
-    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-
-    if ((style == CircularMasked || style == Circular))
-    {
-        // When drawing the radar 'scope', mark the area as "in sight" and "visible".
-        glStencilFunc(GL_ALWAYS, as_mask(RadarStencil::InBoundsAndVisible), 0);
-
-        // Draws the radar circle shape.
-        // Note that this draws both in the stencil and the color buffer!
-        renderer.fillCircle(getCenterPoint(), std::min(rect.size.x, rect.size.y) * 0.5f - radar_outline_thickness, glm::u8vec4{20, 20, 20, background_alpha});
+        renderer.fillCircle(getCenterPoint(),
+            std::min(rect.size.x, rect.size.y) * 0.5f - radar_outline_thickness,
+            glm::u8vec4{20, 20, 20, background_alpha});
         renderer.finish();
+        renderer.pushCircularClip(getCenterPoint(),
+            std::min(rect.size.x, rect.size.y) * 0.5f - radar_outline_thickness);
     }
-
-    // If this radar depicts areas subject to radar blocking (i.e. nebulae on
-    // Science), use the stencil to draw over the _blocked_ areas.
-    // Occlude what should be hidden by drawing fog of war over radar-blocked
-    // areas within radar bounds.
     if (fog_style == NebulaFogOfWar)
-    {
-        glStencilFunc(GL_EQUAL, as_mask(RadarStencil::RadarBounds), as_mask(RadarStencil::RadarBounds));
         drawNebulaBlockedAreas(renderer);
-    }
-    // If this radar depicts areas in shared radars (i.e. friendly ships on
-    // Relay), use the stencil to draw the _visible_ areas.
-    // Draw only what's within friendly range and radar bounds.
     else if (fog_style == FriendlysShortRangeFogOfWar)
-    {
-        glStencilFunc(GL_EQUAL, as_mask(RadarStencil::InBoundsAndVisible), as_mask(RadarStencil::RadarBounds));
         drawNoneFriendlyBlockedAreas(renderer);
-    }
 
-    // Stencil is set up!
+    // Visibility masking is set up!
     renderer.finish();
-    glStencilMask(as_mask(RadarStencil::None)); // Disable writes.
-    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP); // Return to defaults.
 
     // Finish drawing the background.
     // Draw these things within the radar's confines.
-    glStencilFunc(GL_EQUAL, as_mask(RadarStencil::RadarBounds), as_mask(RadarStencil::RadarBounds));
 
     // From bottom, draw the sector grid, range circles, target projections if
     // enabled, and missile tubes if enabled.
@@ -217,7 +157,6 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
 
     // Post-masking radar boundaries.
     renderer.finish();
-    glStencilFunc(GL_EQUAL, as_mask(RadarStencil::RadarBounds), as_mask(RadarStencil::RadarBounds));
 
     // Always draw waypoints, if enabled.
     if (show_waypoints)
@@ -249,11 +188,12 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
         }
     }
 
-    // Done with the stencil. Cleanup and stop stencil and scissor tests.
+    if (style == Circular || style == CircularMasked)
+        renderer.popCircularClip();
+
+    // Done with visibility masking and scissoring.
     renderer.finish();
-    glDepthMask(GL_TRUE);
-    glDisable(GL_STENCIL_TEST);
-    glDisable(GL_SCISSOR_TEST);
+    renderer.popClipRegion();
 }
 
 void GuiRadarView::updateGhostDots()
@@ -914,7 +854,6 @@ void GuiRadarView::drawObjects(sp::RenderTarget& renderer)
 
     glm::vec2 radar_screen_center = rect.center();
 
-    glStencilFunc(GL_EQUAL, as_mask(RadarStencil::RadarBounds), as_mask(RadarStencil::RadarBounds));
     RadarRenderSystem::render(renderer, radar_screen_center, scale, view_position, view_rotation, flags, visible_objects, radar_trace_opacity);
 }
 

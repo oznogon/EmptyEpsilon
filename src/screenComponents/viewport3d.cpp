@@ -1,5 +1,4 @@
 #include "viewport3d.h"
-#include <graphics/opengl.h>
 #include <ecs/query.h>
 #include "math/centerOfMass.h"
 #include "tween.h"
@@ -7,14 +6,18 @@
 #include "main.h"
 #include "playerInfo.h"
 #include "gameGlobalInfo.h"
-#include "shaderManager.h"
+#include "gpuRender3D.h"
+#include "gpuShaderRegistry.h"
+#include <graphics/gpuContext.h>
+#include <graphics/gpuTexture.h>
+#include <graphics/renderTarget.h>
+#include <SDL3/SDL_gpu.h>
 #include "soundManager.h"
 #include "textureManager.h"
 #include "random.h"
 #include "preferenceManager.h"
 #include "particleEffect.h"
 #include "engineThrusterEffect.h"
-#include "glObjects.h"
 #include "shaderRegistry.h"
 #include "decalRenderer.h"
 
@@ -34,11 +37,10 @@
 #include <glm/glm.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/matrix_clip_space.hpp>
-#include <glm/gtc/type_ptr.hpp>
 #include <algorithm>
 #include <vector>
 
-static std::unordered_map<string, std::unique_ptr<gl::CubemapTexture>> skybox_textures;
+static std::unordered_map<string, std::unique_ptr<Gpu3D::GpuCubemap>> skybox_gpu_textures;
 
 // Spacedust constants
 // Dimensions of the box containing the dust field. The shader wraps dust within
@@ -87,19 +89,7 @@ GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
     // Clamp base field of vision to 30-140 deg. range.
     base_fov = std::clamp(base_fov, 30.0f, 140.0f);
 
-    // Load up our starbox into a cubemap.
-    // Setup shader.
-    starbox_shader = ShaderManager::getShader("shaders/starbox");
-    starbox_shader->bind();
-    starbox_uniforms[static_cast<size_t>(Uniforms::Projection)] = starbox_shader->getUniformLocation("u_projection");
-    starbox_uniforms[static_cast<size_t>(Uniforms::View)] = starbox_shader->getUniformLocation("u_view");
-    starbox_uniforms[static_cast<size_t>(Uniforms::LocalBox)] = starbox_shader->getUniformLocation("u_local_starbox");
-    starbox_uniforms[static_cast<size_t>(Uniforms::GlobalBox)] = starbox_shader->getUniformLocation("u_global_starbox");
-    starbox_uniforms[static_cast<size_t>(Uniforms::BoxLerp)] = starbox_shader->getUniformLocation("u_starbox_lerp");
-
-    starbox_vertex_attributes[static_cast<size_t>(VertexAttributes::Position)] = starbox_shader->getAttributeLocation("a_position");
-
-    // Load up the ebo and vbo for the cube.
+    // Load the cube geometry for the starbox.
     /*
            .2------6
          .' |    .'|
@@ -133,36 +123,17 @@ GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
     };
 
     // Upload to GPU.
-    glBindBuffer(GL_ARRAY_BUFFER, starbox_buffers[static_cast<size_t>(Buffers::Vertex)]);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, starbox_buffers[static_cast<size_t>(Buffers::Element)]);
-
-    glBufferData(GL_ARRAY_BUFFER, positions.size() * sizeof(glm::vec3), positions.data(), GL_STATIC_DRAW);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, elements.size() * sizeof(uint16_t), elements.data(), GL_STATIC_DRAW);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_NONE);
+    if (sp::gpu::isAvailable())
+    {
+        gpu_starbox_vertex = Gpu3D::createStaticBuffer(sp::gpu::getDevice(), positions.data(),
+            static_cast<unsigned int>(positions.size() * sizeof(glm::vec3)), false);
+        gpu_starbox_index = Gpu3D::createStaticBuffer(sp::gpu::getDevice(), elements.data(),
+            static_cast<unsigned int>(elements.size() * sizeof(uint16_t)), true);
+    }
 
     // Setup spacedust.
-    spacedust_shader = ShaderManager::getShader("shaders/spacedust");
-    spacedust_shader->bind();
-
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::Projection)] = spacedust_shader->getUniformLocation("u_projection");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::Rotation)] = spacedust_shader->getUniformLocation("u_rotation");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::RotationPrevious)] = spacedust_shader->getUniformLocation("u_rotation_previous");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::CameraPosition)] = spacedust_shader->getUniformLocation("u_camera_position");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::BoxSize)] = spacedust_shader->getUniformLocation("u_box_size");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::CameraDelta)] = spacedust_shader->getUniformLocation("u_camera_delta");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::PixelSize)] = spacedust_shader->getUniformLocation("u_pixel_size");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::MinStreak)] = spacedust_shader->getUniformLocation("u_min_streak");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::MaxStreak)] = spacedust_shader->getUniformLocation("u_max_streak");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::NearFade)] = spacedust_shader->getUniformLocation("u_near_fade");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FarFade)] = spacedust_shader->getUniformLocation("u_far_fade");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FogColor)] = spacedust_shader->getUniformLocation("u_fogColor");
-    spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FogDistance)] = spacedust_shader->getUniformLocation("u_fogDistance");
-
-    spacedust_vertex_attributes[static_cast<size_t>(VertexAttributes::Position)] = spacedust_shader->getAttributeLocation("a_position");
-    spacedust_vertex_attributes[static_cast<size_t>(VertexAttributes::Sign)] = spacedust_shader->getAttributeLocation("a_sign_value");
-
-    // Upload a static dust field. Each dust particle consists of:
-    // - a position (Vector3f)
+    // Each dust particle consists of:
+    // - a worldspace position (Vector3f)
     // - a sign value (single byte, passed as float)
     //
     // The particle position is a seed within the dust field. The shader wraps
@@ -173,9 +144,6 @@ GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
     // - Positions are static
     //
     // Each particle occupies 2 * 16B, assuming tight packing.
-    glBindBuffer(GL_ARRAY_BUFFER, spacedust_buffer[0]);
-    glBufferData(GL_ARRAY_BUFFER, 2 * spacedust_particle_count * (sizeof(glm::vec3) + sizeof(float)), nullptr, GL_STATIC_DRAW);
-
     std::vector<glm::vec3> dust_positions(2 * spacedust_particle_count);
     std::array<float, 2 * spacedust_particle_count> signs;
 
@@ -193,9 +161,13 @@ GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
         signs[2 * n + 1] = 1.0f;
     }
 
-    glBufferSubData(GL_ARRAY_BUFFER, 0, dust_positions.size() * sizeof(glm::vec3), dust_positions.data());
-    glBufferSubData(GL_ARRAY_BUFFER, 2 * spacedust_particle_count * sizeof(glm::vec3), signs.size() * sizeof(float), signs.data());
-    glBindBuffer(GL_ARRAY_BUFFER, GL_NONE);
+    if (sp::gpu::isAvailable())
+    {
+        gpu_spacedust_buffer = Gpu3D::createStaticBuffer(sp::gpu::getDevice(), dust_positions.data(),
+            static_cast<unsigned int>(dust_positions.size() * sizeof(glm::vec3)), false);
+        gpu_spacedust_signs = Gpu3D::createStaticBuffer(sp::gpu::getDevice(), signs.data(),
+            static_cast<unsigned int>(signs.size() * sizeof(float)), false);
+    }
 }
 
 void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
@@ -205,7 +177,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // and the window is resized in a way that will hide the main screen,
     // this leaves a *one frame* gap where the 3D gui element is 'visible' but
     // will try to render with a computed 0-width rect.
-    // Since some gl calls don't really like an empty viewport, just ignore the
+    // Since some render paths don't support an empty viewport, just ignore the
     // draw.
     if (rect.size.x == 0.f) return;
 
@@ -216,8 +188,6 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     else
         soundManager->setListenerPosition(glm::vec2(camera_position.x, camera_position.y), camera_yaw);
 
-    glActiveTexture(GL_TEXTURE0);
-
     float camera_fov = std::clamp(base_fov + fov_modifier, 30.0f, 140.0f);
 
     glm::vec2 viewport_pixel_size;
@@ -225,25 +195,11 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         auto p0 = renderer.virtualToPixelPosition(rect.position);
         auto p1 = renderer.virtualToPixelPosition(rect.position + rect.size);
         viewport_pixel_size = glm::vec2(p1.x - p0.x, p1.y - p0.y);
-        glViewport(p0.x, renderer.getPhysicalSize().y - p1.y, viewport_pixel_size.x, viewport_pixel_size.y);
-    }
-
-    if (GLAD_GL_ES_VERSION_2_0) glClearDepthf(1.0f);
-    else glClearDepth(1.0);
-
-    if (clear_background)
-    {
-        glClearColor(
-            background_color.r / 255.0f,
-            background_color.g / 255.0f,
-            background_color.b / 255.0f,
-            background_color.a / 255.0f
-        );
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-    }
-    else
-    {
-        glClear(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        Gpu3D::setViewportFromPixels(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+        if (clear_background)
+            sp::RenderTarget::clearGpuColorDepthRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y, background_color);
+        else
+            sp::RenderTarget::clearGpuDepthRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
     }
 
     // Collect all nebula data in a single pass for fog + skybox computation.
@@ -307,10 +263,6 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         ? far_plane_override
         : glm::mix(default_draw_distance, in_nebula_visibility_distance, nebula_fog_factor);
 
-    glEnable(GL_DEPTH_TEST);
-    glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CCW);
 
     // Calculate orthographic bounds based on camera height and FoV, unless an
     // explicit half-height was supplied by the caller.
@@ -327,7 +279,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     else
         projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, 1.0f, far_plane);
 
-    // OpenGL standard: X across (left-to-right), Y up, Z "towards".
+    // Camera coordinates: X across (left-to-right), Y up, Z towards.
     view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), {1.0f, 0.0f, 0.0f}); // -> X across (l-t-r), Y "towards", Z down
     view_matrix = glm::scale(view_matrix, {1.0f, 1.0f, -1.0f});  // -> X across (l-t-r), Y "towards", Z up
     view_matrix = glm::rotate(view_matrix, glm::radians(-camera_roll), {0.0f, 1.0f, 0.0f}); // Roll first, around Y (forward)
@@ -338,20 +290,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     view_matrix = glm::translate(view_matrix, -camera_position);
 
     // Draw starbox.
-    glDepthMask(GL_FALSE);
     if (starbox_enabled)
     {
-        starbox_shader->bind();
-        // Scale skybox appropriately for orthographic vs perspective projection
-        float skybox_scale = 100.0f;
-        if (projection_type == ProjectionType::Orthographic)
-        {
-            skybox_scale = orthographic_view_height > 0.0f
-                ? std::max(ortho_width, ortho_height)
-                : std::max(100.0f, camera_position.z * 2.0f);
-        }
-        glUniform1f(starbox_shader->getUniformLocation("u_scale"), skybox_scale);
-
         string skybox_name = "skybox/default";
         if (gameGlobalInfo)
             skybox_name = "skybox/" + gameGlobalInfo->default_skybox;
@@ -405,59 +345,39 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             }
         }
 
-        auto skybox_texture = skybox_textures[skybox_name].get();
-        if (!skybox_texture)
+        auto getCubemap = [&](const string& name) -> SDL_GPUTexture* {
+            auto& cubemap = skybox_gpu_textures[name];
+            if (!cubemap)
+                cubemap = std::make_unique<Gpu3D::GpuCubemap>(name.c_str());
+            return cubemap->get();
+        };
+        SDL_GPUTexture* global_cubemap = getCubemap(skybox_name);
+        SDL_GPUTexture* local_cubemap = getCubemap(local_skybox_name);
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("starbox");
+        SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+            stages, &Gpu3D::positionLayout(), Gpu3D::Blend::Opaque,
+            Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::Back,
+            Gpu3D::Topology::Triangles) : nullptr;
+        float skybox_scale = 100.0f;
+        if (projection_type == ProjectionType::Orthographic)
         {
-            skybox_textures[skybox_name] = std::make_unique<gl::CubemapTexture>(skybox_name);
-            skybox_texture = skybox_textures[skybox_name].get();
+            skybox_scale = orthographic_view_height > 0.0f
+                ? std::max(ortho_width, ortho_height)
+                : std::max(100.0f, camera_position.z * 2.0f);
         }
-
-        auto local_skybox_texture = skybox_textures[local_skybox_name].get();
-        if (!local_skybox_texture)
+        if (pipeline && global_cubemap && local_cubemap && gpu_starbox_vertex && gpu_starbox_index)
         {
-            skybox_textures[local_skybox_name] = std::make_unique<gl::CubemapTexture>(local_skybox_name);
-            local_skybox_texture = skybox_textures[local_skybox_name].get();
+            glm::mat4 skybox_view = glm::mat4(glm::mat3(view_matrix));
+            SDL_BindGPUGraphicsPipeline(pass, pipeline);
+            Gpu3D::pushStarbox(commands, projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
+            SDL_GPUTexture* skyboxes[] = {global_cubemap, local_cubemap};
+            Gpu3D::bindSamplers(pass, skyboxes, sp::gpu::linearClampSampler(device), 2);
+            SDL_GPUBuffer* vbos[] = {gpu_starbox_vertex};
+            Gpu3D::bindBuffersAndDraw(pass, vbos, 1, gpu_starbox_index, 36, 0);
         }
-
-        // Setup shared state (uniforms)
-        glUniform1i(starbox_uniforms[static_cast<size_t>(Uniforms::GlobalBox)], 0);
-        glActiveTexture(GL_TEXTURE0);
-        skybox_texture->bind();
-
-        glUniform1i(starbox_uniforms[static_cast<size_t>(Uniforms::LocalBox)], 1);
-        glActiveTexture(GL_TEXTURE1);
-        local_skybox_texture->bind();
-
-        glUniform1f(starbox_uniforms[static_cast<size_t>(Uniforms::BoxLerp)], local_skybox_factor);
-
-        // Uniform
-        // Upload matrices (only float 4x4 supported in es2)
-        // For skybox, remove translation from view matrix to make it appear infinitely far away
-        glm::mat4 skybox_view = glm::mat4(glm::mat3(view_matrix));
-        glUniformMatrix4fv(starbox_uniforms[static_cast<size_t>(Uniforms::Projection)], 1, GL_FALSE, glm::value_ptr(projection_matrix));
-        glUniformMatrix4fv(starbox_uniforms[static_cast<size_t>(Uniforms::View)], 1, GL_FALSE, glm::value_ptr(skybox_view));
-
-        // Bind our cube
-        {
-            gl::ScopedVertexAttribArray positions(starbox_vertex_attributes[static_cast<size_t>(VertexAttributes::Position)]);
-            glBindBuffer(GL_ARRAY_BUFFER, starbox_buffers[static_cast<size_t>(Buffers::Vertex)]);
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, starbox_buffers[static_cast<size_t>(Buffers::Element)]);
-
-            // Vertex attributes.
-            glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), (GLvoid*)0);
-
-            glDrawElements(GL_TRIANGLES, 6 * 6, GL_UNSIGNED_SHORT, (GLvoid*)0);
-
-            // Cleanup
-            glBindBuffer(GL_ARRAY_BUFFER, GL_NONE);
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_NONE);
-        }
-
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_CUBE_MAP, GL_NONE);
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_CUBE_MAP, GL_NONE);
-
         if (gameGlobalInfo)
         {
             DecalRenderer::renderBackgroundSkyboxLayers(
@@ -468,8 +388,6 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             );
         }
     }
-
-    glDepthMask(GL_TRUE);
 
     // Emit engine particles.
     const bool use_engine_thruster_effect = EngineThrusterEffect::isActive();
@@ -718,144 +636,56 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         spacedust_camera_history_valid = true;
 
         const glm::vec3 camera_mod = wrapCameraPosition(camera_position);
-        const glm::vec3 fog_color = ShaderRegistry::getFogColor();
 
-        spacedust_shader->bind();
-
-        glUniformMatrix4fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::Projection)], 1, GL_FALSE, glm::value_ptr(projection_matrix));
-        glUniformMatrix4fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::Rotation)], 1, GL_FALSE, glm::value_ptr(dust_rotation));
-        glUniformMatrix4fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::RotationPrevious)], 1, GL_FALSE, glm::value_ptr(previous_rotation));
-        glUniform3fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::CameraPosition)], 1, glm::value_ptr(camera_mod));
-        glUniform3fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::BoxSize)], 1, glm::value_ptr(SPACEDUST_BOX_SIZE));
-        glUniform3fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::CameraDelta)], 1, glm::value_ptr(camera_delta));
-        glUniform2f(
-            spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::PixelSize)],
-            2.0f / std::max(viewport_pixel_size.x, 1.0f),
-            2.0f / std::max(viewport_pixel_size.y, 1.0f)
-        );
-        glUniform1f(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::MinStreak)], SPACEDUST_MIN_STREAK_PIXELS);
-        glUniform1f(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::MaxStreak)], SPACEDUST_MAX_STREAK_PIXELS);
-        glUniform2f(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::NearFade)], SPACEDUST_NEAR_FADE_START, SPACEDUST_NEAR_FADE_END);
-        glUniform2f(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FarFade)], SPACEDUST_FAR_FADE_START, SPACEDUST_FAR_FADE_END);
-        glUniform3fv(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FogColor)], 1, glm::value_ptr(fog_color));
-        glUniform1f(spacedust_uniforms[static_cast<size_t>(SpacedustUniforms::FogDistance)], ShaderRegistry::getFogDistance());
-
-        glEnable(GL_BLEND);
-        // Use additive blending for dust.
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-        glDepthMask(GL_FALSE);
-
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("spacedust");
+        SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
+            stages, &Gpu3D::spacedustLayout(), Gpu3D::Blend::Additive, Gpu3D::DepthWrite::Off,
+            Gpu3D::DepthTest::On, Gpu3D::Cull::None, Gpu3D::Topology::Lines) : nullptr;
+        if (pipeline && gpu_spacedust_buffer && gpu_spacedust_signs)
         {
-            gl::ScopedVertexAttribArray positions(spacedust_vertex_attributes[static_cast<size_t>(VertexAttributes::Position)]);
-            gl::ScopedVertexAttribArray signs(spacedust_vertex_attributes[static_cast<size_t>(VertexAttributes::Sign)]);
-            glBindBuffer(GL_ARRAY_BUFFER, spacedust_buffer[0]);
-
-            glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), (GLvoid*)0);
-            glVertexAttribPointer(signs.get(), 1, GL_FLOAT, GL_FALSE, 0, (GLvoid*)(2 * spacedust_particle_count * sizeof(glm::vec3)));
-
-            glDrawArrays(GL_LINES, 0, 2 * spacedust_particle_count);
-            glBindBuffer(GL_ARRAY_BUFFER, GL_NONE);
+            Gpu3D::pushSpacedust(commands, projection_matrix, dust_rotation, previous_rotation,
+                camera_mod, SPACEDUST_BOX_SIZE, camera_delta,
+                glm::vec2(2.0f / std::max(viewport_pixel_size.x, 1.0f),
+                    2.0f / std::max(viewport_pixel_size.y, 1.0f)),
+                SPACEDUST_MIN_STREAK_PIXELS, SPACEDUST_MAX_STREAK_PIXELS,
+                glm::vec2(SPACEDUST_NEAR_FADE_START, SPACEDUST_NEAR_FADE_END),
+                glm::vec2(SPACEDUST_FAR_FADE_START, SPACEDUST_FAR_FADE_END));
+            SDL_BindGPUGraphicsPipeline(pass, pipeline);
+            SDL_GPUBuffer* vbos[] = {gpu_spacedust_buffer, gpu_spacedust_signs};
+            Gpu3D::bindBuffersAndDraw(pass, vbos, 2, nullptr, 0,
+                static_cast<unsigned int>(2 * spacedust_particle_count));
         }
 
-        glDepthMask(GL_TRUE);
+        Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
     }
 
     auto target_comp = my_spaceship.getComponent<Target>();
     if (target_comp && target_comp->entity)
     {
-        ShaderRegistry::ScopedShader billboard(ShaderRegistry::Shaders::Billboard);
-        // Don't fade nearby billboard visibility. To change this behavior, set
-        // min/max fade distance range values in u_proximityFade.
-        if (auto loc = billboard.get().get()->getUniformLocation("u_proximityFade"); loc != -1)
-            glUniform2f(loc, 0.0f, 0.0f);
-
-        glDisable(GL_DEPTH_TEST);
-        glm::mat4 model_matrix = glm::identity<glm::mat4>();
-        if (auto transform = target_comp->entity.getComponent<sp::Transform>())
-            model_matrix = glm::translate(model_matrix, glm::vec3(transform->getPosition(), 0.0f));
-
-        textureManager.getTexture("redicule2.png")->bind();
-        glUniformMatrix4fv(billboard.get().uniform(ShaderRegistry::Uniforms::Model), 1, GL_FALSE, glm::value_ptr(model_matrix));
+        auto position = target_comp->entity.getComponent<sp::Transform>();
         float radius = 300.0f;
         if (auto physics = target_comp->entity.getComponent<sp::Physics>())
             radius = physics->getSize().x;
-
-        glUniform4f(billboard.get().uniform(ShaderRegistry::Uniforms::Color), 0.5f, 0.5f, 0.5f, radius * 2.5f);
-        // The reticle texture is additive, don't inherit the blend state from
-        // the previous pass.
-        glBlendFunc(GL_ONE, GL_ONE);
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("billboard");
+        SDL_GPUTexture* gpu_texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (device && pass && stages
+            && Gpu3D::resolveTexture(device, textureManager.getTexture("redicule2.png"), gpu_texture, sampler))
         {
-            gl::ScopedVertexAttribArray positions(billboard.get().attribute(ShaderRegistry::Attributes::Position));
-            gl::ScopedVertexAttribArray texcoords(billboard.get().attribute(ShaderRegistry::Attributes::Texcoords));
-            auto vertices = {
-                0.0f, 0.0f, 0.0f,
-                0.0f, 0.0f, 0.0f,
-                0.0f, 0.0f, 0.0f,
-                0.0f, 0.0f, 0.0f
-            };
-            glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, 0, (GLvoid*)vertices.begin());
-            auto coords = {
-                0.0f, 1.0f,
-                1.0f, 1.0f,
-                1.0f, 0.0f,
-                0.0f, 0.0f
-            };
-            glVertexAttribPointer(texcoords.get(), 2, GL_FLOAT, GL_FALSE, 0, (GLvoid*)coords.begin());
-            std::initializer_list<uint16_t> indices{0, 2, 1, 0, 3, 2};
-            glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, std::begin(indices));
+            Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
+                glm::vec3(position ? position->getPosition() : glm::vec2(0.0f), 0.0f),
+                glm::vec4(0.5f, 0.5f, 0.5f, radius * 2.5f), 0.0f, {0.0f, 0.0f},
+                0.0f, Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
         }
     }
 
     // TODO: Either clean up or implement this bit of debug rendering.
-    glDepthMask(true);
-    glDisable(GL_BLEND);
-    glEnable(GL_CULL_FACE);
-/*
-#ifdef DEBUG
-    glDisable(GL_DEPTH_TEST);
-
-    {
-        ShaderRegistry::ScopedShader debug_shader(ShaderRegistry::Shaders::BasicColor);
-        // Common state: color, projection matrix.
-        glUniform4f(debug_shader.get().uniform(ShaderRegistry::Uniforms::Color), 1.f, 1.f, 1.f, 1.f);
-
-        std::array<float, 16> matrix;
-        glUniformMatrix4fv(debug_shader.get().uniform(ShaderRegistry::Uniforms::Projection), 1, GL_FALSE, glm::value_ptr(projection_matrix));
-
-        std::vector<glm::vec3> points;
-        gl::ScopedVertexAttribArray positions(debug_shader.get().attribute(ShaderRegistry::Attributes::Position));
-
-        foreach(SpaceObject, obj, space_object_list)
-        {
-            glPushMatrix();
-            glTranslatef(-camera_position.x, -camera_position.y, -camera_position.z);
-            glTranslatef(obj->getPosition().x, obj->getPosition().y, 0);
-            glRotatef(obj->getRotation(), 0, 0, 1);
-
-            glGetFloatv(GL_MODELVIEW_MATRIX, matrix.data());
-            glUniformMatrix4fv(debug_shader.get().uniform(ShaderRegistry::Uniforms::ModelView), 1, GL_FALSE, matrix.data());
-
-            auto collisionShape = obj->getCollisionShape();
-
-            if (collisionShape.size() > points.size())
-            {
-                points.resize(collisionShape.size());
-                glVertexAttribPointer(positions.get(), 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), points.data());
-            }
-
-            for (unsigned int n = 0; n < collisionShape.size(); n++)
-                points[n] = glm::vec3(collisionShape[n].x, collisionShape[n].y, 0.f);
-
-            glDrawArrays(GL_LINE_LOOP, 0, collisionShape.size());
-            glPopMatrix();
-        }
-    }
-#endif
-*/
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
 
     if (show_callsigns)
     {
@@ -920,7 +750,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         }
     }
 
-    glViewport(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
+    Gpu3D::setPassState(Gpu3D::Blend::Opaque, Gpu3D::DepthWrite::On);
+    Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 }
 
 glm::vec3 GuiViewport3D::worldToScreen(sp::RenderTarget& renderer, glm::vec3 world)
@@ -935,9 +766,6 @@ glm::vec3 GuiViewport3D::worldToScreen(sp::RenderTarget& renderer, glm::vec3 wor
     glm::vec3 ret;
     ret.x = pos.x * 0.5f + 0.5f;
     ret.y = pos.y * 0.5f + 0.5f;
-
-    // This is correct only when glDepthRange(0.0, 1.0).
-    // ret.z = (1.0+fTempo[6])*0.5;  //Between 0 and 1
 
     // Set Z to distance into the screen (negative is behind the screen).
     ret.z = -view_pos.z;

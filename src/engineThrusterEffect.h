@@ -8,7 +8,6 @@
 namespace sp
 {
     class BasicTexture;
-    class Shader;
 }
 class Mesh;
 
@@ -37,20 +36,5 @@ private:
     bool available = false;
 
     Mesh* mesh = nullptr;
-    sp::Shader* shader = nullptr;
     std::unique_ptr<sp::BasicTexture> noise_texture;
-
-    int projection_uniform = -1;
-    int view_uniform = -1;
-    int model_uniform = -1;
-    int normal_matrix_uniform = -1;
-    int time_uniform = -1;
-    int power_uniform = -1;
-    int color_uniform = -1;
-    int noise_uniform = -1;
-    int opacity_uniform = -1;
-
-    int position_attribute = -1;
-    int texcoords_attribute = -1;
-    int normal_attribute = -1;
 };

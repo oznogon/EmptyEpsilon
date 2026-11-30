@@ -1,8 +1,6 @@
 #pragma once
 
 #include "gui/gui2_element.h"
-#include "glObjects.h"
-#include "graphics/shader.h"
 #include "systems/rendering.h"
 
 #include <glm/mat4x4.hpp>
@@ -10,7 +8,8 @@
 #include <glm/vec4.hpp>
 
 #include <algorithm>
-#include <array>
+
+struct SDL_GPUBuffer;
 
 class GuiViewport3D : public GuiElement
 {
@@ -25,68 +24,17 @@ class GuiViewport3D : public GuiElement
     float fov_modifier = 0.0f;
 
 protected:
-
-    enum class Uniforms : uint8_t
-    {
-        Projection = 0,
-        View,
-        GlobalBox,
-        LocalBox,
-        BoxLerp,
-
-        StarboxCount
-    };
-
-    enum class SpacedustUniforms : uint8_t
-    {
-        Projection = 0,
-        Rotation,
-        RotationPrevious,
-        CameraPosition,
-        BoxSize,
-        CameraDelta,
-        PixelSize,
-        MinStreak,
-        MaxStreak,
-        NearFade,
-        FarFade,
-        FogColor,
-        FogDistance,
-
-        Count
-    };
-
-    enum class Buffers : uint8_t
-    {
-        Vertex = 0,
-
-        SpacedustCount,
-
-        Element = SpacedustCount,
-        StarboxCount
-    };
-
-    enum class VertexAttributes : uint8_t
-    {
-        Position = 0,
-        StarboxCount,
-
-        Sign = StarboxCount,
-        SpacedustCount
-    };
-
     // Starbox
-    std::array<uint32_t, static_cast<size_t>(Uniforms::StarboxCount)> starbox_uniforms;
-    std::array<uint32_t, static_cast<size_t>(VertexAttributes::StarboxCount)> starbox_vertex_attributes;
-    gl::Buffers<static_cast<size_t>(Buffers::StarboxCount)> starbox_buffers;
-    sp::Shader* starbox_shader = nullptr;
+    // GPU mirrors: static cube buffers + per-skybox cubemaps.
+    SDL_GPUBuffer* gpu_starbox_vertex = nullptr;
+    SDL_GPUBuffer* gpu_starbox_index = nullptr;
+    SDL_GPUBuffer* gpu_quad_dynamic = nullptr;
+    SDL_GPUBuffer* gpu_quad_index = nullptr;
 
     // Spacedust
     static constexpr size_t spacedust_particle_count = 2048;
-    std::array<uint32_t, static_cast<size_t>(SpacedustUniforms::Count)> spacedust_uniforms;
-    std::array<uint32_t, static_cast<size_t>(VertexAttributes::SpacedustCount)> spacedust_vertex_attributes;
-    gl::Buffers<static_cast<size_t>(Buffers::SpacedustCount)> spacedust_buffer;
-    sp::Shader* spacedust_shader = nullptr;
+    SDL_GPUBuffer* gpu_spacedust_buffer = nullptr;
+    SDL_GPUBuffer* gpu_spacedust_signs = nullptr;
     glm::vec3 spacedust_last_camera_position{0.0f};
     float spacedust_last_camera_time = 0.0f;
     glm::mat4 spacedust_last_rotation{1.0f};

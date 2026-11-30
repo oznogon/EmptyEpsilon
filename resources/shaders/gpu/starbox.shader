@@ -1,15 +1,21 @@
 [vertex]
-
+#version 450
 // Program inputs
-uniform mat4 u_projection;
-uniform mat4 u_view;
-uniform float u_scale;
+layout(set = 1, binding = 0) uniform VertUBO
+{
+    mat4 u_projection;
+    mat4 u_view;
+    float u_scale;
+    float _pad0;
+    float _pad1;
+    float _pad2;
+};
 
 // Per-vertex inputs
-attribute vec3 a_position;
+layout(location = 0) in vec3 a_position;
 
 // Per-vertex outputs
-varying vec3 v_texcoords;
+layout(location = 0) out vec3 v_texcoords;
 
 void main()
 {
@@ -22,14 +28,22 @@ void main()
 }
 
 [fragment]
-
+#version 450
 // Program inputs
-uniform samplerCube u_global_starbox;
-uniform samplerCube u_local_starbox;
-uniform float u_starbox_lerp;
+layout(set = 2, binding = 0) uniform samplerCube u_global_starbox;
+layout(set = 2, binding = 1) uniform samplerCube u_local_starbox;
+layout(set = 3, binding = 0) uniform FragUBO
+{
+    float u_starbox_lerp;
+    float _pad0;
+    float _pad1;
+    float _pad2;
+};
 
 // Per-fragment inputs.
-varying vec3 v_texcoords;
+layout(location = 0) in vec3 v_texcoords;
+
+layout(location = 0) out vec4 o_color;
 
 vec3 fixSeam(vec3 dir)
 {
@@ -56,8 +70,8 @@ void main()
 {
     vec3 tc_global = fixSeam(v_texcoords);
     vec3 tc_local = fixSeam(v_texcoords);
-    vec4 global_color = textureCube(u_global_starbox, tc_global);
-    vec4 local_color = textureCube(u_local_starbox, tc_local);
+    vec4 global_color = texture(u_global_starbox, tc_global);
+    vec4 local_color = texture(u_local_starbox, tc_local);
 
-    gl_FragColor = mix(global_color, local_color, u_starbox_lerp);
+    o_color = mix(global_color, local_color, u_starbox_lerp);
 }

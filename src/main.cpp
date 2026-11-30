@@ -26,9 +26,9 @@
 #include "init/resources.h"
 #include "init/displaywindows.h"
 #include "init/ecs.h"
+#include "init/textureFiltering.h"
 #include "stdinLuaConsole.h"
 
-#include "graphics/opengl.h"
 #include "graphics/renderTarget.h"
 
 #include "hardware/hardwareController.h"
@@ -41,11 +41,12 @@
 #endif
 
 #include "shaderRegistry.h"
-#include "shaderManager.h"
-#include "glObjects.h"
 #include "particleEffect.h"
 #include "engineThrusterEffect.h"
 #include "script/environment.h"
+#include "gpuShaderRegistry.h"
+#include "gpuRender3D.h"
+#include <graphics/gpuContext.h>
 
 // Global 3D camera properties.
 glm::vec3 camera_position;
@@ -163,6 +164,7 @@ int main(int argc, char** argv)
     initResourcePaths();
     textureManager.setDefaultSmooth(true);
     textureManager.setDefaultRepeated(true);
+    applyTextureFilteringPreference();
     i18n::load("locale/main." + PreferencesManager::get("language", "en_US") + ".po");
     keys.init();
 
@@ -359,8 +361,11 @@ int main(int argc, char** argv)
     ParticleEngine::cleanup();
     EngineThrusterEffect::cleanup();
 
-    // Shut down graphics.
-    gl::shutdown();
+    if (sp::gpu::isAvailable())
+    {
+        GpuShaderRegistry::shutdown(sp::gpu::getDevice());
+        Gpu3D::releaseAll(sp::gpu::getDevice());
+    }
     windows.clear();
 
     // gameGlobalInfo is null if no server was ever started.Reset it only if it
@@ -375,7 +380,6 @@ int main(int argc, char** argv)
     gameGlobalInfo = nullptr;
     game_client = nullptr;
     game_server = nullptr;
-    ShaderManager::cleanup();
     sp::script::Environment::shutdown();
 #ifdef STEAMSDK
     SteamAPI_Shutdown();
