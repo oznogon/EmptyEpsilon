@@ -22,16 +22,6 @@ function Entity:setSource(source, x, y, z)
     end
     return self
 end
---- Sets the BeamEffect's texture.
---- Valid values are filenames of PNG files relative to the resources/ directory.
---- Defaults to "texture/beam_orange.png".
---- Example: beamfx:setTexture("beam_blue.png")
-function Entity:setTexture(texture)
-    if self.components.beam_effect then
-        self.components.beam_effect.beam_texture = texture
-    end
-    return self
-end
 --- [NOT YET IMPLEMENTED]
 --- Intended to set the BeamEffect's sound effect.
 --- Valid values are filenames of WAV files relative to the resources/ directory.
