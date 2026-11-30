@@ -4,6 +4,31 @@ __player_ship_templates = {}
 __allow_new_player_ships = true
 __on_new_player_ship = function() end
 
+-- Utility beam arc/range tradeoff bounds. Mirrors UTILITY_BEAM_MIN_* in
+-- src/components/utilityBeam.h.
+local UTILITY_BEAM_MIN_ARC = 6.0
+local UTILITY_BEAM_MIN_RANGE = 500.0
+
+--- Returns the range corresponding to an arc on a utility beam with the given maxima.
+--- Utility beams trade arc for range, so a beam cannot start at both maxima.
+function __utilityBeamRangeForArc(arc, max_arc, max_range)
+    if max_arc <= UTILITY_BEAM_MIN_ARC then
+        return max_range
+    end
+    local range = math.max(
+        max_range * 0.25,
+        max_range
+            * (
+                1.0
+                - (
+                    (arc - UTILITY_BEAM_MIN_ARC)
+                    / (max_arc - UTILITY_BEAM_MIN_ARC)
+                )
+            )
+    )
+    return math.max(math.min(range, max_range), UTILITY_BEAM_MIN_RANGE)
+end
+
 -- Called by the engine to populate the list of player ships that can be spawned.
 -- Returns a list of {key, label, description, radar trace}.
 function getSpawnablePlayerShips()
@@ -400,6 +425,8 @@ function ShipTemplate:setBeamWeaponHeatPerFire(index, amount)
 end
 
 --- Defines the ship's Utility Beam and sets its maximum arc, range, cycle_time, and strength.
+--- Utility beams trade arc for range, so the beam starts at its maximum arc and the
+--- range that corresponds to that arc.
 function ShipTemplate:setUtilityBeam(max_arc, max_range, cycle_time, strength)
     if not self.utility_beam then
         self.utility_beam = {}
@@ -422,7 +449,7 @@ function ShipTemplate:setUtilityBeam(max_arc, max_range, cycle_time, strength)
         type = 2,
         arc = max_arc,
         direction = 0,
-        range = max_range,
+        range = __utilityBeamRangeForArc(max_arc, max_arc, max_range),
         cycle_time = cycle_time,
         max_arc = max_arc,
         max_range = max_range,

@@ -383,6 +383,8 @@ function Entity:setRestocksMissilesDocked(allow_restock)
     return self
 end
 --- Defines this ship's utility beam, a scenario-defined scriptable ship system.
+--- Utility beams trade arc for range, so the beam starts at its maximum arc and the
+--- range that corresponds to that arc.
 --- Example: stbo:setUtilityBeam(180, 5000, 1, 500)
 function Entity:setUtilityBeam(max_arc, max_range, cycle_time, strength)
     if not self.components.utility_beam then
@@ -402,7 +404,7 @@ function Entity:setUtilityBeam(max_arc, max_range, cycle_time, strength)
             type = 2,
             arc = max_arc,
             direction = 0,
-            range = max_range,
+            range = __utilityBeamRangeForArc(max_arc, max_arc, max_range),
             cycle_time = cycle_time,
             max_arc = max_arc,
             max_range = max_range,
