@@ -838,10 +838,19 @@ if(APPLE)
       # SDL2_LIBRARIES points to the framework itself.
       # For fixup_bundle to pick it up, we need to get its parent directory as the 'root'.
       # SDL2 also depends on hidapi.framework, which comes with the official DMG (https://libsdl.org/download-2.0.php)
-      # Same idea - need the path to it for the dependency manager to pick it up.
+      # so we need the path to it for the dependency manager to pick it up.
+      set(SDL2_BUNDLE_FIXUP_DIRS "")
+      foreach(sdl2_lib ${SDL2_LIBRARIES})
+        if(sdl2_lib MATCHES "\\.framework$")
+          set(SDL2_BUNDLE_FIXUP_DIRS "${sdl2_lib}/..;${sdl2_lib}/Versions/Current/Frameworks")
+        endif()
+      endforeach()
       install(CODE "
-        include(BundleUtilities)
-        fixup_bundle(\"\${CMAKE_INSTALL_PREFIX}/EmptyEpsilon.app\" \"\" \"${SDL2_LIBRARIES}/..;${SDL2_LIBRARIES}/Versions/Current/Frameworks\")
+        set(EMPTYEPSILON_BUNDLE_APP \"\${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}.app\")
+        set(EMPTYEPSILON_BUNDLE_DIRS \"${SDL2_BUNDLE_FIXUP_DIRS}\")
+	# Fixup needs so many mac-specific steps. Moved them to their own file.
+	# macOS is an incredible operating system and everyone should definitely use it.
+        include(\"${CMAKE_CURRENT_SOURCE_DIR}/cmake/FixupBundle.cmake\")
       ")
     else()
       message(WARNING "macOS DMG packaging: ${SDL2_LIBRARIES} does not appear to be a framework. The bundle will not be fixed up properly.")
