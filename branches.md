@@ -218,3 +218,5 @@ cosmetic-shaders 20261128 -- add optional cosmetic full-screen shaders
 engine-trail, engine-trail-old, engine-trail-billboard 20261128 -- replaced with cone/shader emitter option
 
 skybox-decal 20261129 -- add mesh and skybox decal support; BC April 2026 parity
+oz-fork-gpu, sdl_gpu, sdl3_gpu 20261129 -- migrate from OpenGL in SP's renderer to Vulkan/Metal in SDL3's GPU renderer; OpenGL branch moved to oz-fork-opengl
+kzsh:mipmap-updates 20261129 -- integrated in the oz-fork-gpu merges
