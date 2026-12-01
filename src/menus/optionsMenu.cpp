@@ -830,6 +830,59 @@ void OptionsMenu::setupGraphicsOptions()
         fullscreen_toggle->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
         (new GuiTextTooltip(fullscreen_toggle, "FULLSCREEN_TIP", tr("tooltips", "Switch between fullscreen and windowed display mode.")))->setWidth();
 
+        // VSync toggle.
+        auto* vsync_toggle = new GuiToggleButton(graphics_page, "VSYNC_TOGGLE", tr("options", "VSync"),
+            [](bool value)
+            {
+                PreferencesManager::set("vsync", value ? "1" : "0");
+                foreach (Window, window, windows)
+                    window->setVSync(value);
+            }
+        );
+        vsync_toggle
+            ->setValue(PreferencesManager::get("vsync", "1") == "1")
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        (new GuiTextTooltip(vsync_toggle, "VSYNC_TIP", tr("tooltips", "Synchronize rendering with the display refresh rate to prevent tearing. Disable for lower input latency at the cost of possible tearing.")))->setWidth();
+
+        // Frame rate limit selector. Include a custom value from options.ini
+        // so an out-of-list setting is visible and can be adjusted.
+        std::vector<int> frame_limit_options = {0, 30, 60, 90, 120, 144, 240};
+        int frame_limit = PreferencesManager::get("frame_limit", "0").toInt();
+        if (frame_limit < 0) frame_limit = 0;
+        if (std::find(frame_limit_options.begin(), frame_limit_options.end(), frame_limit) == frame_limit_options.end())
+        {
+            frame_limit_options.push_back(frame_limit);
+            std::sort(frame_limit_options.begin(), frame_limit_options.end());
+        }
+
+        std::vector<string> frame_limit_labels;
+        std::vector<string> frame_limit_values;
+        int frame_limit_index = 0;
+        for (size_t n = 0; n < frame_limit_options.size(); n++)
+        {
+            int limit = frame_limit_options[n];
+            if (limit == 0)
+                frame_limit_labels.push_back(tr("options", "Frame rate limit:") + " " + tr("options_frame_limit", "Off"));
+            else
+                frame_limit_labels.push_back(tr("options", "Frame rate limit: {fps} FPS").format({{"fps", string(limit)}}));
+            frame_limit_values.push_back(string(limit));
+            if (limit == frame_limit) frame_limit_index = static_cast<int>(n);
+        }
+
+        auto* frame_limit_selector = new GuiSelector(graphics_page, "FRAME_LIMIT",
+            [](int index, string value)
+            {
+                int limit = value.toInt();
+                engine->setFrameLimit(limit);
+                PreferencesManager::set("frame_limit", string(limit));
+            }
+        );
+        frame_limit_selector
+            ->setOptions(frame_limit_labels, frame_limit_values)
+            ->setSelectionIndex(frame_limit_index)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        (new GuiTextTooltip(frame_limit_selector, "FRAME_LIMIT_TIP", tr("tooltips", "Limit the maximum frame rate. Off runs as fast as the system allows, or as fast as VSync permits.")))->setWidth();
+
         // Field of view slider.
         auto initial_fov = PreferencesManager::get("main_screen_camera_fov", "60").toFloat();
         if (initial_fov <= 30.0f || initial_fov >= 140.0f)

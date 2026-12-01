@@ -121,6 +121,7 @@ int main(int argc, char** argv)
     auto configuration_path = initConfiguration(argc, argv);
 
     new Engine();
+    engine->setFrameLimit(PreferencesManager::get("frame_limit", "0").toInt());
     initSystemsAndComponents();
 
 #if !defined(DEBUG)

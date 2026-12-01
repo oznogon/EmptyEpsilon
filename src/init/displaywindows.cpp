@@ -93,6 +93,7 @@ bool createDisplayWindows()
     int height = 900;
     int fsaa = 0;
     Window::Mode fullscreen = (Window::Mode)PreferencesManager::get("fullscreen", "1").toInt();
+    bool vsync = PreferencesManager::get("vsync", "1") == "1";
 
     if (PreferencesManager::get("fsaa").toInt() > 0)
     {
@@ -108,7 +109,7 @@ bool createDisplayWindows()
     }
 #endif
 
-    windows.push_back(new Window({width, height}, fullscreen, cosmeticShaders.empty() ? static_cast<RenderChain*>(warpPostProcessor) : static_cast<RenderChain*>(cosmeticShaders.back().processor), fsaa));
+    windows.push_back(new Window({width, height}, fullscreen, cosmeticShaders.empty() ? static_cast<RenderChain*>(warpPostProcessor) : static_cast<RenderChain*>(cosmeticShaders.back().processor), fsaa, vsync));
     window_render_layers.push_back(defaultRenderLayer);
 
     auto n = PreferencesManager::get("multimonitor", "0").toInt();
@@ -128,7 +129,7 @@ bool createDisplayWindows()
             auto wrl = new RenderLayer();
             auto ml = new RenderLayer(wrl);
             new MouseRenderer(ml);
-            windows.push_back(new Window({width, height}, fullscreen, ml, fsaa));
+            windows.push_back(new Window({width, height}, fullscreen, ml, fsaa, vsync));
             window_render_layers.push_back(wrl);
             new SecondMonitorScreen(static_cast<int>(windows.size() - 1));
         }
