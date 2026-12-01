@@ -16,9 +16,12 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
     setPosition(-20.0f, 70.0f, sp::Alignment::TopRight);
 
     button_strip = new GuiPanel(this, "MAIN_SCREEN_CONTROLS_STRIP");
-    button_strip->setPosition(0.0f, 0.0f, sp::Alignment::TopLeft)->setSize(GuiElement::GuiSizeMax, 0.0f)->hide();
+    button_strip
+        ->setPosition(0.0f, 0.0f, sp::Alignment::TopLeft)
+        ->setSize(GuiElement::GuiSizeMax, 0.0f)
+        ->hide()
+        ->setAttribute("layout", "vertical");
     // button_strip->setAttribute("padding", "0, 0, 50, 0");
-    button_strip->setAttribute("layout", "vertical");
 
     // Set which buttons appear when opening the main screen controls.
     open_button = new GuiToggleButton(this, "MAIN_SCREEN_CONTROLS_SHOW", tr("controlbutton", "Main screen"),
@@ -26,7 +29,8 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
     {
         auto active_mode = MainScreenSetting::Front;
         if (!my_spaceship) return;
-        if (auto pc = my_spaceship.getComponent<PlayerControl>()) active_mode = pc->main_screen_setting;
+        auto pc = my_spaceship.getComponent<PlayerControl>();
+        if (pc) active_mode = pc->main_screen_setting;
 
         // 3D controls
         if (front_button)
@@ -37,6 +41,7 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
             left_button->setValue(active_mode == MainScreenSetting::Left);
         if (right_button)
             right_button->setValue(active_mode == MainScreenSetting::Right);
+        bridge_button->setValue(pc->main_screen_first_person);
         if (target_lock_button)
             target_lock_button->setValue(active_mode == MainScreenSetting::Target);
 
@@ -64,22 +69,17 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
             // Only show camera button if player has a main screen camera assigned
             string camera_name = "Camera";
             bool has_camera = false;
-            if (my_spaceship)
+
+            if (pc && pc->main_screen_camera)
             {
-                if (auto pc = my_spaceship.getComponent<PlayerControl>())
-                {
-                    if (pc->main_screen_camera)
-                    {
-                        has_camera = true;
-                        if (auto cam = pc->main_screen_camera.getComponent<CinematicCamera>())
-                        {
-                            camera_name = cam->name;
-                        }
-                    }
-                }
+                has_camera = true;
+                if (auto cam = pc->main_screen_camera.getComponent<CinematicCamera>())
+                    camera_name = cam->name;
             }
-            camera_button->setText(camera_name);
-            camera_button->setVisible(has_camera);
+
+            camera_button
+                ->setText(camera_name)
+                ->setVisible(has_camera);
         }
 
         // Overlay controls
@@ -97,9 +97,13 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
             button_strip->setSize(GuiElement::GuiSizeMax, strip_size);
         }
 
-        button_strip->setVisible(value)->moveToFront();
+        button_strip
+            ->setVisible(value)
+            ->moveToFront();
     });
-    open_button->setValue(false)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+    open_button
+        ->setValue(false)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     // Front, back, left, and right view buttons.
     buttons.push_back(new GuiToggleButton(button_strip, "MAIN_SCREEN_FRONT_BUTTON", tr("mainscreen", "Front"),
@@ -141,6 +145,19 @@ GuiMainScreenControls::GuiMainScreenControls(GuiContainer* owner)
         closePopup();
     }));
     right_button = buttons.back();
+
+    buttons.push_back(new GuiToggleButton(button_strip, "MAIN_SCREEN_BRIDGE_BUTTON", tr("mainscreen", "Bridge"),
+    [this](bool value)
+    {
+        if (my_spaceship)
+        {
+            auto pc = my_spaceship.getComponent<PlayerControl>();
+            my_player_info->commandMainScreenFirstPerson(!pc->main_screen_first_person);
+        }
+
+        closePopup();
+    }));
+    bridge_button = buttons.back();
 
     // If the player has control over weapons targeting, they can enable the
     // target view on the main screen.

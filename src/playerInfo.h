@@ -62,6 +62,7 @@ public:
     void commandTransferMissile(sp::ecs::Entity target, int missile_type, int quantity);
     void commandSetShields(bool enabled);
     void commandMainScreenSetting(MainScreenSetting mainScreen);
+    void commandMainScreenFirstPerson(bool enabled);
     void commandMainScreenOverlay(MainScreenOverlay mainScreen);
     void commandScan(sp::ecs::Entity object, sp::ecs::Entity link_source = sp::ecs::Entity());
     void commandSetSystemPowerRequest(ShipSystem::Type system, float power_level);

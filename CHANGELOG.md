@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026-12]
+
+### New features
+
+- Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
+
 ## [2026-11]
 
 ### New features

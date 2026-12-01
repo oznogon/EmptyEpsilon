@@ -5,7 +5,6 @@
 #include "crewPosition.h"
 #include <ecs/entity.h>
 
-
 enum class MainScreenSetting
 {
     Front = 0,
@@ -39,6 +38,8 @@ class PlayerControl
 public:
     // Main screen content
     MainScreenSetting main_screen_setting = MainScreenSetting::Front;
+    // Main screen perspective
+    bool main_screen_first_person = false;
     // Content overlaid on the main screen, such as comms
     MainScreenOverlay main_screen_overlay = MainScreenOverlay::HideComms;
 

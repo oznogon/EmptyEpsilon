@@ -127,6 +127,7 @@ void ScreenMainScreen::update(float delta)
     {
         soundManager->stopMusic();
         impulse_sound->stop();
+        utility_beam_sound->stop();
         destroy();
         returnToShipSelection(getRenderLayer());
     }
@@ -152,8 +153,32 @@ void ScreenMainScreen::update(float delta)
 
     if (my_spaceship)
     {
+        // Handle hotkeys.
+        if (keys.mainscreen_forward.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Front);
+        if (keys.mainscreen_left.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Left);
+        if (keys.mainscreen_right.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Right);
+        if (keys.mainscreen_back.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Back);
+        if (keys.mainscreen_target.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Target);
+        if (keys.mainscreen_tactical_radar.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Tactical);
+        if (keys.mainscreen_long_range_radar.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::LongRange);
+        if (keys.mainscreen_strategic_map.getDown())
+            my_player_info->commandMainScreenSetting(MainScreenSetting::Strategic);
+
         if (auto pc = my_spaceship.getComponent<PlayerControl>())
         {
+            // Handle first person hotkey, which depends on PlayerControl state.
+            if (keys.mainscreen_first_person.getDown())
+                my_player_info->commandMainScreenFirstPerson(!pc->main_screen_first_person);
+
+            viewport->first_person = pc->main_screen_first_person;
+
             switch (pc->main_screen_setting)
             {
             case MainScreenSetting::Front:
@@ -187,7 +212,7 @@ void ScreenMainScreen::update(float delta)
                 break;
             }
 
-            // Apply camera view if in Camera mode
+            // Apply camera view if in Camera mode.
             if (pc->main_screen_setting == MainScreenSetting::Camera
                 && pc->main_screen_camera)
             {
@@ -214,8 +239,8 @@ void ScreenMainScreen::update(float delta)
             }
             else
             {
-                // Restore heading and spacedust settings when not in camera mode
-                uint8_t flags = PreferencesManager::get("main_screen_flags","7").toInt();
+                // Restore heading and spacedust settings when not in camera mode.
+                uint8_t flags = PreferencesManager::get("main_screen_flags", "7").toInt();
                 if (flags & GuiViewportMainScreen::flag_headings)
                     viewport->showHeadings();
                 else viewport->hideHeadings();
@@ -238,35 +263,15 @@ void ScreenMainScreen::update(float delta)
             }
         }
 
-        // Update impulse sound volume and pitch.
+        // Update sound volume and pitch.
         impulse_sound->update(delta);
+        utility_beam_sound->update(delta);
     }
-    // If we're not the player ship (ie. we exploded), don't play impulse
-    // engine sounds.
-    else impulse_sound->stop();
-
-    utility_beam_sound->update(delta);
-
-    if (my_spaceship)
+    // If we're not the player ship (i.e. we exploded), don't play sounds.
+    else
     {
-        if (keys.mainscreen_forward.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Front);
-        if (keys.mainscreen_left.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Left);
-        if (keys.mainscreen_right.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Right);
-        if (keys.mainscreen_back.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Back);
-        if (keys.mainscreen_target.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Target);
-        if (keys.mainscreen_tactical_radar.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Tactical);
-        if (keys.mainscreen_long_range_radar.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::LongRange);
-        if (keys.mainscreen_strategic_map.getDown())
-            my_player_info->commandMainScreenSetting(MainScreenSetting::Strategic);
-        if (keys.mainscreen_first_person.getDown())
-            viewport->first_person = !viewport->first_person;
+        impulse_sound->stop();
+        utility_beam_sound->stop();
     }
 }
 

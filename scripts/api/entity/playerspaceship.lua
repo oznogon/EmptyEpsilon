@@ -674,6 +674,13 @@ function Entity:commandMainScreenSetting(setting)
     commandMainScreenSetting(self, setting)
     return self
 end
+--- Commands this player ship to change its Main Screen first-person perspective.
+--- Example:
+--- ship:commandMainScreenFirstPerson(true) -- command setting the main screen perspective to first person
+function Entity:commandMainScreenFirstPerson(setting)
+    commandMainScreenFirstPerson(self, setting)
+    return self
+end
 --- Commands this player ship to change its Main Screen comms overlay to the given setting.
 --- Example:
 --- ship:commandMainScreenOverlay("hidecomms") -- command setting the main screen view to hide the comms overlay

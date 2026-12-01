@@ -86,6 +86,7 @@ static const uint16_t CMD_UNLOAD_TUBE = 0x0007;
 static const uint16_t CMD_FIRE_TUBE = 0x0008;
 static const uint16_t CMD_SET_SHIELDS = 0x0009;
 static const uint16_t CMD_SET_MAIN_SCREEN_SETTING = 0x000A; // Overlay is 0x0027
+static const uint16_t CMD_SET_MAIN_SCREEN_FIRST_PERSON = 0x0106;
 static const uint16_t CMD_SCAN_OBJECT = 0x000B;
 static const uint16_t CMD_SCAN_DONE = 0x000C;
 static const uint16_t CMD_SCAN_CANCEL = 0x000D;
@@ -183,6 +184,7 @@ static const uint16_t CMD_UPDATE_SHIP_ID = 0x0102;
 static const uint16_t CMD_UPDATE_MAIN_SCREEN = 0x0103;
 static const uint16_t CMD_UPDATE_MAIN_SCREEN_CONTROL = 0x0104;
 static const uint16_t CMD_UPDATE_NAME = 0x0105;
+// static const uint16_t CMD_SET_MAIN_SCREEN_FIRST_PERSON = 0x0106; set in ship commands above
 
 P<PlayerInfo> my_player_info;
 sp::ecs::Entity my_spaceship;
@@ -449,6 +451,13 @@ void PlayerInfo::commandMainScreenSetting(MainScreenSetting mainScreen)
 {
     sp::io::DataBuffer packet;
     packet << CMD_SET_MAIN_SCREEN_SETTING << mainScreen;
+    sendClientCommand(packet);
+}
+
+void PlayerInfo::commandMainScreenFirstPerson(bool enabled)
+{
+    sp::io::DataBuffer packet;
+    packet << CMD_SET_MAIN_SCREEN_FIRST_PERSON << enabled;
     sendClientCommand(packet);
 }
 
@@ -1373,6 +1382,15 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
 
             if (auto pc = ship.getComponent<PlayerControl>())
                 pc->main_screen_setting = mss;
+        }
+        break;
+    case CMD_SET_MAIN_SCREEN_FIRST_PERSON:
+        {
+            bool active;
+            packet >> active;
+
+            if (auto pc = ship.getComponent<PlayerControl>())
+                pc->main_screen_first_person = active;
         }
         break;
     case CMD_SET_MAIN_SCREEN_OVERLAY:

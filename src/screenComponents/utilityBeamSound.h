@@ -18,4 +18,5 @@ public:
     ~UtilityBeamSound();
 
     void update(float delta);
+    void stop();
 };

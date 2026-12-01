@@ -11,14 +11,11 @@
 GuiViewportMainScreen::GuiViewportMainScreen(GuiContainer* owner, string id)
 : GuiViewport3D(owner, id)
 {
-    uint8_t flags = PreferencesManager::get("main_screen_flags","7").toInt();
+    uint8_t flags = PreferencesManager::get("main_screen_flags", "7").toInt();
 
-    if (flags & flag_callsigns)
-      showCallsigns();
-    if (flags & flag_headings)
-      showHeadings();
-    if (flags & flag_spacedust)
-      showSpacedust();
+    if (flags & flag_callsigns) showCallsigns();
+    if (flags & flag_headings) showHeadings();
+    if (flags & flag_spacedust) showSpacedust();
 
     first_person = PreferencesManager::get("first_person") == "1";
 }
@@ -30,15 +27,14 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
 
     if (override_entity)
     {
-        auto transform = override_entity.getComponent<sp::Transform>();
-        if (transform)
+        if (auto transform = override_entity.getComponent<sp::Transform>())
         {
             float radius = 300.0f;
             if (auto physics = override_entity.getComponent<sp::Physics>())
                 radius = physics->getSize().x;
             float target_camera_yaw = transform->getRotation();
             auto cameraPosition2D = transform->getPosition() + vec2FromAngle(target_camera_yaw) * radius;
-            camera_position = glm::vec3(cameraPosition2D.x, cameraPosition2D.y, radius / 10.f);
+            camera_position = glm::vec3(cameraPosition2D.x, cameraPosition2D.y, radius * 0.1f);
             camera_yaw = target_camera_yaw;
             camera_pitch = 0.0f;
         }
@@ -47,17 +43,24 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
     {
         auto transform = my_spaceship.getComponent<sp::Transform>();
         if (!transform) return;
+
         auto pc = my_spaceship.getComponent<PlayerControl>();
+        if (pc) first_person = pc->main_screen_first_person;
+
         // Check if our selected ship has a weapons target.
         sp::ecs::Entity target_entity;
         if (auto mt = my_spaceship.getComponent<MissileWeaponTarget>())
             target_entity = mt->entity;
         if (!target_entity)
+        {
             if (auto bt = my_spaceship.getComponent<BeamWeaponTarget>())
                 target_entity = bt->entity;
+        }
         if (!target_entity)
+        {
             if (auto t = my_spaceship.getComponent<Target>())
                 target_entity = t->entity;
+        }
 
         float target_camera_yaw = transform->getRotation();
 
@@ -78,8 +81,7 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
 
                 target_camera_yaw = vec2ToAngle(transform->getPosition() - tot_coordinates) + 180.0f;
             }
-            else
-                tot_coordinates = {0.0f, 0.0f};
+            else tot_coordinates = {0.0f, 0.0f};
             break;
         default: break;
         }
@@ -87,14 +89,14 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
 
         float camera_ship_distance = 420.0f;
         float camera_ship_height = 420.0f;
+
         if (first_person)
         {
             float radius = 300.0f;
             auto physics = my_spaceship.getComponent<sp::Physics>();
-            if (physics)
-                radius = physics->getSize().x;
+            if (physics) radius = physics->getSize().y;
             camera_ship_distance = -radius;
-            camera_ship_height = radius / 10.f;
+            camera_ship_height = physics->getSmallestDimension() * 0.1f;
             camera_pitch = 0;
         }
         auto cameraPosition2D = transform->getPosition() + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
@@ -110,5 +112,6 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
             camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
         }
     }
+
     GuiViewport3D::onDraw(renderer);
 }

@@ -25,6 +25,7 @@ namespace sp::io {
 
 BASIC_REPLICATION_IMPL(PlayerControlReplication, PlayerControl)
     BASIC_REPLICATION_FIELD(main_screen_setting);
+    BASIC_REPLICATION_FIELD(main_screen_first_person);
     BASIC_REPLICATION_FIELD(main_screen_overlay);
     BASIC_REPLICATION_FIELD(main_screen_camera);
     BASIC_REPLICATION_FIELD(alert_level);

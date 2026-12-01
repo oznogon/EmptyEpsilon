@@ -1,19 +1,18 @@
 #include "utilityBeamSound.h"
-
 #include "soundManager.h"
 #include "playerInfo.h"
+
 #include "components/utilityBeam.h"
 #include "components/mounts.h"
+
 #include "gui/theme.h"
 #include "gui/gui2_element.h"
 
 #include <algorithm>
 
-
 UtilityBeamSound::UtilityBeamSound()
 {
-    auto beam_style = GuiTheme::getCurrentTheme()->getStyle("utility_beam.active");
-    if (beam_style)
+    if (auto beam_style = GuiTheme::getCurrentTheme()->getStyle("utility_beam.active"))
         beam_sound_file = beam_style->get(GuiElement::State::Normal).sound;
 
     if (!beam_sound_file.empty())
@@ -22,17 +21,12 @@ UtilityBeamSound::UtilityBeamSound()
 
 UtilityBeamSound::~UtilityBeamSound()
 {
-    if (soundManager && beam_sound_id != -1)
-    {
-        soundManager->stopSound(beam_sound_id);
-        beam_sound_id = -1;
-    }
+    if (soundManager && beam_sound_id != -1) stop();
 }
 
 void UtilityBeamSound::update(float delta)
 {
-    if (beam_sound_id == -1)
-        return;
+    if (beam_sound_id == -1) return;
 
     if (!my_spaceship)
     {
@@ -44,13 +38,20 @@ void UtilityBeamSound::update(float delta)
 
     if (auto utility_beam = my_spaceship.getComponent<UtilityBeam>())
     {
-        auto mounts = my_spaceship.getComponent<Mounts>();
         bool is_firing = false;
-        if (mounts) {
-            for (auto& m : mounts->mounts) {
-                if (m.type == MountType::UtilityBeam) { is_firing = m.is_firing; break; }
+
+        if (auto mounts = my_spaceship.getComponent<Mounts>())
+        {
+            for (auto& m : mounts->mounts)
+            {
+                if (m.type == MountType::UtilityBeam)
+                {
+                    is_firing = m.is_firing;
+                    break;
+                }
             }
         }
+
         if (is_firing)
         {
             if (!beam_audible)
@@ -67,9 +68,7 @@ void UtilityBeamSound::update(float delta)
 
             float effectiveness = utility_beam->getSystemEffectiveness();
             if (effectiveness <= 0.0f)
-            {
                 soundManager->setSoundVolume(beam_sound_id, 0.0f);
-            }
             else
             {
                 float target_volume = 100.0f * std::min(effectiveness, 1.0f);
@@ -106,10 +105,7 @@ void UtilityBeamSound::update(float delta)
                     soundManager->setSoundPitch(beam_sound_id, 0.5f + t * (target_pitch - 0.5f));
                 }
             }
-            else
-            {
-                soundManager->setSoundVolume(beam_sound_id, 0.0f);
-            }
+            else soundManager->setSoundVolume(beam_sound_id, 0.0f);
         }
     }
     else
@@ -118,4 +114,10 @@ void UtilityBeamSound::update(float delta)
         beam_audible = false;
         beam_fading_out = false;
     }
+}
+
+void UtilityBeamSound::stop()
+{
+    soundManager->stopSound(beam_sound_id);
+    beam_sound_id = -1;
 }

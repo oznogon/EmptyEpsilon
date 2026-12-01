@@ -15,6 +15,7 @@ private:
     GuiToggleButton* back_button;
     GuiToggleButton* left_button;
     GuiToggleButton* right_button;
+    GuiToggleButton* bridge_button;
     GuiToggleButton* target_lock_button;
     GuiToggleButton* tactical_button;
     GuiToggleButton* long_range_button;

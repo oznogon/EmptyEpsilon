@@ -570,11 +570,10 @@ static int luaSetBackgroundSkyboxLayer(lua_State* L)
     const float center_u = static_cast<float>(luaL_checknumber(L, 4));
     const float center_v = static_cast<float>(luaL_checknumber(L, 5));
     const float half_u = static_cast<float>(luaL_optnumber(L, 6, 0.5));
-    const float half_v = static_cast<float>(luaL_optnumber(L, 7, half_u));
+    const float half_v = static_cast<float>(luaL_optnumber(L, 7, static_cast<double>(half_u)));
     const float alpha = static_cast<float>(luaL_optnumber(L, 8, 1.0));
 
-    if (!gameGlobalInfo)
-        return 0;
+    if (!gameGlobalInfo) return 0;
 
     if (index < 1 || index > static_cast<int>(GameGlobalInfo::MAX_BACKGROUND_SKYBOX_LAYERS))
     {
@@ -1868,6 +1867,18 @@ void luaCommandMainScreenSetting(sp::ecs::Entity ship, MainScreenSetting mainScr
 
     if (auto pc = ship.getComponent<PlayerControl>())
         pc->main_screen_setting = mainScreen;
+}
+
+void luaCommandMainScreenFirstPerson(sp::ecs::Entity ship, bool enabled)
+{
+    if (my_player_info && my_player_info->ship == ship)
+    {
+        my_player_info->commandMainScreenFirstPerson(enabled);
+        return;
+    }
+
+    if (auto pc = ship.getComponent<PlayerControl>())
+        pc->main_screen_first_person = enabled;
 }
 
 void luaCommandMainScreenOverlay(sp::ecs::Entity ship, MainScreenOverlay mainScreen)
