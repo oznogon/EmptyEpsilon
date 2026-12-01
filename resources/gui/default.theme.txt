@@ -312,13 +312,16 @@
 
     # GuiKeyValueDisplay
     [keyvalue] {
+        color: #FFFFFF
         [keyvalue.back] {
             image: gui/widget/KeyValueBackground.png
         }
         [keyvalue.key] {
+            color.disabled: #FFFFFF4D
         }
         [keyvalue.value] {
             font: gui/fonts/BigShouldersDisplay-ExtraBold.ttf
+            color.disabled: #FFFFFF4D
         }
     }
 
