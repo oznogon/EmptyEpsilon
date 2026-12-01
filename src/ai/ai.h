@@ -45,6 +45,11 @@ protected:
     float update_target_delay = random(0.0f, 0.5f);
     float pathfind_cooldown = random(0.0f, 1.0f);
 
+    // Keep distance from the last flyTowards() call. Used by runLight so its
+    // cached-route movement and warp gating respect the same standoff as the
+    // heavy update.
+    float cached_keep_distance = 0.0f;
+
     bool had_target_last_frame = false;
 
     // When false, flyTowards/flyFormation skip path re-planning even if

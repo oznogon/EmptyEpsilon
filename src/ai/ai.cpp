@@ -158,12 +158,18 @@ void ShipAI::runLight(float delta)
             if (auto thrusters = owner.getComponent<ManeuveringThrusters>())
                 thrusters->target = target_rotation;
 
+            // A keep distance only applies to the final goal, not intermediate
+            // waypoints.
+            const float keep_distance = pathPlanner.route.size() == 1 ? cached_keep_distance : 0.0f;
+
             auto warp = owner.getComponent<WarpDrive>();
             auto jump = owner.getComponent<JumpDrive>();
             if ((warp || jump) && !WarpSystem::isWarpJammed(owner))
             {
+                // Don't warp inside the standoff distance, or we carry too much
+                // speed into it and collide with the target.
                 if (warp)
-                    warp->request = (rotation_diff < 30.0f && distance > 2000.0f) ? 1 : 0;
+                    warp->request = (rotation_diff < 30.0f && distance > 2000.0f + keep_distance) ? 1 : 0;
 
                 if (distance > 10000.0f
                     && jump
@@ -175,7 +181,9 @@ void ShipAI::runLight(float delta)
                         float jump_distance = distance;
                         if (pathPlanner.route.size() < 2)
                         {
-                            jump_distance -= 3000.0f;
+                            // Land outside our standoff, which includes the
+                            // target's size.
+                            jump_distance -= std::max(3000.0f, keep_distance + 1000.0f);
                             if (has_missiles) jump_distance -= 5000.0f;
                         }
 
@@ -189,16 +197,13 @@ void ShipAI::runLight(float delta)
                 }
             }
 
-            float keep_distance = 0.0f;
-            if (pathPlanner.route.size() > 1) keep_distance = 0.0f;
-
             auto impulse = owner.getComponent<ImpulseEngine>();
             if (impulse && impulse->max_speed_forward > 0.0f)
             {
                 if (distance > keep_distance + impulse->max_speed_forward * 5.0f)
                     impulse->request = 1.0f;
                 else
-                    impulse->request = (distance - keep_distance) / impulse->max_speed_forward * 5.0f;
+                    impulse->request = (distance - keep_distance) / (impulse->max_speed_forward * 5.0f);
 
                 if (rotation_diff > 90.0f)
                     impulse->request = -impulse->request;
@@ -798,7 +803,7 @@ void ShipAI::runAttack(sp::ecs::Entity target)
     auto tt = target.getComponent<sp::Transform>();
     if (!tt) return;
 
-    // Define the attack approach distance.
+    // Define the attack approach distance from the target's collider.
     // - Default to 4U for most missile weapons.
     // - Approach to 70% of max beam range if using beam weapons, to keep
     //   targets far enough within beam range to pursue if they attempt to
@@ -811,22 +816,18 @@ void ShipAI::runAttack(sp::ecs::Entity target)
     float attack_distance = 4000.0f;
     if (has_beams)
     {
-        // Beam range is measured from the mounts, so add the mounts' average
-        // offset projected onto the bearing to the target to get our reach
-        // from the ship's center.
+        // Measure beam range from the mounts.
         float effective_beam_range = beam_weapon_range;
         if (center_distance > 0.0f)
             effective_beam_range += glm::dot(rotateVec2(beam_mount_offset, ot->getRotation()), position_diff / center_distance);
-        attack_distance = effective_beam_range * 0.7f;
+        attack_distance = std::max(0.0f, effective_beam_range) * 0.7f;
     }
     else if (has_missiles && MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f)
         attack_distance = 2500.0f;
 
-    // Measure range and approach distance to the target's hull instead of its
-    // center, so large ships are engaged at the intended weapon range.
+    // Measure range to the target's collider.
     const float target_radius = getEntityRadius(target);
     const float distance = std::max(0.0f, center_distance - target_radius);
-    attack_distance = std::max(0.0f, attack_distance - target_radius);
 
     // Attack with missiles, if we have weapon tubes.
     if (has_missiles)
@@ -843,11 +844,10 @@ void ShipAI::runAttack(sp::ecs::Entity target)
 
                 if (mount.state == MountState::Loaded && missile_fire_delay <= 0.0f && canFireMissile(mount, *mounts))
                 {
-                    // Launch range is measured from the tube's position on the
-                    // hull to the target's hull.
+                    // Measure launch range measured from the mount's position to the
+                    // target's collider.
                     const float mount_distance = glm::length(tt->getPosition() - getMountWorldPosition(mount)) - target_radius;
-                    if (mount_distance >= 4500.0f)
-                        continue;
+                    if (mount_distance >= 4500.0f) continue;
 
                     const float target_angle = calculateFiringSolution(target, mount);
                     if (target_angle != std::numeric_limits<float>::infinity())
@@ -860,7 +860,7 @@ void ShipAI::runAttack(sp::ecs::Entity target)
         }
     }
 
-    // If standing our ground, only rotate to face our weapons to the taget.
+    // If standing our ground, rotate only to face our weapons at the taget.
     if (ai->orders == AIOrder::StandGround)
     {
         if (auto thrusters = owner.getComponent<ManeuveringThrusters>())
@@ -873,12 +873,15 @@ void ShipAI::runAttack(sp::ecs::Entity target)
         if (MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f &&
             (weapon_direction == EWeaponDirection::Side || weapon_direction == EWeaponDirection::Left || weapon_direction == EWeaponDirection::Right))
         {
-            // Calculate the angle to the target
+            // Cache standoff as a center-to-center distance.
+            cached_keep_distance = attack_distance + target_radius;
+
+            // Calculate the angle to the target.
             auto target_position = tt->getPosition();
             auto diff = target_position - ot->getPosition();
             float angle_to_target = vec2ToAngle(diff);
 
-            // Determine which side to face toward target.
+            // Determine which side to face toward the target.
             float desired_rotation = angle_to_target;
 
             if (weapon_direction == EWeaponDirection::Left)
@@ -935,13 +938,14 @@ void ShipAI::runAttack(sp::ecs::Entity target)
             ) angle += 160.0f;
             else angle -= 160.0f;
 
-            // attack_distance points at the hull, so add the target's radius
-            // back to orbit around the target's center.
+            // Add the target's radius back to orbit around the target's center.
             target_position += vec2FromAngle(angle) * (attack_distance + target_radius);
             flyTowards(target_position, 0);
         }
-        // If we're not in range, get into attack_distance range.
-        else flyTowards(tt->getPosition(), attack_distance);
+        // If we're not in range, get into attack_distance range. The keep
+        // distance is measured to the target's center, so add its radius to
+        // stand off from the hull instead of flying into it.
+        else flyTowards(tt->getPosition(), attack_distance + target_radius);
     }
 }
 
@@ -965,6 +969,10 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
 
     float my_radius = getEntityRadius(owner);
     if (my_radius <= 0.0f) my_radius = 300.0f;
+
+    // Remember the standoff so runLight's cached-route movement and warp gating
+    // use the same keep distance as this heavy update.
+    cached_keep_distance = keep_distance;
 
     // Throttle expensive pathfinding for ships with an existing route.
     // When async pathfinding is available, offload A* to a worker thread.
@@ -997,12 +1005,18 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
         if (auto thrusters = owner.getComponent<ManeuveringThrusters>())
             thrusters->target = target_rotation;
 
+        // A keep distance only applies to the final goal, not intermediate
+        // waypoints.
+        if (pathPlanner.route.size() > 1) keep_distance = 0.0f;
+
         auto warp = owner.getComponent<WarpDrive>();
         auto jump = owner.getComponent<JumpDrive>();
         if ((warp || jump) && !WarpSystem::isWarpJammed(owner))
         {
+            // Don't warp inside the standoff distance, or we carry too much
+            // speed into it and collide with the target.
             if (warp)
-                warp->request = (rotation_diff < 30.0f && distance > 2000.0f) ? 1 : 0;
+                warp->request = (rotation_diff < 30.0f && distance > 2000.0f + keep_distance) ? 1 : 0;
 
             if (distance > 10000.0f
                 && jump
@@ -1016,7 +1030,9 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
                     // If the route's long and we can jump, jump.
                     if (pathPlanner.route.size() < 2)
                     {
-                        jump_distance -= 3000.0f;
+                        // Land outside our standoff, which includes the
+                        // target's size.
+                        jump_distance -= std::max(3000.0f, keep_distance + 1000.0f);
                         // Land farther from the target if it has missiles.
                         if (has_missiles) jump_distance -= 5000.0f;
                     }
@@ -1032,15 +1048,13 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
             }
         }
 
-        if (pathPlanner.route.size() > 1) keep_distance = 0.0f;
-
         auto impulse = owner.getComponent<ImpulseEngine>();
         if (impulse && impulse->max_speed_forward > 0.0f)
         {
             if (distance > keep_distance + impulse->max_speed_forward * 5.0f)
                 impulse->request = 1.0f;
             else
-                impulse->request = (distance - keep_distance) / impulse->max_speed_forward * 5.0f;
+                impulse->request = (distance - keep_distance) / (impulse->max_speed_forward * 5.0f);
 
             if (rotation_diff > 90.0f) impulse->request = -impulse->request;
             else if (rotation_diff < 45.0f)
@@ -1055,7 +1069,11 @@ void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
     auto ai = owner.getComponent<AIController>();
     if (!ai) return;
 
-    // If we don't exist, we can't do this.
+    // Reset runLight cached-route movement.
+    cached_keep_distance = 0.0f;
+
+    // If we don't have a Transform (don't exist, are internally docked), we
+    // can't fly in formation.
     auto ot = owner.getComponent<sp::Transform>();
     if (!ot) return;
 
@@ -1134,7 +1152,7 @@ void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
         }
         else
         {
-            if (distance > r / 2.0f)
+            if (distance > r * 0.5f)
             {
                 target_rotation += angleDifference(target_rotation, tt->getRotation()) * (1.0f - distance / r);
                 impulse->request = distance / r;
