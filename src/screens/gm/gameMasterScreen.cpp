@@ -507,6 +507,62 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setPosition(280.0f, -70.0f, sp::Alignment::BottomLeft)
         ->setSize(150.0f, GuiElement::GuiSizeRow);
 
+    // Faction info browser button and panel
+    auto faction_browser_panel = new GuiPanel(this, "FACTION_INFO_BROWSER");
+    faction_browser_panel
+        ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
+        ->setSize(500.0f, 600.0f)
+        ->hide();
+
+    (new GuiButton(faction_browser_panel, "", tr("button", "X"),
+        [faction_browser_panel]() { faction_browser_panel->hide(); }
+    ))
+        ->setPosition(0.0f, 0.0f, sp::Alignment::TopRight)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
+
+    GuiElement* faction_container = new GuiElement(faction_browser_panel, "");
+    faction_container
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+    faction_container
+        ->setAttribute("padding", "20");
+
+    (new GuiLabel(faction_container, "", tr("Factions")))
+        ->setAlignment(sp::Alignment::Center)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+    auto faction_listbox = new GuiListbox(faction_container, "",
+        [this, faction_browser_panel](int index, string value)
+        {
+            auto entity = sp::ecs::Entity::fromString(value);
+            if (entity)
+            {
+                tweak_dialog->open(entity, tr("tweak-tab", "Faction info"));
+                faction_browser_panel->hide();
+            }
+        }
+    );
+    faction_listbox
+        ->setSortByName(true)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("padding", "0, 20");
+
+    (new GuiButton(this, "FACTION_INFO_BROWSER_BTN", tr("button", "Factions"),
+        [faction_listbox, faction_browser_panel]()
+        {
+            faction_listbox->setOptions({});
+            for (auto [entity, info] : sp::ecs::Query<FactionInfo>())
+                faction_listbox->addEntry(
+                    info.locale_name.empty() ? info.name : info.locale_name,
+                    entity.toString()
+                );
+
+            faction_browser_panel->show();
+        }
+    ))
+        ->setPosition(280.0f, -170.0f, sp::Alignment::BottomLeft)
+        ->setSize(150.0f, GuiElement::GuiSizeRow);
+
     // Player ship hailing controls
     player_comms_hail = new GuiButton(this, "HAIL_PLAYER", tr("button", "Hail ship"), [this]() {
         for(auto obj : targets.getTargets())

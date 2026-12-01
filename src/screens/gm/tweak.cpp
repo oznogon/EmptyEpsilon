@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <i18n.h>
 #include <limits>
 #include <type_traits>
@@ -156,6 +157,19 @@ static string getCommsTransmitterStateString(CommsTransmitter::State state)
     case CommsTransmitter::State::ChannelFailed:     return tr("comms_state", "Channel failed");
     case CommsTransmitter::State::ChannelBroken:     return tr("comms_state", "Channel broken");
     case CommsTransmitter::State::ChannelClosed:     return tr("comms_state", "Channel closed");
+    }
+
+    return tr("Unknown");
+}
+
+// Convert a faction relation to a localized string.
+static string factionRelationToString(FactionRelation relation)
+{
+    switch (relation)
+    {
+    case FactionRelation::Friendly: return tr("faction_relation", "Friendly");
+    case FactionRelation::Neutral:  return tr("faction_relation", "Neutral");
+    case FactionRelation::Enemy:    return tr("faction_relation", "Enemy");
     }
 
     return tr("Unknown");
@@ -1144,6 +1158,140 @@ private:
         // Default to (None).
         setSelectionIndex(0);
     }
+};
+
+// Lists all other factions and lets the GM set the current faction's relation
+// to each one. Relation changes are applied to both factions, matching the Lua
+// setFriendly(), setEnemy(), and setNeutral() APIs.
+class GuiFactionRelationListTweak : public GuiElement
+{
+public:
+    GuiFactionRelationListTweak(GuiContainer* owner) : GuiElement(owner, "")
+    {
+        setSize(GuiElement::GuiSizeMax, 30.0f);
+        setAttribute("layout", "vertical");
+    }
+
+    virtual void onUpdate() override
+    {
+        auto subject = getSubject();
+        auto entries = getOtherFactions(subject);
+
+        bool rebuild = subject != cached_subject || entries.size() != rows.size();
+        for (size_t i = 0; !rebuild && i < entries.size(); i++)
+        {
+            if (rows[i].faction != entries[i].faction || rows[i].name != entries[i].name)
+                rebuild = true;
+        }
+
+        if (!rebuild) return;
+
+        cached_subject = subject;
+        for (auto& row : rows)
+            row.container->destroy();
+        rows.clear();
+        cleanTree();
+
+        for (const auto& entry : entries)
+        {
+            auto row = new GuiElement(this, "");
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            (new GuiLabel(row, "", entry.name, 20.0f))
+                ->setAlignment(sp::Alignment::CenterRight)
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+            auto selector = new GuiSelectorTweak(row, "FACTION_RELATION",
+                [this, other = entry.faction](int index, string value)
+                {
+                    if (index < 0 || index > static_cast<int>(FactionRelation::Enemy))
+                        return;
+
+                    auto subject = getSubject();
+                    if (!subject) return;
+
+                    auto relation = static_cast<FactionRelation>(index);
+                    if (auto info = subject.getComponent<FactionInfo>())
+                        info->setRelation(other, relation);
+                    // The captured entity is const inside the lambda, so copy
+                    // it before requesting a mutable component pointer.
+                    auto other_faction = other;
+                    if (auto other_info = other_faction.getComponent<FactionInfo>())
+                        other_info->setRelation(subject, relation);
+                }
+            );
+            for (int relation = static_cast<int>(FactionRelation::Friendly);
+                 relation <= static_cast<int>(FactionRelation::Enemy);
+                 relation++)
+            {
+                selector->addEntry(
+                    factionRelationToString(static_cast<FactionRelation>(relation)),
+                    string(relation)
+                );
+            }
+            selector->update_func = [this, other = entry.faction]() -> int
+            {
+                auto subject = getSubject();
+                if (subject)
+                {
+                    if (auto info = subject.getComponent<FactionInfo>())
+                        return static_cast<int>(info->getRelation(other));
+                }
+                return static_cast<int>(FactionRelation::Neutral);
+            };
+            selector->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+            rows.push_back({entry.faction, entry.name, row});
+        }
+
+        setSize(GuiElement::GuiSizeMax, std::max(30.0f, 30.0f * static_cast<float>(rows.size())));
+    }
+
+private:
+    struct FactionEntry
+    {
+        sp::ecs::Entity faction;
+        string name;
+    };
+
+    struct RelationRow
+    {
+        sp::ecs::Entity faction;
+        string name;
+        GuiElement* container;
+    };
+
+    sp::ecs::Entity getSubject() const
+    {
+        return faction_getter ? faction_getter() : sp::ecs::Entity();
+    }
+
+    static std::vector<FactionEntry> getOtherFactions(sp::ecs::Entity subject)
+    {
+        std::vector<FactionEntry> entries;
+        for (auto [faction_entity, info] : sp::ecs::Query<FactionInfo>())
+        {
+            if (faction_entity == subject)
+                continue;
+            entries.push_back({faction_entity, info.locale_name.empty() ? info.name : info.locale_name});
+        }
+        std::sort(entries.begin(), entries.end(),
+            [](const FactionEntry& a, const FactionEntry& b)
+            {
+                return a.name.lower() < b.name.lower();
+            }
+        );
+        return entries;
+    }
+
+public:
+    std::function<sp::ecs::Entity()> faction_getter;
+
+private:
+    sp::ecs::Entity cached_subject;
+    std::vector<RelationRow> rows;
 };
 
 // GuiLabel for displaying the countdown to a jump in progress.
@@ -4328,6 +4476,26 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_PAGE(tr("tweak-tab", "Faction"), Faction);
     new_page->description = tr("tweak-faction", "The faction to which this entity belongs. An entity's faction determines which entities are friendly, neutral, or hostile to this entity in combat and interactions. This can also be set using the faction selector at the top left of the GM screen.");
     ADD_FACTION_SELECTOR_TWEAK(tr("tweak-text", "Faction:"), Faction, entity);
+    addPageToGroup(identity_group);
+
+    // FactionInfo defines a faction entity's presentation and relationships.
+    // Open this page from the Factions button on the GM screen.
+    ADD_PAGE(tr("tweak-tab", "Faction info"), FactionInfo);
+    new_page->description = tr("tweak-faction-info", "Edits a faction entity's GM color, names, description, and its friendly, neutral, or hostile relationships with other factions. Factions are normally defined by scripts/factionInfo.lua and can be opened from the Factions button on the GM screen.\n\nChanging the internal name does not update the Lua __faction_info lookup table created when the scenario started, and may break scenario references to the old name.");
+    ADD_TEXT_TWEAK(tr("tweak-text", "Internal name:"), FactionInfo, name);
+    ADD_TEXT_TWEAK(tr("tweak-text", "Display name:"), FactionInfo, locale_name);
+    ADD_COLOR_TWEAK(tr("tweak-text", "GM color:"), FactionInfo, gm_color);
+    ADD_TEXT_MULTILINE_TWEAK(tr("tweak-text", "Description:"), FactionInfo, description);
+    ADD_LABEL(tr("tweak-text", "Relationships"));
+    {
+        auto ui = new GuiFactionRelationListTweak(new_page->tweaks);
+        ui->faction_getter = [this]() { return entity; };
+    }
+    // Faction entities are defined by the scenario rather than created from
+    // arbitrary map entities, so don't offer to add or remove the component.
+    new_page->add_component = [](sp::ecs::Entity) {};
+    new_page->remove_component = [](sp::ecs::Entity) {};
+    new_page->add_remove_button->hide();
     addPageToGroup(identity_group);
 
     // Spin component overrides other rotation controls.

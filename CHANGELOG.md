@@ -29,6 +29,10 @@
   - CommsTransmitter incoming message
   - Database descriptions
   - ScienceDescription descriptions per scan level
+- GM screens now have a Factions browser and Faction info tweak page
+  - Lists all faction entities and opens their editing page
+  - Edits internal name, display name, GM color, and multiline description
+  - Lists every other faction with Friendly, Neutral, and Enemy selectors, applying relation changes to both factions like the Lua faction APIs
 - Comms scenario utility additions, adapted from upstream #2931
   - `commsEnemyStation` hook defines comms responses for enemy stations, which otherwise do not respond
   - `scenarioStationTalk` hook adds scenario-specific station knowledge and returns the number of replies added
