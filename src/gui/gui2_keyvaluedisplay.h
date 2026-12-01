@@ -28,12 +28,12 @@ private:
     const GuiThemeStyle* key_style;
     const GuiThemeStyle* value_style;
 
-    bool is_background_visible;
+    bool is_background_visible = true;
     float div_distance;
     string key;
     string value;
     string icon_texture;
-    float text_size;
+    float text_size = 20.0f;
     glm::u8vec4 back_color{255,255,255,255};
     glm::u8vec4 key_color{255,255,255,255};
     glm::u8vec4 value_color{255,255,255,255};
