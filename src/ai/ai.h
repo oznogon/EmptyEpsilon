@@ -21,6 +21,10 @@ protected:
     bool has_missiles = false;
     bool has_beams = false;
     float beam_weapon_range = 0.0f;
+    // Damage-weighted average position of the beam mounts that make up
+    // beam_weapon_range, in ship-local coordinates. Range to a target is
+    // measured from the mounts, not the ship's center.
+    glm::vec2 beam_mount_offset{0.0f};
     // Fake radar ranges, if the target lacks the necessary systems.
     float short_range = 5000.0f;
     float long_range = 30000.0f;
@@ -99,6 +103,9 @@ protected:
      * \return bool True if the new target is 'better'
      */
     bool betterTarget(sp::ecs::Entity new_target, sp::ecs::Entity current_target);
+
+    // World-space position of a mount on this entity.
+    glm::vec2 getMountWorldPosition(const Mount& mount) const;
 
     // Used for missiles, which require some planning to fire.
     float calculateFiringSolution(sp::ecs::Entity target, const Mount& mount);

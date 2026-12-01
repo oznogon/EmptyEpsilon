@@ -28,6 +28,16 @@
 
 REGISTER_SHIP_AI(ShipAI, "default");
 
+// The AI treats an entity's largest physical dimension as its radius. This
+// matches how pathfinding sizes avoidance obstacles, so approach distances stay
+// consistent with the space an entity actually occupies.
+static float getEntityRadius(sp::ecs::Entity entity)
+{
+    if (auto physics = entity.getComponent<sp::Physics>())
+        return physics->getLargestDimension();
+    return 0.0f;
+}
+
 ShipAI::ShipAI(sp::ecs::Entity owner)
 : owner(owner)
 {
@@ -201,36 +211,38 @@ void ShipAI::runLight(float delta)
     // Fire ready missiles at the current target every frame.
     if (has_target && has_missiles)
     {
-        if (auto ot = owner.getComponent<sp::Transform>())
+        if (auto target_component = owner.getComponent<Target>())
         {
-            if (auto target_component = owner.getComponent<Target>())
+            if (auto tt = target_component->entity.getComponent<sp::Transform>())
             {
-                if (auto tt = target_component->entity.getComponent<sp::Transform>())
+                if (auto mounts = owner.getComponent<Mounts>())
                 {
-                    float distance = glm::length(tt->getPosition() - ot->getPosition());
-                    if (distance < 4500.0f)
+                    // Launch range is measured from the tube's position on the
+                    // hull to the target's hull.
+                    const float target_radius = getEntityRadius(target_component->entity);
+                    int missile_mount_count = 0;
+                    for (auto& m : mounts->mounts)
                     {
-                    if (auto mounts = owner.getComponent<Mounts>())
+                        if (m.type == MountType::MissileWeapon)
+                            missile_mount_count++;
+                    }
+                    for (auto& mount : mounts->mounts)
                     {
-                        int missile_mount_count = 0;
-                        for (auto& m : mounts->mounts) {
-                            if (m.type == MountType::MissileWeapon) missile_mount_count++;
-                        }
-                        for (auto& mount : mounts->mounts)
+                        if (mount.type != MountType::MissileWeapon)
+                            continue;
+                        if (mount.state == MountState::Loaded && missile_fire_delay <= 0.0f && canFireMissile(mount, *mounts))
                         {
-                            if (mount.type != MountType::MissileWeapon)
+                            const float distance = glm::length(tt->getPosition() - getMountWorldPosition(mount)) - target_radius;
+                            if (distance >= 4500.0f)
                                 continue;
-                            if (mount.state == MountState::Loaded && missile_fire_delay <= 0.0f && canFireMissile(mount, *mounts))
+
+                            const float target_angle = calculateFiringSolution(target_component->entity, mount);
+                            if (target_angle != std::numeric_limits<float>::infinity())
                             {
-                                const float target_angle = calculateFiringSolution(target_component->entity, mount);
-                                if (target_angle != std::numeric_limits<float>::infinity())
-                                {
-                                    MissileSystem::fire(owner, mount, target_angle, target_component->entity);
-                                    missile_fire_delay = mount.load_time / missile_mount_count / 2.0f;
-                                }
+                                MissileSystem::fire(owner, mount, target_angle, target_component->entity);
+                                missile_fire_delay = mount.load_time / missile_mount_count / 2.0f;
                             }
                         }
-                    }
                     }
                 }
             }
@@ -292,7 +304,8 @@ void ShipAI::updateWeaponState(float delta)
     // missile and/or beam weapons, and what we should prefer.
     has_missiles = false;
     has_beams = false;
-    beam_weapon_range = 0;
+    beam_weapon_range = 0.0f;
+    beam_mount_offset = {0.0f, 0.0f};
     best_missile_type = MW_None;
 
     float tube_strength_per_direction[4] = {0, 0, 0, 0};
@@ -337,11 +350,14 @@ void ShipAI::updateWeaponState(float delta)
         }
     }
 
-    if (mounts) {
-        for(auto& mount : mounts->mounts) {
+    if (mounts)
+    {
+        for (auto& mount : mounts->mounts)
+        {
             if (mount.type != MountType::BeamWeapon)
                 continue;
-            if (mount.range > 0.0f) {
+            if (mount.range > 0.0f)
+            {
                 int index = getDirectionIndex(mount.direction, mount.arc);
                 if (index >= 0 && mount.cycle_time > 0.0f)
                     beam_strength_per_direction[index] += mount.damage / mount.cycle_time;
@@ -353,7 +369,7 @@ void ShipAI::updateWeaponState(float delta)
     float best_tube_strength = 0.0f;
     int best_beam_index = -1;
     float best_beam_strength = 0.0f;
-    for(int n=0; n<4; n++)
+    for (int n = 0; n < 4; n++)
     {
         if (best_tube_strength < tube_strength_per_direction[n])
         {
@@ -372,14 +388,21 @@ void ShipAI::updateWeaponState(float delta)
 
     if (has_beams && mounts)
     {
-        //Figure out our beam weapon range.
+        // Figure out our beam weapon range, along with the average position of
+        // the mounts providing it, so range checks can be made from the mounts
+        // instead of the ship's center.
         for(auto& mount : mounts->mounts) {
             if (mount.type != MountType::BeamWeapon)
                 continue;
-            if (mount.range > 0.0f) {
+            if (mount.range > 0.0f)
+            {
                 int index = getDirectionIndex(mount.direction, mount.arc);
                 if (index == best_beam_index && mount.cycle_time > 0.0f)
-                    beam_weapon_range += mount.range * (mount.damage / mount.cycle_time) / beam_strength_per_direction[index];
+                {
+                    const float weight = (mount.damage / mount.cycle_time) / beam_strength_per_direction[index];
+                    beam_weapon_range += mount.range * weight;
+                    beam_mount_offset += mount.getMountPositionVec2() * weight;
+                }
             }
         }
     }
@@ -440,17 +463,17 @@ void ShipAI::updateWeaponState(float delta)
 
 void ShipAI::updateTarget()
 {
+    auto ot = owner.getComponent<sp::Transform>();
+    if (!ot) return;
+
+    auto ai = owner.getComponent<AIController>();
+    if (!ai) return;
+
+    auto position = ot->getPosition();
     sp::ecs::Entity target = owner.hasComponent<Target>()
         ? owner.getComponent<Target>()->entity
         : sp::ecs::Entity{};
     sp::ecs::Entity new_target;
-
-    auto ot = owner.getComponent<sp::Transform>();
-    if (!ot) return;
-
-    auto position = ot->getPosition();
-    auto ai = owner.getComponent<AIController>();
-    if (!ai) return;
 
     // Check if we lost our target because it entered a nebula.
     if (target && RadarBlockSystem::isRadarBlockedFrom(position, target, short_range))
@@ -557,12 +580,9 @@ void ShipAI::runOrders()
     if (!ai) return;
 
     auto docking_port = owner.getComponent<DockingPort>();
-    auto radius = 0.0f;
+    const float radius = getEntityRadius(owner);
 
-    if (auto physics = owner.getComponent<sp::Physics>())
-        radius = std::max(physics->getSize().x, physics->getSize().y);
-
-    // When we are not attacking a target, follow orders.
+    // When we aren't attacking a target, follow orders.
     switch (ai->orders)
     {
     // Don't do anything, don't even attack.
@@ -647,7 +667,7 @@ void ShipAI::runOrders()
         flyTowards(ai->order_target_location);
         if (auto ot = owner.getComponent<sp::Transform>())
         {
-            if (glm::length2(ot->getPosition() - ai->order_target_location) < radius*radius)
+            if (glm::length2(ot->getPosition() - ai->order_target_location) < radius * radius)
             {
                 if (ai->orders == AIOrder::FlyTowards)
                     ai->orders = AIOrder::DefendLocation;
@@ -672,7 +692,7 @@ void ShipAI::runOrders()
             if (auto ot = owner.getComponent<sp::Transform>())
             {
                 auto target_position = tt->getPosition();
-                const float circle_distance = 3000.0f;
+                const float circle_distance = 3000.0f + getEntityRadius(ai->order_target);
                 target_position += vec2FromAngle(vec2ToAngle(target_position - ot->getPosition()) + 170.0f) * circle_distance;
                 flyTowards(target_position);
             }
@@ -746,17 +766,14 @@ void ShipAI::runOrders()
             {
                 auto ott = ai->order_target.getComponent<sp::Transform>();
                 auto ot = owner.getComponent<sp::Transform>();
+
                 if (ot && ott)
                 {
                     auto target_position = ott->getPosition();
                     auto diff = ot->getPosition() - target_position;
-                    float dist = glm::length(diff);
-                    auto target_radius = 0.0f;
+                    const float dist = glm::length(diff);
 
-                    if (auto physics = ai->order_target.getComponent<sp::Physics>())
-                        target_radius = std::max(physics->getSize().x, physics->getSize().y);
-
-                    if (dist < 600.0f + target_radius)
+                    if (dist < 600.0f + getEntityRadius(ai->order_target))
                         DockingSystem::requestDock(owner, ai->order_target);
                     else flyTowards(target_position, 500.0f);
                 }
@@ -788,23 +805,37 @@ void ShipAI::runAttack(sp::ecs::Entity target)
     //   escape.
     // - Approach at 2.5U if using HVLI missiles, to improve hit chances without
     //   overcommitting.
+    auto position_diff = tt->getPosition() - ot->getPosition();
+    const float center_distance = glm::length(position_diff);
+
     float attack_distance = 4000.0f;
-    if (has_beams) attack_distance = beam_weapon_range * 0.7f;
+    if (has_beams)
+    {
+        // Beam range is measured from the mounts, so add the mounts' average
+        // offset projected onto the bearing to the target to get our reach
+        // from the ship's center.
+        float effective_beam_range = beam_weapon_range;
+        if (center_distance > 0.0f)
+            effective_beam_range += glm::dot(rotateVec2(beam_mount_offset, ot->getRotation()), position_diff / center_distance);
+        attack_distance = effective_beam_range * 0.7f;
+    }
     else if (has_missiles && MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f)
         attack_distance = 2500.0f;
 
-    auto position_diff = tt->getPosition() - ot->getPosition();
-    float distance = glm::length(position_diff);
+    // Measure range and approach distance to the target's hull instead of its
+    // center, so large ships are engaged at the intended weapon range.
+    const float target_radius = getEntityRadius(target);
+    const float distance = std::max(0.0f, center_distance - target_radius);
+    attack_distance = std::max(0.0f, attack_distance - target_radius);
 
     // Attack with missiles, if we have weapon tubes.
-    if (distance < 4500.0f && has_missiles)
+    if (has_missiles)
     {
         if (auto mounts = owner.getComponent<Mounts>())
         {
             int missile_mount_count = 0;
-            for (auto& m : mounts->mounts) {
+            for (auto& m : mounts->mounts)
                 if (m.type == MountType::MissileWeapon) missile_mount_count++;
-            }
 
             for (auto& mount : mounts->mounts)
             {
@@ -812,6 +843,12 @@ void ShipAI::runAttack(sp::ecs::Entity target)
 
                 if (mount.state == MountState::Loaded && missile_fire_delay <= 0.0f && canFireMissile(mount, *mounts))
                 {
+                    // Launch range is measured from the tube's position on the
+                    // hull to the target's hull.
+                    const float mount_distance = glm::length(tt->getPosition() - getMountWorldPosition(mount)) - target_radius;
+                    if (mount_distance >= 4500.0f)
+                        continue;
+
                     const float target_angle = calculateFiringSolution(target, mount);
                     if (target_angle != std::numeric_limits<float>::infinity())
                     {
@@ -892,16 +929,14 @@ void ShipAI::runAttack(sp::ecs::Entity target)
             auto target_position = tt->getPosition();
             auto diff = target_position - ot->getPosition();
             float angle = vec2ToAngle(diff);
-            auto target_radius = 0.0f;
 
             if ((weapon_direction == EWeaponDirection::Side && angleDifference(angle, ot->getRotation()) > 0)
                 || weapon_direction == EWeaponDirection::Left
             ) angle += 160.0f;
             else angle -= 160.0f;
 
-            if (auto physics = target.getComponent<sp::Physics>())
-                target_radius = std::max(physics->getSize().x, physics->getSize().y);
-
+            // attack_distance points at the hull, so add the target's radius
+            // back to orbit around the target's center.
             target_position += vec2FromAngle(angle) * (attack_distance + target_radius);
             flyTowards(target_position, 0);
         }
@@ -928,8 +963,8 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
         return;
     }
 
-    auto my_radius = 300.0f;
-    if (auto physics = owner.getComponent<sp::Physics>()) my_radius = physics->getSize().x;
+    float my_radius = getEntityRadius(owner);
+    if (my_radius <= 0.0f) my_radius = 300.0f;
 
     // Throttle expensive pathfinding for ships with an existing route.
     // When async pathfinding is available, offload A* to a worker thread.
@@ -1035,10 +1070,9 @@ void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
     if (!impulse) return;
 
     auto target_position = tt->getPosition() + rotateVec2(ai->order_target_location, tt->getRotation());
-    auto my_radius = 300.0f;
+    float my_radius = getEntityRadius(owner);
 
-    if (auto physics = owner.getComponent<sp::Physics>())
-        my_radius = std::max(physics->getSize().x, physics->getSize().y);
+    if (my_radius <= 0.0f) my_radius = 300.0f;
 
     if (pathPlanner.route.empty() || (pathfind_cooldown <= 0.0f && m_allow_path_planning))
     {
@@ -1073,9 +1107,8 @@ void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
         float distance = glm::length(diff);
 
         // Move in formation.
-        float r = 100.0f;
-        if (auto physics = owner.getComponent<sp::Physics>())
-            r = std::max(physics->getSize().x, physics->getSize().y) * 5.0f;
+        float r = getEntityRadius(owner) * 5.0f;
+        if (r <= 0.0f) r = 100.0f;
         auto target_rotation = vec2ToAngle(diff);
 
         if (distance > r * 3) flyTowards(target_position);
@@ -1183,19 +1216,21 @@ float ShipAI::targetScore(sp::ecs::Entity target)
     // Prioritize entities that have missiles over those that don't.
     if (distance < 5000.0f && has_missiles) score += 500.0f;
 
-    // If a target's in beam range, prioritize it.
-    if (distance < beam_weapon_range)
+    // If a target's in beam range, prioritize it. Range and arc are measured
+    // from each mount's position on the hull, not the ship's center, matching
+    // the beam weapon system.
+    if (auto mounts_comp = owner.getComponent<Mounts>())
     {
-        if (auto mounts_comp = owner.getComponent<Mounts>())
+        const float target_radius = getEntityRadius(target);
+        for (auto& mount : mounts_comp->mounts)
         {
-            for (auto& mount : mounts_comp->mounts)
+            if (mount.type != MountType::BeamWeapon) continue;
+            const auto to_target = tt->getPosition() - getMountWorldPosition(mount);
+            if (glm::length(to_target) - target_radius < mount.range)
             {
-                if (mount.type != MountType::BeamWeapon) continue;
-                if (distance < mount.range)
-                {
-                    if (fabs(angleDifference(angle_difference, mount.direction)) < mount.arc * 0.5f)
-                        score += 1000.0f;
-                }
+                const float mount_bearing = vec2ToAngle(to_target) - ot->getRotation();
+                if (fabs(angleDifference(mount_bearing, mount.direction)) < mount.arc * 0.5f)
+                    score += 1000.0f;
             }
         }
     }
@@ -1236,6 +1271,13 @@ bool ShipAI::canFireMissile(const Mount& mount, const Mounts& mounts) const
     return true;
 }
 
+glm::vec2 ShipAI::getMountWorldPosition(const Mount& mount) const
+{
+    if (auto ot = owner.getComponent<sp::Transform>())
+        return ot->getPosition() + rotateVec2(mount.getMountPositionVec2(), ot->getRotation());
+    return {};
+}
+
 float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount)
 {
     // If we don't exist, we can't shoot.
@@ -1256,7 +1298,9 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
     // on a line of fire within our short-range radar range.
     // TODO: Make this actually work, because they frequently blast each other.
     auto target_position = tt->getPosition();
-    const float target_distance = glm::length(ot->getPosition() - target_position);
+    // Measure from the tube's position on the hull, since that's where the
+    // missile is actually launched from.
+    const float target_distance = glm::length(getMountWorldPosition(mount) - target_position);
     const float search_distance = std::min(short_range, target_distance + 500.0f);
     const float fire_angle = ot->getRotation() + mount.direction;
     const float search_angle = 5.0f;
@@ -1303,9 +1347,8 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
         // If our error range is less then double the target's radius, fire.
         // TODO: This is problematic with AI that turns while firing at
         // stationary targets.
-        auto target_radius = 100.0f;
-        if (auto physics = target.getComponent<sp::Physics>())
-            target_radius = std::max(physics->getSize().x, physics->getSize().y);
+        float target_radius = getEntityRadius(target);
+        if (target_radius <= 0.0f) target_radius = 100.0f;
         if (std::abs(angle_diff) < 80.0f && target_distance * tanf(glm::radians(fabs(angle_diff))) < target_radius * 2.0f)
             return fire_angle;
 
@@ -1329,9 +1372,9 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
                 && entity.hasComponent<Hull>()
                 && (entity.hasComponent<DockingBay>() || entity.getComponent<DockingPort>()))
             {
-                auto physics = entity.getComponent<sp::Physics>();
+                const float entity_radius = getEntityRadius(entity);
                 auto et = entity.getComponent<sp::Transform>();
-                if (physics && et && glm::length(et->getPosition() - ot->getPosition()) < safety_radius - std::max(physics->getSize().x, physics->getSize().y))
+                if (et && entity_radius > 0.0f && glm::length(et->getPosition() - ot->getPosition()) < safety_radius - entity_radius)
                     return std::numeric_limits<float>::infinity();
             }
         }
