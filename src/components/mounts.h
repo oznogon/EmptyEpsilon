@@ -103,6 +103,9 @@ struct Mount
     int fire_count = 0;
     float target_angle = 0.0f;
 
+    glm::vec3 getMountPosition() const { return { position }; }
+    glm::vec2 getMountPositionVec2() const { return { position.x, position.y }; }
+
     bool canLoad(int type_index) const
     {
         if (type_index < 0) return false;
