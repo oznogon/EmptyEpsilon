@@ -100,7 +100,7 @@ public:
         last_generated_seed = seed;
         clouds_dirty = false;
         std::mt19937_64 rng(seed);
-        clouds.resize(900);
+        clouds.resize(500); // more than this and we get slowdown, especially on Metal
 
         for (auto& cloud : clouds)
         {

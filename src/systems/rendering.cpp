@@ -540,10 +540,10 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
             ring_light = std::min(ring_light, 1.0f);
             float volume_color_val = 0.25f + ring_light * 0.5f;
 
+            // Load the cloud texture, or skip if we can't.
             if (!cloud.texture.ptr)
                 cloud.texture.ptr = textureManager.getTexture(cloud.texture.name);
-            if (!cloud.texture.ptr)
-                continue;
+            if (!cloud.texture.ptr) continue;
 
             float rotation = glm::mod(cloudRotation(cloud) + v * 59.0f, 360.0f);
             drawBillboardAt(ring_center, glm::radians(rotation), cloud.texture.ptr,
@@ -551,13 +551,23 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
         }
     }
 
-    // Precompute the sort keys once instead of recalculating length2() for
-    // every comparison.
+    // Precompute sort keys, and drop clouds that are behind the camera or well
+    // outside the viewport.
+    const glm::mat4 view_projection = ShaderRegistry::getActiveProjection() * ShaderRegistry::getActiveView();
     std::vector<std::pair<float, int>> sorted_clouds;
     sorted_clouds.reserve(nr.clouds.size());
     for (int i = 0; i < static_cast<int>(nr.clouds.size()); i++)
     {
         glm::vec3 pos = ring_center + glm::vec3(nr.clouds[i].offset.x, nr.clouds[i].offset.y, 0.0f);
+        glm::vec4 clip = view_projection * glm::vec4(pos, 1.0f);
+        if (clip.w <= 0.0f)
+            continue;
+        glm::vec3 ndc = glm::vec3(clip) / clip.w;
+        // Large screen-space margin to avoid popping partially visible clouds.
+        const float margin = 2.0f * nr.clouds[i].size / std::max(clip.w, 1.0f);
+        if (ndc.x < -1.0f - margin || ndc.x > 1.0f + margin
+            || ndc.y < -1.0f - margin || ndc.y > 1.0f + margin)
+            continue;
         sorted_clouds.emplace_back(glm::length2(camera_position - pos), i);
     }
     std::sort(sorted_clouds.begin(), sorted_clouds.end(),
