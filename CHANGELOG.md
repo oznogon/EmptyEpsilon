@@ -6,6 +6,10 @@
 
 - Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
 
+### Changes
+
+- AI ships now factor their target's dimensions and weapon mount's position when attacking and defending
+
 ## [2026-11]
 
 ### New features
