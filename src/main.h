@@ -31,6 +31,7 @@ struct CosmeticShader
 };
 extern std::vector<CosmeticShader> cosmeticShaders;
 
+bool isGuiClient();
 void returnToMainMenu(RenderLayer*);
 void returnToShipSelection(RenderLayer*);
 void returnToOptionMenu(OptionsMenu::ReturnTo return_to=OptionsMenu::ReturnTo::Main);

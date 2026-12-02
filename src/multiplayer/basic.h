@@ -163,12 +163,12 @@ enum class BasicReplicationRequest {
     flag <<= 1;
 #define BASIC_REPLICATION_VECTOR(FIELD) \
     switch(BRR) { \
-    case BasicReplicationRequest::SendAll: flags |= flag; tmp << target.FIELD.size(); break; \
-    case BasicReplicationRequest::Update: if (target.FIELD.size() != backup->FIELD.size()) { flags |= flag; tmp << target.FIELD.size(); backup->FIELD.resize(target.FIELD.size()); } break; \
-    case BasicReplicationRequest::Receive: if (flags & flag) { size_t size; packet >> size; target.FIELD.resize(sp::io::boundReplicatedVectorSize(size, packet.available())); } break; \
+    case BasicReplicationRequest::SendAll: flags |= flag; tmp << static_cast<uint32_t>(target.FIELD.size()); break; \
+    case BasicReplicationRequest::Update: if (target.FIELD.size() != backup->FIELD.size()) { flags |= flag; tmp << static_cast<uint32_t>(target.FIELD.size()); backup->FIELD.resize(target.FIELD.size()); } break; \
+    case BasicReplicationRequest::Receive: if (flags & flag) { uint32_t size; packet >> size; target.FIELD.resize(sp::io::boundReplicatedVectorSize(size, packet.available())); } break; \
     } \
     flag <<= 1; \
-    for(size_t idx=0; (BRR==BasicReplicationRequest::Receive) || idx<target.FIELD.size(); idx++) { \
+    for(uint32_t idx=0; (BRR==BasicReplicationRequest::Receive) || idx<target.FIELD.size(); idx++) { \
         uint32_t vector_flags = 0; \
         if (BRR == BasicReplicationRequest::Receive) { \
             packet >> vector_flags; \

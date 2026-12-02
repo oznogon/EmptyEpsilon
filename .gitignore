@@ -51,3 +51,6 @@ packs/__pycache__/
 .cache/
 scripts/tests
 scripts/locale/tests
+
+# Generated asset manifest (tools/assets/manifest.py)
+assets/

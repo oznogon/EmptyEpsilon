@@ -47,11 +47,11 @@ void ShipLogReplication::receive(sp::ecs::Entity entity, sp::io::DataBuffer& pac
 {
     auto& log = entity.getOrAddComponent<ShipLog>();
     unsigned int update_type = 0;
-    size_t amount = 0;
+    uint32_t amount = 0;
     packet >> update_type >> amount;
     if (update_type == FULL_UPDATE)
         log.clear();
-    for(size_t n=0; n<amount; n++) {
+    for(uint32_t n=0; n<amount; n++) {
         string prefix, message;
         glm::u8vec4 color;
         packet >> prefix >> message >> color;

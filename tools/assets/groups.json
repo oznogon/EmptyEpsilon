@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "exclude": [
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/*~",
+    "*.swp"
+  ],
+  "groups": {
+    "core": {
+      "required": true,
+      "include": [
+        "resources/locale",
+        "resources/gui/fonts",
+        "resources/gui/*.theme.txt",
+        "resources/*.png"
+      ]
+    },
+    "gui": {
+      "required": true,
+      "include": [
+        "resources/gui",
+        "resources/cursors",
+        "resources/images",
+        "resources/radar"
+      ],
+      "exclude": [
+        "resources/gui/fonts/**",
+        "resources/gui/*.theme.txt"
+      ]
+    },
+    "music": {
+      "required": false,
+      "include": [
+        "resources/music"
+      ]
+    },
+    "mesh": {
+      "required": false,
+      "include": [
+        "resources/mesh"
+      ]
+    },
+    "skybox": {
+      "required": false,
+      "include": [
+        "resources/skybox"
+      ]
+    },
+    "mode:*": {
+      "required": false,
+      "include": [
+        "packs/*.pack"
+      ],
+      "expand": "stem"
+    }
+  }
+}

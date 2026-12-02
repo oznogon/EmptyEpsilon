@@ -9,10 +9,22 @@
 #include "main.h"
 #include "config.h"
 
+#include <cstdlib>
+
 EpsilonServer::EpsilonServer(int server_port)
 : GameServer("Server", VERSION_NUMBER, server_port)
 {
     if (!game_server.isAlive()) return;
+
+#ifndef EMSCRIPTEN
+    // Optional WebSocket endpoint for browser clients. Tests may override the
+    // port with EE_TEST_WS_PORT; otherwise use the websocket_port preference.
+    int websocket_port = PreferencesManager::get("websocket_port").toInt();
+    if (const char* env_port = getenv("EE_TEST_WS_PORT"))
+        websocket_port = atoi(env_port);
+    if (websocket_port > 0 && websocket_port <= 65535)
+        startWebsocketListener(websocket_port, PreferencesManager::get("websocket_origin"));
+#endif
 
     const int metrics_port = PreferencesManager::get("metrics_server").toInt();
     if (metrics_port >= 1024)

@@ -89,8 +89,10 @@ bool createDisplayWindows()
 #endif
     new DebugVisibilityToggle(mouseLayer, debug_renderer);
 
-    int width = 1200;
-    int height = 900;
+    // Native behavior: GUI stays on a 1200x900 virtual canvas; Window scales
+    // the physical window/fullscreen surface and setupView() adjusts the
+    // virtual aspect to match.
+    const glm::vec2 virtual_size{1200.0f, 900.0f};
     int fsaa = 0;
     Window::Mode fullscreen = (Window::Mode)PreferencesManager::get("fullscreen", "1").toInt();
     bool vsync = PreferencesManager::get("vsync", "1") == "1";
@@ -109,7 +111,10 @@ bool createDisplayWindows()
     }
 #endif
 
-    windows.push_back(new Window({width, height}, fullscreen, cosmeticShaders.empty() ? static_cast<RenderChain*>(warpPostProcessor) : static_cast<RenderChain*>(cosmeticShaders.back().processor), fsaa, vsync));
+    windows.push_back(new Window(virtual_size, fullscreen,
+        cosmeticShaders.empty() ? static_cast<RenderChain*>(warpPostProcessor)
+                                : static_cast<RenderChain*>(cosmeticShaders.back().processor),
+        fsaa, vsync));
     window_render_layers.push_back(defaultRenderLayer);
 
     auto n = PreferencesManager::get("multimonitor", "0").toInt();
@@ -129,7 +134,7 @@ bool createDisplayWindows()
             auto wrl = new RenderLayer();
             auto ml = new RenderLayer(wrl);
             new MouseRenderer(ml);
-            windows.push_back(new Window({width, height}, fullscreen, ml, fsaa, vsync));
+            windows.push_back(new Window(virtual_size, fullscreen, ml, fsaa, vsync));
             window_render_layers.push_back(wrl);
             new SecondMonitorScreen(static_cast<int>(windows.size() - 1));
         }

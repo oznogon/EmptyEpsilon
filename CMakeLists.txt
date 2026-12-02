@@ -68,6 +68,18 @@ endforeach()
 
 include(GNUInstallDirs)
 
+# Test harness. BUILD_TESTING is provided by CTest; default ON so the native
+# Lua suite is discoverable with `ctest` without extra configuration.
+include(CTest)
+
+# Lane-owned build hooks. Each file is owned by one workstream so parallel
+# changes never need to touch this shared list.
+include(cmake/features/ClientCore.cmake)
+include(cmake/features/Transport.cmake)
+include(cmake/features/Assets.cmake)
+include(cmake/features/PlanA.cmake)
+include(cmake/features/WebGPU.cmake)
+
 # Defaults
 set(WITH_DISCORD_DEFAULT OFF)
 if(WIN32)
@@ -76,8 +88,9 @@ endif()
 
 # User-settings
 set(SERIOUS_PROTON_DIR "../SeriousProton" CACHE PATH "Path to SeriousProton")
-# SDL3 GPU is the sole rendering backend.
-set(WITH_SDL_GPU ON)
+# SDL3 GPU is the sole rendering backend. Headless/client-only and pre-renderer
+# web builds disable it.
+option(WITH_SDL_GPU "Enable SDL3 GPU rendering" ON)
 option(WITH_SSL "Enable SSL/TLS support via OpenSSL (required for Hue V2 hardware)" OFF)
 option(WITH_GPU_TESTS "Build headless GPU test executables (gpu_shader_smoke, gpu_asteroid_sweep)" OFF)
 if(NOT ANDROID)
@@ -143,6 +156,16 @@ if(WITH_SDL_GPU)
         file(GLOB _ee_cosmetic_shader_sources CONFIGURE_DEPENDS
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic/*.shader")
         set(_ee_cosmetic_shader_outputs "")
+        # Cross-compiling builds glslang for the target; run it through the
+        # configured emulator (node for Emscripten) at build time.
+        set(_ee_glslang_cmd $<TARGET_FILE:glslang-standalone>)
+        set(_ee_glslang_dep glslang-standalone)
+        if(CMAKE_CROSSCOMPILING AND GLSLANG_HOST_EXECUTABLE)
+            set(_ee_glslang_cmd "${GLSLANG_HOST_EXECUTABLE}")
+            set(_ee_glslang_dep "")
+        elseif(CMAKE_CROSSCOMPILING AND CMAKE_CROSSCOMPILING_EMULATOR)
+            set(_ee_glslang_cmd ${CMAKE_CROSSCOMPILING_EMULATOR} $<TARGET_FILE:glslang-standalone>)
+        endif()
         foreach(_src IN LISTS _ee_cosmetic_shader_sources)
             get_filename_component(_name "${_src}" NAME_WE)
             set(_vert_glsl "${CMAKE_CURRENT_BINARY_DIR}/cosmetic_shaders/${_name}.vert")
@@ -156,14 +179,14 @@ if(WITH_SDL_GPU)
                     -DVERT_OUT=${_vert_glsl}
                     -DFRAG_OUT=${_frag_glsl}
                     -P "${_sp_cmake_dir}/SplitShader.cmake"
-                COMMAND $<TARGET_FILE:glslang-standalone>
+                COMMAND ${_ee_glslang_cmd}
                     -V -S vert --target-env vulkan1.0
                     -o "${_vert_spv}" "${_vert_glsl}"
-                COMMAND $<TARGET_FILE:glslang-standalone>
+                COMMAND ${_ee_glslang_cmd}
                     -V -S frag --target-env vulkan1.0
                     -o "${_frag_spv}" "${_frag_glsl}"
                 MAIN_DEPENDENCY "${_src}"
-                DEPENDS "${_sp_cmake_dir}/SplitShader.cmake" glslang-standalone
+                DEPENDS "${_sp_cmake_dir}/SplitShader.cmake" ${_ee_glslang_dep}
                 COMMENT "Compiling cosmetic shader ${_name} to SPIR-V"
                 VERBATIM
             )
@@ -171,6 +194,59 @@ if(WITH_SDL_GPU)
         endforeach()
         add_custom_target(cosmetic-shaders DEPENDS ${_ee_cosmetic_shader_outputs})
     endif()
+endif()
+
+# Build-time WGSL for the experimental SDL3 WebGPU backend. This uses the same
+# shader sources but rewrites combined samplers into SDL's texture@2i /
+# sampler@2i+1 layout before glslang + naga. The generated header is embedded
+# into GpuShaderRegistry for web builds.
+if(EMSCRIPTEN AND WITH_WEBGPU)
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    find_program(NAGA_EXECUTABLE naga HINTS "$ENV{HOME}/.cargo/bin")
+    if(NOT NAGA_EXECUTABLE)
+        message(FATAL_ERROR "WITH_WEBGPU requires naga: cargo install naga-cli")
+    endif()
+    if(NOT GLSLANG_HOST_EXECUTABLE)
+        message(FATAL_ERROR "WITH_WEBGPU requires -DGLSLANG_HOST_EXECUTABLE=<native glslangValidator>")
+    endif()
+
+    set(EE_WGSL_TOOLS "${CMAKE_CURRENT_SOURCE_DIR}/../tools/shader")
+    set(EE_WGSL_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/wgsl")
+    set(EE_WGSL_RAW "${EE_WGSL_DIR}/raw")
+    file(MAKE_DIRECTORY "${EE_WGSL_RAW}")
+
+    get_filename_component(EE_SP_SOURCE_DIR "${SERIOUS_PROTON_DIR}" ABSOLUTE
+        BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    execute_process(
+        COMMAND "${Python3_EXECUTABLE}" "${EE_WGSL_TOOLS}/build_wgsl.py"
+            --shader-dir "${EE_SP_SOURCE_DIR}/src/graphics/shaders"
+            --shader-dir "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
+            --shader-dir "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic"
+            --out-dir "${EE_WGSL_RAW}"
+            --glslang "${GLSLANG_HOST_EXECUTABLE}"
+            --naga "${NAGA_EXECUTABLE}"
+        RESULT_VARIABLE EE_WGSL_RESULT
+        OUTPUT_VARIABLE EE_WGSL_OUTPUT
+        ERROR_VARIABLE EE_WGSL_ERROR)
+    if(NOT EE_WGSL_RESULT EQUAL 0)
+        message(FATAL_ERROR "WGSL generation failed:\n${EE_WGSL_OUTPUT}\n${EE_WGSL_ERROR}")
+    endif()
+
+    execute_process(
+        COMMAND "${Python3_EXECUTABLE}" "${EE_WGSL_TOOLS}/gen_wgsl_headers.py"
+            --wgsl-dir "${EE_WGSL_RAW}"
+            --out "${EE_WGSL_DIR}/gpu_wgsl_all.h"
+        RESULT_VARIABLE EE_WGSL_HEADER_RESULT
+        OUTPUT_VARIABLE EE_WGSL_HEADER_OUTPUT
+        ERROR_VARIABLE EE_WGSL_HEADER_ERROR)
+    if(NOT EE_WGSL_HEADER_RESULT EQUAL 0)
+        message(FATAL_ERROR "WGSL header generation failed:\n${EE_WGSL_HEADER_OUTPUT}\n${EE_WGSL_HEADER_ERROR}")
+    endif()
+    # Let SeriousProton sources include the generated WGSL header directly.
+    if(TARGET seriousproton_objects)
+        target_include_directories(seriousproton_objects PRIVATE "${EE_WGSL_DIR}")
+    endif()
+    message(STATUS "${EE_WGSL_OUTPUT}")
 endif()
 
 set(EXTERNALS_DIR "${PROJECT_BINARY_DIR}/externals")
@@ -335,6 +411,12 @@ set(MAIN_SOURCES
     src/init/textureFiltering.cpp
 
     src/main.cpp
+    src/client/clientSession.cpp
+    src/client/clientSession.h
+    src/client/clientStatusScreen.cpp
+    src/client/clientStatusScreen.h
+    src/client/webBridge.cpp
+    src/client/webBridge.h
     src/threatLevelEstimate.cpp
     src/preferenceManager.cpp
     src/epsilonServer.cpp
@@ -932,6 +1014,7 @@ target_include_directories(${PROJECT_NAME}
     PUBLIC
         "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src;${CMAKE_CURRENT_BINARY_DIR}/include>"
         "$<$<BOOL:${WITH_SDL_GPU}>:$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv>>"
+        "$<$<BOOL:${WITH_WEBGPU}>:$<BUILD_INTERFACE:${EE_WGSL_DIR}>>"
 )
 
 # Headless GPU test executables (WITH_GPU_TESTS): device + compile-all + fence
@@ -978,6 +1061,35 @@ if(WIN32)
     endif()
 endif()
 
+if(EMSCRIPTEN)
+    # Browser/Node Emscripten build. Export the Plan A bridge so the DOM HUD
+    # and the Node test runner can call it directly. Headless test builds stop
+    # the runtime when main() returns; interactive browser builds can opt out.
+    target_link_options(${PROJECT_NAME} PRIVATE
+        "-sALLOW_MEMORY_GROWTH=1"
+        "-sFORCE_FILESYSTEM=1"
+        "-sEXPORTED_FUNCTIONS=['_main','_ee_bridge_get_state','_ee_bridge_send_command','_ee_get_state_json','_ee_send_command']"
+        "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','callMain','FS','HEAP8']"
+        # emscripten_websocket_* lives in the optional websocket JS library.
+        "-lwebsocket.js"
+    )
+    if(WITH_WEBGPU)
+        # The experimental SDL3 WebGPU backend uses the Emdawnwebgpu port for
+        # the browser WebGPU API and requires Asyncify for device creation.
+        target_compile_options(${PROJECT_NAME} PRIVATE "--use-port=emdawnwebgpu")
+        target_link_options(${PROJECT_NAME} PRIVATE
+            "--use-port=emdawnwebgpu"
+            "-sASYNCIFY"
+            "-sSTACK_SIZE=1048576")
+    endif()
+    if(EE_WASM_HEADLESS)
+        target_link_options(${PROJECT_NAME} PRIVATE
+            "-sEXIT_RUNTIME=1"
+            # Keep assertions in headless test builds so aborts report a reason.
+            "-sASSERTIONS=1")
+    endif()
+endif()
+
 if(MSVC)
     # tweak.cpp exceeds the default COFF section limit
     set_source_files_properties(src/screens/gm/tweak.cpp PROPERTIES COMPILE_FLAGS "/bigobj")
@@ -997,6 +1109,78 @@ set_target_properties(${PROJECT_NAME}
     PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/osx/MacOSXBundleInfo.plist.in
         MACOSX_BUNDLE_ICON_FILE "${PROJECT_NAME}.icns")
+
+# Native Lua API suite. The tests live in a sibling checkout so they can also
+# be used against released binaries; point EE_TESTS_DIR elsewhere if needed.
+# The runner sets up the scripts/tests resource link and understands both
+# source-tree and .app bundle layouts.
+if(BUILD_TESTING AND NOT ANDROID AND NOT CMAKE_CROSSCOMPILING)
+    set(EE_TESTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../EmptyEpsilon-tests/tests"
+        CACHE PATH "Directory containing the EmptyEpsilon Lua test suite")
+    set(EE_TESTS_RUNNER "${EE_TESTS_DIR}/run_lua_tests.sh")
+    if(EXISTS "${EE_TESTS_RUNNER}")
+        add_test(NAME lua_api
+            COMMAND ${CMAKE_COMMAND} -E env
+                "EE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+                "EE_BIN=$<TARGET_FILE:${PROJECT_NAME}>"
+                "${EE_TESTS_RUNNER}" --timeout 180)
+        set_tests_properties(lua_api PROPERTIES
+            LABELS "lua"
+            TIMEOUT 240
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    else()
+        message(STATUS "Lua test runner not found at ${EE_TESTS_RUNNER}; skipping lua_api test")
+    endif()
+
+    set(EE_DETERMINISM_RUNNER "${EE_TESTS_DIR}/run_determinism.sh")
+    if(EXISTS "${EE_DETERMINISM_RUNNER}")
+        add_test(NAME determinism
+            COMMAND ${CMAKE_COMMAND} -E env
+                "EE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+                "EE_BIN=$<TARGET_FILE:${PROJECT_NAME}>"
+                "${EE_DETERMINISM_RUNNER}")
+        set_tests_properties(determinism PROPERTIES
+            LABELS "determinism"
+            TIMEOUT 120
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
+
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/assets/test_manifest.py")
+        add_test(NAME assets_manifest
+            COMMAND ${Python3_EXECUTABLE} -m unittest discover
+                -s tools/assets -p "test_*.py" -v)
+        set_tests_properties(assets_manifest PROPERTIES
+            LABELS "assets"
+            TIMEOUT 120
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
+
+    set(EE_CLIENT_SESSION_TEST "${EE_TESTS_DIR}/client/run_client_session.py")
+    if(EXISTS "${EE_CLIENT_SESSION_TEST}")
+        find_package(Python3 COMPONENTS Interpreter QUIET)
+        if(Python3_Interpreter_FOUND)
+            add_test(NAME client_session
+                COMMAND ${Python3_EXECUTABLE} "${EE_CLIENT_SESSION_TEST}"
+                    --ee-root "${CMAKE_CURRENT_SOURCE_DIR}"
+                    --ee-bin "$<TARGET_FILE:${PROJECT_NAME}>")
+            set_tests_properties(client_session PROPERTIES
+                LABELS "client"
+                TIMEOUT 90
+                WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+            add_test(NAME client_session_ws
+                COMMAND ${Python3_EXECUTABLE} "${EE_CLIENT_SESSION_TEST}"
+                    --ee-root "${CMAKE_CURRENT_SOURCE_DIR}"
+                    --ee-bin "$<TARGET_FILE:${PROJECT_NAME}>"
+                    --transport ws)
+            set_tests_properties(client_session_ws PROPERTIES
+                LABELS "client;transport"
+                TIMEOUT 90
+                WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+        endif()
+    endif()
+endif()
 
 include(InstallRequiredSystemLibraries)
 

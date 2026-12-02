@@ -2339,13 +2339,15 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
     }
 }
 
-void PlayerInfo::spawnUI(int monitor_index, RenderLayer* render_layer)
+GuiCanvas* PlayerInfo::spawnUI(int monitor_index, RenderLayer* render_layer)
 {
+    GuiCanvas* result = nullptr;
     if (my_player_info->isOnlyMainScreen(monitor_index))
-        new ScreenMainScreen(render_layer);
+        result = new ScreenMainScreen(render_layer);
     else
     {
         CrewScreen* screen = new CrewScreen(render_layer, bool(main_screen & (1 << monitor_index)));
+        result = screen;
         auto container = screen->getTabContainer();
         CrewPositions cps;
 
@@ -2436,6 +2438,7 @@ void PlayerInfo::spawnUI(int monitor_index, RenderLayer* render_layer)
 
         screen->finishCreation();
     }
+    return result;
 }
 
 string getCrewPositionName(CrewPosition position)

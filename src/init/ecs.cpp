@@ -197,7 +197,12 @@ void initSystemsAndComponents()
     engine->registerSystem<GravitySystem>();
     engine->registerSystem<TeleporterSystem>();
     engine->registerSystem<InternalCrewSystem>();
+#ifndef EE_WASM_HEADLESS
+    // PathFindingSystem owns a worker thread. A client-only wasm build has no
+    // pthreads and receives authoritative positions from the server, so it
+    // does not need local pathfinding.
     engine->registerSystem<PathFindingSystem>();
+#endif
     engine->registerSystem<NebulaRenderSystem>();
     engine->registerSystem<ExplosionRenderSystem>();
     engine->registerSystem<BillboardRenderSystem>();

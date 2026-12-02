@@ -15,7 +15,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             case BasicReplicationRequest::SendAll:
                 vector_flags |= vector_flag;
                 vector_tmp << vector_target->map_data.duration;
-                vector_tmp << vector_target->map_data.keyframes.size();
+                vector_tmp << static_cast<uint32_t>(vector_target->map_data.keyframes.size());
                 break;
             case BasicReplicationRequest::Update:
                 if (vector_target->map_data.duration != vector_backup->map_data.duration
@@ -23,7 +23,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 {
                     vector_flags |= vector_flag;
                     vector_tmp << vector_target->map_data.duration;
-                    vector_tmp << vector_target->map_data.keyframes.size();
+                    vector_tmp << static_cast<uint32_t>(vector_target->map_data.keyframes.size());
                     vector_backup->map_data.duration = vector_target->map_data.duration;
                     vector_backup->map_data.keyframes.resize(vector_target->map_data.keyframes.size());
                 }
@@ -32,7 +32,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 if (vector_flags & vector_flag)
                 {
                     packet >> vector_target->map_data.duration;
-                    size_t kf_count;
+                    uint32_t kf_count;
                     packet >> kf_count;
                     vector_target->map_data.keyframes.resize(kf_count);
                 }
@@ -42,7 +42,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             vector_flag <<= 1;
         }
 
-        for (size_t kf_idx = 0;
+        for (uint32_t kf_idx = 0;
              (BRR == BasicReplicationRequest::Receive)
                 || kf_idx < vector_target->map_data.keyframes.size();
              kf_idx++)
@@ -144,20 +144,20 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             {
             case BasicReplicationRequest::SendAll:
                 kf_flags |= kf_flag;
-                kf_tmp << kf_target->entities.size();
+                kf_tmp << static_cast<uint32_t>(kf_target->entities.size());
                 break;
             case BasicReplicationRequest::Update:
                 if (kf_target->entities.size() != kf_backup->entities.size())
                 {
                     kf_flags |= kf_flag;
-                    kf_tmp << kf_target->entities.size();
+                    kf_tmp << static_cast<uint32_t>(kf_target->entities.size());
                     kf_backup->entities.resize(kf_target->entities.size());
                 }
                 break;
             case BasicReplicationRequest::Receive:
                 if (kf_flags & kf_flag)
                 {
-                    size_t ent_count;
+                    uint32_t ent_count;
                     packet >> ent_count;
                     kf_target->entities.resize(ent_count);
                 }
@@ -166,7 +166,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
 
             kf_flag <<= 1;
 
-            for (size_t ent_idx = 0;
+            for (uint32_t ent_idx = 0;
                  (BRR == BasicReplicationRequest::Receive) || ent_idx < kf_target->entities.size();
                  ent_idx++)
             {
