@@ -175,6 +175,20 @@ static string factionRelationToString(FactionRelation relation)
     return tr("Unknown");
 }
 
+// Display name for a faction, preferring its localized name.
+static string getFactionDisplayName(const FactionInfo& info)
+{
+    return info.locale_name.empty() ? info.name : info.locale_name;
+}
+
+// Display name for a missile weapon type, preferring its localized name.
+static string getMissileTypeDisplayName(int index)
+{
+    auto& registry = MissileWeaponDataRegistry::instance();
+    const string& locale_name = registry.getLocaleNameForIndex(index);
+    return locale_name.empty() ? registry.getNameForIndex(index) : locale_name;
+}
+
 // Convert main screen mode to string.
 static string mainScreenSettingToLocaleString(MainScreenSetting setting)
 {
@@ -1133,7 +1147,7 @@ private:
 
         // Add all factions
         for (auto [entity, faction_info] : sp::ecs::Query<FactionInfo>())
-            addEntry(faction_info.locale_name, entity.toString());
+            addEntry(getFactionDisplayName(faction_info), entity.toString());
 
         // Restore selection if faction still exists.
         if (!current_value.empty())
@@ -1268,9 +1282,9 @@ private:
         {
             if (faction_entity == subject)
                 continue;
-            string display_name = info.locale_name.empty()
-                ? (info.name.empty() ? tr("(unnamed)") : info.name)
-                : info.locale_name;
+            string display_name = getFactionDisplayName(info);
+            if (display_name.empty())
+                display_name = tr("(unnamed)");
             entries.push_back({faction_entity, display_name});
         }
         std::sort(entries.begin(), entries.end(),
@@ -1321,25 +1335,21 @@ public:
         auto& registry = MissileWeaponDataRegistry::instance();
         const int type_count = registry.getTypeCount();
 
+        std::vector<string> display_names;
+        display_names.reserve(type_count);
+        for (int i = 0; i < type_count; i++)
+            display_names.push_back(getMissileTypeDisplayName(i));
+
         bool rebuild = type_count != cached_type_count;
         for (int i = 0; !rebuild && i < type_count; i++)
         {
-            if (registry.getNameForIndex(i) != cached_names[i])
+            if (display_names[i] != cached_names[i])
                 rebuild = true;
         }
         if (!rebuild) return;
 
         cached_type_count = type_count;
-        cached_names.clear();
-        cached_names.reserve(type_count);
-        std::vector<string> locale_names;
-        locale_names.reserve(type_count);
-
-        for (int i = 0; i < type_count; i++)
-        {
-            cached_names.push_back(registry.getNameForIndex(i));
-            locale_names.push_back(registry.getLocaleNameForIndex(i));
-        }
+        cached_names = display_names;
 
         for (auto* row : rows) row->destroy();
         rows.clear();
@@ -1349,7 +1359,7 @@ public:
         {
             for (int i = 0; i < type_count; i++)
             {
-                auto* row = add_row(this, i, locale_names[i]);
+                auto* row = add_row(this, i, cached_names[i]);
                 if (row) rows.push_back(row);
             }
         }
@@ -1390,19 +1400,21 @@ public:
         auto& registry = MissileWeaponDataRegistry::instance();
         const int type_count = registry.getTypeCount();
 
+        std::vector<string> display_names;
+        display_names.reserve(type_count);
+        for (int i = 0; i < type_count; i++)
+            display_names.push_back(getMissileTypeDisplayName(i));
+
         bool rebuild = type_count != cached_type_count;
         for (int i = 0; !rebuild && i < type_count; i++)
         {
-            if (registry.getNameForIndex(i) != cached_names[i])
+            if (display_names[i] != cached_names[i])
                 rebuild = true;
         }
         if (rebuild)
         {
             cached_type_count = type_count;
-            cached_names.clear();
-            cached_names.reserve(type_count);
-            for (int i = 0; i < type_count; i++)
-                cached_names.push_back(registry.getNameForIndex(i));
+            cached_names = display_names;
 
             setOptions({});
             addEntry(tr("tweak-missile-type", "(None)"), string(MW_None));
