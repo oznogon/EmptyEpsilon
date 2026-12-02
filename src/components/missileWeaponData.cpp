@@ -120,14 +120,16 @@ const string& MissileWeaponDataRegistry::getNameForIndex(int index) const
     return empty;
 }
 
-int MissileWeaponDataRegistry::getMissileWeaponName(int index) const
+const string& MissileWeaponDataRegistry::getLocaleNameForIndex(int index) const
 {
-    return getIndexForName(getNameForIndex(index));
-}
+    static const string empty;
 
-int MissileWeaponDataRegistry::getLocaleMissileWeaponName(int index) const
-{
-    return getIndexForName(getNameForIndex(index));
+    if (index >= 0 && index < type_count)
+    {
+        if (auto* c = getComponent(getEntityForIndex(index)))
+            return c->locale_name;
+    }
+    return empty;
 }
 
 float MissileWeaponDataRegistry::getSpeed(int index) const

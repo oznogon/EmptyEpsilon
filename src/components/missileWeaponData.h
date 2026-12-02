@@ -25,9 +25,7 @@ public:
     sp::ecs::Entity getEntityForName(const string& name) const;
     sp::ecs::Entity getEntityForIndex(int index) const;
     const string& getNameForIndex(int index) const;
-
-    int getMissileWeaponName(int index) const;
-    int getLocaleMissileWeaponName(int index) const;
+    const string& getLocaleNameForIndex(int index) const;
 
     float getSpeed(int index) const;
     float getTurnrate(int index) const;
