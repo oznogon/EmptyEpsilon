@@ -627,7 +627,7 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
             ->setSize(GuiElement::GuiSizeMax, 40.0f)
             ->setAttribute("layout", "horizontal");
 
-        missile_type_rows[n].button = new GuiToggleButton(missile_type_rows[n].layout, "MISSILE_TYPE_" + string(n), MissileWeaponDataRegistry::instance().getNameForIndex(n),
+        missile_type_rows[n].button = new GuiToggleButton(missile_type_rows[n].layout, "MISSILE_TYPE_" + string(n), MissileWeaponDataRegistry::instance().getLocaleNameForIndex(n),
             [this, n](bool value)
             {
                 if (value) selected_missile_type = n;
@@ -900,7 +900,7 @@ void DroneOperationsScreen::updateTubeRows(sp::ecs::Entity drone_entity)
                     ->enable()
                     ->show();
             }
-            tube_rows[n].fire_button->setText(getTubeName(tube.direction) + ": " + MissileWeaponDataRegistry::instance().getNameForIndex(tube.type_loaded));
+            tube_rows[n].fire_button->setText(getTubeName(tube.direction) + ": " + MissileWeaponDataRegistry::instance().getLocaleNameForIndex(tube.type_loaded));
             tube_rows[n].loading_bar->hide();
             break;
         case MountState::Loading:
@@ -908,7 +908,7 @@ void DroneOperationsScreen::updateTubeRows(sp::ecs::Entity drone_entity)
                 ->setText(tr("missile", "Load"))
                 ->disable();
             tube_rows[n].fire_button
-                ->setText(getTubeName(tube.direction) + ": " + MissileWeaponDataRegistry::instance().getNameForIndex(tube.type_loaded))
+                ->setText(getTubeName(tube.direction) + ": " + MissileWeaponDataRegistry::instance().getLocaleNameForIndex(tube.type_loaded))
                 ->hide();
             tube_rows[n].loading_bar
                 ->setValue(1.0f - tube.delay / tube.load_time)
@@ -920,7 +920,7 @@ void DroneOperationsScreen::updateTubeRows(sp::ecs::Entity drone_entity)
                 ->setText(tr("missile", "Unload"))
                 ->disable();
             tube_rows[n].fire_button
-                ->setText(MissileWeaponDataRegistry::instance().getNameForIndex(tube.type_loaded))
+                ->setText(MissileWeaponDataRegistry::instance().getLocaleNameForIndex(tube.type_loaded))
                 ->hide();
             tube_rows[n].loading_bar
                 ->setValue(tube.delay / tube.load_time)
@@ -1178,7 +1178,7 @@ void DroneOperationsScreen::onUpdate()
             if (tubes)
             {
                 auto& registry = MissileWeaponDataRegistry::instance();
-                missile_type_rows[n].button->setText(registry.getNameForIndex(n) + " [" + string(tubes->storage[n]) + "/" + string(tubes->storage_max[n]) + "]");
+                missile_type_rows[n].button->setText(registry.getLocaleNameForIndex(n) + " [" + string(tubes->storage[n]) + "/" + string(tubes->storage_max[n]) + "]");
                 missile_type_rows[n].layout->setVisible(tubes->storage_max[n] > 0 && registry.isPlayerWeapon(n));
                 auto icon = registry.getIcon(n);
                 if (!icon.empty()) missile_type_rows[n].button->setIcon(icon);

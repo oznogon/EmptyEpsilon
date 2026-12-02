@@ -1,4 +1,7 @@
 #include "gameMasterScreen.h"
+#include <algorithm>
+#include <utility>
+#include <vector>
 #include "i18n.h"
 #include "main.h"
 #include "vectorUtils.h"
@@ -91,6 +94,62 @@ namespace
 
     private:
         GuiRadarView* radar;
+    };
+
+    // A listbox that rebuilds its entries from a callback while visible. Used
+    // by the component browsers so creating or removing a component updates
+    // the list without requiring the browser to be reopened.
+    class GuiAutoRefreshListbox : public GuiListbox
+    {
+    public:
+        using entry_list_t = std::vector<std::pair<string, string>>;
+
+        GuiAutoRefreshListbox(GuiContainer* owner, string id, GuiListbox::func_t func)
+        : GuiListbox(owner, id, func)
+        {
+        }
+
+        virtual void onUpdate() override
+        {
+            if (!isEffectivelyVisible()) return;
+            if (engine->getElapsedTime() - last_refresh_time < 0.25f) return;
+            refresh();
+        }
+
+        void refresh()
+        {
+            last_refresh_time = engine->getElapsedTime();
+            if (!refresh_func) return;
+
+            auto entries = refresh_func();
+            bool changed = entries.size() != static_cast<size_t>(entryCount());
+            for (size_t i = 0; !changed && i < entries.size(); i++)
+            {
+                if (getEntryName(i) != entries[i].first
+                    || getEntryValue(i) != entries[i].second)
+                {
+                    changed = true;
+                }
+            }
+            if (!changed) return;
+
+            string selected_value = getSelectionValue();
+            setOptions({});
+            setSelectionIndex(-1);
+            for (const auto& [name, value] : entries)
+                addEntry(name, value);
+            if (!selected_value.empty())
+            {
+                int index = indexByValue(selected_value);
+                if (index >= 0)
+                    setSelectionIndex(index);
+            }
+        }
+
+        std::function<entry_list_t()> refresh_func;
+
+    private:
+        float last_refresh_time = -1000.0f;
     };
 }
 
@@ -262,7 +321,29 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         viewport_3d = gm_viewport;
     }
 
-    pause_button = new GuiToggleButton(this, "PAUSE_BUTTON", tr("button", "Pause"),
+    auto left_sidebar = new GuiElement(this, "");
+    left_sidebar
+        ->setSize(250.0f, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+    left_sidebar
+        ->setAttribute("padding", "20, 0, 20, 20");
+
+    auto left_sidebar_upper = new GuiElement(left_sidebar, "");
+    left_sidebar_upper
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+
+    auto left_sidebar_lower = new GuiElement(left_sidebar, "");
+    left_sidebar_lower
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow * 4.0f)
+        ->setAttribute("layout", "verticalbottom");
+
+    auto pause_row = new GuiElement(left_sidebar_upper, "");
+    pause_row
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("layout", "horizontal");
+
+    pause_button = new GuiToggleButton(pause_row, "PAUSE_BUTTON", tr("button", "Pause"),
         [this](bool value)
         {
             if (!value) engine->setGameSpeed(game_speed_values[game_time_scale->getSelectionIndex()]);
@@ -271,18 +352,16 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
     );
     pause_button
         ->setValue(engine->getGameSpeed() == 0.0f)
-        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(pause_button, "PAUSE_BUTTON_TIP", tr("gm_tooltip", "Toggle pausing the game simulation.")))->setWidth();
 
-    game_time_scale = new GuiSelector(this, "GAME_TIME_SCALE_SELECTOR",
+    game_time_scale = new GuiSelector(pause_row, "GAME_TIME_SCALE_SELECTOR",
         [](int index, string value)
         { engine->setGameSpeed(game_speed_values[index]); }
     );
     game_time_scale
         ->setOptions({"0.1x", "0.25x", "0.5x", "1x", "2x", "4x", "8x"})
         ->setSelectionIndex(3)
-        ->setPosition(170.0f, 20.0f, sp::Alignment::TopLeft)
         ->setSize(100.0f, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(game_time_scale, "GAME_TIME_SCALE_TIP", tr("gm_tooltip", "Set the game simulation speed multiplier.")))->setWidth();
 
@@ -297,7 +376,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(200.0f, 25.0f);
     (new GuiTextTooltip(intercept_comms_button, "INTERCEPT_COMMS_TIP", tr("gm_tooltip", "Toggle intercepting all player communications.")))->setWidth();
 
-    faction_selector = new GuiSelector(this, "FACTION_SELECTOR",
+    faction_selector = new GuiSelector(left_sidebar_upper, "FACTION_SELECTOR",
         [this](int index, string value)
         {
             for (auto obj : targets.getTargets())
@@ -309,44 +388,44 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         faction_selector->addEntry(info.locale_name, info.name);
     faction_selector
         ->setSelectionIndex(0)
-        ->setPosition(20.0f, 70.0f, sp::Alignment::TopLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(faction_selector, "FACTION_SELECTOR_TIP", tr("gm_tooltip", "Change the faction of selected objects.")))->setWidth();
 
-    global_message_button = new GuiButton(this, "GLOBAL_MESSAGE_BUTTON", tr("button", "Global message"),
+    gm_script_options = new GuiListbox(left_sidebar_upper, "GM_SCRIPT_OPTIONS",
+        [this](int index, string value)
+        {
+            gm_script_options->setSelectionIndex(-1);
+            int n = 0;
+            for (GMScriptCallback& callback : gameGlobalInfo->gm_callback_functions)
+            {
+                if (n == index)
+                {
+                    auto cb = callback.callback;
+                    cb.call<void>();
+                    return;
+                }
+                n++;
+            }
+        }
+    );
+    gm_script_options
+        ->setSize(GuiElement::GuiSizeMax, 500.0f);
+
+    global_message_button = new GuiButton(left_sidebar_lower, "GLOBAL_MESSAGE_BUTTON", tr("button", "Global message"),
         [this]() { global_message_entry->show(); }
     );
     global_message_button
-        ->setPosition(20.0f, -20.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(global_message_button, "GLOBAL_MESSAGE_TIP", tr("gm_tooltip", "Broadcast a message to all players.")))->setWidth();
 
-    player_ship_selector = new GuiSelector(this, "PLAYER_SHIP_SELECTOR",
-        [this](int index, string value)
-        {
-            auto ship = sp::ecs::Entity::fromString(value);
-            if (ship) target = ship;
-
-            if (auto transform = target.getComponent<sp::Transform>())
-                main_radar->setViewPosition(transform->getPosition());
-
-            targets.set(ship);
-        }
-    );
-    player_ship_selector
-        ->setPosition(270.0f, -20.0f, sp::Alignment::BottomLeft)
-        ->setSize(350.0f, GuiElement::GuiSizeRow);
-    (new GuiTextTooltip(player_ship_selector, "PLAYER_SHIP_SELECTOR_TIP", tr("gm_tooltip", "Select a player ship to track on the map.")))->setWidth();
-
-    create_button = new GuiButton(this, "CREATE_OBJECT_BUTTON", tr("button", "Create..."),
+    create_button = new GuiButton(left_sidebar_lower, "CREATE_OBJECT_BUTTON", tr("button", "Create..."),
         [this]() { object_creation_view->show(); }
     );
     create_button
-        ->setPosition(20.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(create_button, "CREATE_OBJECT_TIP", tr("gm_tooltip", "Open the object creation menu to spawn new entities.")))->setWidth();
 
-    cancel_action_button = new GuiButton(this, "CANCEL_CREATE_BUTTON", tr("button", "Cancel"),
+    cancel_action_button = new GuiButton(left_sidebar_lower, "CANCEL_CREATE_BUTTON", tr("button", "Cancel"),
         []()
         {
             gameGlobalInfo->on_gm_click = nullptr;
@@ -354,12 +433,11 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         }
     );
     cancel_action_button
-        ->setPosition(20.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->hide();
     (new GuiTextTooltip(cancel_action_button, "CANCEL_CREATE_TIP", tr("gm_tooltip", "Cancel the current creation action.")))->setWidth();
 
-    tweak_button = new GuiButton(this, "TWEAK_OBJECT", tr("button", "Tweak"),
+    tweak_button = new GuiButton(left_sidebar_lower, "TWEAK_OBJECT", tr("button", "Tweak"),
         [this]()
         {
             for (auto entity : targets.getTargets())
@@ -370,10 +448,39 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         }
     );
     tweak_button
-        ->setPosition(20.0f, -120.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->hide();
     (new GuiTextTooltip(tweak_button, "TWEAK_OBJECT_TIP", tr("gm_tooltip", "Edit properties of the selected entity.")))->setWidth();
+
+    // Player ship hailing controls
+    player_comms_hail = new GuiButton(left_sidebar_lower, "HAIL_PLAYER", tr("button", "Hail ship"), 
+        [this]()
+        {
+            for (auto obj : targets.getTargets())
+            {
+                if (obj.hasComponent<CommsTransmitter>())
+                {
+                    auto cd = getChatDialog(obj);
+                    if (auto transform = obj.getComponent<sp::Transform>())
+                    {
+                        cd
+                            ->show()
+                            ->setPosition(main_radar->worldToScreen(transform->getPosition()))
+                            ->setSize(300.0f, 300.0f);
+                    }
+                }
+            }
+        }
+    );
+    player_comms_hail
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->hide();
+    (new GuiTextTooltip(player_comms_hail, "HAIL_PLAYER_TIP", tr("gm_tooltip", "Open a communication channel with the selected player ship.")))->setWidth();
+
+    auto positionless_entity_row = new GuiElement(left_sidebar_lower, "");
+    positionless_entity_row
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("layout", "horizontal");
 
     // Database browser button and panel
     auto database_browser_panel = new GuiPanel(this, "DATABASE_BROWSER");
@@ -399,55 +506,66 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setAlignment(sp::Alignment::TopCenter)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    auto db_listbox = new GuiListbox(database_container, "",
+    auto db_listbox = new GuiAutoRefreshListbox(database_container, "",
         [this, database_browser_panel](int index, string value)
         {
-            // Get all database entities.
-            int current = 0;
-            auto db_entities = sp::ecs::Query<Database>();
-            for (auto [entity, db] : db_entities)
+            auto entity = sp::ecs::Entity::fromString(value);
+            if (entity)
             {
-                if (current == index)
-                {
-                    tweak_dialog->open(entity, "Database");
-                    database_browser_panel->hide();
-                    return;
-                }
-
-                current++;
+                tweak_dialog->open(entity, tr("tweak-tab", "Database"));
+                database_browser_panel->hide();
             }
         }
     );
+    db_listbox->refresh_func = [this]() -> GuiAutoRefreshListbox::entry_list_t
+    {
+        GuiAutoRefreshListbox::entry_list_t entries;
+        for (auto [entity, db] : sp::ecs::Query<Database>())
+        {
+            string display_name = db.name.empty()
+                ? tr("(unnamed)")
+                : db.name;
+
+            // Show parent name if available
+            if (db.parent)
+            {
+                if (auto parent_db = db.parent.getComponent<Database>())
+                    display_name = parent_db->name + " > " + display_name;
+            }
+
+            entries.emplace_back(display_name, entity.toString());
+        }
+        return entries;
+    };
     db_listbox
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(this, "DATABASE_BROWSER_BTN", tr("button", "Database"),
+    (new GuiButton(database_container, "DATABASE_NEW_BTN", tr("button", "+ Create new entry"),
+        [db_listbox]()
+        {
+            auto entity = sp::ecs::Entity::create();
+            entity.addComponent<Database>();
+            db_listbox->refresh();
+            int index = db_listbox->indexByValue(entity.toString());
+            if (index >= 0)
+            {
+                db_listbox->setSelectionIndex(index);
+                db_listbox->scrollTo(index);
+            }
+        }
+    ))
+        ->setTextSize(30.0f)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+    (new GuiButton(positionless_entity_row, "DATABASE_BROWSER_BTN", tr("button", "DB"),
         [db_listbox, database_browser_panel]()
         {
-            // Populate listbox with all database entries
-            db_listbox->setOptions({});
-            for (auto [entity, db] : sp::ecs::Query<Database>())
-            {
-                string display_name = db.name.empty()
-                    ? tr("(unnamed)")
-                    : db.name;
-
-                // Show parent name if available
-                if (db.parent)
-                {
-                    if (auto parent_db = db.parent.getComponent<Database>())
-                        display_name = parent_db->name + " > " + display_name;
-                }
-
-                db_listbox->addEntry(display_name, entity.toString());
-            }
-
+            db_listbox->refresh();
             database_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -120.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     // Missile weapon data browser button and panel
     auto mwd_browser_panel = new GuiPanel(this, "MISSILE_WEAPON_DATA_BROWSER");
@@ -473,39 +591,90 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setAlignment(sp::Alignment::Center)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    auto mwd_listbox = new GuiListbox(mwd_container, "",
+    auto mwd_listbox = new GuiAutoRefreshListbox(mwd_container, "",
         [this, mwd_browser_panel](int index, string value)
         {
-            auto& registry = MissileWeaponDataRegistry::instance();
-            if (index >= 0 && index < registry.getTypeCount())
+            auto entity = sp::ecs::Entity::fromString(value);
+            if (entity)
             {
-                auto entity = registry.getEntityForIndex(index);
-                if (entity)
-                {
-                    tweak_dialog->open(entity, "weapon data");
-                    mwd_browser_panel->hide();
-                }
+                tweak_dialog->open(entity, tr("tweak-tab", "Missile weapon data"));
+                mwd_browser_panel->hide();
             }
         }
     );
+    mwd_listbox->refresh_func = []() -> GuiAutoRefreshListbox::entry_list_t
+    {
+        // Keep the game-facing registry in sync with component edits made in
+        // this browser. Components without a name remain visible here so the
+        // GM can name them, but are not registered as usable missile types.
+        MissileWeaponDataRegistry::instance().rebuild();
+
+        GuiAutoRefreshListbox::entry_list_t entries;
+        for (auto [entity, data] : sp::ecs::Query<MissileWeaponData>())
+        {
+            string display_name = data.locale_name.empty()
+                ? (data.name.empty() ? tr("(unnamed)") : data.name)
+                : data.locale_name;
+            entries.emplace_back(display_name, entity.toString());
+        }
+        std::sort(entries.begin(), entries.end(),
+            [](const auto& a, const auto& b)
+            {
+                return a.first.lower() < b.first.lower();
+            }
+        );
+        return entries;
+    };
     mwd_listbox
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(this, "MISSILE_WEAPON_DATA_BROWSER_BTN", tr("button", "Missile types"),
+    (new GuiButton(mwd_container, "MISSILE_WEAPON_DATA_NEW_BTN", tr("button", "+ Create new missile weapon data"),
+        [mwd_listbox]()
+        {
+            auto entity = sp::ecs::Entity::create();
+            auto& data = entity.addComponent<MissileWeaponData>();
+
+            // Give the new type a unique internal name so it is registered as
+            // a usable type and appears in missile system and mount tweaks.
+            const string base_name = "New missile type";
+            string name = base_name;
+            auto name_taken = [](const string& candidate)
+            {
+                if (MissileWeaponDataRegistry::instance().getIndexForName(candidate) != MW_None)
+                    return true;
+                for (auto [other_entity, other_data] : sp::ecs::Query<MissileWeaponData>())
+                {
+                    if (other_data.name == candidate)
+                        return true;
+                }
+                return false;
+            };
+            for (int suffix = 2; name_taken(name); suffix++)
+                name = base_name + " " + string(suffix);
+            data.name = name;
+
+            MissileWeaponDataRegistry::instance().rebuild();
+            mwd_listbox->refresh();
+            int index = mwd_listbox->indexByValue(entity.toString());
+            if (index >= 0)
+            {
+                mwd_listbox->setSelectionIndex(index);
+                mwd_listbox->scrollTo(index);
+            }
+        }
+    ))
+        ->setTextSize(30.0f)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+    (new GuiButton(positionless_entity_row, "MISSILE_WEAPON_DATA_BROWSER_BTN", tr("button", "MWD"),
         [mwd_listbox, mwd_browser_panel]()
         {
-            mwd_listbox->setOptions({});
-            auto& registry = MissileWeaponDataRegistry::instance();
-
-            for (int i = 0; i < registry.getTypeCount(); i++)
-                mwd_listbox->addEntry(registry.getNameForIndex(i), string(i));
-
+            mwd_listbox->refresh();
             mwd_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     // Faction info browser button and panel
     auto faction_browser_panel = new GuiPanel(this, "FACTION_INFO_BROWSER");
@@ -531,7 +700,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setAlignment(sp::Alignment::Center)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    auto faction_listbox = new GuiListbox(faction_container, "",
+    auto faction_listbox = new GuiAutoRefreshListbox(faction_container, "",
         [this, faction_browser_panel](int index, string value)
         {
             auto entity = sp::ecs::Entity::fromString(value);
@@ -542,49 +711,91 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
             }
         }
     );
+    faction_listbox->refresh_func = []() -> GuiAutoRefreshListbox::entry_list_t
+    {
+        GuiAutoRefreshListbox::entry_list_t entries;
+        for (auto [entity, info] : sp::ecs::Query<FactionInfo>())
+        {
+            string display_name = info.locale_name.empty()
+                ? (info.name.empty() ? tr("(unnamed)") : info.name)
+                : info.locale_name;
+            entries.emplace_back(display_name, entity.toString());
+        }
+        std::sort(entries.begin(), entries.end(),
+            [](const auto& a, const auto& b)
+            {
+                return a.first.lower() < b.first.lower();
+            }
+        );
+        return entries;
+    };
     faction_listbox
-        ->setSortByName(true)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(this, "FACTION_INFO_BROWSER_BTN", tr("button", "Factions"),
+    (new GuiButton(faction_container, "FACTION_INFO_NEW_BTN", tr("button", "+ Create new faction"),
+        [faction_listbox]()
+        {
+            auto entity = sp::ecs::Entity::create();
+            entity.addComponent<FactionInfo>();
+            faction_listbox->refresh();
+            int index = faction_listbox->indexByValue(entity.toString());
+            if (index >= 0)
+            {
+                faction_listbox->setSelectionIndex(index);
+                faction_listbox->scrollTo(index);
+            }
+        }
+    ))
+        ->setTextSize(30.0f)
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+    (new GuiButton(positionless_entity_row, "FACTION_INFO_BROWSER_BTN", tr("button", "Fac"),
         [faction_listbox, faction_browser_panel]()
         {
-            faction_listbox->setOptions({});
-            for (auto [entity, info] : sp::ecs::Query<FactionInfo>())
-                faction_listbox->addEntry(
-                    info.locale_name.empty() ? info.name : info.locale_name,
-                    entity.toString()
-                );
-
+            faction_listbox->refresh();
             faction_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -170.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    // Player ship hailing controls
-    player_comms_hail = new GuiButton(this, "HAIL_PLAYER", tr("button", "Hail ship"), [this]() {
-        for(auto obj : targets.getTargets())
+    player_ship_selector = new GuiSelector(this, "PLAYER_SHIP_SELECTOR",
+        [this](int index, string value)
         {
-            if (obj.hasComponent<CommsTransmitter>())
-            {
-                auto cd = getChatDialog(obj);
-                if (auto transform = obj.getComponent<sp::Transform>())
-                {
-                    cd
-                        ->show()
-                        ->setPosition(main_radar->worldToScreen(transform->getPosition()))
-                        ->setSize(300.0f, 300.0f);
-                }
-            }
+            auto ship = sp::ecs::Entity::fromString(value);
+            if (ship) target = ship;
+
+            if (auto transform = target.getComponent<sp::Transform>())
+                main_radar->setViewPosition(transform->getPosition());
+
+            targets.set(ship);
         }
-    });
-    player_comms_hail
-        ->setPosition(20.0f, -170.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, 50.0f)
-        ->hide();
-    (new GuiTextTooltip(player_comms_hail, "HAIL_PLAYER_TIP", tr("gm_tooltip", "Open a communication channel with the selected player ship.")))->setWidth();
+    );
+    player_ship_selector
+        ->setPosition(270.0f, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(350.0f, GuiElement::GuiSizeRow);
+    (new GuiTextTooltip(player_ship_selector, "PLAYER_SHIP_SELECTOR_TIP", tr("gm_tooltip", "Select a player ship to track on the map.")))->setWidth();
+
+    select_more_toggle = new GuiToggleButton(this, "SEL_MORE", tr("button", "M"),
+        [](bool value){}
+    );
+    select_more_toggle
+        ->setPosition(640.0f, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
+
+    select_stbo_toggle = new GuiToggleButton(this, "SEL_STBO", tr("button", "S"),
+        [](bool value){}
+    );
+    select_stbo_toggle
+        ->setPosition(640.0f + GuiElement::GuiSizeRow, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
+
+    select_faction_toggle = new GuiToggleButton(this, "SEL_FAC", tr("button", "F"),
+        [](bool value){}
+    );
+    select_faction_toggle
+        ->setPosition(640.0f + 2.0f * GuiElement::GuiSizeRow, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
 
     auto right_column = new GuiElement(this, "RIGHT_COLUMN");
     right_column
@@ -601,25 +812,6 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
 
     info_clock = new GuiKeyValueDisplay(info_layout, "INFO_CLOCK", 0.3f, tr("Clock"), "");
     info_clock->setSize(GuiElement::GuiSizeMax, 30.0f);
-
-    gm_script_options = new GuiListbox(this, "GM_SCRIPT_OPTIONS", [this](int index, string value)
-    {
-        gm_script_options->setSelectionIndex(-1);
-        int n = 0;
-        for (GMScriptCallback& callback : gameGlobalInfo->gm_callback_functions)
-        {
-            if (n == index)
-            {
-                auto cb = callback.callback;
-                cb.call<void>();
-                return;
-            }
-            n++;
-        }
-    });
-    gm_script_options
-        ->setPosition(20.0f, 130.0f, sp::Alignment::TopLeft)
-        ->setSize(250.0f, 500.0f);
 
     order_layout = new GuiElement(right_column, "ORDER_LAYOUT");
     order_layout
@@ -1257,17 +1449,23 @@ void GameMasterScreen::update(float delta)
         else
         {
             gm_cursor_mode = GMCursorMode::None;
-            if (mods & SDL_KMOD_SHIFT) gm_cursor_mode |= GMCursorMode::AddToSelection;
-            if (mods & SDL_KMOD_CTRL) gm_cursor_mode |= GMCursorMode::SelectShips;
-            if (mods & SDL_KMOD_ALT) gm_cursor_mode |= GMCursorMode::SelectFaction;
+            if (mods & SDL_KMOD_SHIFT || select_more_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::AddToSelection;
+            if (mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::SelectShips;
+            if (mods & SDL_KMOD_ALT || select_faction_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::SelectFaction;
         }
     }
     else if (click_and_drag_state == ClickAndDragState::BoxSelect)
     {
         gm_cursor_mode = GMCursorMode::SelectArea;
-        if (mods & SDL_KMOD_SHIFT) gm_cursor_mode |= GMCursorMode::AddToSelection;
-        if (mods & SDL_KMOD_CTRL) gm_cursor_mode |= GMCursorMode::SelectShips;
-        if (mods & SDL_KMOD_ALT) gm_cursor_mode |= GMCursorMode::SelectFaction;
+        if (mods & SDL_KMOD_SHIFT || select_more_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::AddToSelection;
+        if (mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::SelectShips;
+        if (mods & SDL_KMOD_ALT || select_faction_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::SelectFaction;
     }
     else if (click_and_drag_state == ClickAndDragState::DragViewOrOrder)
         gm_cursor_mode = GMCursorMode::SetAITarget;
@@ -1493,9 +1691,9 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
     }
 
     auto mods = SDL_GetModState();
-    const bool shift_down = mods & SDL_KMOD_SHIFT;
-    const bool ctrl_down = mods & SDL_KMOD_CTRL;
-    const bool alt_down = mods & SDL_KMOD_ALT;
+    const bool shift_down = mods & SDL_KMOD_SHIFT || select_more_toggle->getValue();
+    const bool ctrl_down = mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue();
+    const bool alt_down = mods & SDL_KMOD_ALT || select_faction_toggle->getValue();
 
     switch (click_and_drag_state)
     {

@@ -175,11 +175,10 @@ static string factionRelationToString(FactionRelation relation)
     return tr("Unknown");
 }
 
-static string getMissileWeaponNameForTweak(int index)
+// Display name for a faction, preferring its localized name.
+static string getFactionDisplayName(const FactionInfo& info)
 {
-    if (index < 0)
-        return tr("None");
-    return MissileWeaponDataRegistry::instance().getNameForIndex(index);
+    return info.locale_name.empty() ? info.name : info.locale_name;
 }
 
 // Convert main screen mode to string.
@@ -1140,7 +1139,7 @@ private:
 
         // Add all factions
         for (auto [entity, faction_info] : sp::ecs::Query<FactionInfo>())
-            addEntry(faction_info.locale_name, entity.toString());
+            addEntry(getFactionDisplayName(faction_info), entity.toString());
 
         // Restore selection if faction still exists.
         if (!current_value.empty())
@@ -1275,7 +1274,10 @@ private:
         {
             if (faction_entity == subject)
                 continue;
-            entries.push_back({faction_entity, info.locale_name.empty() ? info.name : info.locale_name});
+            string display_name = getFactionDisplayName(info);
+            if (display_name.empty())
+                display_name = tr("(unnamed)");
+            entries.push_back({faction_entity, display_name});
         }
         std::sort(entries.begin(), entries.end(),
             [](const FactionEntry& a, const FactionEntry& b)
@@ -1292,6 +1294,150 @@ public:
 private:
     sp::ecs::Entity cached_subject;
     std::vector<RelationRow> rows;
+};
+
+// Refresh the missile weapon type registry at a limited rate while a missile
+// type consumer page is visible. This picks up name and order edits made in
+// the Missile weapon data page without rebuilding the whole tweak dialog.
+static void refreshMissileWeaponDataRegistry()
+{
+    static float last_refresh_time = -1000.0f;
+    const float now = engine->getElapsedTime();
+    if (now - last_refresh_time < 0.25f) return;
+    last_refresh_time = now;
+    MissileWeaponDataRegistry::instance().rebuild();
+}
+
+// Lists missile weapon types from the registry. Rebuilds its rows when types
+// are added, removed, or renamed so consumers such as missile systems and
+// mounts see new types without reopening the tweak dialog.
+class GuiMissileTypeListTweak : public GuiElement
+{
+public:
+    GuiMissileTypeListTweak(GuiContainer* owner) : GuiElement(owner, "")
+    {
+        setSize(GuiElement::GuiSizeMax, 30.0f);
+        setAttribute("layout", "vertical");
+    }
+
+    virtual void onUpdate() override
+    {
+        if (isEffectivelyVisible()) refreshMissileWeaponDataRegistry();
+
+        auto& registry = MissileWeaponDataRegistry::instance();
+        const int type_count = registry.getTypeCount();
+
+        std::vector<string> display_names;
+        display_names.reserve(type_count);
+        for (int i = 0; i < type_count; i++)
+            display_names.push_back(registry.getLocaleNameForIndex(i));
+
+        bool rebuild = type_count != cached_type_count;
+        for (int i = 0; !rebuild && i < type_count; i++)
+        {
+            if (display_names[i] != cached_names[i])
+                rebuild = true;
+        }
+        if (!rebuild) return;
+
+        cached_type_count = type_count;
+        cached_names = display_names;
+
+        for (auto* row : rows) row->destroy();
+        rows.clear();
+        cleanTree();
+
+        if (add_row)
+        {
+            for (int i = 0; i < type_count; i++)
+            {
+                auto* row = add_row(this, i, cached_names[i]);
+                if (row) rows.push_back(row);
+            }
+        }
+
+        setSize(GuiElement::GuiSizeMax, std::max(30.0f, 30.0f * static_cast<float>(type_count)));
+    }
+
+    // Creates one row for the missile type at the given registry index.
+    std::function<GuiElement*(GuiContainer*, int, const string&)> add_row;
+
+private:
+    std::vector<GuiElement*> rows;
+    std::vector<string> cached_names;
+    int cached_type_count = -1;
+};
+
+// Selects a missile weapon type by registry index, including a None entry.
+// Rebuilds its entries when the registry changes.
+class GuiMissileTypeSelectorTweak : public GuiSelector
+{
+public:
+    GuiMissileTypeSelectorTweak(GuiContainer* owner)
+    : GuiSelector(owner, "MISSILE_TYPE_SELECTOR",
+        [this](int index, string value)
+        {
+            if (type_setter) type_setter(value.toInt());
+        })
+    {
+        setSize(GuiElement::GuiSizeMax, 30.0f);
+        setTextSize(20.0f);
+    }
+
+    virtual void onDraw(sp::RenderTarget& target) override
+    {
+        if (isEffectivelyVisible())
+            refreshMissileWeaponDataRegistry();
+
+        auto& registry = MissileWeaponDataRegistry::instance();
+        const int type_count = registry.getTypeCount();
+
+        std::vector<string> display_names;
+        display_names.reserve(type_count);
+        for (int i = 0; i < type_count; i++)
+            display_names.push_back(registry.getLocaleNameForIndex(i));
+
+        bool rebuild = type_count != cached_type_count;
+        for (int i = 0; !rebuild && i < type_count; i++)
+        {
+            if (display_names[i] != cached_names[i])
+                rebuild = true;
+        }
+        if (rebuild)
+        {
+            cached_type_count = type_count;
+            cached_names = display_names;
+
+            setOptions({});
+            addEntry(tr("tweak-missile-type", "(None)"), string(MW_None));
+            for (int i = 0; i < type_count; i++)
+                addEntry(cached_names[i], string(i));
+        }
+
+        const int loaded = type_getter ? type_getter() : MW_None;
+        bool found = false;
+        for (int i = 0; i < entryCount(); i++)
+        {
+            if (getEntryValue(i).toInt() == loaded)
+            {
+                if (getSelectionIndex() != i)
+                    setSelectionIndex(i);
+                found = true;
+                break;
+            }
+        }
+        if (!found && entryCount() > 0 && getSelectionIndex() != 0)
+            setSelectionIndex(0);
+
+        GuiSelector::onDraw(target);
+    }
+
+    std::function<int()> type_getter;
+    std::function<void(int)> type_setter;
+
+private:
+    std::vector<string> cached_names;
+    int cached_type_count = -1;
 };
 
 // GuiLabel for displaying the countdown to a jump in progress.
@@ -3501,6 +3647,71 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         }
     };
 
+    auto addMissileTypeAllowedTweak = [this](GuiTweakPage* page, GuiVectorTweak* selector)
+    {
+        auto list = new GuiMissileTypeListTweak(page->tweaks);
+        list->add_row = [this, selector](GuiContainer* owner, int mwi, const string& type_name) -> GuiElement*
+        {
+            auto row = new GuiElement(owner, "");
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            auto ui = new GuiToggleTweak(row,
+                tr("tweak-text", "Allow {type} in this tube").replace("{type}", type_name),
+                [this, selector, mwi](bool value)
+                {
+                    auto v = entity.getComponent<Mounts>();
+                    int mount_index = selector->getSelectedVectorIndex();
+                    if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+                    {
+                        uint32_t mask = 1U << mwi;
+                        if (value) v->mounts[mount_index].type_allowed_mask |= mask;
+                        else v->mounts[mount_index].type_allowed_mask &= ~mask;
+                    }
+                }
+            );
+            ui->update_func = [this, selector, ui, mwi]() -> bool
+            {
+                auto v = entity.getComponent<Mounts>();
+                int mount_index = selector->getSelectedVectorIndex();
+                if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+                    return v->mounts[mount_index].type_allowed_mask & (1U << mwi);
+                return ui->getValue();
+            };
+            return row;
+        };
+    };
+
+    auto addMissileTypeLoadedTweak = [this](GuiTweakPage* page, GuiVectorTweak* selector)
+    {
+        auto row = new GuiElement(page->tweaks, "");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Type loaded:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+        auto ui = new GuiMissileTypeSelectorTweak(row);
+        ui->type_getter = [this, selector]() -> int
+        {
+            auto v = entity.getComponent<Mounts>();
+            int mount_index = selector->getSelectedVectorIndex();
+            if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+                return v->mounts[mount_index].type_loaded;
+            return MW_None;
+        };
+        ui->type_setter = [this, selector](int type_index)
+        {
+            auto v = entity.getComponent<Mounts>();
+            int mount_index = selector->getSelectedVectorIndex();
+            if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+                v->mounts[mount_index].type_loaded = type_index;
+        };
+    };
+
     // Transform component, custom implementation since it uses functions
     // instead of direct access to members.
     ADD_PAGE(tr("tweak-tab", "Transform"), sp::Transform);
@@ -4101,25 +4312,47 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_PAGE(tr("tweak-tab", "Missile system"), MissileTubes);
     new_page->description =  tr("tweak-missile-system", "Ship system and storage for missiles and mines. Defines current stock and maximum capacity for each type.\n\nEach missile launch tube has a mount that defines its fire direction, load time, size class, and allowed ammunition types. Performance is affected by, and firing generates heat into, the Missile weapon system.");
     ADD_LABEL(tr("tweak-text", "Weapon stocks"));
-    for (int mwi = 0; mwi < MissileWeaponDataRegistry::instance().getTypeCount(); mwi++)
     {
-        auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        string label = MissileWeaponDataRegistry::instance().getNameForIndex(mwi) + ":";
-        (new GuiLabel(row, "", label, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-        auto ui = new GuiValueMaxTweak(row);
-        ui->val_update_func = [this, ui, mwi]() -> float { if (auto v = entity.getComponent<MissileTubes>()) return static_cast<float>(v->storage[mwi]); return ui->val_input->getText().toFloat(); };
-        ui->max_update_func = [this, ui, mwi]() -> float { if (auto v = entity.getComponent<MissileTubes>()) return static_cast<float>(v->storage_max[mwi]); return ui->max_input->getText().toFloat(); };
-        ui->val_callback = [this, mwi](float val) { if (auto v = entity.getComponent<MissileTubes>()) { val = std::min(val, static_cast<float>(v->storage_max[mwi])); v->storage[mwi] = static_cast<int>(val); } };
-        ui->max_callback = [this, mwi](float val) { if (auto v = entity.getComponent<MissileTubes>()) v->storage_max[mwi] = static_cast<int>(val); };
-        new_page->apply_functions.push_back([this, ui, mwi]() {
-            string val_text = ui->val_input->getText();
-            string max_text = ui->max_input->getText();
-            if (auto v = entity.getComponent<MissileTubes>()) {
-                if (!max_text.empty()) v->storage_max[mwi] = static_cast<int>(max_text.toFloat());
-                if (!val_text.empty()) { float capped = std::min(val_text.toFloat(), static_cast<float>(v->storage_max[mwi])); v->storage[mwi] = static_cast<int>(capped); }
-            }
-        });
+        auto ui = new GuiMissileTypeListTweak(new_page->tweaks);
+        ui->add_row = [this](GuiContainer* owner, int mwi, const string& type_name) -> GuiElement*
+        {
+            auto row = new GuiElement(owner, "");
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            (new GuiLabel(row, "", type_name + ":", 20.0f))
+                ->setAlignment(sp::Alignment::CenterRight)
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+            auto value_max = new GuiValueMaxTweak(row);
+            value_max->val_update_func = [this, value_max, mwi]() -> float
+            {
+                if (auto v = entity.getComponent<MissileTubes>())
+                    return static_cast<float>(v->storage[mwi]);
+                return value_max->val_input->getText().toFloat();
+            };
+            value_max->max_update_func = [this, value_max, mwi]() -> float
+            {
+                if (auto v = entity.getComponent<MissileTubes>())
+                    return static_cast<float>(v->storage_max[mwi]);
+                return value_max->max_input->getText().toFloat();
+            };
+            value_max->val_callback = [this, mwi](float value)
+            {
+                if (auto v = entity.getComponent<MissileTubes>())
+                {
+                    value = std::min(value, static_cast<float>(v->storage_max[mwi]));
+                    v->storage[mwi] = static_cast<int>(value);
+                }
+            };
+            value_max->max_callback = [this, mwi](float value)
+            {
+                if (auto v = entity.getComponent<MissileTubes>())
+                    v->storage_max[mwi] = static_cast<int>(value);
+            };
+            return row;
+        };
     }
     ADD_LABEL(tr("tweak-text", "Missile weapons system"));
     ADD_SHIP_SYSTEM_TWEAK(MissileTubes);
@@ -4130,24 +4363,9 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Direction:"), Mounts, mounts, direction);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Load time:"), Mounts, mounts, load_time);
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Size:"), Mounts, mounts, missile_size, MS_Small, MS_Large, getMissileSizeString);
-    for (int mwi = 0; mwi < MissileWeaponDataRegistry::instance().getTypeCount(); mwi++)
-    {
-        string label = tr("tweak-text", "Allow {type} in this tube").replace("{type}", MissileWeaponDataRegistry::instance().getNameForIndex(mwi));
-        auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        auto ui = new GuiToggleTweak(row, label, [this, vector_selector, mwi](bool value) { auto v = entity.getComponent<Mounts>();
-            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size())) {
-                uint32_t mask = 1 << mwi;
-                if (value) v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask |= mask;
-                else v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask &= ~mask; }
-            });
-        ui->update_func = [this, vector_selector, ui, mwi]() -> bool { auto v = entity.getComponent<Mounts>();
-            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size()))
-                return v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask & (1U << mwi);
-            return ui->getValue(); };
-    }
+    addMissileTypeAllowedTweak(new_page, vector_selector);
     ADD_VECTOR_VEC3_TWEAK(tr("tweak-text", "Position:"), Mounts, mounts, position);
-    ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Type loaded:"), Mounts, mounts, type_loaded, MW_None, MW_MaxTypes - 1, getMissileWeaponNameForTweak);
+    addMissileTypeLoadedTweak(new_page, vector_selector);
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "State:"), Mounts, mounts, state, static_cast<int>(MountState::Empty), static_cast<int>(MountState::Firing), getMountPointStateString);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Delay:"), Mounts, mounts, delay);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Fire count:"), Mounts, mounts, fire_count);
@@ -4203,23 +4421,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_LABEL(tr("tweak-text", "Missile weapon"));
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Load time:"), Mounts, mounts, load_time);
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Size:"), Mounts, mounts, missile_size, MS_Small, MS_Large, getMissileSizeString);
-    for (int mwi = 0; mwi < MissileWeaponDataRegistry::instance().getTypeCount(); mwi++)
-    {
-        string label = tr("tweak-text", "Allow {type} in this tube").replace("{type}", MissileWeaponDataRegistry::instance().getNameForIndex(mwi));
-        auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        auto ui = new GuiToggleTweak(row, label, [this, vector_selector, mwi](bool value) { auto v = entity.getComponent<Mounts>();
-            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size())) {
-                uint32_t mask = 1 << mwi;
-                if (value) v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask |= mask;
-                else v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask &= ~mask; }
-            });
-        ui->update_func = [this, vector_selector, ui, mwi]() -> bool { auto v = entity.getComponent<Mounts>();
-            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size()))
-                return v->mounts[vector_selector->getSelectedVectorIndex()].type_allowed_mask & (1U << mwi);
-            return ui->getValue(); };
-    }
-    ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Type loaded:"), Mounts, mounts, type_loaded, MW_None, MW_MaxTypes - 1, getMissileWeaponNameForTweak);
+    addMissileTypeAllowedTweak(new_page, vector_selector);
+    addMissileTypeLoadedTweak(new_page, vector_selector);
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "State:"), Mounts, mounts, state, static_cast<int>(MountState::Empty), static_cast<int>(MountState::Firing), getMountPointStateString);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Delay:"), Mounts, mounts, delay);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Fire count:"), Mounts, mounts, fire_count);
@@ -4481,7 +4684,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     // FactionInfo defines a faction entity's presentation and relationships.
     // Open this page from the Factions button on the GM screen.
     ADD_PAGE(tr("tweak-tab", "Faction info"), FactionInfo);
-    new_page->description = tr("tweak-faction-info", "Edits a faction entity's GM color, names, description, and its friendly, neutral, or hostile relationships with other factions. Factions are normally defined by scripts/factionInfo.lua and can be opened from the Factions button on the GM screen.\n\nChanging the internal name does not update the Lua __faction_info lookup table created when the scenario started, and may break scenario references to the old name.");
+    new_page->description = tr("tweak-faction-info", "Edits a faction entity's GM color, names, description, and its friendly, neutral, or hostile relationships with other factions. Factions are normally defined by scripts/factionInfo.lua and can be opened from the Factions button on the GM screen, or created with its New button.\n\nChanging the internal name does not update the Lua __faction_info lookup table created when the scenario started, and may break scenario references to the old name.");
     ADD_TEXT_TWEAK(tr("tweak-text", "Internal name:"), FactionInfo, name);
     ADD_TEXT_TWEAK(tr("tweak-text", "Display name:"), FactionInfo, locale_name);
     ADD_COLOR_TWEAK(tr("tweak-text", "GM color:"), FactionInfo, gm_color);
@@ -4491,11 +4694,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         auto ui = new GuiFactionRelationListTweak(new_page->tweaks);
         ui->faction_getter = [this]() { return entity; };
     }
-    // Faction entities are defined by the scenario rather than created from
-    // arbitrary map entities, so don't offer to add or remove the component.
-    new_page->add_component = [](sp::ecs::Entity) {};
-    new_page->remove_component = [](sp::ecs::Entity) {};
-    new_page->add_remove_button->hide();
     addPageToGroup(identity_group);
 
     // Spin component overrides other rotation controls.
@@ -4649,7 +4847,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     // entities that aren't selectable on the map, but can be applied to them.
     // See GuiDatabaseParentPicker for an interface to select these entities.
     ADD_PAGE(tr("tweak-tab", "Database"), Database);
-    new_page->description = tr("tweak-database", "Adds a Science database entry for this entity. Defines the name, description, key-value data pairs, and image shown on the Science, Operations, and Database screens.\n\nTo modify the main entries of the Science database, which aren't selectable on the map, use the Databse button on the GM screen.");
+    new_page->description = tr("tweak-database", "Adds a Science database entry for this entity. Defines the name, description, key-value data pairs, and image shown on the Science, Operations, and Database screens.\n\nTo modify the main entries of the Science database, which aren't selectable on the map, use the Database button on the GM screen, or its New button to create a blank entry.");
     ADD_DATABASE_PARENT_TWEAK(tr("tweak-text", "Parent entry:"), Database, parent);
     ADD_TEXT_TWEAK(tr("tweak-text", "Name:"), Database, name);
     ADD_DATABASE_KEYVALUE_TWEAK(tr("tweak-text", "Key-value pairs:"), Database, key_values);
@@ -4718,15 +4916,33 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_BOOL_TWEAK(tr("tweak-text", "Only players can pick up this entity"), PickupCallback, player);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Give energy:"), PickupCallback, give_energy);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Give probe:"), PickupCallback, give_probe);
-    for (int mwi = 0; mwi < MissileWeaponDataRegistry::instance().getTypeCount(); mwi++)
     {
-        string label = tr("tweak-text", "Give {type}:").replace("{type}", MissileWeaponDataRegistry::instance().getNameForIndex(mwi));
-        auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", label, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-        auto ui = new GuiTextTweak(row);
-        ui->update_func = [this, mwi]() -> string { if (auto v = entity.getComponent<PickupCallback>()) return string(static_cast<float>(v->give_missile[mwi])); return ""; };
-        ui->callback([this, mwi](string text) { if (auto v = entity.getComponent<PickupCallback>()) v->give_missile[mwi] = text.toInt(); });
+        auto ui = new GuiMissileTypeListTweak(new_page->tweaks);
+        ui->add_row = [this](GuiContainer* owner, int mwi, const string& type_name) -> GuiElement*
+        {
+            auto row = new GuiElement(owner, "");
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            (new GuiLabel(row, "", tr("tweak-text", "Give {type}:").replace("{type}", type_name), 20.0f))
+                ->setAlignment(sp::Alignment::CenterRight)
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+            auto entry = new GuiTextTweak(row);
+            entry->update_func = [this, mwi]() -> string
+            {
+                if (auto v = entity.getComponent<PickupCallback>())
+                    return string(static_cast<float>(v->give_missile[mwi]));
+                return "";
+            };
+            entry->callback([this, mwi](string text)
+            {
+                if (auto v = entity.getComponent<PickupCallback>())
+                    v->give_missile[mwi] = text.toInt();
+            });
+            return row;
+        };
     }
     addPageToGroup(scripting_group);
 
@@ -5664,7 +5880,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // Missile weapon data definition page
     ADD_PAGE(tr("tweak-tab", "Missile weapon data"), MissileWeaponData);
-    new_page->description = tr("tweak-missile-data", "Defines a missile weapon type's properties. Use the Missile types button to select weapon type entities.\n\nTo create new weapon types, register them using Lua scripts. See missileWeaponData.lua for the default types.");
+    new_page->description = tr("tweak-missile-data", "Defines a missile weapon type's properties. Use the Missile types button to select weapon type entities, or its New button to create a blank definition.\n\nTo create new weapon types with scripts, see missileWeaponData.lua for the default types.");
 
     ADD_TEXT_TWEAK(tr("tweak-text", "Name:"), MissileWeaponData, name);
     ADD_TEXT_TWEAK(tr("tweak-text", "Locale name:"), MissileWeaponData, locale_name);
@@ -5698,6 +5914,20 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_NUM_SLIDER_TWEAK(tr("tweak-text", "Trigger range factor:"), MissileWeaponData, 0.0f, 5.0f, trigger_range_factor);
     ADD_INT_SLIDER_TWEAK(tr("tweak-text", "Avoid object delay"), MissileWeaponData, 0, 60, avoid_object_delay);
 
+    // Keep the missile type registry in sync when this page adds or removes
+    // the component. The browser also rebuilds it while open so name and order
+    // edits take effect.
+    new_page->add_component = [page_ptr = new_page](sp::ecs::Entity e)
+    {
+        e.addComponent<MissileWeaponData>();
+        for (auto& fn : page_ptr->apply_functions) fn();
+        MissileWeaponDataRegistry::instance().rebuild();
+    };
+    new_page->remove_component = [](sp::ecs::Entity e)
+    {
+        e.removeComponent<MissileWeaponData>();
+        MissileWeaponDataRegistry::instance().rebuild();
+    };
     addPageToGroup(projectiles_group);
 
     for (GuiTweakPage* page : pages)

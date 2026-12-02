@@ -654,7 +654,7 @@ private:
         page.description = tr("tweak-missile-system", "Ship system and storage for missiles and mines. Defines current stock and maximum capacity for each type.");
         for (int mwi = 0; mwi < MissileWeaponDataRegistry::instance().getTypeCount(); mwi++)
         {
-            string label = MissileWeaponDataRegistry::instance().getNameForIndex(mwi) + ":";
+            string label = MissileWeaponDataRegistry::instance().getLocaleNameForIndex(mwi) + ":";
             string lua_path = ".components.missile_tubes.storage";
             addIntTweak(page.page, label, lua_path + string(mwi),
                 [this, mwi]()
