@@ -482,23 +482,6 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("layout", "horizontal");
 
-    player_ship_selector = new GuiSelector(this, "PLAYER_SHIP_SELECTOR",
-        [this](int index, string value)
-        {
-            auto ship = sp::ecs::Entity::fromString(value);
-            if (ship) target = ship;
-
-            if (auto transform = target.getComponent<sp::Transform>())
-                main_radar->setViewPosition(transform->getPosition());
-
-            targets.set(ship);
-        }
-    );
-    player_ship_selector
-        ->setPosition(270.0f, -20.0f, sp::Alignment::BottomLeft)
-        ->setSize(350.0f, GuiElement::GuiSizeRow);
-    (new GuiTextTooltip(player_ship_selector, "PLAYER_SHIP_SELECTOR_TIP", tr("gm_tooltip", "Select a player ship to track on the map.")))->setWidth();
-
     // Database browser button and panel
     auto database_browser_panel = new GuiPanel(this, "DATABASE_BROWSER");
     database_browser_panel
@@ -775,6 +758,44 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         }
     ))
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
+    player_ship_selector = new GuiSelector(this, "PLAYER_SHIP_SELECTOR",
+        [this](int index, string value)
+        {
+            auto ship = sp::ecs::Entity::fromString(value);
+            if (ship) target = ship;
+
+            if (auto transform = target.getComponent<sp::Transform>())
+                main_radar->setViewPosition(transform->getPosition());
+
+            targets.set(ship);
+        }
+    );
+    player_ship_selector
+        ->setPosition(270.0f, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(350.0f, GuiElement::GuiSizeRow);
+    (new GuiTextTooltip(player_ship_selector, "PLAYER_SHIP_SELECTOR_TIP", tr("gm_tooltip", "Select a player ship to track on the map.")))->setWidth();
+
+    select_more_toggle = new GuiToggleButton(this, "SEL_MORE", tr("button", "M"),
+        [](bool value){}
+    );
+    select_more_toggle
+        ->setPosition(640.0f, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
+
+    select_stbo_toggle = new GuiToggleButton(this, "SEL_STBO", tr("button", "S"),
+        [](bool value){}
+    );
+    select_stbo_toggle
+        ->setPosition(640.0f + GuiElement::GuiSizeRow, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
+
+    select_faction_toggle = new GuiToggleButton(this, "SEL_FAC", tr("button", "F"),
+        [](bool value){}
+    );
+    select_faction_toggle
+        ->setPosition(640.0f + 2.0f * GuiElement::GuiSizeRow, -20.0f, sp::Alignment::BottomLeft)
+        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
 
     auto right_column = new GuiElement(this, "RIGHT_COLUMN");
     right_column
@@ -1428,17 +1449,23 @@ void GameMasterScreen::update(float delta)
         else
         {
             gm_cursor_mode = GMCursorMode::None;
-            if (mods & SDL_KMOD_SHIFT) gm_cursor_mode |= GMCursorMode::AddToSelection;
-            if (mods & SDL_KMOD_CTRL) gm_cursor_mode |= GMCursorMode::SelectShips;
-            if (mods & SDL_KMOD_ALT) gm_cursor_mode |= GMCursorMode::SelectFaction;
+            if (mods & SDL_KMOD_SHIFT || select_more_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::AddToSelection;
+            if (mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::SelectShips;
+            if (mods & SDL_KMOD_ALT || select_faction_toggle->getValue())
+                gm_cursor_mode |= GMCursorMode::SelectFaction;
         }
     }
     else if (click_and_drag_state == ClickAndDragState::BoxSelect)
     {
         gm_cursor_mode = GMCursorMode::SelectArea;
-        if (mods & SDL_KMOD_SHIFT) gm_cursor_mode |= GMCursorMode::AddToSelection;
-        if (mods & SDL_KMOD_CTRL) gm_cursor_mode |= GMCursorMode::SelectShips;
-        if (mods & SDL_KMOD_ALT) gm_cursor_mode |= GMCursorMode::SelectFaction;
+        if (mods & SDL_KMOD_SHIFT || select_more_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::AddToSelection;
+        if (mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::SelectShips;
+        if (mods & SDL_KMOD_ALT || select_faction_toggle->getValue())
+            gm_cursor_mode |= GMCursorMode::SelectFaction;
     }
     else if (click_and_drag_state == ClickAndDragState::DragViewOrOrder)
         gm_cursor_mode = GMCursorMode::SetAITarget;
@@ -1664,9 +1691,9 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
     }
 
     auto mods = SDL_GetModState();
-    const bool shift_down = mods & SDL_KMOD_SHIFT;
-    const bool ctrl_down = mods & SDL_KMOD_CTRL;
-    const bool alt_down = mods & SDL_KMOD_ALT;
+    const bool shift_down = mods & SDL_KMOD_SHIFT || select_more_toggle->getValue();
+    const bool ctrl_down = mods & SDL_KMOD_CTRL || select_stbo_toggle->getValue();
+    const bool alt_down = mods & SDL_KMOD_ALT || select_faction_toggle->getValue();
 
     switch (click_and_drag_state)
     {

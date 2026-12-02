@@ -1,12 +1,13 @@
 #pragma once
 
 #include "engine.h"
+#include "Updatable.h"
+
 #include "gui/gui2_scrollcontainer.h"
 #include "gui/gui2_scrolltextcontainer.h"
 #include "gui/gui2_canvas.h"
 #include "gui/gui2_overlay.h"
 #include "screenComponents/targetsContainer.h"
-#include "Updatable.h"
 
 class GuiEntityTweak;
 class GuiRadarView;
@@ -139,6 +140,10 @@ private:
 
     GuiButton* create_button;
     GuiButton* cancel_action_button;
+
+    GuiToggleButton* select_more_toggle;
+    GuiToggleButton* select_stbo_toggle;
+    GuiToggleButton* select_faction_toggle;
 
     GameMasterChatDialog* getChatDialog(sp::ecs::Entity entity);
 
