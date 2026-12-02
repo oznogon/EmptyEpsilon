@@ -124,7 +124,7 @@ DockingBayScreen::DockingBayScreen(GuiContainer* owner)
 
     for (int i = 0; i < MW_MaxTypes; i++)
     {
-        entity_missiles[i] = new GuiKeyValueDisplay(selected_entity_kvs_1, "", KV_SPLIT_MISSILES, MissileWeaponDataRegistry::instance().getNameForIndex(i), "");
+        entity_missiles[i] = new GuiKeyValueDisplay(selected_entity_kvs_1, "", KV_SPLIT_MISSILES, MissileWeaponDataRegistry::instance().getLocaleNameForIndex(i), "");
         entity_missiles[i]->setSize(GuiElement::GuiSizeMax, KV_SIZE);
         auto icon = MissileWeaponDataRegistry::instance().getIcon(i);
         if (!icon.empty()) entity_missiles[i]->setIcon(icon);
@@ -660,7 +660,7 @@ DockingBayScreen::DockingBayScreen(GuiContainer* owner)
     {
         for (int i = 0; i < MW_MaxTypes; i++)
         {
-            supply_missiles[i] = new GuiKeyValueDisplay(column, "", KV_SPLIT, MissileWeaponDataRegistry::instance().getNameForIndex(i), "");
+            supply_missiles[i] = new GuiKeyValueDisplay(column, "", KV_SPLIT, MissileWeaponDataRegistry::instance().getLocaleNameForIndex(i), "");
             supply_missiles[i]->setSize(GuiElement::GuiSizeMax, KV_SIZE);
             auto icon = MissileWeaponDataRegistry::instance().getIcon(i);
             if (!icon.empty()) supply_missiles[i]->setIcon(icon);
@@ -1375,7 +1375,7 @@ void DockingBayScreen::refreshMissileLabels()
     {
         for (int i = 0; i < MW_MaxTypes; i++)
         {
-            if (cached_missile_names[i] != registry.getNameForIndex(i)
+            if (cached_missile_names[i] != registry.getLocaleNameForIndex(i)
                 || cached_missile_icons[i] != registry.getIcon(i)
                 || cached_missile_player_flags[i] != registry.isPlayerWeapon(i))
             {
@@ -1389,7 +1389,7 @@ void DockingBayScreen::refreshMissileLabels()
     cached_registry_type_count = registry.getTypeCount();
     for (int i = 0; i < MW_MaxTypes; i++)
     {
-        const string& name = registry.getNameForIndex(i);
+        const string& name = registry.getLocaleNameForIndex(i);
         const string& icon = registry.getIcon(i);
         bool has_type = !name.empty() && registry.isPlayerWeapon(i);
         cached_missile_names[i] = name;

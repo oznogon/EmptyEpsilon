@@ -33,7 +33,7 @@ GuiMissileTubeControls::GuiMissileTubeControls(GuiContainer* owner, string id)
             ->setSize(GuiElement::GuiSizeMax, 40.0f)
             ->setAttribute("layout", "horizontal");
 
-        load_type_rows[n].button = new GuiToggleButton(load_type_rows[n].layout, id + "_MW_" + string(n), MissileWeaponDataRegistry::instance().getNameForIndex(n),
+        load_type_rows[n].button = new GuiToggleButton(load_type_rows[n].layout, id + "_MW_" + string(n), MissileWeaponDataRegistry::instance().getLocaleNameForIndex(n),
             [this, n](bool value)
             {
                 if (value) load_type = n;
@@ -86,7 +86,7 @@ void GuiMissileTubeControls::onUpdate()
     for (int n = 0; n < MW_MaxTypes; n++)
     {
         auto& registry = MissileWeaponDataRegistry::instance();
-        load_type_rows[n].button->setText(registry.getNameForIndex(n) + " [" + string(tubes->storage[n]) + "/" + string(tubes->storage_max[n]) + "]");
+        load_type_rows[n].button->setText(registry.getLocaleNameForIndex(n) + " [" + string(tubes->storage[n]) + "/" + string(tubes->storage_max[n]) + "]");
         load_type_rows[n].layout->setVisible(tubes->storage_max[n] > 0 && registry.isPlayerWeapon(n));
 
         auto icon = registry.getIcon(n);
@@ -150,7 +150,7 @@ void GuiMissileTubeControls::onUpdate()
                     ->show();
             }
 
-            rows[n].fire_button->setText(getTubeName(mount.direction) + ": " + MissileWeaponDataRegistry::instance().getNameForIndex(mount.type_loaded));
+            rows[n].fire_button->setText(getTubeName(mount.direction) + ": " + MissileWeaponDataRegistry::instance().getLocaleNameForIndex(mount.type_loaded));
             rows[n].loading_bar->hide();
             break;
         case MountState::Loading:
@@ -159,7 +159,7 @@ void GuiMissileTubeControls::onUpdate()
                 ->disable();
 
             rows[n].fire_button
-                ->setText(getTubeName(mount.direction) + ": " + MissileWeaponDataRegistry::instance().getNameForIndex(mount.type_loaded))
+                ->setText(getTubeName(mount.direction) + ": " + MissileWeaponDataRegistry::instance().getLocaleNameForIndex(mount.type_loaded))
                 ->hide();
 
             rows[n].loading_bar
@@ -174,7 +174,7 @@ void GuiMissileTubeControls::onUpdate()
                 ->disable();
 
             rows[n].fire_button
-                ->setText(MissileWeaponDataRegistry::instance().getNameForIndex(mount.type_loaded))
+                ->setText(MissileWeaponDataRegistry::instance().getLocaleNameForIndex(mount.type_loaded))
                 ->hide();
 
             rows[n].loading_bar

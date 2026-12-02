@@ -181,14 +181,6 @@ static string getFactionDisplayName(const FactionInfo& info)
     return info.locale_name.empty() ? info.name : info.locale_name;
 }
 
-// Display name for a missile weapon type, preferring its localized name.
-static string getMissileTypeDisplayName(int index)
-{
-    auto& registry = MissileWeaponDataRegistry::instance();
-    const string& locale_name = registry.getLocaleNameForIndex(index);
-    return locale_name.empty() ? registry.getNameForIndex(index) : locale_name;
-}
-
 // Convert main screen mode to string.
 static string mainScreenSettingToLocaleString(MainScreenSetting setting)
 {
@@ -1338,7 +1330,7 @@ public:
         std::vector<string> display_names;
         display_names.reserve(type_count);
         for (int i = 0; i < type_count; i++)
-            display_names.push_back(getMissileTypeDisplayName(i));
+            display_names.push_back(registry.getLocaleNameForIndex(i));
 
         bool rebuild = type_count != cached_type_count;
         for (int i = 0; !rebuild && i < type_count; i++)
@@ -1403,7 +1395,7 @@ public:
         std::vector<string> display_names;
         display_names.reserve(type_count);
         for (int i = 0; i < type_count; i++)
-            display_names.push_back(getMissileTypeDisplayName(i));
+            display_names.push_back(registry.getLocaleNameForIndex(i));
 
         bool rebuild = type_count != cached_type_count;
         for (int i = 0; !rebuild && i < type_count; i++)

@@ -321,7 +321,29 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         viewport_3d = gm_viewport;
     }
 
-    pause_button = new GuiToggleButton(this, "PAUSE_BUTTON", tr("button", "Pause"),
+    auto left_sidebar = new GuiElement(this, "");
+    left_sidebar
+        ->setSize(250.0f, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+    left_sidebar
+        ->setAttribute("padding", "20, 0, 20, 20");
+
+    auto left_sidebar_upper = new GuiElement(left_sidebar, "");
+    left_sidebar_upper
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
+
+    auto left_sidebar_lower = new GuiElement(left_sidebar, "");
+    left_sidebar_lower
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow * 4.0f)
+        ->setAttribute("layout", "verticalbottom");
+
+    auto pause_row = new GuiElement(left_sidebar_upper, "");
+    pause_row
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("layout", "horizontal");
+
+    pause_button = new GuiToggleButton(pause_row, "PAUSE_BUTTON", tr("button", "Pause"),
         [this](bool value)
         {
             if (!value) engine->setGameSpeed(game_speed_values[game_time_scale->getSelectionIndex()]);
@@ -330,18 +352,16 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
     );
     pause_button
         ->setValue(engine->getGameSpeed() == 0.0f)
-        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(pause_button, "PAUSE_BUTTON_TIP", tr("gm_tooltip", "Toggle pausing the game simulation.")))->setWidth();
 
-    game_time_scale = new GuiSelector(this, "GAME_TIME_SCALE_SELECTOR",
+    game_time_scale = new GuiSelector(pause_row, "GAME_TIME_SCALE_SELECTOR",
         [](int index, string value)
         { engine->setGameSpeed(game_speed_values[index]); }
     );
     game_time_scale
         ->setOptions({"0.1x", "0.25x", "0.5x", "1x", "2x", "4x", "8x"})
         ->setSelectionIndex(3)
-        ->setPosition(170.0f, 20.0f, sp::Alignment::TopLeft)
         ->setSize(100.0f, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(game_time_scale, "GAME_TIME_SCALE_TIP", tr("gm_tooltip", "Set the game simulation speed multiplier.")))->setWidth();
 
@@ -356,7 +376,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(200.0f, 25.0f);
     (new GuiTextTooltip(intercept_comms_button, "INTERCEPT_COMMS_TIP", tr("gm_tooltip", "Toggle intercepting all player communications.")))->setWidth();
 
-    faction_selector = new GuiSelector(this, "FACTION_SELECTOR",
+    faction_selector = new GuiSelector(left_sidebar_upper, "FACTION_SELECTOR",
         [this](int index, string value)
         {
             for (auto obj : targets.getTargets())
@@ -368,17 +388,99 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         faction_selector->addEntry(info.locale_name, info.name);
     faction_selector
         ->setSelectionIndex(0)
-        ->setPosition(20.0f, 70.0f, sp::Alignment::TopLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(faction_selector, "FACTION_SELECTOR_TIP", tr("gm_tooltip", "Change the faction of selected objects.")))->setWidth();
 
-    global_message_button = new GuiButton(this, "GLOBAL_MESSAGE_BUTTON", tr("button", "Global message"),
+    gm_script_options = new GuiListbox(left_sidebar_upper, "GM_SCRIPT_OPTIONS",
+        [this](int index, string value)
+        {
+            gm_script_options->setSelectionIndex(-1);
+            int n = 0;
+            for (GMScriptCallback& callback : gameGlobalInfo->gm_callback_functions)
+            {
+                if (n == index)
+                {
+                    auto cb = callback.callback;
+                    cb.call<void>();
+                    return;
+                }
+                n++;
+            }
+        }
+    );
+    gm_script_options
+        ->setSize(GuiElement::GuiSizeMax, 500.0f);
+
+    global_message_button = new GuiButton(left_sidebar_lower, "GLOBAL_MESSAGE_BUTTON", tr("button", "Global message"),
         [this]() { global_message_entry->show(); }
     );
     global_message_button
-        ->setPosition(20.0f, -20.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(global_message_button, "GLOBAL_MESSAGE_TIP", tr("gm_tooltip", "Broadcast a message to all players.")))->setWidth();
+
+    create_button = new GuiButton(left_sidebar_lower, "CREATE_OBJECT_BUTTON", tr("button", "Create..."),
+        [this]() { object_creation_view->show(); }
+    );
+    create_button
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+    (new GuiTextTooltip(create_button, "CREATE_OBJECT_TIP", tr("gm_tooltip", "Open the object creation menu to spawn new entities.")))->setWidth();
+
+    cancel_action_button = new GuiButton(left_sidebar_lower, "CANCEL_CREATE_BUTTON", tr("button", "Cancel"),
+        []()
+        {
+            gameGlobalInfo->on_gm_click = nullptr;
+            gameGlobalInfo->on_gm_preview_trace = std::nullopt;
+        }
+    );
+    cancel_action_button
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->hide();
+    (new GuiTextTooltip(cancel_action_button, "CANCEL_CREATE_TIP", tr("gm_tooltip", "Cancel the current creation action.")))->setWidth();
+
+    tweak_button = new GuiButton(left_sidebar_lower, "TWEAK_OBJECT", tr("button", "Tweak"),
+        [this]()
+        {
+            for (auto entity : targets.getTargets())
+            {
+                tweak_dialog->open(entity);
+                break;
+            }
+        }
+    );
+    tweak_button
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->hide();
+    (new GuiTextTooltip(tweak_button, "TWEAK_OBJECT_TIP", tr("gm_tooltip", "Edit properties of the selected entity.")))->setWidth();
+
+    // Player ship hailing controls
+    player_comms_hail = new GuiButton(left_sidebar_lower, "HAIL_PLAYER", tr("button", "Hail ship"), 
+        [this]()
+        {
+            for (auto obj : targets.getTargets())
+            {
+                if (obj.hasComponent<CommsTransmitter>())
+                {
+                    auto cd = getChatDialog(obj);
+                    if (auto transform = obj.getComponent<sp::Transform>())
+                    {
+                        cd
+                            ->show()
+                            ->setPosition(main_radar->worldToScreen(transform->getPosition()))
+                            ->setSize(300.0f, 300.0f);
+                    }
+                }
+            }
+        }
+    );
+    player_comms_hail
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->hide();
+    (new GuiTextTooltip(player_comms_hail, "HAIL_PLAYER_TIP", tr("gm_tooltip", "Open a communication channel with the selected player ship.")))->setWidth();
+
+    auto positionless_entity_row = new GuiElement(left_sidebar_lower, "");
+    positionless_entity_row
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+        ->setAttribute("layout", "horizontal");
 
     player_ship_selector = new GuiSelector(this, "PLAYER_SHIP_SELECTOR",
         [this](int index, string value)
@@ -396,43 +498,6 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setPosition(270.0f, -20.0f, sp::Alignment::BottomLeft)
         ->setSize(350.0f, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(player_ship_selector, "PLAYER_SHIP_SELECTOR_TIP", tr("gm_tooltip", "Select a player ship to track on the map.")))->setWidth();
-
-    create_button = new GuiButton(this, "CREATE_OBJECT_BUTTON", tr("button", "Create..."),
-        [this]() { object_creation_view->show(); }
-    );
-    create_button
-        ->setPosition(20.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow);
-    (new GuiTextTooltip(create_button, "CREATE_OBJECT_TIP", tr("gm_tooltip", "Open the object creation menu to spawn new entities.")))->setWidth();
-
-    cancel_action_button = new GuiButton(this, "CANCEL_CREATE_BUTTON", tr("button", "Cancel"),
-        []()
-        {
-            gameGlobalInfo->on_gm_click = nullptr;
-            gameGlobalInfo->on_gm_preview_trace = std::nullopt;
-        }
-    );
-    cancel_action_button
-        ->setPosition(20.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow)
-        ->hide();
-    (new GuiTextTooltip(cancel_action_button, "CANCEL_CREATE_TIP", tr("gm_tooltip", "Cancel the current creation action.")))->setWidth();
-
-    tweak_button = new GuiButton(this, "TWEAK_OBJECT", tr("button", "Tweak"),
-        [this]()
-        {
-            for (auto entity : targets.getTargets())
-            {
-                tweak_dialog->open(entity);
-                break;
-            }
-        }
-    );
-    tweak_button
-        ->setPosition(20.0f, -120.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, GuiElement::GuiSizeRow)
-        ->hide();
-    (new GuiTextTooltip(tweak_button, "TWEAK_OBJECT_TIP", tr("gm_tooltip", "Edit properties of the selected entity.")))->setWidth();
 
     // Database browser button and panel
     auto database_browser_panel = new GuiPanel(this, "DATABASE_BROWSER");
@@ -493,7 +558,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(database_container, "DATABASE_NEW_BTN", tr("button", "New"),
+    (new GuiButton(database_container, "DATABASE_NEW_BTN", tr("button", "+ Create new entry"),
         [db_listbox]()
         {
             auto entity = sp::ecs::Entity::create();
@@ -507,18 +572,17 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
             }
         }
     ))
-        ->setTextSize(20.0f)
+        ->setTextSize(30.0f)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    (new GuiButton(this, "DATABASE_BROWSER_BTN", tr("button", "Database"),
+    (new GuiButton(positionless_entity_row, "DATABASE_BROWSER_BTN", tr("button", "DB"),
         [db_listbox, database_browser_panel]()
         {
             db_listbox->refresh();
             database_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -120.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     // Missile weapon data browser button and panel
     auto mwd_browser_panel = new GuiPanel(this, "MISSILE_WEAPON_DATA_BROWSER");
@@ -582,7 +646,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(mwd_container, "MISSILE_WEAPON_DATA_NEW_BTN", tr("button", "New"),
+    (new GuiButton(mwd_container, "MISSILE_WEAPON_DATA_NEW_BTN", tr("button", "+ Create new missile weapon data"),
         [mwd_listbox]()
         {
             auto entity = sp::ecs::Entity::create();
@@ -617,18 +681,17 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
             }
         }
     ))
-        ->setTextSize(20.0f)
+        ->setTextSize(30.0f)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    (new GuiButton(this, "MISSILE_WEAPON_DATA_BROWSER_BTN", tr("button", "Missile types"),
+    (new GuiButton(positionless_entity_row, "MISSILE_WEAPON_DATA_BROWSER_BTN", tr("button", "MWD"),
         [mwd_listbox, mwd_browser_panel]()
         {
             mwd_listbox->refresh();
             mwd_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -70.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     // Faction info browser button and panel
     auto faction_browser_panel = new GuiPanel(this, "FACTION_INFO_BROWSER");
@@ -687,7 +750,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("padding", "0, 20");
 
-    (new GuiButton(faction_container, "FACTION_INFO_NEW_BTN", tr("button", "New"),
+    (new GuiButton(faction_container, "FACTION_INFO_NEW_BTN", tr("button", "+ Create new faction"),
         [faction_listbox]()
         {
             auto entity = sp::ecs::Entity::create();
@@ -701,41 +764,17 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
             }
         }
     ))
-        ->setTextSize(20.0f)
+        ->setTextSize(30.0f)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
-    (new GuiButton(this, "FACTION_INFO_BROWSER_BTN", tr("button", "Factions"),
+    (new GuiButton(positionless_entity_row, "FACTION_INFO_BROWSER_BTN", tr("button", "Fac"),
         [faction_listbox, faction_browser_panel]()
         {
             faction_listbox->refresh();
             faction_browser_panel->show();
         }
     ))
-        ->setPosition(280.0f, -170.0f, sp::Alignment::BottomLeft)
-        ->setSize(150.0f, GuiElement::GuiSizeRow);
-
-    // Player ship hailing controls
-    player_comms_hail = new GuiButton(this, "HAIL_PLAYER", tr("button", "Hail ship"), [this]() {
-        for(auto obj : targets.getTargets())
-        {
-            if (obj.hasComponent<CommsTransmitter>())
-            {
-                auto cd = getChatDialog(obj);
-                if (auto transform = obj.getComponent<sp::Transform>())
-                {
-                    cd
-                        ->show()
-                        ->setPosition(main_radar->worldToScreen(transform->getPosition()))
-                        ->setSize(300.0f, 300.0f);
-                }
-            }
-        }
-    });
-    player_comms_hail
-        ->setPosition(20.0f, -170.0f, sp::Alignment::BottomLeft)
-        ->setSize(250.0f, 50.0f)
-        ->hide();
-    (new GuiTextTooltip(player_comms_hail, "HAIL_PLAYER_TIP", tr("gm_tooltip", "Open a communication channel with the selected player ship.")))->setWidth();
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     auto right_column = new GuiElement(this, "RIGHT_COLUMN");
     right_column
@@ -752,25 +791,6 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
 
     info_clock = new GuiKeyValueDisplay(info_layout, "INFO_CLOCK", 0.3f, tr("Clock"), "");
     info_clock->setSize(GuiElement::GuiSizeMax, 30.0f);
-
-    gm_script_options = new GuiListbox(this, "GM_SCRIPT_OPTIONS", [this](int index, string value)
-    {
-        gm_script_options->setSelectionIndex(-1);
-        int n = 0;
-        for (GMScriptCallback& callback : gameGlobalInfo->gm_callback_functions)
-        {
-            if (n == index)
-            {
-                auto cb = callback.callback;
-                cb.call<void>();
-                return;
-            }
-            n++;
-        }
-    });
-    gm_script_options
-        ->setPosition(20.0f, 130.0f, sp::Alignment::TopLeft)
-        ->setSize(250.0f, 500.0f);
 
     order_layout = new GuiElement(right_column, "ORDER_LAYOUT");
     order_layout

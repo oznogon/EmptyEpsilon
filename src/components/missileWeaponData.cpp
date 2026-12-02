@@ -127,7 +127,11 @@ const string& MissileWeaponDataRegistry::getLocaleNameForIndex(int index) const
     if (index >= 0 && index < type_count)
     {
         if (auto* c = getComponent(getEntityForIndex(index)))
-            return c->locale_name;
+        {
+            auto& locale_name = c->locale_name;
+            if (locale_name.empty()) return entries[index].name;
+            else return locale_name;
+        }
     }
     return empty;
 }
