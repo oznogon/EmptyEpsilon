@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmptyEpsilon - Connect</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#05070d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="./launcher.css">
+</head>
+<body>
+  <main class="launcher">
+    <header class="launcher-header">
+      <img src="./icons/icon-192.png" width="72" height="72" alt="">
+      <div>
+        <h1>EmptyEpsilon</h1>
+        <p>Connect this device to a crew station.</p>
+      </div>
+    </header>
+
+    <form id="launch-form" novalidate>
+      <label class="field">
+        <span>Server address</span>
+        <input id="server" name="server" type="text" inputmode="url"
+          autocomplete="off" spellcheck="false" placeholder="192.168.50.159" required>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Port <em>optional</em></span>
+          <input id="port" name="port" type="text" inputmode="numeric"
+            autocomplete="off" spellcheck="false" placeholder="8443">
+        </label>
+
+        <label class="field">
+          <span>Crew screen</span>
+          <select id="position" name="position">
+            <option value="helms">Helms</option>
+            <option value="weapons">Weapons</option>
+            <option value="science">Science</option>
+            <option value="engineering">Engineering</option>
+            <option value="engineering+">Engineering+</option>
+            <option value="relay">Relay</option>
+            <option value="tactical">Tactical</option>
+            <option value="operations">Operations</option>
+            <option value="singlepilot">Single pilot</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Language <em>optional</em></span>
+        <input id="lang" name="lang" type="text" autocomplete="off"
+          spellcheck="false" placeholder="fr, de, en_GB">
+      </label>
+
+      <p class="hint">
+        Use the HTTPS/WSS address provided by the Caddy front end. The port is
+        usually 8443. Leave language blank to use the server default. If no
+        Install button appears, use Chrome&rsquo;s menu &rarr; <strong>Install app</strong>.
+      </p>
+
+      <div class="actions">
+        <button class="primary" type="submit">Launch</button>
+        <button class="secondary" type="button" id="install" hidden>Install app</button>
+      </div>
+
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </main>
+
+  <script src="./pwa.js" defer></script>
+  <script src="./launcher.js" defer></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ const params = new URLSearchParams(window.location.search);
 // Only explicitly allowlisted URL parameters may override options.ini.
 const URL_PREFERENCE_ALLOWLIST = new Map([
   ['lang', 'language'],
+  ['language', 'language'],
 ]);
 function allowedPreferenceArgs() {
   const args = [];
