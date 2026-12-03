@@ -9,13 +9,15 @@ build step, plain ES modules. It renders the frozen bridge state from
 ```sh
 cd EmptyEpsilon/web/plan-a
 python3 -m http.server 8123 --bind 127.0.0.1
-# open http://127.0.0.1:8123/index.html?mock=1&server=ws://127.0.0.1:35666/ee&position=helms&password=...
+# open http://127.0.0.1:8123/index.html?mock=1&server=ws://127.0.0.1:35666/ee&position=helms
 ```
 
-Query parameters: `server`, `position`, `password`, `wasm=1` (load the real
-Emscripten bridge), `assets=1` (load the core asset group), and `mock=1`
-(deterministic demo state). Without `mock=1` and without a native bridge the HUD
-shows `disconnected`.
+Query parameters: `server`, `position`, `wasm=1` (load the real Emscripten
+bridge), `assets=1` (load the core asset group), and `mock=1` (deterministic
+demo state). Without `mock=1` and without a native bridge the HUD shows
+`disconnected`. The server password is read from the `ee.server_password`
+sessionStorage key, never from the URL; the launcher writes it there before
+navigating to `render.html`.
 
 The WASM GUI client also accepts `lang=<locale>`, mapped to the `language`
 preference (for example `&lang=fr`). This is the only URL parameter allowed to
@@ -31,9 +33,10 @@ as WSS. The repository's Caddy setup is documented in `docs/web/lan-clients.md`.
 
 `launcher.html` is the PWA start page. It accepts server, optional port, crew
 screen, optional password, ship callsign, optional language, and an
-auto-connect toggle. It stores non-password settings in `localStorage`, lists
-public servers through `/master-list`, and launches `render.html`. The manifest,
-icons, and service worker make the launcher installable in Chrome.
+auto-connect toggle. It stores non-password settings in `localStorage` and the
+optional password in `sessionStorage` (never the URL), lists public servers
+through `/master-list`, and launches `render.html`. The manifest, icons, and
+service worker make the launcher installable in Chrome.
 
 Without auto-connect, the client uses the native ship/crew selection screens.
 With `autoconnect=1`, it claims the requested ship, stays on the selected crew

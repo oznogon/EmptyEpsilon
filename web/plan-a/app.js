@@ -1,7 +1,8 @@
 // Plan A static HUD prototype.
 //
-// Reads ?server=&position=&password=&mock=1 from the URL and renders the frozen
-// bridge state shape from docs/web/contracts.md ("Bridge JSON (Plan A)").
+// Reads ?server=&position=&mock=1 from the URL and the server password from
+// sessionStorage (never the URL), then renders the frozen bridge state shape
+// from docs/web/contracts.md ("Bridge JSON (Plan A)").
 //
 // The native bridge, when present, is reached through one of:
 //   * Module.eeBridge = { getState(), sendCommand(json) }   (JS glue)
@@ -14,10 +15,17 @@
 const BRIDGE_VERSION = 1;
 
 const params = new URLSearchParams(window.location.search);
+function sessionPassword() {
+  try {
+    return window.sessionStorage.getItem('ee.server_password') || '';
+  } catch (error) {
+    return '';
+  }
+}
 const config = {
   server: params.get('server') || '',
   position: params.get('position') || '',
-  password: params.get('password') || '',
+  password: sessionPassword(),
   mock: params.get('mock') === '1',
 };
 

@@ -32,6 +32,17 @@ const renderMode = params.get('render') === '1' || params.get('render_smoke') ==
 const guiMode = params.get('gui') === '1';
 const canvasMode = renderMode || guiMode;
 
+// The launcher stores the server password in sessionStorage instead of the URL
+// so it never lands in browser history, proxy logs, or Referer headers. It is
+// per-tab and survives reloads, keeping autoconnect reconnect working.
+function sessionPassword() {
+  try {
+    return window.sessionStorage.getItem('ee.server_password') || '';
+  } catch (error) {
+    return '';
+  }
+}
+
 function setStatus(text, isError) {
   const node = document.querySelector('[data-testid="connection-status"]') ||
     document.querySelector('#status');
@@ -45,6 +56,7 @@ if (!useWasm) {
   import('./app.js');
 } else {
   const server = params.get('server') || '';
+  const password = sessionPassword();
   if (!canvasMode && !server) {
     setStatus('missing ?server=ws://...', true);
     import('./app.js');
@@ -64,7 +76,7 @@ if (!useWasm) {
         `crew_position=${params.get('position') || 'helms'}`,
         `ship=${params.get('ship') || ''}`,
       ];
-      if (params.get('password')) args.push(`server_password=${params.get('password')}`);
+      if (password) args.push(`server_password=${password}`);
       if (params.get('autoconnect') === '1') args.push('autoconnect=1');
       if (params.get('frames')) args.push(`frames=${params.get('frames')}`);
       if (params.get('fixed_delta')) args.push(`fixed_delta=${params.get('fixed_delta')}`);
@@ -75,7 +87,7 @@ if (!useWasm) {
         `crew_position=${params.get('position') || 'helms'}`,
         `ship=${params.get('ship') || ''}`,
       ];
-      if (params.get('password')) args.push(`server_password=${params.get('password')}`);
+      if (password) args.push(`server_password=${password}`);
     }
     args.push(...allowedPreferenceArgs());
 

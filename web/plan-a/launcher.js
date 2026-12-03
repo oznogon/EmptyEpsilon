@@ -1,4 +1,8 @@
 const STORAGE_KEY = 'ee.pwa.config';
+// Server passwords are never written to the URL (history, proxy logs, Referer).
+// The render page reads this per-tab value instead; sessionStorage is scoped to
+// the tab and survives reloads, so reconnect after a refresh still works.
+const PASSWORD_KEY = 'ee.server_password';
 const LANGUAGE_RE = /^[A-Za-z]{2,8}(?:_[A-Za-z0-9]{2,8})?$/;
 
 const form = document.getElementById('launch-form');
@@ -124,6 +128,15 @@ function launch() {
 
     const target = new URL('render.html', window.location.href);
     const password = passwordInput.value;
+    try {
+      if (password) window.sessionStorage.setItem(PASSWORD_KEY, password);
+      else window.sessionStorage.removeItem(PASSWORD_KEY);
+    } catch (error) {
+      // Private browsing or a storage policy can disable sessionStorage. The
+      // server password cannot be passed through the URL, so launching without
+      // it is the safe failure mode.
+      if (password) throw new Error('This browser blocks session storage, so the server password cannot be passed securely.');
+    }
     target.search = new URLSearchParams({
       wasm: '1',
       gui: '1',
@@ -131,7 +144,6 @@ function launch() {
       server,
       position,
       ...(lang ? { lang } : {}),
-      ...(password ? { password } : {}),
       ...(ship ? { ship } : {}),
       ...(autoconnect ? { autoconnect: '1' } : {}),
     }).toString();
@@ -141,10 +153,8 @@ function launch() {
   }
 }
 
-const queryParams = new URLSearchParams(window.location.search);
 const queryConfig = configFromQuery();
 applyConfig(queryConfig || loadSavedConfig());
-if (queryParams.get('password')) passwordInput.value = queryParams.get('password');
 if (queryConfig) saveConfig(queryConfig);
 
 form.addEventListener('submit', (event) => {

@@ -187,11 +187,13 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
         glm::u8vec4 color(255, 255, 255, 255);
 
         // Define the quad vertices (two triangles)
-        // Note: UV coordinates are flipped vertically (1.0 - v) because framebuffer Y is inverted
-        vertex_data.push_back({rect.position, color, {0.0f, 1.0f}});                                  // Top-left
-        vertex_data.push_back({{rect.position.x + rect.size.x, rect.position.y}, color, {1.0f, 1.0f}}); // Top-right
-        vertex_data.push_back({{rect.position.x, rect.position.y + rect.size.y}, color, {0.0f, 0.0f}}); // Bottom-left
-        vertex_data.push_back({rect.position + rect.size, color, {1.0f, 0.0f}});                      // Bottom-right
+        // Note: the preview camera mirrors Z, and the render target is sampled
+        // bottom-up. Flipping U (not V) cancels both and presents the sprite the
+        // same way as the direct-pass rotating model view.
+        vertex_data.push_back({rect.position, color, {1.0f, 0.0f}});                                  // Top-left
+        vertex_data.push_back({{rect.position.x + rect.size.x, rect.position.y}, color, {0.0f, 0.0f}}); // Top-right
+        vertex_data.push_back({{rect.position.x, rect.position.y + rect.size.y}, color, {1.0f, 1.0f}}); // Bottom-left
+        vertex_data.push_back({rect.position + rect.size, color, {0.0f, 1.0f}});                      // Bottom-right
 
         // Define indices for two triangles forming a quad
         index_data = {0, 1, 2, 1, 3, 2};
