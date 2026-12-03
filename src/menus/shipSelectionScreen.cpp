@@ -1,4 +1,5 @@
 #include "shipSelectionScreen.h"
+#include <utility>
 #include "i18n.h"
 #include "featureDefs.h"
 #include "soundManager.h"
@@ -13,6 +14,7 @@
 #include "gameGlobalInfo.h"
 #include "scenarioInfo.h"
 #include "crewPositionRequirements.h"
+#include "client/webClientSession.h"
 
 #include "components/database.h"
 #include "components/name.h"
@@ -165,8 +167,10 @@ public:
     GuiTextEntry* entry;
 };
 
-ShipSelectionScreen::ShipSelectionScreen()
+ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew_screen_spawned)
+: on_crew_screen_spawned(std::move(on_crew_screen_spawned))
 {
+    LOG(Info, "[client] SHIP_SELECTION_READY");
     // Draw background decorations.
     new GuiOverlay(this, "", GuiTheme::getColor("background"));
     (new GuiOverlay(this, "", glm::u8vec4{255, 255, 255, 255}))
@@ -291,7 +295,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                         {
                             my_player_info->commandSetShip({});
                             destroy();
-                            new LimitedGameMasterScreen(getRenderLayer());
+                            auto* screen = new LimitedGameMasterScreen(getRenderLayer());
+                            if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                         },
                         [this]()
                         {
@@ -306,7 +311,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                 {
                     my_player_info->commandSetShip({});
                     destroy();
-                    new LimitedGameMasterScreen(getRenderLayer());
+                    auto* screen = new LimitedGameMasterScreen(getRenderLayer());
+                    if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                 }
             }
         );
@@ -334,7 +340,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                     {
                         my_player_info->commandSetShip({});
                         destroy();
-                        new SpectatorScreen(getRenderLayer());
+                        auto* screen = new SpectatorScreen(getRenderLayer());
+                        if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                     },
                     [this]()
                     {
@@ -349,7 +356,8 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 my_player_info->commandSetShip({});
                 destroy();
-                new SpectatorScreen(getRenderLayer());
+                auto* screen = new SpectatorScreen(getRenderLayer());
+                if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
             }
         }
     );
@@ -376,7 +384,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                     {
                         my_player_info->commandSetShip({});
                         destroy();
-                        new CinematicViewScreen(getRenderLayer());
+                        auto* screen = new CinematicViewScreen(getRenderLayer());
+                        if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                     },
                     [this]()
                     {
@@ -391,7 +400,8 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 my_player_info->commandSetShip({});
                 destroy();
-                new CinematicViewScreen(getRenderLayer());
+                auto* screen = new CinematicViewScreen(getRenderLayer());
+                if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
             }
         }
     );
@@ -404,8 +414,11 @@ ShipSelectionScreen::ShipSelectionScreen()
     auto options_button = new GuiButton(right_panel, "OPEN_OPTIONS", tr("mainMenu", "Options"),
         [this]()
         {
+            // Native screen flow: replace the selection with the options menu.
+            // The browser session adopts the new screen and recreates ship
+            // selection when the options menu returns.
+            destroy();
             new OptionsMenu(OptionsMenu::ReturnTo::ShipSelection);
-            this->destroy();
         }
     );
 
@@ -802,10 +815,11 @@ ShipSelectionScreen::ShipSelectionScreen()
 
         (new GuiTextTooltip(server_disconnect_button, "SERVER_DISCONNECT_TIP", tr("tooltips", "End the running scenario and return to the scenario selection screen.")))->setWidth();
     }
-    else
+    else if (!isGuiClient())
     {
         // If this is a client, the "back" button disconnects from the server
-        // and returns to the main menu.
+        // and returns to the main menu. Browser clients are managed by
+        // WebClientSession and return to the launcher instead.
         auto* client_disconnect_button = new GuiButton(disconnect_row, "DISCONNECT_AS_CLIENT", tr("ship_selection", "Disconnect from server"),
             [this]()
             {
@@ -835,7 +849,8 @@ ShipSelectionScreen::ShipSelectionScreen()
         {
             crew_position_selection->spawnUI(getRenderLayer());
             destroy();
-        }
+        },
+        on_crew_screen_spawned
     );
 }
 
@@ -1014,9 +1029,16 @@ void ShipSelectionScreen::joinPlayerShip(string entity_string)
     else my_player_info->commandSetShip({});
 }
 
-CrewPositionSelection::CrewPositionSelection(GuiContainer* owner, string id, int _window_index, std::function<void()> on_cancel, std::function<void()> on_ready)
-: GuiPanel(owner, id), window_index(_window_index)
+CrewPositionSelection::CrewPositionSelection(GuiContainer* owner, string id, int _window_index,
+    std::function<void()> on_cancel, std::function<void()> on_ready,
+    std::function<void(GuiCanvas*)> on_crew_screen_spawned)
+: GuiPanel(owner, id), window_index(_window_index), on_crew_screen_spawned(std::move(on_crew_screen_spawned))
 {
+    if (auto preferred = tryParseCrewPosition(PreferencesManager::get("crew_position")))
+    {
+        has_preferred_position = true;
+        preferred_position = *preferred;
+    }
     // Layout
     setSize(1120.0f, GuiElement::GuiSizeMax);
     setPosition(0.0f, 0.0f, sp::Alignment::Center);
@@ -1298,6 +1320,24 @@ void CrewPositionSelection::onUpdate()
         }
     }
 
+    // The launcher can provide a preferred crew station. Apply it once the
+    // selected ship has replicated its allowed positions and components.
+    if (has_preferred_position && !preferred_position_applied && my_spaceship)
+    {
+        auto* button = crew_position_button[static_cast<int>(preferred_position)];
+        if (button && button->isEnabled())
+        {
+            preferred_position_applied = true;
+            if (!button->getValue())
+            {
+                unselectSingleOptions();
+                button->setValue(true);
+                my_player_info->commandSetCrewPosition(window_index, preferred_position, true);
+                setCrewScreenInfo(preferred_position);
+            }
+        }
+    }
+
     if (crew_text.empty()) crew_text = tr("No crew members assigned");
     main_screen_button->setText(crew_position_selected ? tr("Main screen (split)") : tr("Main screen"));
 
@@ -1424,12 +1464,14 @@ void CrewPositionSelection::spawnUI(RenderLayer* render_layer)
     {
         destroy();
         uint8_t window_flags = PreferencesManager::get("ship_window_flags", "1").toInt();
-        new WindowScreen(render_layer, static_cast<float>(window_angle->getText().toInt()), window_flags);
+        auto* screen = new WindowScreen(render_layer, static_cast<float>(window_angle->getText().toInt()), window_flags);
+        if (on_crew_screen_spawned) on_crew_screen_spawned(screen);
     }
     else
     {
         destroy();
-        my_player_info->spawnUI(window_index, render_layer);
+        auto* screen = my_player_info->spawnUI(window_index, render_layer);
+        if (screen && on_crew_screen_spawned) on_crew_screen_spawned(screen);
     }
 }
 

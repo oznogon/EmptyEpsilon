@@ -5,6 +5,9 @@ const form = document.getElementById('launch-form');
 const serverInput = document.getElementById('server');
 const portInput = document.getElementById('port');
 const positionInput = document.getElementById('position');
+const passwordInput = document.getElementById('password');
+const shipInput = document.getElementById('ship');
+const autoConnectInput = document.getElementById('autoconnect');
 const langInput = document.getElementById('lang');
 const errorNode = document.getElementById('error');
 const installButton = document.getElementById('install');
@@ -77,6 +80,8 @@ function applyConfig(config) {
   portInput.value = config.port || '';
   if (config.position) positionInput.value = config.position;
   langInput.value = config.lang || '';
+  shipInput.value = config.ship || '';
+  autoConnectInput.checked = config.autoconnect === true || config.autoconnect === '1';
 }
 
 function configFromQuery() {
@@ -87,8 +92,11 @@ function configFromQuery() {
     port: params.get('port') || split.port,
     position: params.get('position') || '',
     lang: params.get('lang') || '',
+    ship: params.get('ship') || '',
+    autoconnect: params.get('autoconnect') === '1',
   };
-  if (!config.server && !config.port && !config.position && !config.lang) return null;
+  if (!config.server && !config.port && !config.position && !config.lang
+    && !config.ship && !config.autoconnect) return null;
   return config;
 }
 
@@ -102,15 +110,20 @@ function launch() {
       throw new Error('Language must look like fr, de, or en_GB.');
     }
 
+    const ship = shipInput.value.trim();
+    const autoconnect = autoConnectInput.checked;
     const config = {
       server: serverInput.value.trim(),
       port: portInput.value.trim(),
       position,
       lang,
+      ship,
+      autoconnect,
     };
     saveConfig(config);
 
     const target = new URL('render.html', window.location.href);
+    const password = passwordInput.value;
     target.search = new URLSearchParams({
       wasm: '1',
       gui: '1',
@@ -118,6 +131,9 @@ function launch() {
       server,
       position,
       ...(lang ? { lang } : {}),
+      ...(password ? { password } : {}),
+      ...(ship ? { ship } : {}),
+      ...(autoconnect ? { autoconnect: '1' } : {}),
     }).toString();
     window.location.assign(target);
   } catch (error) {
@@ -125,8 +141,10 @@ function launch() {
   }
 }
 
+const queryParams = new URLSearchParams(window.location.search);
 const queryConfig = configFromQuery();
 applyConfig(queryConfig || loadSavedConfig());
+if (queryParams.get('password')) passwordInput.value = queryParams.get('password');
 if (queryConfig) saveConfig(queryConfig);
 
 form.addEventListener('submit', (event) => {
@@ -157,3 +175,67 @@ window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   installButton.hidden = true;
 });
+
+const registryStatus = document.getElementById('registry-status');
+const serverList = document.getElementById('server-list');
+const refreshRegistry = document.getElementById('refresh-registry');
+
+function parseRegistry(text) {
+  const servers = [];
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const match = line.match(/^([^:]+):(\d+):(\d+):(.*)$/);
+    if (!match) continue;
+    const port = Number(match[2]);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) continue;
+    servers.push({
+      address: match[1],
+      port: String(port),
+      version: Number(match[3]),
+      name: match[4].trim() || match[1],
+    });
+  }
+  return servers;
+}
+
+async function loadRegistry() {
+  refreshRegistry.disabled = true;
+  registryStatus.textContent = 'Loading registry...';
+  serverList.replaceChildren();
+  try {
+    const response = await fetch('./master-list', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const servers = parseRegistry(await response.text());
+    if (servers.length === 0) {
+      registryStatus.textContent = 'No public servers are registered right now.';
+      return;
+    }
+    registryStatus.textContent = `${servers.length} server${servers.length === 1 ? '' : 's'} found. Select one to fill the address fields.`;
+    for (const server of servers) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      const name = document.createElement('strong');
+      name.textContent = server.name;
+      const detail = document.createElement('span');
+      detail.textContent = `${server.address}:${server.port}  ·  version ${server.version}`;
+      button.append(name, detail);
+      button.addEventListener('click', () => {
+        serverInput.value = server.address;
+        portInput.value = server.port;
+        serverInput.focus();
+      });
+      item.append(button);
+      serverList.append(item);
+    }
+  } catch (error) {
+    registryStatus.textContent = 'Public registry unavailable. Enter the server address manually.';
+    console.warn('registry unavailable:', error);
+  } finally {
+    refreshRegistry.disabled = false;
+  }
+}
+
+refreshRegistry.addEventListener('click', loadRegistry);
+loadRegistry();

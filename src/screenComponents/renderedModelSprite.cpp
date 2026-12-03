@@ -121,7 +121,14 @@ bool GuiRenderedModelSprite::renderToTexture(sp::RenderTarget& renderer, glm::iv
     // The preview view matrix mirrors Z, which flips triangle winding. Keep
     // backface culling off so ships don't disappear on Metal.
     MeshDrawOptions options;
+    // The offscreen pass clears depth, so depth testing sorts the mirrored
+    // front/back faces correctly while culling stays off.
     options.cull_backfaces = false;
+    // The preview camera is not the active 3D camera, so the default light
+    // direction calculation degenerates to zero. Use a fixed studio light.
+    options.override_light_directions = true;
+    options.ambient_light_direction = glm::normalize(glm::vec3(0.3f, 0.6f, 0.5f));
+    options.specular_light_direction = glm::normalize(glm::vec3(-0.4f, 0.7f, 0.8f));
     renderMeshGpu(*mrc, model_matrix, static_cast<int>(Gpu3D::Blend::Opaque),
         static_cast<int>(Gpu3D::DepthWrite::On), engine->getElapsedTime(), &options);
     renderer.endGpuFrame();
@@ -153,13 +160,18 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
     {
         renderer.finish(); // Flush any pending 2D rendering
         bool render_success = renderToTexture(renderer, pixel_size);
-        last_render_size = pixel_size;
 
         Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 
-        // If render failed, don't try to draw
+        // If render failed, retry next frame. Do not record the size as
+        // successfully rendered: the first attempt may happen while textures
+        // are still loading.
         if (!render_success)
+        {
+            needs_rerender = true;
             return;
+        }
+        last_render_size = pixel_size;
     }
 
     // Draw the rendered texture as a sprite

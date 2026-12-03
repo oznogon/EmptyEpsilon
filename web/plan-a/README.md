@@ -30,9 +30,14 @@ For LAN clients, serve the packaged client over HTTPS and proxy the WebSocket
 as WSS. The repository's Caddy setup is documented in `docs/web/lan-clients.md`.
 
 `launcher.html` is the PWA start page. It accepts server, optional port, crew
-screen, and optional language, stores them in `localStorage`, and launches
-`render.html`. The manifest, icons, and service worker make the launcher
-installable in Chrome.
+screen, optional password, ship callsign, optional language, and an
+auto-connect toggle. It stores non-password settings in `localStorage`, lists
+public servers through `/master-list`, and launches `render.html`. The manifest,
+icons, and service worker make the launcher installable in Chrome.
+
+Without auto-connect, the client uses the native ship/crew selection screens.
+With `autoconnect=1`, it claims the requested ship, stays on the selected crew
+screen, and reconnects automatically without exposing ship selection.
 
 The radar has a **Heading up / North up** toggle, matching the native game's
 radar auto-rotate option. Plan A implements Helm, Weapons and Power control

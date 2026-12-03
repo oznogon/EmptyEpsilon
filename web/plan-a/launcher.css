@@ -157,3 +157,91 @@ button.secondary:hover { border-color: var(--accent); }
   .launcher-header { align-items: flex-start; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
 }
+
+.server-browser {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--edge);
+}
+
+.server-browser-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.server-browser h2 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+button.small {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.registry-status {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.server-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.server-list button {
+  width: 100%;
+  min-height: 0;
+  padding: 10px 13px;
+  text-align: left;
+  color: var(--ink);
+  background: #07101c;
+  border-color: #263b57;
+}
+
+.server-list button:hover,
+.server-list button:focus-visible {
+  border-color: var(--accent);
+}
+
+.server-list strong {
+  display: block;
+  font-size: 14px;
+}
+
+.server-list span {
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.checkbox-field input {
+  flex: 0 0 auto;
+  width: 18px;
+  min-height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .checkbox-field { padding-top: 0; padding-bottom: 16px; }
+}

@@ -357,9 +357,13 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
         SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
         const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("starbox");
+        // The starbox is a cube viewed from the inside. Culling makes it
+        // disappear when the projection's Y flip reverses screen-space
+        // winding (WebGPU), so draw both faces; the depth buffer still keeps
+        // the scene in front.
         SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
             stages, &Gpu3D::positionLayout(), Gpu3D::Blend::Opaque,
-            Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::Back,
+            Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::None,
             Gpu3D::Topology::Triangles) : nullptr;
         float skybox_scale = 100.0f;
         if (projection_type == ProjectionType::Orthographic)

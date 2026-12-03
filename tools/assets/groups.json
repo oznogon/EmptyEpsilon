@@ -29,6 +29,18 @@
         "resources/gui/*.theme.txt"
       ]
     },
+    "sfx": {
+      "required": false,
+      "include": [
+        "resources/sfx"
+      ]
+    },
+    "voice": {
+      "required": false,
+      "include": [
+        "resources/audio"
+      ]
+    },
     "music": {
       "required": false,
       "include": [
@@ -38,7 +50,9 @@
     "mesh": {
       "required": false,
       "include": [
-        "resources/mesh"
+        "resources/mesh",
+        "resources/texture",
+        "resources/planets"
       ]
     },
     "skybox": {

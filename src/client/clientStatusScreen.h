@@ -5,7 +5,7 @@
 class GuiLabel;
 
 // Full-screen status for browser clients. It intentionally has no menus or
-// buttons: the ClientSession owns reconnecting and must never fall through to
+// buttons: the WebClientSession owns reconnecting and must never fall through to
 // the normal main menu / ship selection flow.
 class ClientStatusScreen : public GuiCanvas
 {

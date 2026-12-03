@@ -59,11 +59,15 @@ class ManifestTestBase(unittest.TestCase):
             "resources/images/radar.png": ICON,
             "resources/cursors/cursor.png": ICON,
             "resources/radar/blip.png": ICON,
+            "resources/sfx/laser.wav": b"RIFF laser",
+            "resources/audio/scenario/hello.ogg": b"OggS voice",
             "resources/music/title/theme.ogg": b"OggS music",
             "resources/mesh/ship/hull.obj": b"v 0 0 0\n",
+            "resources/texture/beam.png": ICON,
+            "resources/planets/gas.png": ICON,
             "resources/skybox/default/px.png": ICON,
             # Present in the tree but in no configured group on purpose.
-            "resources/texture/beam.png": ICON,
+            "resources/shaders/unused.glsl": b"// unused",
             "packs/Angryfly.pack": PACK,
             "packs/msgamedev-1.pack": PACK + b"2",
         }
@@ -124,7 +128,9 @@ class ManifestContentTests(ManifestTestBase):
                 "mode:angryfly",
                 "mode:msgamedev-1",
                 "music",
+                "sfx",
                 "skybox",
+                "voice",
             ],
         )
         self.assertEqual(
@@ -151,7 +157,18 @@ class ManifestContentTests(ManifestTestBase):
             self.file_paths(groups["music"]), ["resources/music/title/theme.ogg"]
         )
         self.assertEqual(
-            self.file_paths(groups["mesh"]), ["resources/mesh/ship/hull.obj"]
+            self.file_paths(groups["sfx"]), ["resources/sfx/laser.wav"]
+        )
+        self.assertEqual(
+            self.file_paths(groups["voice"]), ["resources/audio/scenario/hello.ogg"]
+        )
+        self.assertEqual(
+            self.file_paths(groups["mesh"]),
+            [
+                "resources/mesh/ship/hull.obj",
+                "resources/planets/gas.png",
+                "resources/texture/beam.png",
+            ],
         )
         self.assertEqual(
             self.file_paths(groups["skybox"]),
@@ -176,7 +193,7 @@ class ManifestContentTests(ManifestTestBase):
         self.assertNotIn("resources/locale/main.de.po~", all_paths)
         self.assertNotIn("resources/gui/.DS_Store", all_paths)
         self.assertNotIn("resources/.DS_Store", all_paths)
-        self.assertNotIn("resources/texture/beam.png", all_paths)
+        self.assertNotIn("resources/shaders/unused.glsl", all_paths)
         # Core owns fonts and theme files; gui must not duplicate them.
         gui_paths = set(self.file_paths(self.group_map(document)["gui"]))
         self.assertNotIn("resources/gui/fonts/Test.ttf", gui_paths)
@@ -372,7 +389,9 @@ class ManifestCliTests(ManifestTestBase):
             "mode:angryfly",
             "mode:msgamedev-1",
             "music",
+            "sfx",
             "skybox",
+            "voice",
         ])
 
     def test_check_accepts_matching_manifest(self):

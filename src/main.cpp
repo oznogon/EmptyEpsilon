@@ -33,7 +33,7 @@
 #include "init/ecs.h"
 #include "init/textureFiltering.h"
 #include "stdinLuaConsole.h"
-#include "client/clientSession.h"
+#include "client/webClientSession.h"
 
 #include "graphics/renderTarget.h"
 
@@ -125,6 +125,11 @@ int main(int argc, char** argv)
 #endif
 
     LOG(Info, "[main] Starting EmptyEpsilon...");
+#ifdef __EMSCRIPTEN__
+    // Set this before SDL video initialization so the Emscripten backend binds
+    // keyboard handlers to the document rather than the default #window.
+    SDL_SetHint(SDL_HINT_EMSCRIPTEN_KEYBOARD_ELEMENT, "#document");
+#endif
     auto configuration_path = initConfiguration(argc, argv);
 
     const bool client_only = PreferencesManager::get("client_only") != "";
@@ -323,7 +328,7 @@ int main(int argc, char** argv)
         // and adds the 2D-only WebGuiScreen after the join completes.
         LOG(Info, gui_client ? "[main] GUI client mode: connecting to " : "[main] Client-only mode: connecting to ",
             server_host, ":", server_port);
-        new ClientSession(server_host, server_port,
+        new WebClientSession(server_host, server_port,
             PreferencesManager::get("crew_position", "helms"),
             PreferencesManager::get("ship"), gui_client);
     }
@@ -462,11 +467,14 @@ bool isGuiClient()
 
 void returnToMainMenu(RenderLayer* render_layer)
 {
-    // Browser clients are locked to their crew screen (or the reconnect status
-    // screen). They must never expose the normal menu flow.
+    // Browser clients have no main menu. A screen-level return restores ship
+    // selection; a disconnect return goes back to the reconnect status owner.
     if (isGuiClient())
     {
-        LOG(Warning, "[client] Blocked return to main menu for GUI client");
+        if (auto* session = WebClientSession::getActive())
+            session->returnToMainMenu();
+        else
+            LOG(Warning, "[client] Blocked return to main menu for GUI client");
         return;
     }
 
@@ -529,7 +537,8 @@ void returnToShipSelection(RenderLayer* render_layer)
 {
     if (isGuiClient())
     {
-        LOG(Warning, "[client] Blocked return to ship selection for GUI client");
+        if (auto* session = WebClientSession::getActive())
+            session->showShipSelection();
         return;
     }
 
@@ -554,12 +563,6 @@ void returnToShipSelection(RenderLayer* render_layer)
 
 void returnToOptionMenu(OptionsMenu::ReturnTo return_to)
 {
-    if (isGuiClient())
-    {
-        LOG(Warning, "[client] Blocked options menu for GUI client");
-        return;
-    }
-
     new OptionsMenu(return_to);
 }
 

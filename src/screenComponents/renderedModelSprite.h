@@ -27,6 +27,7 @@ public:
 
     virtual void onDraw(sp::RenderTarget& target) override;
 
+    void refresh() { needs_rerender = true; }
     void setCameraZoomFactor(float new_factor);
     float getCameraZoomFactor() { return zoom_factor; }
     void setCameraRotation(float new_angle);

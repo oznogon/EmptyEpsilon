@@ -52,11 +52,35 @@
         </label>
       </div>
 
-      <label class="field">
-        <span>Language <em>optional</em></span>
-        <input id="lang" name="lang" type="text" autocomplete="off"
-          spellcheck="false" placeholder="fr, de, en_GB">
-      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Server password <em>optional</em></span>
+          <input id="password" name="password" type="password" autocomplete="off"
+            spellcheck="false" placeholder="Server password">
+        </label>
+
+        <label class="field">
+          <span>Language <em>optional</em></span>
+          <input id="lang" name="lang" type="text" autocomplete="off"
+            spellcheck="false" placeholder="fr, de, en_GB">
+        </label>
+      </div>
+
+      <div class="field-row auto-row">
+        <label class="field">
+          <span>Ship callsign <em>optional</em></span>
+          <input id="ship" name="ship" type="text" autocomplete="off"
+            spellcheck="false" placeholder="TEST-1">
+        </label>
+
+        <label class="checkbox-field">
+          <input id="autoconnect" name="autoconnect" type="checkbox">
+          <span>
+            Auto-connect and stay on this station. Skip ship/crew selection and
+            reconnect to this ship automatically.
+          </span>
+        </label>
+      </div>
 
       <p class="hint">
         Use the HTTPS/WSS address provided by the Caddy front end. The port is
@@ -71,6 +95,15 @@
 
       <p class="error" id="error" role="alert"></p>
     </form>
+
+    <section class="server-browser" aria-labelledby="server-browser-title">
+      <div class="server-browser-header">
+        <h2 id="server-browser-title">Public servers</h2>
+        <button class="secondary small" type="button" id="refresh-registry">Refresh</button>
+      </div>
+      <p class="registry-status" id="registry-status">Loading registry...</p>
+      <ul class="server-list" id="server-list"></ul>
+    </section>
   </main>
 
   <script src="./pwa.js" defer></script>

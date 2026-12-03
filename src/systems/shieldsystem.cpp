@@ -89,6 +89,12 @@ void ShieldSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Shields
         ship_scale = mrc->scale;
         ship_offset = mrc->mesh_offset;
     }
+#ifdef __EMSCRIPTEN__
+    // The WebGPU shell pipeline currently trips a wasm bounds fault on the
+    // ship-mesh path. Use the generic sphere fallback until that pipeline is
+    // fixed.
+    ship_mesh = nullptr;
+#endif
 
     float angle = 0.0f;
     float arc = 360.0f / shields.entries.size();

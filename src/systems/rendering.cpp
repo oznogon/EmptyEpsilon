@@ -374,8 +374,10 @@ void drawMeshGpu(MeshRenderComponent& mrc, ShaderRegistry::Shaders shader_id,
         GpuShaderRegistry::get(Gpu3D::shaderName(static_cast<int>(shader_id)));
     const Gpu3D::Cull cull = (options && !options->cull_backfaces)
         ? Gpu3D::Cull::None : Gpu3D::Cull::Back;
+    const Gpu3D::DepthTest depth_test = (options && options->disable_depth_test)
+        ? Gpu3D::DepthTest::Off : Gpu3D::DepthTest::On;
     SDL_GPUGraphicsPipeline* pipeline = stages ? Gpu3D::getPipeline(device, stages,
-        &Gpu3D::meshLayout(), blend, depth_write, Gpu3D::DepthTest::On,
+        &Gpu3D::meshLayout(), blend, depth_write, depth_test,
         cull, Gpu3D::Topology::Triangles) : nullptr;
     if (!pipeline)
         return;
@@ -387,9 +389,14 @@ void drawMeshGpu(MeshRenderComponent& mrc, ShaderRegistry::Shaders shader_id,
     const bool use_mipmaps = !options || options->use_mipmaps;
     SDL_GPUTexture* textures[4]{};
     SDL_GPUSampler* sampler = nullptr;
+    // Bind the pipeline before the samplers: SDL's WebGPU backend clears the
+    // render-pass bindings on every pipeline bind, and it derives the pipeline
+    // layout from the bindings present at the first draw. Samplers bound first
+    // are wiped, leaving fragment group 2 out of the layout and invalidating
+    // the pipeline (the 3D viewport then renders nothing).
+    SDL_BindGPUGraphicsPipeline(pass, pipeline);
     if (!bindMeshTexturesGpu(mrc, pass, textures, sampler, base_texture, use_mipmaps))
         return;
-    SDL_BindGPUGraphicsPipeline(pass, pipeline);
     Gpu3D::pushVertexModel(commands, model_matrix);
     if (options && options->override_light_directions)
     {

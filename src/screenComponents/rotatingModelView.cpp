@@ -7,6 +7,7 @@
 #include "systems/rendering.h"
 #include "gpuRender3D.h"
 #include <graphics/renderTarget.h>
+#include <SDL3/SDL_gpu.h>
 
 #include <glm/glm.hpp>
 #include <glm/ext/matrix_transform.hpp>
@@ -46,6 +47,10 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
     auto p0 = renderer.virtualToPixelPosition(view_rect.position);
     auto p1 = renderer.virtualToPixelPosition(view_rect.position + view_rect.size);
     Gpu3D::setViewportFromPixels(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+    // Recreate the pass for the preview viewport and clear its depth, matching
+    // the main 3D viewport path. Drawing into the shared GUI pass can retain
+    // the full-target viewport/scissor state, which clips the model out.
+    sp::RenderTarget::clearGpuDepthRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
 
     if (!mrc->getMesh()) return;
     auto mesh_radius = mrc->getMesh()->greatest_distance_from_center * mrc->scale;
@@ -92,8 +97,15 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
 
     MeshDrawOptions options;
     // The preview view matrix mirrors Z, which flips triangle winding. Keep
-    // backface culling off so models don't disappear on Metal.
+    // backface culling off so models don't disappear on Metal. The preview
+    // pass clears its depth above, so depth testing is safe and sorts the
+    // front and back faces correctly.
     options.cull_backfaces = false;
+    // Use a fixed studio light; the normal active-camera light direction is
+    // meaningless for this isolated preview camera.
+    options.override_light_directions = true;
+    options.ambient_light_direction = glm::normalize(glm::vec3(0.3f, 0.6f, 0.5f));
+    options.specular_light_direction = glm::normalize(glm::vec3(-0.4f, 0.7f, 0.8f));
 #ifdef DEBUG
     mrc->getNormalTexture();
     mrc->getSpecularTexture();
@@ -122,6 +134,11 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
 
     Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
     Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
+    if (auto* pass = sp::RenderTarget::getGpuPass())
+    {
+        SDL_Rect scissor{0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y};
+        SDL_SetGPUScissor(pass, &scissor);
+    }
 }
 
 bool GuiRotatingModelView::onMouseWheelScroll(glm::vec2 position, float value)

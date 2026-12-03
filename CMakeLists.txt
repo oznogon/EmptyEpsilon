@@ -125,18 +125,21 @@ add_subdirectory("${SERIOUS_PROTON_DIR}" "${PROJECT_BINARY_DIR}/SeriousProton" E
 # GPU shader variants. sp_gpu_shaders() is defined by SeriousProton's
 # cmake/GpuShaders.cmake.
 if(WITH_SDL_GPU)
+    set(EE_GPU_SHADER_PERMS
+        "objectShader:SPECULAR"
+        "objectShader:ILLUMINATION"
+        "objectShader:ILLUMINATION+SPECULAR"
+        "objectShader:NORMAL"
+        "objectShader:ILLUMINATION+NORMAL"
+        "objectShader:SPECULAR+NORMAL"
+        "objectShader:ILLUMINATION+SPECULAR+NORMAL"
+    )
     sp_gpu_shaders(ee_gpu_headers
         SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
         OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
         SHADERS basic basicColor billboard objectShader planet shield explosion
                 starbox particles spacedust warp glitch decal skyboxLayer engineThruster
-        PERMS "objectShader:SPECULAR"
-              "objectShader:ILLUMINATION"
-              "objectShader:ILLUMINATION+SPECULAR"
-              "objectShader:NORMAL"
-              "objectShader:ILLUMINATION+NORMAL"
-              "objectShader:SPECULAR+NORMAL"
-              "objectShader:ILLUMINATION+SPECULAR+NORMAL"
+        PERMS ${EE_GPU_SHADER_PERMS}
     )
     list(APPEND MAIN_SOURCES ${ee_gpu_headers})
     # Generated headers must exist before any source that includes them is
@@ -217,6 +220,10 @@ if(EMSCRIPTEN AND WITH_WEBGPU)
 
     get_filename_component(EE_SP_SOURCE_DIR "${SERIOUS_PROTON_DIR}" ABSOLUTE
         BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    set(EE_WGSL_PERM_ARGS)
+    foreach(_perm IN LISTS EE_GPU_SHADER_PERMS)
+        list(APPEND EE_WGSL_PERM_ARGS --perm "${_perm}")
+    endforeach()
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${EE_WGSL_TOOLS}/build_wgsl.py"
             --shader-dir "${EE_SP_SOURCE_DIR}/src/graphics/shaders"
@@ -225,6 +232,7 @@ if(EMSCRIPTEN AND WITH_WEBGPU)
             --out-dir "${EE_WGSL_RAW}"
             --glslang "${GLSLANG_HOST_EXECUTABLE}"
             --naga "${NAGA_EXECUTABLE}"
+            ${EE_WGSL_PERM_ARGS}
         RESULT_VARIABLE EE_WGSL_RESULT
         OUTPUT_VARIABLE EE_WGSL_OUTPUT
         ERROR_VARIABLE EE_WGSL_ERROR)
@@ -411,8 +419,8 @@ set(MAIN_SOURCES
     src/init/textureFiltering.cpp
 
     src/main.cpp
-    src/client/clientSession.cpp
-    src/client/clientSession.h
+    src/client/webClientSession.cpp
+    src/client/webClientSession.h
     src/client/clientStatusScreen.cpp
     src/client/clientStatusScreen.h
     src/client/webBridge.cpp

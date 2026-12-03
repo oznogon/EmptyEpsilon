@@ -31,6 +31,7 @@
 #include "systems/radarblock.h"
 
 #include <unordered_set>
+#include <cmath>
 
 GuiRadarView::GuiRadarView(GuiContainer* owner, string id, TargetsContainer* targets)
 : GuiElement(owner, id),
@@ -92,6 +93,15 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
             }
         }
     }
+    // A missing or unpowered sensors system can produce zero/NaN range before
+    // replication settles. Dividing by that creates huge sector loops and
+    // invalid geometry, so keep the radar on a finite positive range.
+    if (!std::isfinite(distance) || distance < 1.0f)
+        distance = long_range ? 30000.0f : 5000.0f;
+    if (!std::isfinite(view_position.x) || !std::isfinite(view_position.y))
+        view_position = glm::vec2(0.0f);
+    if (!std::isfinite(view_rotation))
+        view_rotation = 0.0f;
 
     // Make sure all the drawing until now is no longer queued and passed to
     // the GPU.

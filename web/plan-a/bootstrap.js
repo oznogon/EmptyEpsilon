@@ -6,6 +6,11 @@
 // ?wasm=1&gui=1&server=ws://...: run the 2D-only native GUI client screen.
 
 const params = new URLSearchParams(window.location.search);
+const sdlCanvas = document.getElementById('canvas');
+if (sdlCanvas) {
+  sdlCanvas.addEventListener('pointerdown', () => sdlCanvas.focus());
+  sdlCanvas.focus();
+}
 // Only explicitly allowlisted URL parameters may override options.ini.
 const URL_PREFERENCE_ALLOWLIST = new Map([
   ['lang', 'language'],
@@ -60,6 +65,7 @@ if (!useWasm) {
         `ship=${params.get('ship') || ''}`,
       ];
       if (params.get('password')) args.push(`server_password=${params.get('password')}`);
+      if (params.get('autoconnect') === '1') args.push('autoconnect=1');
       if (params.get('frames')) args.push(`frames=${params.get('frames')}`);
       if (params.get('fixed_delta')) args.push(`fixed_delta=${params.get('fixed_delta')}`);
     } else {
@@ -94,7 +100,20 @@ if (!useWasm) {
           try {
             setStatus('loading core assets');
             const { defaultAssets } = await import('./assets.js');
-            const groups = (guiMode || renderMode) ? ['core', 'gui'] : ['core'];
+            const groups = (guiMode || renderMode)
+              ? ['core', 'gui', 'sfx', 'mesh', 'skybox']
+              : ['core'];
+            if (guiMode) {
+              // Ship/station/asteroid meshes and their textures live in the
+              // resource packs, which native builds load wholesale from packs/.
+              // A server-driven client cannot know which scenario ships will
+              // appear, so install every available mode pack before main().
+              const manifest = await defaultAssets.loadManifest();
+              const modeGroups = manifest.groups
+                .map((group) => group && group.id)
+                .filter((id) => typeof id === 'string' && id.startsWith('mode:'));
+              groups.push(...modeGroups);
+            }
             for (const group of groups)
               await defaultAssets.ensureGroup(group);
             window.__assetsInstalledBeforeMain = true;

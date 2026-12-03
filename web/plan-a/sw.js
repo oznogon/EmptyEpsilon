@@ -96,9 +96,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (url.pathname.endsWith('/EmptyEpsilon.js')
+    || url.pathname.endsWith('/EmptyEpsilon.wasm')) {
+    // Always prefer the freshly packaged wasm/JS while online so a rebuilt
+    // client is picked up immediately instead of after a second reload.
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
   if (SHELL_PATHS.has(url.pathname)
-    || url.pathname.endsWith('/EmptyEpsilon.js')
-    || url.pathname.endsWith('/EmptyEpsilon.wasm')
     || url.pathname.endsWith('/assets/manifest.json')) {
     event.respondWith(staleWhileRevalidate(request));
   }
