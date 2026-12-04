@@ -291,3 +291,15 @@ function Entity:setTarget(a, b, c, d)
     end
     return self
 end
+
+--- Defines a function to call every tick when another entity is colliding with this entity.
+--- Passes the entity and colliding entity to the called function.
+--- On a MissileWeaponData entity, this instead defines the callback for missiles of that type, as Entity:onMissileCollision() in missileWeaponData.lua.
+--- Example: entity:onCollision(function(entity, collider) print("Collision occurred") end)
+function Entity:onCollision(callback)
+    if self.components.missile_weapon_data then
+        return self:onMissileCollision(callback)
+    end
+    self.components.collision_callback = { player = false, callback = callback }
+    return self
+end

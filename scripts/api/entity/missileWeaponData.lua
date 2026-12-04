@@ -24,6 +24,68 @@ function getMissileWeaponData(name)
     return __missile_weapon_data[name]
 end
 
+--- Defines the functions to call for various states of missiles that have this type.
+--- Field values can include on_spawn, on_collision, on_lifetime_expire, and on_explode.
+--- See the Entity aliases for those values, such as Entity:onLifetimeExpire(callback)
+local function setMissileWeaponDataCallback(entity, field, callback)
+    if entity.components.missile_weapon_data then
+        if type(callback) == "function" then
+            entity.components.missile_weapon_data[field] = callback
+        elseif callback == nil then
+            entity.components.missile_weapon_data[field] = nil
+        else
+            error(
+                "bad callback value: expected function or nil, got "
+                    .. type(callback),
+                3
+            )
+        end
+    end
+    return entity
+end
+
+--- Defines a function to call when a missile of this type is spawned.
+--- The callback receives the spawned missile entity.
+--- Example: mwd:onSpawn(function(missile) print("Missile spawned!") end)
+function Entity:onSpawn(callback)
+    return setMissileWeaponDataCallback(self, "on_spawn", callback)
+end
+--- Defines a function to call when a missile of this type collides with another entity.
+--- The callback receives the missile entity and the entity it collided with.
+--- Example: mwd:onCollision(function(missile, other) print("Missile hit something!") end)
+function Entity:onCollision(callback)
+    return setMissileWeaponDataCallback(self, "on_collision", callback)
+end
+--- Defines a function to call when a missile of this type reaches the end of its lifetime.
+--- The callback receives the missile entity.
+--- Example: mwd:onLifetimeExpire(function(missile) print("Missile expired!") end)
+function Entity:onLifetimeExpire(callback)
+    return setMissileWeaponDataCallback(self, "on_lifetime_expire", callback)
+end
+--- Defines a function to call when a missile of this type is destroyed or explodes.
+--- The callback receives the missile entity.
+--- Example: mwd:onExplode(function(missile) print("Missile exploded!") end)
+function Entity:onExplode(callback)
+    return setMissileWeaponDataCallback(self, "on_explode", callback)
+end
+
+--- Alias of Entity:onSpawn() for MissileWeaponData entities.
+function Entity:onMissileSpawn(callback)
+    return self:onSpawn(callback)
+end
+--- Alias of Entity:onCollision() for MissileWeaponData entities.
+function Entity:onMissileCollision(callback)
+    return setMissileWeaponDataCallback(self, "on_collision", callback)
+end
+--- Alias of Entity:onLifetimeExpire() for MissileWeaponData entities.
+function Entity:onMissileLifetimeExpire(callback)
+    return self:onLifetimeExpire(callback)
+end
+--- Alias of Entity:onExplode() for MissileWeaponData entities.
+function Entity:onMissileExplode(callback)
+    return self:onExplode(callback)
+end
+
 --- Sets the display order for this missile type in selection menus.
 --- Lower numbers appear first.
 --- Example: mwd:setOrder(0)

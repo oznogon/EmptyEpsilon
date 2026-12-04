@@ -309,6 +309,71 @@ function ShipTemplate:__countMountsOfType(mount_type)
     return count
 end
 
+local function setMountFireCallback(mount, callback)
+    if type(callback) == "function" then
+        mount.on_mount_fire = callback
+    elseif callback == nil then
+        mount.on_mount_fire = nil
+    else
+        error(
+            "bad callback value: expected function or nil, got "
+                .. type(callback),
+            3
+        )
+    end
+end
+
+--- Defines a function to call when a mount on entities created from this ShipTemplate fires.
+--- The mount index is 1-based, matching the ShipTemplate's Mounts component.
+--- If only a callback is provided, it is applied to every mount in the template.
+--- The callback receives the firing entity and the fired projectile, beam effect, or missile.
+--- Example: template:onMountFire(1, function(entity, projectile) print("Mount fired!") end)
+function ShipTemplate:onMountFire(mount_index, callback)
+    self:__initMounts()
+    if type(mount_index) == "function" or mount_index == nil then
+        callback = mount_index
+        for _, mount in ipairs(self.mounts.mounts) do
+            setMountFireCallback(mount, callback)
+        end
+    else
+        local mount = self.mounts.mounts[mount_index]
+        if mount then
+            setMountFireCallback(mount, callback)
+        end
+    end
+    return self
+end
+--- Defines a function to call when the beam weapon with the given 0-based index fires.
+--- The callback receives the firing entity and the fired BeamEffect.
+--- Example: template:onBeamWeaponFire(0, function(entity, beam) print("Beam fired!") end)
+function ShipTemplate:onBeamWeaponFire(index, callback)
+    local _, mount = self:__findNthMountOfType(0, index)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+--- Defines a function to call when the weapon tube with the given 0-based index fires.
+--- The callback receives the firing entity and the launched missile.
+--- Example: template:onWeaponTubeFire(0, function(entity, missile) print("Tube fired!") end)
+function ShipTemplate:onWeaponTubeFire(index, callback)
+    local _, mount = self:__findNthMountOfType(1, index)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+--- Defines a function to call when the utility beam of entities created from this ShipTemplate fires.
+--- The callback receives the firing entity and the fired BeamEffect.
+--- Example: template:onUtilityBeamFire(function(entity, beam) print("Utility beam fired!") end)
+function ShipTemplate:onUtilityBeamFire(callback)
+    local _, mount = self:__findNthMountOfType(2, 0)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+
 --- As ShipTemplate:setBeamWeapon().
 function ShipTemplate:setBeam(index, arc, direction, range, cycle_time, damage)
     return self:setBeamWeapon(index, arc, direction, range, cycle_time, damage)
