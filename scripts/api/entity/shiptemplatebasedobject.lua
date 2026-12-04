@@ -419,6 +419,91 @@ function Entity:setUtilityBeam(max_arc, max_range, cycle_time, strength)
 
     return self
 end
+local function setMountFireCallback(mount, callback)
+    if type(callback) == "function" then
+        mount.on_mount_fire = callback
+    elseif callback == nil then
+        mount.on_mount_fire = nil
+    else
+        error(
+            "bad callback value: expected function or nil, got "
+                .. type(callback),
+            3
+        )
+    end
+end
+
+local function findMountOfType(entity, mount_type, index)
+    local mounts = entity.components.mounts
+    if not mounts then
+        return nil
+    end
+    local found = 0
+    for _, mount in ipairs(mounts) do
+        if mount.type == mount_type then
+            if found == index then
+                return mount
+            end
+            found = found + 1
+        end
+    end
+    return nil
+end
+
+--- Defines a function to call when a mount on this entity fires.
+--- The mount index is 1-based, matching the entity's Mounts component.
+--- If a callback is provided without an index, the callback is applied to all mounts currently on the entity.
+--- The callback receives the firing entity and the fired projectile or beam effect.
+--- Example: ship:onMountFire(1, function(entity, projectile) print("Mount fired!") end)
+function Entity:onMountFire(mount_index, callback)
+    local mounts = self.components.mounts
+    if not mounts then
+        return self
+    end
+    if type(mount_index) == "function" or mount_index == nil then
+        callback = mount_index
+        for _, mount in ipairs(mounts) do
+            setMountFireCallback(mount, callback)
+        end
+    else
+        local mount = mounts[mount_index]
+        if mount then
+            setMountFireCallback(mount, callback)
+        end
+    end
+    return self
+end
+--- Defines a function to call when the beam weapon with the given 0-based index fires.
+--- The callback receives the firing entity and the fired BeamEffect.
+--- Example: ship:onBeamWeaponFire(0, function(entity, beam) print("Beam fired!") end)
+function Entity:onBeamWeaponFire(index, callback)
+    local mount = findMountOfType(self, "beam", index)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+--- Defines a function to call when the weapon tube with the given 0-based index fires.
+--- The callback receives the firing entity and the launched missile.
+--- Example: ship:onWeaponTubeFire(0, function(entity, missile) print("Tube fired!") end)
+function Entity:onWeaponTubeFire(index, callback)
+    local mount = findMountOfType(self, "missile", index)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+--- Defines a function to call when this entity's utility beam fires.
+--- The callback receives the firing entity and the fired BeamEffect.
+--- Example: ship:onUtilityBeamFire(function(entity, beam) print("Utility beam fired!") end)
+function Entity:onUtilityBeamFire(callback)
+    local mount = findMountOfType(self, "utility", 0)
+    if mount then
+        setMountFireCallback(mount, callback)
+    end
+    return self
+end
+
 --- Adds a custom utility beam mode.
 --- Example:
 --- stbo:addCustomUtilityBeamMode(

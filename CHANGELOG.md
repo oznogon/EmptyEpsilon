@@ -5,8 +5,11 @@
 ### New features
 
 - Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
-- Database, missile weapon data, and faction entity editing lists on the GM screen now have New buttons that create a blank entity with only the corresponding component
+- GM screen database entry, missile weapon data, and faction entity editing lists now include a button that creates a blank entity with only the corresponding component
   - Related lists update while open, so newly created components appear and removed components disappear immediately
+- GM screen now has toggle buttons for modifier-key toggled (<kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Ctrl</kbd>) pointer selection states, allowing pointer-only use of those states
+- On-fire callback functions for mounts (`mount.on_mount_fire`)
+- Lua APIs for missile weapon data callbacks, run for events involving missile instances of that type: `onSpawn`, `onCollision`, `onLifetimeExpire`, `onExplode`
 
 ### Changes
 
@@ -14,8 +17,9 @@
 
 ### Fixed
 
-- Missile type names in weapon controls, docking bays, drone operations, and limited GM tweaks now use localized names, falling back to internal names when no locale name is set
+- Missile type names in weapon controls, docking bays, drone operations, and limited GM tweaks now use localized names, and fall back to internal names when no localized name is set
 - AI ships now factor their target's dimensions and weapon mount's position when attacking and defending, and better enforce standoff ranges when attacking large targets, which should reduce unnecessary collisions
+- Fog effects affect distant objects only when inside of nebulae
 
 ## [2026-11]
 

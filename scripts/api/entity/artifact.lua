@@ -70,13 +70,6 @@ function Entity:allowPickup(allow)
     end
     return self
 end
---- Defines a function to call every tick when an entity is colliding with the entity.
---- Passes the entity and colliding entity to the called function.
---- Example: entity:onCollision(function(entity, collider) print("Collision occurred") end)
-function Entity:onCollision(callback)
-    self.components.collision_callback = { player = false, callback = callback }
-    return self
-end
 --- Defines a function to call every tick when a player ship is colliding with the entity.
 --- Passes the entity and colliding player ship to the called function.
 --- Example: entity:onPlayerCollision(function(entity, player) print("Collision occurred") end)

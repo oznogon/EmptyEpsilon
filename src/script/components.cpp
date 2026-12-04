@@ -632,6 +632,7 @@ void initComponentScriptBindings()
     BIND_SHIP_SYSTEM(BeamWeaponSys);
     BIND_MEMBER_GS(BeamWeaponSys, "frequency", getFrequency, setFrequency);
     BIND_MEMBER(BeamWeaponSys, system_target);
+
     sp::script::ComponentHandler<Target>::name("weapons_target");
     BIND_MEMBER(Target, entity);
     sp::script::ComponentHandler<BeamWeaponTarget>::name("beam_weapon_target");
@@ -640,6 +641,7 @@ void initComponentScriptBindings()
     BIND_MEMBER(MissileWeaponTarget, entity);
     sp::script::ComponentHandler<HackTarget>::name("hack_target");
     BIND_MEMBER(HackTarget, entity);
+
     sp::script::ComponentHandler<BeamEffect>::name("beam_effect");
     BIND_MEMBER(BeamEffect, lifetime);
     BIND_MEMBER(BeamEffect, fade_speed);
@@ -771,6 +773,7 @@ void initComponentScriptBindings()
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_direction);
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_rotation_rate);
     BIND_ARRAY_MEMBER(Mounts, mounts, cycle_time);
+    BIND_ARRAY_MEMBER(Mounts, mounts, on_mount_fire);
     // Beam-specific
     BIND_ARRAY_MEMBER(Mounts, mounts, arc);
     BIND_ARRAY_MEMBER(Mounts, mounts, range);

@@ -220,3 +220,5 @@ engine-trail, engine-trail-old, engine-trail-billboard 20261128 -- replaced with
 skybox-decal 20261129 -- add mesh and skybox decal support; BC April 2026 parity
 oz-fork-gpu, sdl_gpu, sdl3_gpu 20261129 -- migrate from OpenGL in SP's renderer to Vulkan/Metal in SDL3's GPU renderer; OpenGL branch moved to oz-fork-opengl
 kzsh:mipmap-updates 20261129 -- integrated in the oz-fork-gpu merges
+
+GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire callback, extend with Lua API callback interfaces for mount, beam, and missile states

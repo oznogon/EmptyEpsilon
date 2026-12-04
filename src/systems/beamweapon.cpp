@@ -28,6 +28,8 @@
 #include "components/target.h"
 #include "components/warpdrive.h"
 
+#include "menus/luaConsole.h"
+
 void BeamWeaponSystem::update(float delta)
 {
     // Run on server only.
@@ -83,7 +85,6 @@ void BeamWeaponSystem::update(float delta)
                     // We also only care if the target is within no more than
                     // its range * 1.3, which is when we want to start rotating
                     // the turret.
-                    // TODO: Add a manual aim override similar to weapon tubes.
                     if (distance < mount.range * 1.3f)
                     {
                         float angle = vec2ToAngle(diff);
@@ -168,11 +169,17 @@ void BeamWeaponSystem::update(float delta)
                                 be.hit_normal = glm::normalize(be.target_offset);
                             }
 
+                            // Deal damage.
                             DamageInfo info(entity, mount.damage_type, hit_location);
                             info.frequency = beamsys.frequency;
                             info.system_target = beamsys.system_target;
                             DamageSystem::applyDamage(target_entity, mount.damage, info);
 
+                            // Fire the mount callback if present.
+                            if (mount.on_mount_fire)
+                                LuaConsole::checkResult(mount.on_mount_fire.call<void>(entity, be));
+
+                            // Update mount.
                             mounts.mounts_dirty = true;
                         }
                     }
@@ -213,8 +220,7 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
     SDL_GPUDevice* device = sp::gpu::getDevice();
     SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
     SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
-    if (!device || !commands || !pass)
-        return;
+    if (!device || !commands || !pass) return;
     glm::vec3 startPoint(transform.getPosition().x, transform.getPosition().y, be.source_offset.z);
     glm::vec3 endPoint(be.target_location.x, be.target_location.y, be.target_offset.z);
     glm::vec3 eyeNormal = glm::normalize(glm::cross(camera_position - startPoint, endPoint - startPoint));
