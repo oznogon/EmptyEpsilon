@@ -31,6 +31,17 @@ function splitServer(value) {
   }
 }
 
+// The game socket normally shares the page's origin, so when the page is
+// served on a non-default port (for example the Caddy front end on :8443) a
+// bare host name must not fall back to wss://...:443. Only inherit the port
+// when the entered host is the host serving this page.
+function inheritPagePort(hostname) {
+  const pagePort = window.location.port;
+  if (!pagePort) return '';
+  if (hostname.toLowerCase() !== window.location.hostname.toLowerCase()) return '';
+  return pagePort;
+}
+
 function buildServerUrl(hostValue, portValue) {
   let host = (hostValue || '').trim();
   if (!host) throw new Error('Enter the server domain or IP address.');
@@ -52,13 +63,19 @@ function buildServerUrl(hostValue, portValue) {
       throw new Error('Use a ws://, wss://, http://, or https:// server address.');
     }
     if (suppliedPort) url.port = suppliedPort;
+    else if (!url.port) url.port = inheritPagePort(url.hostname);
     if (!url.pathname || url.pathname === '/') url.pathname = '/ee';
     return url.toString();
   }
 
   host = host.replace(/^\/+|\/+$/g, '');
   const hasPort = /:\d+$/.test(host) || /^\[[^\]]+\]:\d+$/.test(host);
-  if (suppliedPort && !hasPort) host += `:${suppliedPort}`;
+  if (suppliedPort && !hasPort) {
+    host += `:${suppliedPort}`;
+  } else if (!hasPort) {
+    const pagePort = inheritPagePort(host.replace(/^\[|\]$/g, ''));
+    if (pagePort) host += `:${pagePort}`;
+  }
   return `${scheme}://${host}/ee`;
 }
 
