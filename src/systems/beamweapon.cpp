@@ -177,7 +177,7 @@ void BeamWeaponSystem::update(float delta)
 
                             // Fire the mount callback if present.
                             if (mount.on_mount_fire)
-                                LuaConsole::checkResult(mount.on_mount_fire.call<void>(entity, be));
+                                LuaConsole::checkResult(mount.on_mount_fire.call<void>(entity, e));
 
                             // Update mount.
                             mounts.mounts_dirty = true;

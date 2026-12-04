@@ -344,7 +344,7 @@ void MissileSystem::fire(sp::ecs::Entity source, Mount& tube, float target_angle
 sp::ecs::Entity MissileSystem::spawnProjectile(sp::ecs::Entity source, Mount& tube, float target_angle, sp::ecs::Entity target)
 {
     auto source_transform = source.getComponent<sp::Transform>();
-    if (!source_transform) return;
+    if (!source_transform) return {};
     auto fire_location = source_transform->getPosition() + rotateVec2(glm::vec2(tube.position), source_transform->getRotation());
     auto category_modifier = MissileWeaponData::convertSizeToCategoryModifier(tube.missile_size);
     auto& registry = MissileWeaponDataRegistry::instance();
