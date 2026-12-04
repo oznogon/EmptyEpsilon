@@ -257,7 +257,11 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                 }
             }
         }
-        effective_fog_distance = glm::mix(default_draw_distance, in_nebula_visibility_distance, nebula_fog_factor);
+        // Only blend toward a fog color when the camera is actually influenced
+        // by a nebula. Outside nebulae the fog color defaults to black, so
+        // applying distance fog there would make distant objects fade to black.
+        if (nebula_fog_factor > 0.0f)
+            effective_fog_distance = glm::mix(default_draw_distance, in_nebula_visibility_distance, nebula_fog_factor);
     }
     float far_plane = far_plane_override > 0.0f
         ? far_plane_override
