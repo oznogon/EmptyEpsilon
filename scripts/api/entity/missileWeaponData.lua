@@ -50,12 +50,9 @@ end
 function Entity:onSpawn(callback)
     return setMissileWeaponDataCallback(self, "on_spawn", callback)
 end
---- Defines a function to call when a missile of this type collides with another entity.
---- The callback receives the missile entity and the entity it collided with.
---- Example: mwd:onCollision(function(missile, other) print("Missile hit something!") end)
-function Entity:onCollision(callback)
-    return setMissileWeaponDataCallback(self, "on_collision", callback)
-end
+
+-- onCollision is in multiuse.lua
+
 --- Defines a function to call when a missile of this type reaches the end of its lifetime.
 --- The callback receives the missile entity.
 --- Example: mwd:onLifetimeExpire(function(missile) print("Missile expired!") end)
