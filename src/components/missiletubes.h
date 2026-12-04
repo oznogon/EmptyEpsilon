@@ -3,8 +3,8 @@
 #include "ecs/entity.h"
 #include "shipsystem.h"
 #include "missileWeaponData.h"
-#include <glm/vec3.hpp>
 
+#include <glm/vec3.hpp>
 
 class MissileTubes : public ShipSystem {
 public:

@@ -29,5 +29,5 @@ public:
     static float calculateFiringSolution(sp::ecs::Entity source, const Mount& tube, sp::ecs::Entity target);
     static void explode(sp::ecs::Entity source, sp::ecs::Entity target, ExplodeOnTouch& eot);
 private:
-    static void spawnProjectile(sp::ecs::Entity source, Mount& tube, float angle, sp::ecs::Entity target);
+    static sp::ecs::Entity spawnProjectile(sp::ecs::Entity source, Mount& tube, float angle, sp::ecs::Entity target);
 };

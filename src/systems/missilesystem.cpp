@@ -64,14 +64,10 @@ void MissileSystem::update(float delta)
                                 tube.direction = tube.rotateMountTurretTowards(tube.direction, transform->getRotation(), target_angle, tube.turret_direction, tube.turret_arc, rotation_rate);
                             }
                             else
-                            {
                                 tube.direction = tube.resetMountTurret(tube.direction, tube.turret_direction, rotation_rate);
-                            }
                         }
                         else
-                        {
                             tube.direction = tube.resetMountTurret(tube.direction, tube.turret_direction, rotation_rate);
-                        }
                     }
                 }
             }
@@ -104,7 +100,9 @@ void MissileSystem::update(float delta)
                             else if (auto tgt = entity.getComponent<Target>())
                                 target_entity = tgt->entity;
                         }
-                        spawnProjectile(entity, tube, tube.target_angle, target_entity);
+                        auto missile = spawnProjectile(entity, tube, tube.target_angle, target_entity);
+                        if (missile && tube.on_mount_fire)
+                            LuaConsole::checkResult(tube.on_mount_fire.call<void>(entity, missile));
 
                         tube.fire_count -= 1;
                         if (tube.fire_count > 0) tube.delay = 1.5f;
@@ -335,13 +333,15 @@ void MissileSystem::fire(sp::ecs::Entity source, Mount& tube, float target_angle
     }
     else
     {
-        spawnProjectile(source, tube, target_angle, target);
+        auto missile = spawnProjectile(source, tube, target_angle, target);
+        if (missile && tube.on_mount_fire)
+            LuaConsole::checkResult(tube.on_mount_fire.call<void>(source, missile));
         tube.state = MountState::Empty;
         tube.type_loaded = MW_None;
     }
 }
 
-void MissileSystem::spawnProjectile(sp::ecs::Entity source, Mount& tube, float target_angle, sp::ecs::Entity target)
+sp::ecs::Entity MissileSystem::spawnProjectile(sp::ecs::Entity source, Mount& tube, float target_angle, sp::ecs::Entity target)
 {
     auto source_transform = source.getComponent<sp::Transform>();
     if (!source_transform) return;
@@ -505,6 +505,8 @@ void MissileSystem::spawnProjectile(sp::ecs::Entity source, Mount& tube, float t
     auto& on_spawn_cb = registry.getOnSpawn(type_index);
     if (on_spawn_cb)
         LuaConsole::checkResult(on_spawn_cb.call<void>(missile));
+
+    return missile;
 }
 
 static float calculateTurnAngle(glm::vec2 aim_position, float turn_direction, float turn_radius)

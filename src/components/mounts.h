@@ -1,13 +1,15 @@
 #pragma once
 
 #include "ecs/entity.h"
-#include "systems/damage.h"
 #include "missileWeaponData.h"
 #include "crewPosition.h"
 #include "script/callback.h"
 #include "io/dataBuffer.h"
 #include "multiplayer/basic.h"
 #include "vectorUtils.h"
+
+#include "systems/damage.h"
+
 #include <glm/vec3.hpp>
 #include <glm/gtc/type_precision.hpp>
 #include <algorithm>
@@ -58,6 +60,7 @@ struct Mount
     float turret_direction = 0.0f;
     float turret_rotation_rate = 0.0f;
     bool turret_locked = false;
+    sp::script::Callback on_mount_fire;
 
     // Common to beams (BeamWeapon, UtilityBeam)
     float arc = 0.0f;
