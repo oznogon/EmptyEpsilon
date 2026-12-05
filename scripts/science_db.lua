@@ -576,7 +576,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Move speed"),
                     string.format(
-                        "%.1f u/min.",
+                        _("database", "%.1f u/min."),
                         ship_template.impulse_engine.max_speed_forward
                             * 60
                             / 1000
@@ -585,7 +585,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Reverse move speed"),
                     string.format(
-                        "%.1f u/min.",
+                        _("database", "%.1f u/min."),
                         ship_template.impulse_engine.max_speed_reverse
                             * 60
                             / 1000
@@ -596,7 +596,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Turn speed"),
                     string.format(
-                        "%.1f deg./sec.",
+                        _("database", "%.1f deg./sec."),
                         ship_template.maneuvering_thrusters.speed
                     )
                 )
@@ -605,7 +605,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Warp speed"),
                     string.format(
-                        "%.1f u/min.",
+                        _("database", "%.1f u/min."),
                         ship_template.warp_drive.speed_per_level * 60 / 1000
                     )
                 )
@@ -614,7 +614,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Jump range"),
                     string.format(
-                        "%.0f - %.0f u",
+                        _("database", "%.0f - %.0fu"),
                         (ship_template.jump_drive.min_distance or 5000) / 1000,
                         (ship_template.jump_drive.max_distance or 20000) / 1000
                     )
