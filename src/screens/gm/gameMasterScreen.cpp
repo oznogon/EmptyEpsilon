@@ -48,6 +48,8 @@
 #include "gui/gui2_textentry.h"
 #include "gui/gui2_togglebutton.h"
 #include "gui/gui2_tooltip.h"
+#include <components/target.h>
+#include <components/missile.h>
 
 namespace
 {
@@ -169,6 +171,26 @@ static std::vector<std::pair<string, string>> getGMInfo(sp::ecs::Entity entity)
             result.emplace_back(tr("gm_info", "Shield {n}").format({{"n", string(static_cast<int>(n) + 1)}}), string(shields->entries[n].level) + "/" + string(shields->entries[n].max));
     if (auto hull = entity.getComponent<Hull>())
         result.emplace_back(trMark("gm_info", "Hull"), string(hull->current) + "/" + string(hull->max));
+    if (auto ai = entity.getComponent<AIController>())
+    {
+        result.emplace_back(trMark("gm_info", "Orders"), AIController::getAIOrderString(ai->orders));
+        if (ai->orders == AIOrder::Attack || ai->orders == AIOrder::DefendTarget)
+        {
+            if (auto ot = ai->order_target)
+            {
+                if (auto ot_cs = ai->order_target.getComponent<CallSign>())
+                    result.emplace_back(trMark("gm_info", "Order target"), ot_cs->callsign);
+            }
+        }
+    }
+    if (auto tgt = entity.getComponent<Target>())
+    {
+        if (auto tgt_e = tgt->entity)
+        {
+            if (auto tgt_cs = tgt_e.getComponent<CallSign>())
+                result.emplace_back(trMark("gm_info", "Weapons target"), tgt_cs->callsign);
+        }
+    }
     /* from missile weapons
     if (owner)
     {
