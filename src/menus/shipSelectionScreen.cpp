@@ -170,7 +170,7 @@ public:
 ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew_screen_spawned)
 : on_crew_screen_spawned(std::move(on_crew_screen_spawned))
 {
-    LOG(Info, "[client] SHIP_SELECTION_READY");
+    LOG(Debug, "[client] Ready for ship selection");
     // Draw background decorations.
     new GuiOverlay(this, "", GuiTheme::getColor("background"));
     (new GuiOverlay(this, "", glm::u8vec4{255, 255, 255, 255}))
@@ -181,7 +181,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
     soundManager->disablePositionalSound();
 
     // Draw a container with two columns.
-    const int column_width = 550;
+    const float column_width = 550.0f;
     container = new GuiElement(this, "MAIN_CONTAINER");
     container
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
