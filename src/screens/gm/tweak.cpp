@@ -66,28 +66,6 @@
 #include "gui/gui2_textentry.h"
 #include "gui/gui2_togglebutton.h"
 
-// Convert AI orders to string.
-// TODO: These conversions should have a single source of truth.
-static string getAIOrderString(AIOrder order)
-{
-    switch (order)
-    {
-    case AIOrder::Idle:            return tr("ai_order", "Idle");
-    case AIOrder::Roaming:         return tr("ai_order", "Roaming");
-    case AIOrder::Retreat:         return tr("ai_order", "Retreat");
-    case AIOrder::StandGround:     return tr("ai_order", "Stand Ground");
-    case AIOrder::DefendLocation:  return tr("ai_order", "Defend Location");
-    case AIOrder::DefendTarget:    return tr("ai_order", "Defend Target");
-    case AIOrder::FlyFormation:    return tr("ai_order", "Fly in formation");
-    case AIOrder::FlyTowards:      return tr("ai_order", "Fly towards");
-    case AIOrder::FlyTowardsBlind: return tr("ai_order", "Fly towards (ignore all)");
-    case AIOrder::Dock:            return tr("ai_order", "Dock");
-    case AIOrder::Attack:          return tr("ai_order", "Attack");
-    }
-
-    return tr("Unknown");
-}
-
 // Convert docking port states to string.
 static string getDockingStateString(DockingPort::State state)
 {
@@ -4659,7 +4637,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     new_page->description = tr("tweak-ai", "Autonomous ship behavior. Set orders (attack, defend, dock, etc.), target entity, and target location for AI control.\n\nTo issue movement, attack entity, dock with entity, or defend entity orders, right-click on the target coordinates or entity while this entity is selected. To issue other orders, select it from the Orders menu at the bottom-right of the GM screen.\n\nThis component can't be removed from an entity using the tweaks menu.");
 
     ADD_ENUM_TWEAK(tr("tweak-text", "Orders:"), AIController, orders,
-        static_cast<int>(AIOrder::Idle), static_cast<int>(AIOrder::Attack), getAIOrderString);
+        static_cast<int>(AIOrder::Idle), static_cast<int>(AIOrder::Attack), AIController::getAIOrderString);
     ADD_VEC2_TWEAK(tr("tweak-text", "Order target location:"), AIController, order_target_location);
     ADD_ENTITY_TWEAK(tr("tweak-text", "Order target:"), AIController, order_target);
     // ADD_TEXT_TWEAK(tr("tweak-text", "AI name:"), AIController, new_name);
