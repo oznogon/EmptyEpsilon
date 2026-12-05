@@ -23,21 +23,11 @@
 #include "graphics/gpuShader.h"
 #include "graphics/gpuTexture.h"
 #include "graphics/renderTarget.h"
+#include "graphics/stbImageCompat.h"
 #include "gpuRender3D.h"
 #include "gpuShaderRegistry.h"
 #include "shaderRegistry.h"
 #include "mesh.h"
-
-#define STB_IMAGE_STATIC
-#define STB_IMAGE_IMPLEMENTATION
-#if defined(__GNUC__) || defined(__clang__)
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
-#endif
-#include <stb/stb_image.h>
-#if defined(__GNUC__) || defined(__clang__)
-#pragma GCC diagnostic pop
-#endif
 
 namespace
 {

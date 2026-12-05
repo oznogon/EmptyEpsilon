@@ -614,7 +614,7 @@ function __fillDefaultDatabaseData()
                 entry:addKeyValue(
                     _("database", "Jump range"),
                     string.format(
-                        _("database", "%.0f - %.0fu)",
+                        _("database", "%.0f - %.0fu"),
                         (ship_template.jump_drive.min_distance or 5000) / 1000,
                         (ship_template.jump_drive.max_distance or 20000) / 1000
                     )

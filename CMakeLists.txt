@@ -1047,7 +1047,6 @@ if(WITH_SDL_GPU AND NOT ANDROID AND WITH_GPU_TESTS)
     target_include_directories(gpu_asteroid_sweep PRIVATE
         "${PROJECT_SOURCE_DIR}/src"
         "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
-        "${CMAKE_CURRENT_SOURCE_DIR}/${SERIOUS_PROTON_DIR}/libs"
     )
     target_link_libraries(gpu_asteroid_sweep PRIVATE seriousproton
         "$<$<PLATFORM_ID:Darwin>:-framework Foundation>"
