@@ -143,7 +143,7 @@ function launch() {
     };
     saveConfig(config);
 
-    const target = new URL('render.html', window.location.href);
+    const target = new URL('client.html', window.location.href);
     const password = passwordInput.value;
     try {
       if (password) window.sessionStorage.setItem(PASSWORD_KEY, password);

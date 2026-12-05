@@ -355,7 +355,13 @@ void WebClientSession::update(float /*delta*/)
         }
     }
 
-    if (!my_player_info->ship && !claimed_ship)
+    // Plan A's DOM client provides its own ship/crew selection. When it asks
+    // for manual selection, leave both choices to the bridge commands instead
+    // of auto-claiming the first available ship.
+    const bool manual_ship_selection = !manage_ui
+        && PreferencesManager::get("manual_ship_selection") == "1";
+
+    if (!manual_ship_selection && !my_player_info->ship && !claimed_ship)
     {
         if (!ship_wait_started)
         {
@@ -394,7 +400,7 @@ void WebClientSession::update(float /*delta*/)
         return;
     }
 
-    if (my_player_info->ship && !selected_position)
+    if (!manual_ship_selection && my_player_info->ship && !selected_position)
     {
         selected_position = true;
         auto position = tryParseCrewPosition(preferred_position.empty() ? "helms" : preferred_position);

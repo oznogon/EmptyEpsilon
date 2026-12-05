@@ -20,6 +20,10 @@ extern "C" {
 // the bridge and valid until the next call.
 EE_BRIDGE_EXPORT const char* ee_bridge_get_state();
 
+// Returns the science-database entries as a JSON array. Kept separate from the
+// per-frame state because descriptions can be large.
+EE_BRIDGE_EXPORT const char* ee_bridge_get_database();
+
 // Accepts a JSON command envelope and returns a NUL-terminated JSON response.
 EE_BRIDGE_EXPORT const char* ee_bridge_send_command(const char* json);
 

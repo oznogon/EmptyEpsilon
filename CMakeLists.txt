@@ -1076,7 +1076,7 @@ if(EMSCRIPTEN)
     target_link_options(${PROJECT_NAME} PRIVATE
         "-sALLOW_MEMORY_GROWTH=1"
         "-sFORCE_FILESYSTEM=1"
-        "-sEXPORTED_FUNCTIONS=['_main','_ee_bridge_get_state','_ee_bridge_send_command','_ee_get_state_json','_ee_send_command']"
+        "-sEXPORTED_FUNCTIONS=['_main','_ee_bridge_get_state','_ee_bridge_get_database','_ee_bridge_send_command','_ee_get_state_json','_ee_send_command']"
         "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','callMain','FS','HEAP8']"
         # emscripten_websocket_* lives in the optional websocket JS library.
         "-lwebsocket.js"
