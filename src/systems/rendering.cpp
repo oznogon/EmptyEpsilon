@@ -194,7 +194,8 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
     if (post_opaque_render) post_opaque_render();
 
-    // Transparent passes, non-nebula first, back to front
+    // Transparent effects pass, back to front (beams, explosions, shields,
+    // planet atmospheres). These remain behind nebulae, which attenuate them.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -204,12 +205,16 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         Gpu3D::setPassState(Gpu3D::Blend::Additive, Gpu3D::DepthWrite::Off);
         for (auto info : render_list)
         {
-            if (info.transparent && !info.entity.hasComponent<NebulaRenderer>())
+            if (info.transparent
+                && !info.entity.hasComponent<NebulaRenderer>()
+                && !info.entity.hasComponent<BillboardRenderer>())
                 info.call_rif(info.rif, info.entity, *info.transform, info.component_ptr);
         }
     }
 
-    // Nebula clouds rendered last so alpha blending occludes effects behind them.
+    // Nebulae and static billboards (black holes, wormholes) are interleaved
+    // by depth so a nearer billboard renders in front of a distant nebula,
+    // while a farther billboard is still covered by it.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -219,7 +224,9 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
         for (auto info : render_list)
         {
-            if (info.transparent && info.entity.hasComponent<NebulaRenderer>())
+            if (info.transparent
+                && (info.entity.hasComponent<NebulaRenderer>()
+                    || info.entity.hasComponent<BillboardRenderer>()))
                 info.call_rif(info.rif, info.entity, *info.transform, info.component_ptr);
         }
     }

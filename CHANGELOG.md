@@ -17,6 +17,7 @@
 - GM tweak lists and panels for missile weapon data, factions, and database entries now use localized display names
 - GM screen info key/value displays for distance and movement rates now use localized strings for values
 - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
+- `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
 
 ### Fixed
 
@@ -24,6 +25,7 @@
 - AI ships now factor their target's dimensions and weapon mount's position when attacking and defending, and better enforce standoff ranges when attacking large targets, which should reduce unnecessary collisions
 - Restored AI ship orders to GM screen info sidebar
 - Fog effects affect distant objects only when inside of nebulae
+- Distant nebulae no longer render over billboards like black holes and wormholes
 
 ## [2026-11]
 
