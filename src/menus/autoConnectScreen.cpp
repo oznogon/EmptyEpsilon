@@ -83,9 +83,13 @@ void AutoConnectScreen::update(float delta)
                 autoconnect_port = autoconnect_address.substr(autoconnect_address.find(":") + 1).toInt();
                 autoconnect_address = autoconnect_address.substr(0, autoconnect_address.find(":"));
 
-                if (autoconnect_port < 1024 || autoconnect_port > 65535)
+                const PortCheck port_check = checkPort(autoconnect_port, "[autoconnect]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+                if (port_check != PortCheck::Valid)
                 {
-                    LOG(Warning, "[autoconnect] Invalid autoconnect port " + string(autoconnect_port));
+                    if (port_check == PortCheck::UnsetOrInvalid)
+                        LOG(Debug, "[autoconnect] autoconnect port is not set or not an integer; using default port " + string(DEFAULT_SERVER_PORT));
+                    else
+                        LOG(Warning, "[autoconnect] autoconnect port " + string(autoconnect_port) + " is outside of the valid range (" + string(PORT_RANGE_MIN) + " to " + string(PORT_RANGE_MAX) + "); using default port " + string(DEFAULT_SERVER_PORT));
                     autoconnect_port = DEFAULT_SERVER_PORT;
                 }
             }

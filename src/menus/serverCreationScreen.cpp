@@ -218,7 +218,15 @@ ServerSetupScreen::ServerSetupScreen()
         [this, error_info]()
         {
             int port = server_port->getText().toInt();
-            if (port < 1024 || port > 65535) port = DEFAULT_SERVER_PORT;
+            const PortCheck port_check = checkPort(port, "[servercreation]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+            if (port_check != PortCheck::Valid)
+            {
+                if (port_check == PortCheck::UnsetOrInvalid)
+                    LOG(Debug, "[servercreation] Server port is not set or not an integer; using default port " + string(DEFAULT_SERVER_PORT));
+                else
+                    LOG(Warning, "[servercreation] Server port " + string(port) + " is outside of the valid range (" + string(PORT_RANGE_MIN) + " to " + string(PORT_RANGE_MAX) + "); using default port " + string(DEFAULT_SERVER_PORT));
+                port = DEFAULT_SERVER_PORT;
+            }
             new EpsilonServer(port);
 
             if (game_server.isAlive())

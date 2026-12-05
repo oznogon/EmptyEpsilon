@@ -15,21 +15,17 @@ EpsilonServer::EpsilonServer(int server_port)
     if (!game_server.isAlive()) return;
 
     const int metrics_port = PreferencesManager::get("metrics_server").toInt();
-    if (metrics_port >= 1024)
+    const PortCheck metrics_check = checkPort(metrics_port, "[server]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+    if (metrics_check == PortCheck::Valid)
     {
-        if (metrics_port > 65535)
-            LOG(Warning, "[server] metrics_server ", string(metrics_port), " is out of valid range (1024 to 65535). Prometheus metrics endpoint not enabled.");
-        else
-        {
-            LOG(Info, "[server] Prometheus metrics endpoint enabled at /metrics on port ", metrics_port);
-            new PrometheusMetricsServer(metrics_port);
-            setCollectNetworkStats(true);
-        }
+        LOG(Info, "[server] Prometheus metrics endpoint enabled at /metrics on port ", metrics_port);
+        new PrometheusMetricsServer(metrics_port);
+        setCollectNetworkStats(true);
     }
-    else if (metrics_port == 0)
-        LOG(Warning, "[server] metrics_server is either not set or not an integer. Prometheus metrics endpoint not enabled.");
+    else if (metrics_check == PortCheck::UnsetOrInvalid)
+        LOG(Debug, "[server] metrics_server is not set or not an integer; Prometheus metrics endpoint not enabled.");
     else
-        LOG(Warning, "[server] metrics_server ", string(metrics_port), " is invalid. Prometheus metrics endpoint not enabled.");
+        LOG(Warning, "[server] metrics_server ", string(metrics_port), " is outside of the valid range (", string(PORT_RANGE_MIN), " to ", string(PORT_RANGE_MAX), "); Prometheus metrics endpoint not enabled.");
 
     new GameGlobalInfo();
     new GameMasterActions();
@@ -45,6 +41,7 @@ EpsilonServer::EpsilonServer(int server_port)
 void EpsilonServer::onNewClient(int32_t client_id)
 {
     LOG(Info, "[server] New client: ", client_id);
+
     // Assign the connected client's PlayerInfo.
     PlayerInfo* info = new PlayerInfo();
     info->client_id = client_id;
