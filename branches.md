@@ -111,6 +111,8 @@ docking-bay 20260516 -- fix DockingBayScreen background if component is missing
 extra-crew-screens 20260517 -- RadarScreen autorotation, AnalysisTarget component
 split-weapons-screens 20260517 -- label when relevant weapon is missing
 
+2973-db-tube-stocks 20260523 -- addressed before upstream ticket
+
 generic-scrolling-guicontainer 20260526 -- fix mousewheel passthrough when not scrolling
 
 master 20260531 -- script-command-todos, fix-player-mine-avoidance, fix-strict-compilation
@@ -222,3 +224,5 @@ oz-fork-gpu, sdl_gpu, sdl3_gpu 20261129 -- migrate from OpenGL in SP's renderer 
 kzsh:mipmap-updates 20261129 -- integrated in the oz-fork-gpu merges
 
 GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire callback, extend with Lua API callback interfaces for mount, beam, and missile states
+
+2969-gm-info-orders 20261205 -- adapted to GM screen refactoring
