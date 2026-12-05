@@ -35,18 +35,18 @@ export function createHelm(ctx) {
   const energy = h('span', { class: 'ee-kv-value', text: '--' });
   const heading = h('span', { class: 'ee-kv-value', text: '--' });
   const velocity = h('span', { class: 'ee-kv-value', text: '--' });
-  const stats = h('div', { class: 'ee-native-info ee-abs-top-left', style: { top: '20px' } },
+  const stats = h('div', { class: 'ee-native-info ee-abs-top-left' },
     kv(ctx.theme, 'Energy', energy, { icon: 'gui/icons/energy.png' }),
     kv(ctx.theme, 'Heading', heading, { icon: 'gui/icons/heading.png' }),
-    kv(ctx.theme, 'Velocity', velocity, { icon: 'gui/icons/speed.png' }),
+    kv(ctx.theme, 'Speed', velocity, { icon: 'gui/icons/speed.png' }),
   );
 
   const node = h('div', { class: 'ee-station' },
     h('div', { class: 'ee-radar-stage' }, radar.node),
     stats,
     h('div', { class: 'ee-abs-top-center', style: { top: '8px', zIndex: '6' } }, radar.controls),
-    h('div', { class: 'ee-abs', style: { left: '20px', bottom: '76px' } }, propulsion.node),
-    h('div', { class: 'ee-abs-bottom-left', style: { width: '300px' } }, docking.node),
+    h('div', { class: 'ee-abs', style: { left: '0', bottom: '40px' } }, propulsion.node),
+    h('div', { class: 'ee-abs-bottom-left', style: { width: '250px' } }, docking.node),
     h('div', { class: 'ee-abs-bottom-right' }, combat.node),
     h('div', { class: 'ee-native-right', style: { top: '150px' } }, functions.node),
   );

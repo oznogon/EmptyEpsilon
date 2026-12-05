@@ -308,6 +308,7 @@ export function propulsionControls(ctx) {
         }
         updateJumpLabel();
         jumpButton.textContent = jumpDrive.delay > 0 ? 'Abort' : 'Jump';
+        jumpButton.class = jumpDrive.delay > 0 ? 'ee-button' : 'ee-button ee-button-abort';
         jumpButton.disabled = jumpDrive.delay > 0 ? false : jumpDrive.charge < jumpDrive.max_distance;
         jumpButton.style.opacity = jumpButton.disabled ? '0.45' : '';
       }
@@ -365,7 +366,7 @@ export function dockingControls(ctx) {
       node.hidden = !present;
       if (!present) return;
       const dockState = state?.docking?.port?.state ?? 0;
-      action.textContent = dockState === 0 ? 'Request docking' : (dockState === 1 ? 'Cancel docking' : 'Undock');
+      action.textContent = dockState === 0 ? 'Request dock' : (dockState === 1 ? 'Cancel docking' : 'Undock');
       action.disabled = dockState === 0 && !(state?.docking_targets || []).length;
       if (dockState !== 0) expanded = false;
       targetList.hidden = !expanded || dockState !== 0;

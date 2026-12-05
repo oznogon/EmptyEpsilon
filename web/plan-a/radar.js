@@ -217,7 +217,7 @@ export class RadarView {
 
   drawRangeRings(ctx, dpr) {
     const { cx, cy, radius } = this.transform;
-    const ringColor = color(this.theme.color('radar.range_indicators'), 0.35);
+    const ringColor = color(this.theme.color('radar.range_indicators'), 0.66);
     ctx.strokeStyle = ringColor;
     ctx.lineWidth = Math.max(1, dpr);
     const step = this.ringStep > 0 ? this.ringStep : this.range / 4;
