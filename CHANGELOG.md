@@ -15,6 +15,8 @@
 ### Changes
 
 - GM tweak lists and panels for missile weapon data, factions, and database entries now use localized display names
+- GM screen info key/value displays for distance and movement rates now use localized strings for values
+- Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
 
 ### Fixed
 
