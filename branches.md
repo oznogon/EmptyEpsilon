@@ -226,3 +226,7 @@ kzsh:mipmap-updates 20261129 -- integrated in the oz-fork-gpu merges
 GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire callback, extend with Lua API callback interfaces for mount, beam, and missile states
 
 2969-gm-info-orders 20261205 -- adapted to GM screen refactoring
+2968-db-tube-stocks 20261205 -- already adopted
+2967-i18n-db-units 20261205
+muerteFR:add-missing-translation-tags-in-cpp-files 20261205 -- adapted to options menu refactoring
+muerteFR:Add-missing-translation-tag-in-serverCreationScreen.cpp 20261205 -- adapted to crew screen and ship selection refactoring
