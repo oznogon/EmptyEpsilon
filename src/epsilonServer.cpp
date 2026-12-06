@@ -17,13 +17,21 @@ EpsilonServer::EpsilonServer(int server_port)
     if (!game_server.isAlive()) return;
 
 #ifndef EMSCRIPTEN
-    // Optional WebSocket endpoint for browser clients. Tests may override the
-    // port with EE_TEST_WS_PORT; otherwise use the websocket_port preference.
-    int websocket_port = PreferencesManager::get("websocket_port").toInt();
-    if (const char* env_port = getenv("EE_TEST_WS_PORT"))
-        websocket_port = atoi(env_port);
-    if (websocket_port > 0 && websocket_port <= 65535)
-        startWebsocketListener(websocket_port, PreferencesManager::get("websocket_origin"));
+    // Optional WebSocket endpoint for browser clients.
+    const int websocket_port = PreferencesManager::get("websocket_port").toInt();
+    const string websocket_origin = PreferencesManager::get("websocket_origin");
+    const PortCheck websocket_check = checkPort(websocket_port, "[server]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+    if (websocket_check == PortCheck::Valid)
+    {
+        LOG(Info, "[server] WebSocket transport enabled at /ee on port ", websocket_port);
+        if (!websocket_origin.empty())
+            LOG(Info, "[server] WebSocket transport uses manually defined websocket_origin ", websocket_origin);
+        startWebsocketListener(websocket_port, websocket_origin);
+    }
+    else if (websocket_check == PortCheck::UnsetOrInvalid)
+        LOG(Debug, "[server] websocket_port is not set or not an integer; WebSocket transport not enabled.");
+    else
+        LOG(Warning, "[server] websocket_port ", string(websocket_port), " is outside of the valid range (", string(PORT_RANGE_MIN), " to ", string(PORT_RANGE_MAX), "); WebSocket transport not enabled.");
 #endif
 
     const int metrics_port = PreferencesManager::get("metrics_server").toInt();

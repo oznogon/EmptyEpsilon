@@ -355,9 +355,7 @@ int main(int argc, char** argv)
     }
     else if (client_only || gui_client)
     {
-        int server_port = PreferencesManager::get("server_port").toInt();
-        if (server_port < 1024 || server_port > 65535)
-            server_port = DEFAULT_SERVER_PORT;
+        const int server_port = getConfiguredServerPort();
         const string server_host = PreferencesManager::get("server", "127.0.0.1");
         // client_only is headless; gui_client runs the full window/theme stack
         // and adds the 2D-only WebGuiScreen after the join completes.
