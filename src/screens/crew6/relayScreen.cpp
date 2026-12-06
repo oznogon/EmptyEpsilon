@@ -202,12 +202,15 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
     new AlertLevelOverlay(this);
 
     auto sidebar = new GuiElement(this, "SIDE_BAR");
-    sidebar->setPosition(-20, 150, sp::Alignment::TopRight)->setSize(250, GuiElement::GuiSizeMax)->setAttribute("layout", "vertical");
+    sidebar
+        ->setPosition(-20.0f, 150.0f, sp::Alignment::TopRight)
+        ->setSize(250.0f, GuiElement::GuiSizeMax)
+        ->setAttribute("layout", "vertical");
 
-    info_callsign = new GuiKeyValueDisplay(sidebar, "SCIENCE_CALLSIGN", 0.4f, tr("Callsign"), "");
+    info_callsign = new GuiKeyValueDisplay(sidebar, "SCIENCE_CALLSIGN", 0.4f, tr("relay_info", "Callsign"), "");
     info_callsign->setSize(GuiElement::GuiSizeMax, 30);
 
-    info_faction = new GuiKeyValueDisplay(sidebar, "SCIENCE_FACTION", 0.4f, tr("Faction"), "");
+    info_faction = new GuiKeyValueDisplay(sidebar, "SCIENCE_FACTION", 0.4f, tr("relay_info", "Faction"), "");
     info_faction->setSize(GuiElement::GuiSizeMax, 30);
 
     zoom_slider = new GuiRadarZoomSlider(this, "", MIN_ZOOM_DISTANCE, MAX_ZOOM_DISTANCE, MAX_ZOOM_DISTANCE, radar);
@@ -224,7 +227,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
         ->setAttribute("layout", "vertical");
 
     // Mode cancellation button.
-    cancel_button = new GuiButton(this, "CANCEL_MODE", tr("Cancel"),
+    cancel_button = new GuiButton(this, "CANCEL_MODE", tr("relay_modes", "Cancel"),
         [this]()
         {
             mode = TargetSelection;
@@ -239,12 +242,12 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
     (new GuiTextTooltip(cancel_button, "CANCEL_MODE_TIP", tr("tooltips", "Cancel the current action (waypoint placement or probe launch).")))->setWidth();
 
     // Open comms button.
-    auto* open_comms = new GuiOpenCommsButton(option_buttons, "OPEN_COMMS_BUTTON", allow_comms == true ? tr("Open comms") : tr("Link to comms"), &targets);
+    auto* open_comms = new GuiOpenCommsButton(option_buttons, "OPEN_COMMS_BUTTON", allow_comms == true ? tr("comms_controls", "Open comms") : tr("comms_controls", "Link to comms"), &targets);
     open_comms->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(open_comms, "OPEN_COMMS_TIP", tr("tooltips", "Open a communications channel with the selected target.")))->setWidth();
 
     // Hack target
-    hack_target_button = new GuiButton(option_buttons, "HACK_TARGET", tr("Start hacking"),
+    hack_target_button = new GuiButton(option_buttons, "HACK_TARGET", tr("hacking_controls", "Start hacking"),
         [this]()
         {
             auto target = targets.get();
@@ -255,7 +258,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
     (new GuiTextTooltip(hack_target_button, "HACK_TARGET_TIP", tr("tooltips", "Start hacking the selected target's systems to disrupt or disable them.")))->setWidth();
 
     // Link probe to science button.
-    link_to_science_button = new GuiToggleButton(option_buttons, "LINK_TO_SCIENCE", tr("Link to science"),
+    link_to_science_button = new GuiToggleButton(option_buttons, "LINK_TO_SCIENCE", tr("probe_controls", "Link to science"),
         [this](bool value)
         {
             if (value)

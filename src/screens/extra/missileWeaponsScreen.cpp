@@ -172,13 +172,13 @@ MissileWeaponsScreen::MissileWeaponsScreen(GuiContainer* owner)
 
     if (custom_function_sidebar->hasEntries())
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
     }
 
     if (ub_mount && ub_mount->crew_positions.has(CrewPosition::weaponsOfficer))
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Utility beam"), "util");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Utility beam"), "util");
         sidebar_selector->show();
     }
 
@@ -337,7 +337,7 @@ void MissileWeaponsScreen::onUpdate()
     bool has_func_tab = sidebar_selector->indexByValue("func") != -1;
     if (should_have_func_tab && !has_func_tab)
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
         if (sidebar_selector->getSelectionIndex() == -1)
         {

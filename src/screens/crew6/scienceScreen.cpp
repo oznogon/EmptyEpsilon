@@ -1203,7 +1203,7 @@ void ScienceScreen::onUpdate()
     bool should_have_func_tab = custom_function_sidebar->hasEntries();
     bool has_func_tab = sidebar_selector->indexByValue("func") != -1;
     if (should_have_func_tab && !has_func_tab)
-        sidebar_selector->addEntry(tr("scienceTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
     else if (!should_have_func_tab && has_func_tab)
     {
         bool func_was_selected = sidebar_selector->getSelectionValue() == "func";

@@ -54,7 +54,7 @@ public:
             ->setPosition(0.0f, 350.0f, sp::Alignment::TopCenter)
             ->setSize(600.0f, 200.0f);
 
-        label = new GuiLabel(entry_box, "PASSWORD_LABEL", tr("Enter this ship's control code:"));
+        label = new GuiLabel(entry_box, "PASSWORD_LABEL", tr("control_code_dialog", "Enter this ship's control code:"));
         label
             ->setPosition(0.0f, 40.0f, sp::Alignment::TopCenter);
 
@@ -90,7 +90,7 @@ public:
             ->setPosition(0.0f, -20.0f, sp::Alignment::BottomCenter)
             ->setSize(250.0f, GuiElement::GuiSizeRow);
 
-        entry_ok = new GuiButton(entry_box, "PASSWORD_ENTRY_OK", tr("OK"),
+        entry_ok = new GuiButton(entry_box, "PASSWORD_ENTRY_OK", tr("button", "OK"),
             [this]()
             {
                 checkPassword();
@@ -101,7 +101,7 @@ public:
             ->setSize(160.0f, GuiElement::GuiSizeRow);
 
         // Control code confirmation button
-        confirmation = new GuiButton(entry_box, "PASSWORD_CONFIRMATION_BUTTON", tr("OK"),
+        confirmation = new GuiButton(entry_box, "PASSWORD_CONFIRMATION_BUTTON", tr("button", "OK"),
             [this]()
             {
                 // Hide the dialog.
@@ -140,11 +140,12 @@ private:
         if (this->on_password_check(password))
         {
             // Notify the player.
-            label->setText(tr("Control code accepted.\nGranting access."));
+            label->setText(tr("control_code_dialog", "Control code accepted.\nGranting access."));
 
             // Reset and hide the password field.
-            entry->setText("");
-            entry->hide();
+            entry
+                ->setText("")
+                ->hide();
             cancel->hide();
             entry_ok->hide();
 
@@ -153,7 +154,7 @@ private:
         }
         else
         {
-            label->setText(tr("Incorrect control code. Re-enter code:"));
+            label->setText(tr("control_code_dialog", "Incorrect control code. Re-enter code:"));
             entry->setText("");
         }
     }
@@ -219,7 +220,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
     right_panel
         ->setAttribute("margin", "0, 0, 0, 20");
 
-    (new GuiLabel(right_panel, "DIRECT_OPTIONS_LABEL", tr("Additional views and options")))
+    (new GuiLabel(right_panel, "EXTRA_SCREEN_LABEL", tr("extra_screens", "Additional views and options")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -233,14 +234,14 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
     // Game Master button (server only)
     if (game_server.isAlive())
     {
-        auto game_master_button = new GuiButton(right_panel, "GAME_MASTER_BUTTON", tr("Game master"),
+        auto game_master_button = new GuiButton(right_panel, "GAME_MASTER_BUTTON", tr("extra_screens", "Game master"),
             [this]()
             {
                 if (gameGlobalInfo->gm_control_code.length() > 0)
                 {
                     LOG(Info, "[shipselect] Player selected game master mode, which requires a control code.");
                     focus(password_dialog->entry);
-                    password_dialog->open(tr("Enter the GM control code:"), "",
+                    password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                         [](string code)
                         {
                             return code == gameGlobalInfo->gm_control_code;
@@ -272,7 +273,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
 
         game_master_button->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
         addTooltip(game_master_button, "GAME_MASTER_TOOLTIP",
-            tr("shipSelect", "Control the scenario as Game Master. Spawn and tweak objects, communicate with players, monitor activity, and trigger scenario events. Requires GM code if set.")
+            tr("tooltip", "Control the scenario as Game Master. Spawn and tweak objects, communicate with players, monitor activity, and trigger scenario events. Requires GM code if set.")
         );
     }
 
@@ -286,7 +287,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
                 {
                     LOG(Info, "[shipselect] Player selected limited game master mode, which requires a control code.");
                     focus(password_dialog->entry);
-                    password_dialog->open(tr("Enter the GM control code:"), "",
+                    password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                         [](string code)
                         {
                             return code == gameGlobalInfo->gm_control_code;
@@ -319,7 +320,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
 
         limited_gm_button->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
         addTooltip(limited_gm_button, "LIMITED_GM_TOOLTIP",
-            tr("shipSelect", "Control the scenario with limited GM powers from a client. Move/delete entities, change factions, issue AI orders, manage waypoints, and send messages. Requires GM code if set.")
+            tr("tooltip", "Control the scenario with limited GM powers from a client. Move/delete entities, change factions, issue AI orders, manage waypoints, and send messages. Requires GM code if set.")
         );
     }
 
@@ -331,7 +332,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
             {
                 LOG(Info, "[shipselect] Player selected spectate mode, which requires a control code.");
                 focus(password_dialog->entry);
-                password_dialog->open(tr("Enter the GM control code:"), "",
+                password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                     [](string code)
                     {
                         return code == gameGlobalInfo->gm_control_code;
@@ -375,7 +376,7 @@ ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew
             {
                 LOG(Info, "[shipselect] Player selected cinematic view mode, which requires a control code.");
                 focus(password_dialog->entry);
-                password_dialog->open(tr("Enter the GM control code:"), "",
+                password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                     [](string code)
                     {
                         return code == gameGlobalInfo->gm_control_code;
@@ -998,7 +999,7 @@ void ShipSelectionScreen::joinPlayerShip(string entity_string)
 
             // Show the control code entry dialog.
             focus(password_dialog->entry);
-            password_dialog->open(tr("Enter this ship's control code:"), my_player_info->last_ship_password,
+            password_dialog->open(tr("control_code_dialog", "Enter this ship's control code:"), my_player_info->last_ship_password,
                 [ship, pc](string code)
                 {
                     return ship && pc->control_code == code;
