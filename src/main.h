@@ -32,6 +32,20 @@ struct CosmeticShader
 extern std::vector<CosmeticShader> cosmeticShaders;
 
 bool isGuiClient();
+
+enum class PortCheck
+{
+    Valid,
+    UnsetOrInvalid,
+    OutOfRange,
+};
+
+constexpr int PORT_RANGE_MIN = 1024;
+constexpr int PORT_RANGE_MAX = 65535;
+
+// Parse and validate network port numbers, especially those provided via
+// PreferencesManager.
+PortCheck checkPort(int port_number, const string& tag, int low_port, int high_port);
 void returnToMainMenu(RenderLayer*);
 void returnToShipSelection(RenderLayer*);
 void returnToOptionMenu(OptionsMenu::ReturnTo return_to=OptionsMenu::ReturnTo::Main);

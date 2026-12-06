@@ -1,5 +1,6 @@
 #include <SDL3/SDL_main.h>
 
+#include <algorithm>
 #include <memory>
 #include <set>
 #include <cstdio>
@@ -106,6 +107,40 @@ int runProxyServer()
 
     engine->runMainLoop();
     return 0;
+}
+
+PortCheck checkPort(int port_number, const string& tag, int low_port = PORT_RANGE_MIN, int high_port = PORT_RANGE_MAX)
+{
+    low_port = std::max(low_port, 1);
+    high_port = std::min(high_port, 65535);
+
+    if (port_number == 0)
+        return PortCheck::UnsetOrInvalid;
+
+    if (port_number < low_port || port_number > high_port)
+        return PortCheck::OutOfRange;
+
+    LOG(Debug, tag, " port number ", port_number, " is valid.");
+    return PortCheck::Valid;
+}
+
+static int getConfiguredServerPort()
+{
+    const int server_port = PreferencesManager::get("server_port").toInt();
+
+    switch (checkPort(server_port, "[main]", PORT_RANGE_MIN, PORT_RANGE_MAX))
+    {
+    case PortCheck::Valid:
+        return server_port;
+    case PortCheck::UnsetOrInvalid:
+        LOG(Debug, "[main] server_port is not set or not an integer; using default port ", string(DEFAULT_SERVER_PORT));
+        break;
+    case PortCheck::OutOfRange:
+        LOG(Warning, "[main] server_port ", string(server_port), " is outside of the valid range (", string(PORT_RANGE_MIN), " to ", string(PORT_RANGE_MAX), "); using default port ", string(DEFAULT_SERVER_PORT));
+        break;
+    }
+
+    return DEFAULT_SERVER_PORT;
 }
 
 int main(int argc, char** argv)
@@ -346,21 +381,9 @@ int main(int argc, char** argv)
         // using its defined default settings, and launches directly into
         // the ship selection screen instead of the main menu.
 
-        // Create the server to listen on the assigned port.
-        // Use the default port if server_port isn't set or has an invalid
-        // value (toInt returns 0 if empty or not an int).
-        int server_port = PreferencesManager::get("server_port").toInt();
-
-        if (server_port == 0)
-        {
-            server_port = DEFAULT_SERVER_PORT;
-            LOG(Warning, "[main] server_port is either not set or not an integer. Using default port ", string(DEFAULT_SERVER_PORT));
-        }
-        else if (server_port < 1024 || server_port > 65535)
-        {
-            server_port = DEFAULT_SERVER_PORT;
-            LOG(Warning, "[main] server_port ", string(server_port), " is out of valid range (1024 to 65535). Using default port ", string(DEFAULT_SERVER_PORT));
-        }
+        // Create the server to listen on the assigned port, falling back to
+        // the default if server_port is unset or invalid.
+        const int server_port = getConfiguredServerPort();
 
         LOG(Info, "[main] Launching server_scenario " + server_scenario + " on port " + string(server_port));
         new EpsilonServer(server_port);
@@ -488,22 +511,9 @@ void returnToMainMenu(RenderLayer* render_layer)
     string headless = PreferencesManager::get("headless", "");
     if (!headless.empty())
     {
-        // Create the server to listen on the assigned port.
-        // Use the default port if server_port isn't set or has an invalid
-        // value (toInt returns 0).
-        int headless_port = PreferencesManager::get("server_port").toInt();
-
-        // This is the same process as server_port and could be made DRY.
-        if (headless_port == 0)
-        {
-            headless_port = DEFAULT_SERVER_PORT;
-            LOG(Warning, "[main] server_port is either not set or not an integer. Using default port ", string(DEFAULT_SERVER_PORT));
-        }
-        else if (headless_port < 1024 || headless_port > 65535)
-        {
-            headless_port = DEFAULT_SERVER_PORT;
-            LOG(Warning, "[main] server_port ", string(headless_port), " is out of valid range (1024 to 65535). Using default port ", string(DEFAULT_SERVER_PORT));
-        }
+        // Create the server to listen on the assigned port, falling back to
+        // the default if server_port is unset or invalid.
+        const int headless_port = getConfiguredServerPort();
 
         LOG(Info, "[main] Launching scenario " + headless + " as a headless server on port " + string(headless_port));
         new EpsilonServer(headless_port);
