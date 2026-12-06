@@ -1599,33 +1599,15 @@ function setConstants()
         },
     }
     --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesFor = {}
-    playerShipNamesFor[ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet")
-    playerShipNamesFor[ST.PIRANHA] = ShipNames.pool("Piranha")
-    playerShipNamesFor[ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesFor[ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P")
-    playerShipNamesFor[ST.ATLANTIS] = ShipNames.pool("Atlantis")
-    playerShipNamesFor[ST.VINDICATOR] = ShipNames.pool("Vindicator")
-    playerShipNamesFor[ST.AVALANCHE] = ShipNames.pool("Avalanche")
-    playerShipNamesFor[ST.STINGRAY] = ShipNames.pool("Stingray")
-    playerShipNamesFor[ST.BENEDICT] = ShipNames.pool("Benedict")
-    playerShipNamesFor[ST.KIRIYA] = ShipNames.pool("Kiriya")
-    playerShipNamesFor[ST.CROW] = ShipNames.pool("Crow")
-    playerShipNamesFor["ZX-Lindworm"] = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesFor[ST.REPULSE] = ShipNames.pool("Repulse")
-    playerShipNamesFor[ST.ENDER] = ShipNames.pool("Ender")
-    playerShipNamesFor[ST.NAUTILUS] = ShipNames.pool("Nautilus")
-    playerShipNamesFor[ST.HATHCOCK] = ShipNames.pool("Hathcock")
-    playerShipNamesFor["Proto-Atlantis"] = ShipNames.pool("Proto-Atlantis")
-    playerShipNamesFor[ST.MAVERICK] = ShipNames.pool("Maverick")
-    playerShipNamesFor[ST.CRUCIBLE] = ShipNames.pool("Crucible")
-    playerShipNamesFor["Surkov"] = ShipNames.pool("Surkov")
-    playerShipNamesFor["Stricken"] = ShipNames.pool("Stricken")
-    playerShipNamesFor["Atlantis II"] = ShipNames.pool("Atlantis II")
-    playerShipNamesFor["Redhook"] = ShipNames.pool("Redhook")
-    playerShipNamesFor["Destroyer III"] =
-        { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" }
-    playerShipNamesFor["Leftovers"] = { "Foregone", "Righteous", "Masher" }
+    playerShipNamesFor = ShipNames.forScenario({
+        ["Destroyer III"] = {
+            "Trebuchet",
+            "Pitcher",
+            "Mutant",
+            "Gronk",
+            "Methuselah"
+        }
+    })
     commonGoods = defaults.goods().commonGoods
     componentGoods = defaults.goods().componentGoods
     mineralGoods = defaults.goods().mineralGoods
@@ -8217,20 +8199,20 @@ function setPlayer(pobj)
         pobj.mining_target_lock = false
         pobj.mining_in_progress = false
         nameShip(pobj, tempPlayerType)
-        if tempPlayerType == "MP52 Hornet" then
+        if tempPlayerType == ST.MP52_HORNET then
             pobj.autoCoolant = false
             pobj:setWarpDrive(true)
-        elseif tempPlayerType == "Phobos M3P" then
+        elseif tempPlayerType == ST.PHOBOS_M3P then
             pobj:setWarpDrive(true)
             pobj:setWarpSpeed(500)
-        elseif tempPlayerType == "Stingray" then
+        elseif tempPlayerType == ST.STINGRAY then
             pobj.autoCoolant = false
             pobj:setJumpDrive(true)
             pobj.max_jump_range = 40000
             pobj.min_jump_range = 3000
             pobj:setJumpDriveRange(pobj.min_jump_range, pobj.max_jump_range)
             pobj:setJumpDriveCharge(pobj.max_jump_range)
-        elseif tempPlayerType == "Crow" then
+        elseif tempPlayerType == ST.CROW then
             if pobj:getImpulseMaxSpeed() == 45 then
                 pobj:setImpulseMaxSpeed(90)
             end
@@ -8257,7 +8239,7 @@ function setPlayer(pobj)
             pobj.min_jump_range = 3000
             pobj:setJumpDriveRange(pobj.min_jump_range, pobj.max_jump_range)
             pobj:setJumpDriveCharge(pobj.max_jump_range)
-        elseif tempPlayerType == "ZX-Lindworm" then
+        elseif tempPlayerType == ST.ZX_LINDWORM then
             pobj.autoCoolant = false
             pobj:setWarpDrive(true)
         else --leftovers

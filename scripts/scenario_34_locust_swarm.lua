@@ -268,19 +268,14 @@ function setConstants()
         { angle = 60 / 7 * 4 + 180, dist = 6.0827625302982 }, --165
         { angle = 60 / 7 * 4 + 300, dist = 6.0827625302982 }, --166
     }
-    player_ship_names_for = ShipNames.shared()
-    player_ship_names_for["Amalgam"] = { "Mixer", "Igor", "Ronco", "Ginsu" }
-    player_ship_names_for["Cruzeiro"] =
-        { "Vamanos", "Cougar", "Parthos", "Trifecta", "Light Mind" }
-    player_ship_names_for["Destroyer III"] =
-        { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" }
-    player_ship_names_for["Midian"] =
-        { "Flipper", "Feint", "Dolphin", "Joker", "Trickster" }
-    player_ship_names_for["Raven"] =
-        { "Claw", "Bethel", "Cicero", "Da Vinci", "Skaats" }
-    player_ship_names_for["Squid"] =
-        { "Ink", "Tentacle", "Pierce", "Writhe", "Bogey" }
-    player_ship_names_for["Leftovers"] = { "Foregone", "Righteous", "Masher" }
+    player_ship_names_for = ShipNames.forScenario({
+        ["Amalgam"] = { "Mixer", "Igor", "Ronco", "Ginsu" },
+        ["Cruzeiro"] = { "Vamanos", "Cougar", "Parthos", "Trifecta", "Light Mind" },
+        ["Destroyer III"] = { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" },
+        ["Midian"] = { "Flipper", "Feint", "Dolphin", "Joker", "Trickster" },
+        ["Raven"] = { "Claw", "Bethel", "Cicero", "Da Vinci", "Skaats" },
+        ["Squid"] = { "Ink", "Tentacle", "Pierce", "Writhe", "Bogey" },
+    })
     playerShipStats =
         { --taken from sandbox. Not all are used. Not all characteristics are used.
             [ST.ATLANTIS] = {

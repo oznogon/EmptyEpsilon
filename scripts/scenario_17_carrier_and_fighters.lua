@@ -1859,16 +1859,6 @@ function setGlobals()
             "Stab",
             "Slit",
         },
-        [ST.SAIPAN] = {
-            "Atlas",
-            "Bernard",
-            "Alexander",
-            "Retribution",
-            "Sulaco",
-            "Conestoga",
-            "Saratoga",
-            "Pegasus",
-        },
         ["Leftovers"] = { "Foregone", "Righteous", "Scandalous" },
     })
 end

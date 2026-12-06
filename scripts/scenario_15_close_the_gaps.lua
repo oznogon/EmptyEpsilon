@@ -764,25 +764,7 @@ function setGlobals()
     tradeFood = {} --stations that will trade food for other goods
     tradeLuxury = {} --stations that will trade luxury for other goods
     tradeMedicine = {} --stations that will trade medicine for other goods
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesForMP52Hornet = ShipNames.pool("MP52 Hornet")
-    playerShipNamesForPiranha = ShipNames.pool("Piranha")
-    playerShipNamesForFlaviaPFalcon = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesForPhobosM3P = ShipNames.pool("Phobos M3P")
-    playerShipNamesForAtlantis = ShipNames.pool("Atlantis")
-    playerShipNamesForCruiser = ShipNames.pool("Vindicator")
-    playerShipNamesForMissileCruiser = ShipNames.pool("Avalanche")
-    playerShipNamesForFighter = ShipNames.pool("Stingray")
-    playerShipNamesForBenedict = ShipNames.pool("Benedict")
-    playerShipNamesForKiriya = ShipNames.pool("Kiriya")
-    playerShipNamesForStriker =
-        { "Sparrow", "Sizzle", "Squawk", "Crow", "Phoenix", "Snowbird", "Hawk" }
-    playerShipNamesForLindworm = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesForRepulse = ShipNames.pool("Repulse")
-    playerShipNamesForEnder = ShipNames.pool("Ender")
-    playerShipNamesForNautilus = ShipNames.pool("Nautilus")
-    playerShipNamesForHathcock = ShipNames.pool("Hathcock")
-    playerShipNamesForLeftovers = { "Foregone", "Righteous", "Masher" }
+    player_ship_names = ShipNames.shared()
     primaryOrders = ""
     secondaryOrders = ""
     optionalOrders = ""
@@ -984,9 +966,10 @@ function spawnPlayer()
         :setFaction("Human Navy")
         :setTemplate(ST.NAUTILUS)
         :setPosition(px, py)
-    ni = math.random(1, #playerShipNamesForNautilus)
-    player:setCallSign(playerShipNamesForNautilus[ni])
-    table.remove(playerShipNamesForNautilus, ni)
+    local nautilus_names = player_ship_names[ST.NAUTILUS]
+    ni = math.random(1, #nautilus_names)
+    player:setCallSign(nautilus_names[ni])
+    table.remove(nautilus_names, ni)
     player.nameAssigned = true
     player.shipScore = 12
     player.maxCargo = 7
@@ -2307,45 +2290,23 @@ function neutralComms()
     return true
 end
 --set up players with name, goods, cargo space, reputation and either a warp drive or a jump drive if applicable
-local function playerNamePools()
-    return {
-        MP52Hornet = playerShipNamesForMP52Hornet,
-        Piranha = playerShipNamesForPiranha,
-        FlaviaPFalcon = playerShipNamesForFlaviaPFalcon,
-        PhobosM3P = playerShipNamesForPhobosM3P,
-        Atlantis = playerShipNamesForAtlantis,
-        Cruiser = playerShipNamesForCruiser,
-        MissileCruiser = playerShipNamesForMissileCruiser,
-        Fighter = playerShipNamesForFighter,
-        Benedict = playerShipNamesForBenedict,
-        Kiriya = playerShipNamesForKiriya,
-        Striker = playerShipNamesForStriker,
-        Lindworm = playerShipNamesForLindworm,
-        Repulse = playerShipNamesForRepulse,
-        Ender = playerShipNamesForEnder,
-        Nautilus = playerShipNamesForNautilus,
-        Hathcock = playerShipNamesForHathcock,
-        Leftovers = playerShipNamesForLeftovers,
-    }
-end
-
 local player_profiles = {
-    ["MP52 Hornet"] = { names = "MP52Hornet", score = 7, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
-    ["Piranha"] = { names = "Piranha", score = 16, cargo = 8 },
-    ["Flavia P.Falcon"] = { names = "FlaviaPFalcon", score = 13, cargo = 15 },
-    ["Phobos M3P"] = { names = "PhobosM3P", score = 19, cargo = 10, warp = true },
-    ["Atlantis"] = { names = "Atlantis", score = 52, cargo = 6 },
-    ["Vindicator"] = { names = "Cruiser", score = 40, cargo = 6 },
-    ["Avalanche"] = { names = "MissileCruiser", score = 45, cargo = 8 },
-    ["Stingray"] = { names = "Fighter", score = 7, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, jump = { 3000, 40000 } },
-    ["Benedict"] = { names = "Benedict", score = 10, cargo = 9 },
-    ["Kiriya"] = { names = "Kiriya", score = 10, cargo = 9 },
-    ["Crow"] = { names = "Striker", score = 8, cargo = 4, jump = { 3000, 40000 } },
-    ["ZX-Lindworm"] = { names = "Lindworm", score = 8, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
-    ["Repulse"] = { names = "Repulse", score = 14, cargo = 12 },
-    ["Ender"] = { names = "Ender", score = 100, cargo = 20 },
-    ["Nautilus"] = { names = "Nautilus", score = 12, cargo = 7 },
-    ["Hathcock"] = { names = "Hathcock", score = 30, cargo = 6 },
+    [ST.MP52_HORNET] = { names = ST.MP52_HORNET, score = 7, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
+    [ST.PIRANHA] = { names = ST.PIRANHA, score = 16, cargo = 8 },
+    [ST.FLAVIA_PFALCON] = { names = ST.FLAVIA_PFALCON, score = 13, cargo = 15 },
+    [ST.PHOBOS_M3P] = { names = ST.PHOBOS_M3P, score = 19, cargo = 10, warp = true },
+    [ST.ATLANTIS] = { names = ST.ATLANTIS, score = 52, cargo = 6 },
+    [ST.VINDICATOR] = { names = ST.VINDICATOR, score = 40, cargo = 6 },
+    [ST.AVALANCHE] = { names = ST.AVALANCHE, score = 45, cargo = 8 },
+    [ST.STINGRAY] = { names = ST.STINGRAY, score = 7, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, jump = { 3000, 40000 } },
+    [ST.BENEDICT] = { names = ST.BENEDICT, score = 10, cargo = 9 },
+    [ST.KIRIYA] = { names = ST.KIRIYA, score = 10, cargo = 9 },
+    [ST.CROW] = { names = ST.CROW, score = 8, cargo = 4, jump = { 3000, 40000 } },
+    [ST.ZX_LINDWORM] = { names = ST.ZX_LINDWORM, score = 8, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
+    [ST.REPULSE] = { names = ST.REPULSE, score = 14, cargo = 12 },
+    [ST.ENDER] = { names = ST.ENDER, score = 100, cargo = 20 },
+    [ST.NAUTILUS] = { names = ST.NAUTILUS, score = 12, cargo = 7 },
+    [ST.HATHCOCK] = { names = ST.HATHCOCK, score = 30, cargo = 6 },
 }
 
 function setPlayers()
@@ -2368,7 +2329,7 @@ function setPlayers()
                 pobj.hullUpgrade = false
                 PlayerState.applyShipProfile(pobj, {
                     profiles = player_profiles,
-                    name_pools = playerNamePools,
+                    name_pools = function() return player_ship_names end,
                     fallback = { names = "Leftovers", score = 24, cargo = 5, warp = true },
                     score_field = "shipScore",
                     cargo_field = "maxCargo",

@@ -566,28 +566,8 @@ function setConstants()
         { "battery", 0 },
     }
     goods = {}
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesFor = {}
-    -- TODO switch to spelling with space or dash matching the type name
-    playerShipNamesFor["MP52Hornet"] = ShipNames.pool("MP52 Hornet")
-    playerShipNamesFor[ST.PIRANHA] = ShipNames.pool("Piranha")
-    playerShipNamesFor["FlaviaPFalcon"] = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesFor["PhobosM3P"] = ShipNames.pool("Phobos M3P")
-    playerShipNamesFor[ST.ATLANTIS] = ShipNames.pool("Atlantis")
-    playerShipNamesFor["Cruiser"] = ShipNames.pool("Vindicator")
-    playerShipNamesFor["MissileCruiser"] = ShipNames.pool("Avalanche")
-    playerShipNamesFor["Fighter"] = ShipNames.pool("Stingray")
-    playerShipNamesFor[ST.BENEDICT] = ShipNames.pool("Benedict")
-    playerShipNamesFor[ST.KIRIYA] = ShipNames.pool("Kiriya")
-    playerShipNamesFor[ST.CROW] = ShipNames.pool("Crow")
-    playerShipNamesFor["Lindworm"] = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesFor[ST.REPULSE] = ShipNames.pool("Repulse")
-    playerShipNamesFor[ST.ENDER] = ShipNames.pool("Ender")
-    playerShipNamesFor[ST.NAUTILUS] = ShipNames.pool("Nautilus")
-    playerShipNamesFor[ST.HATHCOCK] = ShipNames.pool("Hathcock")
-    playerShipNamesFor[ST.CRUCIBLE] = ShipNames.pool("Crucible")
-    playerShipNamesFor[ST.MAVERICK] = ShipNames.pool("Maverick")
-    playerShipNamesFor["Leftovers"] = { "Foregone", "Righteous", "Masher" }
+    --Random player ship callsign lists from shared library
+    playerShipNamesFor = ShipNames.shared()
     posseShipNames = {
         "Bubba",
         "George",
@@ -631,18 +611,18 @@ function setConstants()
     sporadicHarassTimer = sporadicHarassInterval
 end
 local player_profiles = {
-    ["MP52 Hornet"] = { names = "MP52Hornet", score = 7, cargo = 3, warp = true },
+    [ST.MP52_HORNET] = { names = ST.MP52_HORNET, score = 7, cargo = 3, warp = true },
     [ST.PIRANHA] = { names = ST.PIRANHA, score = 16, cargo = 8 },
-    ["Flavia P.Falcon"] = { names = "FlaviaPFalcon", score = 13, cargo = 15 },
-    ["Phobos M3P"] = { names = "PhobosM3P", score = 19, cargo = 10, warp = true },
+    [ST.FLAVIA_PFALCON] = { names = ST.FLAVIA_PFALCON, score = 13, cargo = 15 },
+    [ST.PHOBOS_M3P] = { names = ST.PHOBOS_M3P, score = 19, cargo = 10, warp = true },
     [ST.ATLANTIS] = { names = ST.ATLANTIS, score = 52, cargo = 6 },
-    ["Vindicator"] = { names = "Cruiser", score = 40, cargo = 6 },
-    ["Avalanche"] = { names = "MissileCruiser", score = 45, cargo = 8 },
-    ["Stingray"] = { names = "Fighter", score = 7, cargo = 3, jump = { 3000, 40000 } },
+    [ST.VINDICATOR] = { names = ST.VINDICATOR, score = 40, cargo = 6 },
+    [ST.AVALANCHE] = { names = ST.AVALANCHE, score = 45, cargo = 8 },
+    [ST.STINGRAY] = { names = ST.STINGRAY, score = 7, cargo = 3, jump = { 3000, 40000 } },
     [ST.BENEDICT] = { names = ST.BENEDICT, score = 10, cargo = 9 },
     [ST.KIRIYA] = { names = ST.KIRIYA, score = 10, cargo = 9 },
     [ST.CROW] = { names = ST.CROW, score = 8, cargo = 4, jump = { 3000, 40000 }, customize = PlayerState.customizeCrow },
-    ["ZX-Lindworm"] = { names = "Lindworm", score = 8, cargo = 3, coolant_field = "auto_coolant", auto_coolant = false, warp = true },
+    [ST.ZX_LINDWORM] = { names = ST.ZX_LINDWORM, score = 8, cargo = 3, coolant_field = "auto_coolant", auto_coolant = false, warp = true },
     [ST.REPULSE] = { names = ST.REPULSE, score = 14, cargo = 12 },
     [ST.ENDER] = { names = ST.ENDER, score = 100, cargo = 20 },
     [ST.NAUTILUS] = { names = ST.NAUTILUS, score = 12, cargo = 7 },

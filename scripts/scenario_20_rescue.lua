@@ -2782,16 +2782,6 @@ function setGlobals()
             "Thrust",
             "Coyote",
         },
-        [ST.SAIPAN] = {
-            "Atlas",
-            "Bernard",
-            "Alexander",
-            "Retribution",
-            "Sulaco",
-            "Conestoga",
-            "Saratoga",
-            "Pegasus",
-        },
         ["Leftovers"] = { "Foregone", "Righteous", "Scandalous" },
     })
     stations = {}

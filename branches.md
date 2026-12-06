@@ -230,3 +230,7 @@ GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire call
 2967-i18n-db-units 20261205
 muerteFR:add-missing-translation-tags-in-cpp-files 20261205 -- adapted to options menu refactoring
 muerteFR:Add-missing-translation-tag-in-serverCreationScreen.cpp 20261205 -- adapted to crew screen and ship selection refactoring
+2982-case-insensitive-control-codes 20261205 -- adapted to tweak refactoring, no forced uppercasing in ServerSetupScreen and ShipSelectionScreen
+2977-target-wps-on-probe-view 20261205 -- adapted to refactored crew screens
+2975-gm-creation-text-size 20261205
+2976-operations-wp-modal 20261205

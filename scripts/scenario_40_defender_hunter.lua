@@ -354,33 +354,8 @@ function setGlobals()
             "Rumor has it that the two Lichten brothers are on the verge of a new discovery. And it's not another wine flavor either"
         )
     ) --11
-    --Player ship name lists to supplant standard randomized call sign generation
-    player_ship_names = {
-        [ST.ATLANTIS] = ShipNames.pool(ST.ATLANTIS),
-        [ST.BENEDICT] = ShipNames.pool(ST.BENEDICT),
-        [ST.CRUCIBLE] = ShipNames.pool(ST.CRUCIBLE),
-        [ST.ENDER] = ShipNames.pool(ST.ENDER),
-        [ST.FLAVIA_PFALCON] = ShipNames.pool(ST.FLAVIA_PFALCON),
-        [ST.HATHCOCK] = ShipNames.pool(ST.HATHCOCK),
-        [ST.KIRIYA] = ShipNames.pool(ST.KIRIYA),
-        [ST.MP52_HORNET] = ShipNames.pool(ST.MP52_HORNET),
-        [ST.MAVERICK] = ShipNames.pool(ST.MAVERICK),
-        [ST.NAUTILUS] = ShipNames.pool(ST.NAUTILUS),
-        [ST.PHOBOS_M3P] = ShipNames.pool(ST.PHOBOS_M3P),
-        [ST.PIRANHA] = ShipNames.pool(ST.PIRANHA),
-        [ST.REPULSE] = ShipNames.pool(ST.REPULSE),
-        [ST.SAIPAN] = ShipNames.pool(ST.SAIPAN),
-        [ST.CROW] = ShipNames.pool(ST.CROW),
-        [ST.ZX_LINDWORM] = ShipNames.pool(ST.ZX_LINDWORM),
-        [ST.VINDICATOR] = ShipNames.pool(ST.VINDICATOR),
-        [ST.AVALANCHE] = ShipNames.pool(ST.AVALANCHE),
-        [ST.STINGRAY] = ShipNames.pool(ST.STINGRAY),
-        ["Leftovers"] = {
-            "Foregone",
-            "Righteous",
-            "Masher"
-        },
-    }
+    --Player ship name lists from shared library
+    player_ship_names = ShipNames.shared()
     highestConcurrentPlayerCount = 0
     setConcurrentPlayerCount = 0
     primaryOrders = ""

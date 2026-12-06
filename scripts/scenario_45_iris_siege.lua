@@ -3097,17 +3097,11 @@ function setGlobals()
             "Thrust",
             "Coyote",
         },
-        [ST.SAIPAN] = {
-            "Atlas",
-            "Bernard",
-            "Alexander",
-            "Retribution",
-            "Sulaco",
-            "Conestoga",
-            "Saratoga",
-            "Pegasus",
+        ["Leftovers"] = {
+            "Foregone",
+            "Righteous",
+            "Scandalous"
         },
-        ["Leftovers"] = { "Foregone", "Righteous", "Scandalous" },
     })
     fleetComposition = "Random"
     fleet_composition_labels = {

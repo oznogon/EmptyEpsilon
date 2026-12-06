@@ -457,41 +457,7 @@ function setConstants()
         -1,
         1,
     }
-    player_ship_names = {
-        [ST.ATLANTIS] = ShipNames.pool(ST.ATLANTIS),
-        ["Atlantis II"] = ShipNames.pool("Atlantis II"),
-        [ST.BENEDICT] = ShipNames.pool("Benedict"),
-        [ST.CRUCIBLE] = ShipNames.pool(ST.CRUCIBLE),
-        [ST.ENDER] = ShipNames.pool("Ender"),
-        [ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon"),
-        [ST.HATHCOCK] = ShipNames.pool("Hathcock"),
-        [ST.KIRIYA] = ShipNames.pool("Kiriya"),
-        [ST.MAVERICK] = ShipNames.pool("Maverick"),
-        [ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet"),
-        [ST.NAUTILUS] = ShipNames.pool("Nautilus"),
-        [ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P"),
-        [ST.PIRANHA] = ShipNames.pool("Piranha"),
-        [ST.VINDICATOR] = ShipNames.pool("Vindicator"),
-        [ST.STINGRAY] = ShipNames.pool("Stingray"),
-        [ST.AVALANCHE] = ShipNames.pool("Avalanche"),
-        ["Proto-Atlantis"] = ShipNames.pool("Proto-Atlantis"),
-        ["Redhook"] = ShipNames.pool("Redhook"),
-        [ST.REPULSE] = ShipNames.pool("Repulse"),
-        [ST.SAIPAN] = {
-            "Atlas",
-            "Bernard",
-            "Alexander",
-            "Retribution",
-            "Sulaco",
-            "Conestoga",
-            "Saratoga",
-            "Pegasus",
-        },
-        [ST.CROW] = ShipNames.pool("Crow"),
-        ["Surkov"] = ShipNames.pool("Surkov"),
-        ["ZX-Lindworm"] = ShipNames.pool("ZX-Lindworm"),
-        ["Leftovers"] = { "Foregone", "Righteous", "Masher" },
-    }
+    player_ship_names = ShipNames.shared()
     player_ship_stats =
         { --taken from sandbox. Not all are used. Not all characteristics are used.
             [ST.ATLANTIS] = {
@@ -824,7 +790,7 @@ function setConstants()
                 prox_scan = 1,
                 epjam = 0,
             },
-            ["ZX-Lindworm"] = {
+            [ST.ZX_LINDWORM] = {
                 strength = 8,
                 cargo = 3,
                 distance = 100,
@@ -5503,12 +5469,12 @@ function setPlayers()
             p.maxCargo = player_ship_stats[temp_player_type].cargo
             if temp_player_type == "MP52 Hornet" then
                 p.autoCoolant = false
-                p.setWarpDrive(true)
+                p:setWarpDrive(true)
             elseif temp_player_type == "Phobos M3P" then
-                p.setWarpDrive(true)
+                p:setWarpDrive(true)
             elseif temp_player_type == "Stingray" then
                 p.autoCoolant = false
-                p.setJumpDrive(true)
+                p:setJumpDrive(true)
                 p:setJumpDriveRange(3000, 40000)
             elseif temp_player_type == "Crow" then
                 if p:getImpulseMaxSpeed() == 45 then
@@ -5535,9 +5501,9 @@ function setPlayers()
                 p.autoCoolant = false
                 p:setJumpDrive(true)
                 p:setJumpDriveRange(3000, 40000)
-            elseif temp_player_type == "ZX-Lindworm" then
+            elseif temp_player_type == ST.ZX_LINDWORM then
                 p.autoCoolant = false
-                p.setWarpDrive(true)
+                p:setWarpDrive(true)
             end
             if p.cargo == nil then
                 p.cargo = p.maxCargo

@@ -7221,13 +7221,9 @@ end
 -------------------------------
 function setupTailoredShipAttributes()
     -- part of Xansta's larger overall script core for randomized stations and NPC ships;
-    playerShipNamesFor = {}
-    -- TODO switch to spelling with space or dash matching the type name
-    playerShipNamesFor[ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet")
-    playerShipNamesFor[ST.PIRANHA] = ShipNames.pool("Piranha")
-    playerShipNamesFor[ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesFor[ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P")
-    playerShipNamesFor[ST.ATLANTIS] = {
+    --Player ship name lists from shared library
+    playerShipNamesFor = ShipNames.forScenario({
+        [ST.ATLANTIS] = {
         "Excalibur",
         "Thrasher",
         "Punisher",
@@ -7236,19 +7232,10 @@ function setupTailoredShipAttributes()
         "Drummond",
         "Parchim",
         "Coronado",
-    }
-    playerShipNamesFor[ST.VINDICATOR] = ShipNames.pool("Vindicator")
-    playerShipNamesFor[ST.AVALANCHE] = ShipNames.pool("Avalanche")
-    playerShipNamesFor[ST.STINGRAY] = ShipNames.pool("Stingray")
-    playerShipNamesFor[ST.BENEDICT] = ShipNames.pool("Benedict")
-    playerShipNamesFor[ST.KIRIYA] = ShipNames.pool("Kiriya")
-    playerShipNamesFor[ST.CROW] =
-        { "Sparrow", "Sizzle", "Squawk", "Crow", "Snowbird", "Hawk" }
-    playerShipNamesFor["ZX-Lindworm"] = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesFor[ST.REPULSE] = ShipNames.pool("Repulse")
-    playerShipNamesFor[ST.ENDER] = ShipNames.pool("Ender")
-    playerShipNamesFor[ST.NAUTILUS] = ShipNames.pool("Nautilus")
-    playerShipNamesFor[ST.HATHCOCK] = {
+        },
+        [ST.CROW] =
+        { "Sparrow", "Sizzle", "Squawk", "Crow", "Snowbird", "Hawk" },
+        [ST.HATHCOCK] = {
         "Hayha",
         "Waldron",
         "Plunkett",
@@ -7259,17 +7246,10 @@ function setupTailoredShipAttributes()
         "Fett",
         "Hawkeye",
         "Hanzo",
-    }
-    playerShipNamesFor["ProtoAtlantis"] = ShipNames.pool("Proto-Atlantis")
-    playerShipNamesFor[ST.MAVERICK] = ShipNames.pool("Maverick")
-    playerShipNamesFor[ST.CRUCIBLE] = ShipNames.pool("Crucible")
-    playerShipNamesFor["Surkov"] = ShipNames.pool("Surkov")
-    playerShipNamesFor["Stricken"] = ShipNames.pool("Stricken")
-    playerShipNamesFor["AtlantisII"] = ShipNames.pool("Atlantis II")
-    playerShipNamesFor["Redhook"] = ShipNames.pool("Redhook")
-    playerShipNamesFor["DestroyerIII"] =
-        { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" }
-    playerShipNamesFor["Leftovers"] = {
+        },
+        ["Destroyer III"] =
+        { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" },
+        ["Leftovers"] = {
         "Adelphi",
         "Ahwahnee",
         "Akagi",
@@ -7455,7 +7435,8 @@ function setupTailoredShipAttributes()
         "Zapata",
         "Zhukov",
         "Zodiac",
-    }
+        },
+    })
 end
 function setupBarteringGoods()
     -- part of Xansta's larger overall bartering/crafting setup

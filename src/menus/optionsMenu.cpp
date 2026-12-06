@@ -41,6 +41,16 @@
 #include "gui/gui2_tooltip.h"
 #include "client/webClientSession.h"
 
+static string getFullscreenText(bool is_fullscreen)
+{
+    return tr("optionsGraphics", "Window mode: {mode}").format({
+        {"mode", is_fullscreen
+            ? tr("optionsGraphics", "Fullscreen")
+            : tr("optionsGraphics", "Windowed")
+        }
+    });
+}
+
 void exitOptionsMenu(OptionsMenu::ReturnTo return_to, RenderLayer* render_layer)
 {
     if (return_to == OptionsMenu::ReturnTo::Main)
@@ -191,6 +201,17 @@ OptionsMenu::OptionsMenu(OptionsMenu::ReturnTo return_to)
 
 void OptionsMenu::update(float delta)
 {
+    bool is_fullscreen = false;
+    foreach (Window, window, windows)
+        if (window->getMode() != Window::Mode::Window) is_fullscreen = true;
+
+    if (is_fullscreen != fullscreen_toggle->getValue())
+    {
+        fullscreen_toggle
+            ->setValue(is_fullscreen)
+            ->setText(getFullscreenText(is_fullscreen));
+    }
+
     if (keys.escape.getDown())
     {
         exitOptionsMenu(return_to, getRenderLayer());
@@ -820,20 +841,23 @@ void OptionsMenu::setupGraphicsOptions()
             ->setAttribute("margin", "0, 0, 0, 10");
 
         // Fullscreen toggle.
-        auto* fullscreen_toggle = new GuiButton(graphics_page, "FULLSCREEN_TOGGLE", tr("options", "Toggle fullscreen/windowed mode"),
-            []()
+        fullscreen_toggle = new GuiToggleButton(graphics_page, "FULLSCREEN_TOGGLE", tr("options", "Toggle fullscreen/windowed mode"),
+            [this](bool value)
             {
+                auto mode = value ? Window::Mode::Fullscreen : Window::Mode::Window;
                 foreach (Window, window, windows)
-                {
-                    window->setMode(
-                        window->getMode() == Window::Mode::Window
-                            ? Window::Mode::Fullscreen
-                            : Window::Mode::Window
-                    );
-                }
+                    window->setMode(mode);
+
+                PreferencesManager::set("fullscreen", value ? "1" : "0");
+                fullscreen_toggle->setText(getFullscreenText(value));
             }
         );
-        fullscreen_toggle->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+        bool is_fullscreen = windows[0]->getMode() != Window::Mode::Window;
+        fullscreen_toggle
+            ->setValue(is_fullscreen)
+            ->setText(getFullscreenText(is_fullscreen))
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
+
         (new GuiTextTooltip(fullscreen_toggle, "FULLSCREEN_TIP", tr("tooltips", "Switch between fullscreen and windowed display mode.")))->setWidth();
 
         // VSync toggle.

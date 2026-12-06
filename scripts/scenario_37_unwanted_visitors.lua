@@ -1881,33 +1881,11 @@ function setConstants()
         },
     }
     max_pyramid_tier = 15
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesFor = {
-        [ST.ATLANTIS] = ShipNames.pool("Atlantis"),
-        ["Atlantis II"] = ShipNames.pool("Atlantis II"),
-        [ST.BENEDICT] = ShipNames.pool("Benedict"),
-        [ST.CRUCIBLE] = ShipNames.pool("Crucible"),
-        [ST.ENDER] = ShipNames.pool("Ender"),
-        [ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon"),
-        [ST.HATHCOCK] = ShipNames.pool("Hathcock"),
-        [ST.KIRIYA] = ShipNames.pool("Kiriya"),
-        [ST.MAVERICK] = ShipNames.pool("Maverick"),
-        [ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet"),
-        [ST.NAUTILUS] = ShipNames.pool("Nautilus"),
-        [ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P"),
-        [ST.PIRANHA] = ShipNames.pool("Piranha"),
-        [ST.VINDICATOR] = ShipNames.pool("Vindicator"),
-        [ST.STINGRAY] = ShipNames.pool("Stingray"),
-        [ST.AVALANCHE] = ShipNames.pool("Avalanche"),
-        ["Proto-Atlantis"] = ShipNames.pool("Proto-Atlantis"),
-        ["Redhook"] = ShipNames.pool("Redhook"),
-        [ST.REPULSE] = ShipNames.pool("Repulse"),
-        ["Stricken"] = ShipNames.pool("Stricken"),
-        [ST.CROW] = ShipNames.pool("Crow"),
-        ["Surkov"] = ShipNames.pool("Surkov"),
-        ["ZX-Lindworm"] = ShipNames.pool("ZX-Lindworm"),
+    --Player ship name lists from shared library
+    playerShipNamesFor = ShipNames.forScenario({
         ["Leftovers"] = { "Foregone", "Righteous", "" },
-    }
+    })
+
     player_ship_stats = {
         [ST.MP52_HORNET] = {
             strength = 7,
