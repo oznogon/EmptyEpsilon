@@ -228,4 +228,5 @@ GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire call
 2969-gm-info-orders 20261205 -- adapted to GM screen refactoring
 2982-case-insensitive-control-codes 20261205 -- adapted to tweak refactoring, no forced uppercasing in ServerSetupScreen and ShipSelectionScreen
 2977-target-wps-on-probe-view 20261205 -- adapted to refactored crew screens
-
+2975-gm-creation-text-size 20261205
+2976-operations-wp-modal 20261205
