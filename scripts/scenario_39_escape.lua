@@ -23,7 +23,6 @@ local createRandomAsteroidAlongArc = Environment.createRandomAsteroidAlongArcUnr
 local createRandomAlongArc = Environment.createRandomAlongArc
 local Grid = require("grid_scenario_utility.lua")
 local defaults = require("defaults_scenario_utility.lua")
-local ShipNames = require("player_ship_names_scenario_utility.lua")
 local ShipComms = require("comms_ship_support.lua")
 local StationCore = require("comms_station_core.lua")
 local StationMenu = require("comms_station_menu.lua")
@@ -299,25 +298,6 @@ function init()
         :setPosition(912787, 148301)
     table.insert(enemyStationList, brigStation)
     buildNearbyStations()
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesForMP52Hornet = ShipNames.pool("MP52 Hornet")
-    playerShipNamesForPiranha = ShipNames.pool("Piranha")
-    playerShipNamesForFlaviaPFalcon = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesForPhobosM3P = ShipNames.pool("Phobos M3P")
-    playerShipNamesForAtlantis = ShipNames.pool("Atlantis")
-    playerShipNamesForCruiser = ShipNames.pool("Vindicator")
-    playerShipNamesForMissileCruiser = ShipNames.pool("Avalanche")
-    playerShipNamesForFighter = ShipNames.pool("Stingray")
-    playerShipNamesForBenedict = ShipNames.pool("Benedict")
-    playerShipNamesForKiriya = ShipNames.pool("Kiriya")
-    playerShipNamesForStriker =
-        { "Sparrow", "Sizzle", "Squawk", "Crow", "Phoenix", "Snowbird", "Hawk" }
-    playerShipNamesForLindworm = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesForRepulse = ShipNames.pool("Repulse")
-    playerShipNamesForEnder = ShipNames.pool("Ender")
-    playerShipNamesForNautilus = ShipNames.pool("Nautilus")
-    playerShipNamesForHathcock = ShipNames.pool("Hathcock")
-    playerShipNamesForLeftovers = { "Foregone", "Righteous", "Masher" }
     placeRandomAroundPoint(Nebula, math.random(10, 30), 1, 120000, brigx, brigy)
     --Junk Yard M50 area
     Asteroid():setPosition(909643, 152314)

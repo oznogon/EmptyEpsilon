@@ -1137,32 +1137,8 @@ function setConstants()
     table.insert(nsfl, adderMk8)
     table.insert(nsfl, adderMk7)
     table.insert(nsfl, adderMk3)
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesForMP52Hornet = ShipNames.pool("MP52 Hornet")
-    playerShipNamesForPiranha = ShipNames.pool("Piranha")
-    playerShipNamesForFlaviaPFalcon = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesForPhobosM3P = ShipNames.pool("Phobos M3P")
-    playerShipNamesForAtlantis = ShipNames.pool("Atlantis")
-    playerShipNamesForCruiser = ShipNames.pool("Vindicator")
-    playerShipNamesForMissileCruiser = ShipNames.pool("Avalanche")
-    playerShipNamesForFighter = ShipNames.pool("Stingray")
-    playerShipNamesForBenedict = ShipNames.pool("Benedict")
-    playerShipNamesForKiriya = ShipNames.pool("Kiriya")
-    playerShipNamesForStriker =
-        { "Sparrow", "Sizzle", "Squawk", "Crow", "Phoenix", "Snowbird", "Hawk" }
-    playerShipNamesForLindworm = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesForRepulse = ShipNames.pool("Repulse")
-    playerShipNamesForEnder = ShipNames.pool("Ender")
-    playerShipNamesForNautilus = ShipNames.pool("Nautilus")
-    playerShipNamesForHathcock = ShipNames.pool("Hathcock")
-    playerShipNamesForAtlantisII = ShipNames.pool("Atlantis II")
-    playerShipNamesForProtoAtlantis = ShipNames.pool("Proto-Atlantis")
-    playerShipNamesForSurkov = ShipNames.pool("Surkov")
-    playerShipNamesForRedhook = ShipNames.pool("Redhook")
-    playerShipNamesForLeftovers = { "Foregone", "Righteous", "Masher" }
-    playerShipNamesFor = {}
-    playerShipNamesFor[ST.CRUCIBLE] = ShipNames.pool("Crucible")
-    playerShipNamesFor[ST.MAVERICK] = ShipNames.pool("Maverick")
+    --Player ship name lists from shared library
+    player_ship_names = ShipNames.shared()
     commonGoods = defaults.goods().commonGoods
     componentGoods = defaults.goods().componentGoods
     mineralGoods = defaults.goods().mineralGoods
@@ -1185,55 +1161,28 @@ function setConstants()
     table.insert(get_coolant_function, getCoolant7)
     table.insert(get_coolant_function, getCoolant8)
 end
-local function playerNamePools()
-    return {
-        MP52Hornet = playerShipNamesForMP52Hornet,
-        Piranha = playerShipNamesForPiranha,
-        FlaviaPFalcon = playerShipNamesForFlaviaPFalcon,
-        PhobosM3P = playerShipNamesForPhobosM3P,
-        Atlantis = playerShipNamesForAtlantis,
-        Cruiser = playerShipNamesForCruiser,
-        MissileCruiser = playerShipNamesForMissileCruiser,
-        Fighter = playerShipNamesForFighter,
-        Benedict = playerShipNamesForBenedict,
-        [ST.CRUCIBLE] = playerShipNamesFor[ST.CRUCIBLE],
-        [ST.MAVERICK] = playerShipNamesFor[ST.MAVERICK],
-        Kiriya = playerShipNamesForKiriya,
-        Striker = playerShipNamesForStriker,
-        Lindworm = playerShipNamesForLindworm,
-        Repulse = playerShipNamesForRepulse,
-        Ender = playerShipNamesForEnder,
-        Nautilus = playerShipNamesForNautilus,
-        Hathcock = playerShipNamesForHathcock,
-        AtlantisII = playerShipNamesForAtlantisII,
-        ProtoAtlantis = playerShipNamesForProtoAtlantis,
-        Surkov = playerShipNamesForSurkov,
-        Redhook = playerShipNamesForRedhook,
-        Leftovers = playerShipNamesForLeftovers,
-    }
-end
 
 local player_profiles = {
-    ["MP52 Hornet"] = { names = "MP52Hornet", score = 7, cargo = 3, warp = true },
-    ["Piranha"] = { names = "Piranha", score = 16, cargo = 8 },
-    ["Flavia P.Falcon"] = { names = "FlaviaPFalcon", score = 15, cargo = 15 },
-    ["Phobos M3P"] = { names = "PhobosM3P", score = 19, cargo = 10, warp = true, warp_speed = 650 },
-    ["Atlantis"] = { names = "Atlantis", score = 52, cargo = 6 },
-    [ST.VINDICATOR] = { names = "Cruiser", score = 40, cargo = 6 },
-    [ST.AVALANCHE] = { names = "MissileCruiser", score = 45, cargo = 8 },
-    [ST.STINGRAY] = { names = "Fighter", score = 7, cargo = 3, warp = true },
-    ["Benedict"] = { names = "Benedict", score = 10, cargo = 9 },
+    [ST.MP52_HORNET] = { names = ST.MP52_HORNET, score = 7, cargo = 3, warp = true },
+    [ST.PIRANHA] = { names = ST.PIRANHA, score = 16, cargo = 8 },
+    [ST.FLAVIA_PFALCON] = { names = ST.FLAVIA_PFALCON, score = 15, cargo = 15 },
+    [ST.PHOBOS_M3P] = { names = ST.PHOBOS_M3P, score = 19, cargo = 10, warp = true, warp_speed = 650 },
+    [ST.ATLANTIS] = { names = ST.ATLANTIS, score = 52, cargo = 6 },
+    [ST.VINDICATOR] = { names = ST.VINDICATOR, score = 40, cargo = 6 },
+    [ST.AVALANCHE] = { names = ST.AVALANCHE, score = 45, cargo = 8 },
+    [ST.STINGRAY] = { names = ST.STINGRAY, score = 7, cargo = 3, warp = true },
+    [ST.BENEDICT] = { names = ST.BENEDICT, score = 10, cargo = 9 },
     [ST.CRUCIBLE] = { names = ST.CRUCIBLE, score = 45, cargo = 5 },
     [ST.MAVERICK] = { names = ST.MAVERICK, score = 45, cargo = 5 },
-    ["Kiriya"] = { names = "Kiriya", score = 10, cargo = 9 },
-    ["Crow"] = { names = "Striker", score = 8, cargo = 4, warp = true, customize = PlayerState.customizeCrow },
-    ["ZX-Lindworm"] = { names = "Lindworm", score = 8, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
-    ["Repulse"] = { names = "Repulse", score = 14, cargo = 12 },
-    ["Ender"] = { names = "Ender", score = 100, cargo = 20 },
-    ["Nautilus"] = { names = "Nautilus", score = 12, cargo = 7 },
-    ["Hathcock"] = { names = "Hathcock", score = 30, cargo = 6 },
-    ["Atlantis II"] = { names = "AtlantisII", score = 60, cargo = 5 },
-    ["Proto-Atlantis"] = { names = "ProtoAtlantis", score = 40, cargo = 4 },
+    [ST.KIRIYA] = { names = ST.KIRIYA, score = 10, cargo = 9 },
+    [ST.CROW] = { names = ST.CROW, score = 8, cargo = 4, warp = true, customize = PlayerState.customizeCrow },
+    [ST.ZX_LINDWORM] = { names = ST.ZX_LINDWORM, score = 8, cargo = 3, coolant_field = "autoCoolant", auto_coolant = false, warp = true },
+    [ST.REPULSE] = { names = ST.REPULSE, score = 14, cargo = 12 },
+    [ST.ENDER] = { names = ST.ENDER, score = 100, cargo = 20 },
+    [ST.NAUTILUS] = { names = ST.NAUTILUS, score = 12, cargo = 7 },
+    [ST.HATHCOCK] = { names = ST.HATHCOCK, score = 30, cargo = 6 },
+    ["Atlantis II"] = { names = "Atlantis II", score = 60, cargo = 5 },
+    ["Proto-Atlantis"] = { names = "Proto-Atlantis", score = 40, cargo = 4 },
     ["Surkov"] = { names = "Surkov", score = 35, cargo = 6 },
     ["Redhook"] = { names = "Redhook", score = 18, cargo = 8 },
 }
@@ -1257,7 +1206,7 @@ function setPlayers()
                 pobj.nameAssigned = true
                 PlayerState.applyShipProfile(pobj, {
                     profiles = player_profiles,
-                    name_pools = playerNamePools,
+                    name_pools = function() return player_ship_names end,
                     fallback = { names = "Leftovers", score = 24, cargo = 5, warp = true },
                     score_field = "shipScore",
                     cargo_field = "maxCargo",

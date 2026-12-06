@@ -1319,7 +1319,7 @@ function setConstants()
             },
         },
     }
-    rwc_player_ship_names = { --rwc: random within category
+    rwc_player_ship_names = ShipNames.forScenario({ --rwc: random within category
         [ST.ATLANTIS] = {
             "Formidable",
             "Thrasher",
@@ -1339,9 +1339,6 @@ function setConstants()
             "Garibaldi",
             "Eisenhower",
         },
-        [ST.CRUCIBLE] = ShipNames.pool("Crucible"),
-        [ST.ENDER] = ShipNames.pool("Ender"),
-        [ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon"),
         [ST.HATHCOCK] = {
             "Hayha",
             "Waldron",
@@ -1354,16 +1351,6 @@ function setConstants()
             "Hawkeye",
             "Hanzo",
         },
-        [ST.KIRIYA] = ShipNames.pool("Kiriya"),
-        [ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet"),
-        [ST.MAVERICK] = ShipNames.pool("Maverick"),
-        [ST.NAUTILUS] = ShipNames.pool("Nautilus"),
-        [ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P"),
-        [ST.PIRANHA] = ShipNames.pool("Piranha"),
-        [ST.VINDICATOR] = ShipNames.pool("Vindicator"),
-        [ST.STINGRAY] = ShipNames.pool("Stingray"),
-        [ST.AVALANCHE] = ShipNames.pool("Avalanche"),
-        [ST.REPULSE] = ShipNames.pool("Repulse"),
         [ST.CROW] = {
             "Sparrow",
             "Sizzle",
@@ -1372,7 +1359,6 @@ function setConstants()
             "Snowbird",
             "Hawk",
         },
-        ["ZX-Lindworm"] = ShipNames.pool("ZX-Lindworm"),
         ["Unknown"] = {
             "Foregone",
             "Righteous",
@@ -1564,7 +1550,7 @@ function setConstants()
             "Waverider",
             "Scimitar",
         },
-    }
+    })
     player_ship_stats = {
         [ST.ATLANTIS] = {
             strength = 52,

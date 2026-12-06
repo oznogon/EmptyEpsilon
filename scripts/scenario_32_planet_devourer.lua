@@ -335,22 +335,16 @@ function setConstants()
         "Miguel Lopez",
         "Renata Rodriguez",
     }
-    --Player ship name lists to supplant standard randomized call sign generation
-    player_ship_names_for = ShipNames.shared()
-    player_ship_names_for["Amalgam"] = { "Mixer", "Igor", "Ronco", "Ginsu" }
-    player_ship_names_for["Atlantis MK2"] =
-        { "Katana", "Forthright", "Expedition", "Golden Era", "Devestator" }
-    player_ship_names_for["Corsair"] =
-        { "Vamanos", "Cougar", "Parthos", "Trifecta", "Light Mind" }
-    player_ship_names_for["Destroyer III"] =
-        { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" }
-    player_ship_names_for["Midian"] =
-        { "Flipper", "Feint", "Dolphin", "Joker", "Trickster" }
-    player_ship_names_for["Raven"] =
-        { "Claw", "Bethel", "Cicero", "Da Vinci", "Skaats" }
-    player_ship_names_for["Squid"] =
-        { "Ink", "Tentacle", "Pierce", "Writhe", "Bogey" }
-    player_ship_names_for["Leftovers"] = { "Foregone", "Righteous", "Masher" }
+    --Player ship name lists from shared library
+    player_ship_names_for = ShipNames.forScenario({
+        ["Amalgam"] = { "Mixer", "Igor", "Ronco", "Ginsu" },
+        ["Atlantis MK2"] = { "Katana", "Forthright", "Expedition", "Golden Era", "Devestator" },
+        ["Corsair"] = { "Vamanos", "Cougar", "Parthos", "Trifecta", "Light Mind" },
+        ["Destroyer III"] = { "Trebuchet", "Pitcher", "Mutant", "Gronk", "Methuselah" },
+        ["Midian"] = { "Flipper", "Feint", "Dolphin", "Joker", "Trickster" },
+        ["Raven"] = { "Claw", "Bethel", "Cicero", "Da Vinci", "Skaats" },
+        ["Squid"] = { "Ink", "Tentacle", "Pierce", "Writhe", "Bogey" },
+    })
     missile_types = { "Homing", "Nuke", "Mine", "EMP", "HVLI" }
     pool_selectivity = "full"
     template_pool_size = 15

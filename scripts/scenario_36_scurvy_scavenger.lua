@@ -1446,29 +1446,18 @@ function setConstants()
             },
         },
     }
-    --Player ship name lists to supplant standard randomized call sign generation
-    playerShipNamesForMP52Hornet = ShipNames.pool("MP52 Hornet")
-    playerShipNamesForPiranha = ShipNames.pool("Piranha")
-    playerShipNamesForFlaviaPFalcon = ShipNames.pool("Flavia P.Falcon")
-    playerShipNamesForPhobosM3P = ShipNames.pool("Phobos M3P")
-    playerShipNamesForAtlantis = ShipNames.pool("Atlantis")
-    playerShipNamesForCruiser = ShipNames.pool("Vindicator")
-    playerShipNamesForMissileCruiser = ShipNames.pool("Avalanche")
-    playerShipNamesForFighter = ShipNames.pool("Stingray")
-    playerShipNamesForBenedict = ShipNames.pool("Benedict")
-    playerShipNamesForKiriya = ShipNames.pool("Kiriya")
-    playerShipNamesForStriker =
-        { "Sparrow", "Sizzle", "Baza", "Crow", "Phoenix", "Snowbird", "Hawk" }
-    playerShipNamesForLindworm = ShipNames.pool("ZX-Lindworm")
-    playerShipNamesForRepulse = ShipNames.pool("Repulse")
-    playerShipNamesForEnder = ShipNames.pool("Ender")
-    playerShipNamesForNautilus = ShipNames.pool("Nautilus")
-    playerShipNamesForHathcock = ShipNames.pool("Hathcock")
-    playerShipNamesForAtlantisII = ShipNames.pool("Atlantis II")
-    playerShipNamesForProtoAtlantis = ShipNames.pool("Proto-Atlantis")
-    playerShipNamesForSurkov = ShipNames.pool("Surkov")
-    playerShipNamesForRedhook = ShipNames.pool("Redhook")
-    playerShipNamesForLeftovers = { "Foregone", "Righteous", "Masher" }
+    --Player ship name lists from shared library
+    player_ship_names = ShipNames.forScenario({
+        [ST.CROW] = {
+            "Sparrow",
+            "Sizzle",
+            "Baza",
+            "Crow",
+            "Phoenix",
+            "Snowbird",
+            "Hawk",
+        },
+    })
     commonGoods = defaults.goods().commonGoods
     componentGoods = defaults.goods().componentGoods
     mineralGoods = defaults.goods().mineralGoods
@@ -1552,22 +1541,22 @@ end
 function setPlayer()
     player = getPlayerShip(-1)
     if not player.name_assigned then
-        if player:getTypeName() == "Crow" then
-            if #playerShipNamesForStriker > 0 then
-                local name_index = math.random(1, #playerShipNamesForStriker)
-                player:setCallSign(playerShipNamesForStriker[name_index])
-                table.remove(playerShipNamesForStriker, name_index)
-            end
+        local player_type = player:getTypeName()
+        local name_pool = player_ship_names[player_type]
+        if name_pool == nil or #name_pool == 0 then
+            name_pool = player_ship_names["Leftovers"]
+        end
+        if #name_pool > 0 then
+            local name_index = math.random(1, #name_pool)
+            player:setCallSign(name_pool[name_index])
+            table.remove(name_pool, name_index)
+        end
+        if player_type == ST.CROW then
             player:setImpulseMaxSpeed(60)
             player.shipScore = 8
             player.maxCargo = 4
             player:setFaction(plot_faction)
         else
-            if #playerShipNamesForLeftovers > 0 then
-                name_index = math.random(1, #playerShipNamesForLeftovers)
-                player:setCallSign(playerShipNamesForLeftovers[name_index])
-                table.remove(playerShipNamesForLeftovers, name_index)
-            end
             player.shipScore = 24
             player.maxCargo = 5
         end

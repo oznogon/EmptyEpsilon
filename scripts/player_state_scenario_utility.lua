@@ -32,7 +32,7 @@ function M.customizeStingrayEmp(ship)
     ship:setBeamWeapon(0, 20, 0, 1200, 6, 8)
         :setBeamWeaponDamageType(0, "emp")
         :setBeamWeaponArcColor(0, 0, 0, 0.5, 0, 0, 1.0)
-    ship:setBeamWeapon(1, 30, 0, 1000, 6, 8)
+        :setBeamWeapon(1, 30, 0, 1000, 6, 8)
 end
 
 function M.customizeCrow(ship)
@@ -80,7 +80,7 @@ function M.applyShipProfile(ship, options)
     ship[options.cargo_field] = stats and stats.cargo or profile.cargo
     if stats and profile.radar then
         ship:setLongRangeRadarRange(stats.long_range_radar)
-        ship:setShortRangeRadarRange(stats.short_range_radar)
+            :setShortRangeRadarRange(stats.short_range_radar)
     end
     if profile.coolant_field and profile.auto_coolant ~= nil then
         ship[profile.coolant_field] = profile.auto_coolant
@@ -93,7 +93,7 @@ function M.applyShipProfile(ship, options)
     end
     if profile.jump then
         ship:setJumpDrive(true)
-        ship:setJumpDriveRange(profile.jump[1], profile.jump[2])
+            :setJumpDriveRange(profile.jump[1], profile.jump[2])
     end
 end
 
@@ -172,8 +172,8 @@ function M.updatePlayerTubeSizeBanner(ship)
             )
         end
         ship.tube_sizes_wea = "tube_sizes_wea"
-        ship:addCustomInfo("Weapons", ship.tube_sizes_wea, tube_size_banner, 1)
         ship.tube_sizes_tac = "tube_sizes_tac"
+        ship:addCustomInfo("Weapons", ship.tube_sizes_wea, tube_size_banner, 1)
         ship:addCustomInfo("Tactical", ship.tube_sizes_tac, tube_size_banner, 1)
     end
 end

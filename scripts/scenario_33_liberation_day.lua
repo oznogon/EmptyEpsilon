@@ -3151,16 +3151,6 @@ function setGlobals() --variables that might change
         ["Mehklar"] = { id = "M", count = 0 },
     }
     player_ship_names_for = ShipNames.forScenario({
-        [ST.SAIPAN] = {
-            "Atlas",
-            "Bernard",
-            "Alexander",
-            "Retribution",
-            "Sulaco",
-            "Conestoga",
-            "Saratoga",
-            "Pegasus",
-        },
         ["Leftovers"] = { "Foregone", "Righteous", "Scandalous" },
     })
     star_list = {

@@ -536,38 +536,8 @@ function setGlobals()
             short_range_radar = 5500,
         },
     }
-    player_ship_names = {
-        [ST.ATLANTIS] = ShipNames.pool("Atlantis"),
-        [ST.BENEDICT] = ShipNames.pool("Benedict"),
-        [ST.CRUCIBLE] = {
-            "Sling",
-            "Stark",
-            "Torrid",
-            "Kicker",
-            "Flummox",
-            "3rd Charm",
-        },
-        [ST.ENDER] = ShipNames.pool("Ender"),
-        [ST.FLAVIA_PFALCON] = ShipNames.pool("Flavia P.Falcon"),
-        [ST.HATHCOCK] = ShipNames.pool("Hathcock"),
-        [ST.KIRIYA] = ShipNames.pool("Kiriya"),
-        [ST.MP52_HORNET] = ShipNames.pool("MP52 Hornet"),
-        [ST.MAVERICK] = ShipNames.pool("Maverick"),
-        [ST.NAUTILUS] = ShipNames.pool("Nautilus"),
-        [ST.PHOBOS_M3P] = ShipNames.pool("Phobos M3P"),
-        [ST.PIRANHA] = ShipNames.pool("Piranha"),
-        [ST.VINDICATOR] = ShipNames.pool("Vindicator"),
-        [ST.STINGRAY] = ShipNames.pool("Stingray"),
-        [ST.AVALANCHE] = ShipNames.pool("Avalanche"),
-        [ST.REPULSE] = ShipNames.pool("Repulse"),
-        [ST.CROW] = ShipNames.pool("Crow"),
-        [ST.ZX_LINDWORM] = ShipNames.pool("ZX-Lindworm"),
-        ["Leftovers"] = {
-            "Foregone",
-            "Righteous",
-            "Masher"
-        },
-    }
+    -- Define random ship callsign pools from shared library
+    player_ship_names = ShipNames.shared()
 end
 function constructEnvironment()
     -- Random friendly stations

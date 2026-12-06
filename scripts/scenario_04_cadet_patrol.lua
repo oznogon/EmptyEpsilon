@@ -2645,11 +2645,7 @@ function setGlobals()
             "Thrust",
             "Coyote",
         },
-        ["Leftovers"] = {
-            "Foregone",
-            "Righteous",
-            "Scandalous",
-        },
+        ["Leftovers"] = { "Foregone", "Righteous", "Scandalous" },
     })
     fleetComposition = "Random"
     template_pool_size = 10

@@ -253,6 +253,11 @@ local shared_pools = {
         "Pixie",
         "Tinkerbell",
     },
+    ["Leftovers"] = {
+        "Foregone",
+        "Righteous",
+        "Masher"
+    }
 }
 
 local function copyPool(pool)
