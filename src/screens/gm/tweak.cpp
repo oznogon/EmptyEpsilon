@@ -2620,6 +2620,19 @@ private:
             if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->VALUE = text; } \
         }); \
     } while(0)
+// Add a field to tweak a forced-uppercase string value for the given component.
+#define ADD_UPPER_TEXT_TWEAK(LABEL, COMPONENT, VALUE) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiTextTweak(row); \
+        ui->update_func = [this, ui]() -> string { if (auto v = entity.getComponent<COMPONENT>()) return v->VALUE; return ui->getText(); }; \
+        ui->callback([this](string text) { if (auto v = entity.getComponent<COMPONENT>()) v->VALUE = text.upper(); }); \
+        new_page->apply_functions.push_back([this, ui]() { \
+            string text = ui->getText(); \
+            if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->VALUE = text.upper(); } \
+        }); \
+    } while(0)
 // Add a text field to tweak a float value for the given component.
 #define ADD_NUM_TEXT_TWEAK(LABEL, COMPONENT, VALUE) do { \
         auto row = new GuiElement(new_page->tweaks, ""); \
@@ -5074,7 +5087,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     ADD_PAGE(tr("tweak-tab", "Player controller"), PlayerControl);
     new_page->description = tr("tweak-player-controller", "If present, this component enables player control of this entity. Entities with this component are selectable on the ship selection screen. Sets available crew positions, control code, main screen display, and alert level.");
-    ADD_TEXT_TWEAK(tr("tweak-text", "Control code:"), PlayerControl, control_code);
+    ADD_UPPER_TEXT_TWEAK(tr("tweak-text", "Control code:"), PlayerControl, control_code);
     ADD_ENUM_TWEAK(tr("tweak-text", "Main screen:"), PlayerControl, main_screen_setting, 0, 7, mainScreenSettingToLocaleString);
     ADD_BOOL_TWEAK(tr("tweak-text", "First person (Bridge) view"), PlayerControl, main_screen_first_person);
     ADD_ENUM_TWEAK(tr("tweak-text", "Main screen overlay:"), PlayerControl, main_screen_overlay, 0, 1, mainScreenOverlayToLocaleString);
@@ -5917,7 +5930,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     component_description = new GuiScrollFormattedText(content, "COMPONENT_DESC", "");
     component_description
-        ->setTextSize(26.0f)
+        ->setTextSize(24.0f)
         ->setSize(300.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 0, 20, 0");
 

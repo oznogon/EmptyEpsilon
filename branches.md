@@ -226,3 +226,5 @@ kzsh:mipmap-updates 20261129 -- integrated in the oz-fork-gpu merges
 GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire callback, extend with Lua API callback interfaces for mount, beam, and missile states
 
 2969-gm-info-orders 20261205 -- adapted to GM screen refactoring
+2982-case-insensitive-control-codes 20261205 -- adapted to tweak refactoring, no forced uppercasing in ServerSetupScreen and ShipSelectionScreen
+
