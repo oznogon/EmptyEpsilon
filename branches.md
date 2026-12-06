@@ -230,3 +230,5 @@ GinjaNinja32:on-missile-launch 20261203 -- adapt by adding an on_mount_fire call
 2977-target-wps-on-probe-view 20261205 -- adapted to refactored crew screens
 2975-gm-creation-text-size 20261205
 2976-operations-wp-modal 20261205
+
+dj803:pr/49-allies-colon-calls 20261206 -- addressed in scenario refactoring
