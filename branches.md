@@ -211,7 +211,7 @@ patch-2 20261125 -- addToShipLog color param issue, adapted to reformatted scena
 patch-3 20261125 -- addToShipLog color param issue, adapted to reformatted scenario scripts
 patch-4 20261125 -- addToShipLog color param issue, adapted to reformatted scenario scripts
 
-kzsh:issues/2950 -- previously addressed in OLD.lua ShipTemplate refactoring
+kzsh:issues/2950 XXXXXXXX -- previously addressed in OLD.lua ShipTemplate refactoring
 
 patch-2 20261127 -- fix varname typo in string formatting
 gm-3d-view 20261127 -- add dummy 3D view to GM screen
@@ -234,3 +234,5 @@ muerteFR:Add-missing-translation-tag-in-serverCreationScreen.cpp 20261205 -- ada
 2977-target-wps-on-probe-view 20261205 -- adapted to refactored crew screens
 2975-gm-creation-text-size 20261205
 2976-operations-wp-modal 20261205
+
+dj803:pr/49-allies-colon-calls 20261206 -- addressed in scenario refactoring

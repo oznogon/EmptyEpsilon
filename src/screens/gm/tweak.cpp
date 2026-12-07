@@ -3544,25 +3544,33 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setTextSize(20.0f)
         ->setSize(GuiElement::GuiSizeMax, 30.0f);
 
-    show_existing_toggle = new GuiButton(left_panel, "SHOW_EXISTING_TOGGLE", tr("tweak", "Show only existing components"),
+    show_existing_toggle = new GuiButton(
+        left_panel,
+        "SHOW_EXISTING_TOGGLE",
+        tr("tweak", "Show only existing components"),
         [this]()
         {
             show_only_existing = !show_only_existing;
-            show_existing_toggle->setStyle(show_only_existing ? "button.toggle.on" : "button.toggle.off");
+            show_existing_toggle->setStyle(
+                show_only_existing
+                    ? "button.toggle.on"
+                    : "button.toggle.off"
+            );
 
             if (in_search_view)
                 showSearchResults(search_filter->getText());
             else if (current_group_index >= 0)
                 showGroupComponents(current_group_index);
-            else
-                showGroups();
+            else showGroups();
         }
     );
     show_existing_toggle
         ->setTextSize(20.0f)
         ->setSize(GuiElement::GuiSizeMax, 30.0f);
 
-    component_list = new GuiListbox(left_panel, "",
+    component_list = new GuiListbox(
+        left_panel,
+        "",
         [this](int index, string value)
         {
             if (in_search_view)
@@ -3570,12 +3578,18 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 if (index >= 0 && index < static_cast<int>(search_result_indices.size()))
                 {
                     const int pi = search_result_indices[index];
+
                     for (auto page : pages) page->hide();
+
                     pages[pi]->show();
                     showPageDescription(pi);
                 }
             }
-            else if (in_group_view && index >= 0 && index < static_cast<int>(filtered_group_indices.size()))
+            else if (
+                in_group_view
+                && index >= 0
+                && index < static_cast<int>(filtered_group_indices.size())
+            )
                 showGroupComponents(filtered_group_indices[index]);
             else if (index == 0) showGroups();
             else
@@ -3648,17 +3662,25 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 ->setSize(GuiElement::GuiSizeMax, 30.0f)
                 ->setAttribute("layout", "horizontal");
 
-            auto ui = new GuiToggleTweak(row,
+            auto ui = new GuiToggleTweak(
+                row,
                 tr("tweak-text", "Allow {type} in this tube").replace("{type}", type_name),
                 [this, selector, mwi](bool value)
                 {
                     auto v = entity.getComponent<Mounts>();
                     int mount_index = selector->getSelectedVectorIndex();
-                    if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+
+                    if (
+                        v
+                        && mount_index >= 0
+                        && mount_index < static_cast<int>(v->mounts.size())
+                    )
                     {
                         uint32_t mask = 1U << mwi;
-                        if (value) v->mounts[mount_index].type_allowed_mask |= mask;
-                        else v->mounts[mount_index].type_allowed_mask &= ~mask;
+                        if (value)
+                            v->mounts[mount_index].type_allowed_mask |= mask;
+                        else
+                            v->mounts[mount_index].type_allowed_mask &= ~mask;
                     }
                 }
             );
@@ -3666,8 +3688,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 auto v = entity.getComponent<Mounts>();
                 int mount_index = selector->getSelectedVectorIndex();
-                if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+
+                if (
+                    v
+                    && mount_index >= 0
+                    && mount_index < static_cast<int>(v->mounts.size())
+                )
                     return v->mounts[mount_index].type_allowed_mask & (1U << mwi);
+
                 return ui->getValue();
             };
             return row;
@@ -3690,15 +3718,26 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         {
             auto v = entity.getComponent<Mounts>();
             int mount_index = selector->getSelectedVectorIndex();
-            if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+
+            if (
+                v
+                && mount_index >= 0
+                && mount_index < static_cast<int>(v->mounts.size())
+            )
                 return v->mounts[mount_index].type_loaded;
+
             return MW_None;
         };
         ui->type_setter = [this, selector](int type_index)
         {
             auto v = entity.getComponent<Mounts>();
             int mount_index = selector->getSelectedVectorIndex();
-            if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
+
+            if (
+                v
+                && mount_index >= 0
+                && mount_index < static_cast<int>(v->mounts.size())
+            )
                 v->mounts[mount_index].type_loaded = type_index;
         };
     };
@@ -3713,13 +3752,17 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Position:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiVec2Tweak(row);
-        ui->update_func = [this, ui]() -> glm::vec2 {
+        ui->update_func = [this, ui]() -> glm::vec2
+        {
             if (auto t = entity.getComponent<sp::Transform>())
                 return t->getPosition();
+
             // Component doesn't exist. Return current widget values to preserve
             // user input.
             return glm::vec2(
@@ -3732,6 +3775,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             if (auto t = entity.getComponent<sp::Transform>())
                 t->setPosition(value);
         };
+
         // Register apply function to initialize from UI when component is
         // created.
         new_page->apply_functions.push_back(
@@ -3739,6 +3783,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 string x_text = ui->x_input->getText();
                 string y_text = ui->y_input->getText();
+
                 if (!x_text.empty() || !y_text.empty())
                 {
                     if (auto t = entity.getComponent<sp::Transform>())
@@ -3758,14 +3803,17 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 60.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Rotation:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiRotationDialTweak(row);
         ui->update_func = [this, ui]() -> float
         {
             if (auto t = entity.getComponent<sp::Transform>())
                 return t->getRotation();
+
             return ui->value_entry->getText().toFloat();
         };
         ui->callback = [this](float value)
@@ -3773,15 +3821,18 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             if (auto t = entity.getComponent<sp::Transform>())
                 t->setRotation(value);
         };
-        new_page->apply_functions.push_back([this, ui]()
-        {
-            string rot_text = ui->value_entry->getText();
-            if (!rot_text.empty())
+
+        new_page->apply_functions.push_back(
+            [this, ui]()
             {
-                if (auto t = entity.getComponent<sp::Transform>())
-                    t->setRotation(rot_text.toFloat());
+                string rot_text = ui->value_entry->getText();
+                if (!rot_text.empty())
+                {
+                    if (auto t = entity.getComponent<sp::Transform>())
+                        t->setRotation(rot_text.toFloat());
+                }
             }
-        });
+        );
     }
     addPageToGroup(position_movement_group);
 
@@ -3790,18 +3841,33 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     new_page->description = tr("tweak-physics", "If present, this component subjects this entity to physics interactions. Sets the physics body type (Sensor, Dynamic, Static), shape (Circle or Rectangle), size, velocity, and angular velocity.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Type:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-        auto ui = new GuiSelectorTweak(row, "PHYSICS_TYPE", [this](int index, string value)
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Type:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+        auto ui = new GuiSelectorTweak(row, "PHYSICS_TYPE",
+            [this](int index, string value)
+            {
+                if (auto v = entity.getComponent<sp::Physics>())
+                    v->setType(static_cast<sp::Physics::Type>(index));
+            }
+        );
+        for (int i = 0; i <= 2; i++)
+        {
+            ui->addEntry(
+                physicsTypeToString(static_cast<sp::Physics::Type>(i)),
+                string(i)
+            );
+        }
+        ui->update_func = [this]() -> int
         {
             if (auto v = entity.getComponent<sp::Physics>())
-                v->setType(static_cast<sp::Physics::Type>(index));
-        });
-        for (int i = 0; i <= 2; i++)
-            ui->addEntry(physicsTypeToString(static_cast<sp::Physics::Type>(i)), string(i));
-        ui->update_func = [this]() -> int {
-            if (auto v = entity.getComponent<sp::Physics>())
                 return static_cast<int>(v->getType());
+
             return 0;
         };
     }
@@ -3822,6 +3888,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 {
                     auto type = v->getType();
                     auto size = v->getSize();
+
                     if (index == 0) v->setCircle(type, size.x);
                     else v->setRectangle(type, size);
                 }
@@ -3829,12 +3896,18 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         );
 
         for (int i = 0; i <= 1; i++)
-            ui->addEntry(physicsShapeToString(static_cast<sp::Physics::Shape>(i)), string(i));
+        {
+            ui->addEntry(
+                physicsShapeToString(static_cast<sp::Physics::Shape>(i)),
+                string(i)
+            );
+        }
 
         ui->update_func = [this]() -> int
         {
             if (auto v = entity.getComponent<sp::Physics>())
                 return static_cast<int>(v->getShape());
+
             return 0;
         };
     }
@@ -3849,14 +3922,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
         auto ui = new GuiTextTweak(row);
-
         ui->update_func = [this]() -> string
         {
             if (auto v = entity.getComponent<sp::Physics>())
-                return string(v->getSize().x, 3);
+                return string(v->getLargestDimension(), 3);
+
             return "";
         };
-
         ui->callback(
             [this](string text)
             {
@@ -3877,7 +3949,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 if (auto phys = entity.getComponent<sp::Physics>())
                 {
                     if (auto trace = entity.getComponent<RadarTrace>())
-                        trace->radius = phys->getSize().x;
+                        trace->radius = phys->getLargestDimension();
                 }
             }
         );
@@ -3899,62 +3971,93 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         (new GuiLabel(row, "", tr("tweak-text", "Size (W x H):"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto w_ui = new GuiTextTweak(row);
-        w_ui->update_func = [this]() -> string {
+        w_ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<sp::Physics>())
                 return string(v->getSize().x, 3);
+
             return "";
         };
         w_ui->callback([this](string text) {
-            if (auto v = entity.getComponent<sp::Physics>()) {
+            if (auto v = entity.getComponent<sp::Physics>())
+            {
                 auto size = v->getSize();
                 size.x = text.toFloat();
                 v->setRectangle(v->getType(), size);
             }
         });
+
         auto h_ui = new GuiTextTweak(row);
-        h_ui->update_func = [this]() -> string {
+        h_ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<sp::Physics>())
                 return string(v->getSize().y, 3);
+
             return "";
         };
-        h_ui->callback([this](string text) {
-            if (auto v = entity.getComponent<sp::Physics>()) {
-                auto size = v->getSize();
-                size.y = text.toFloat();
-                v->setRectangle(v->getType(), size);
+        h_ui->callback(
+            [this](string text)
+            {
+                if (auto v = entity.getComponent<sp::Physics>())
+                {
+                    auto size = v->getSize();
+                    size.y = text.toFloat();
+                    v->setRectangle(v->getType(), size);
+                }
             }
-        });
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Velocity:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Velocity:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiVec2Tweak(row);
-        ui->update_func = [this]() -> glm::vec2 {
+        ui->update_func = [this]() -> glm::vec2
+        {
             if (auto v = entity.getComponent<sp::Physics>())
                 return v->getVelocity();
+
             return glm::vec2(0.0f, 0.0f);
         };
-        ui->callback = [this](glm::vec2 val) {
+        ui->callback = [this](glm::vec2 val)
+        {
             if (auto v = entity.getComponent<sp::Physics>())
                 v->setVelocity(val);
         };
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Angular velocity:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Angular velocity:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<sp::Physics>())
                 return string(v->getAngularVelocity(), 3);
+
             return "";
         };
-        ui->callback([this](string text) {
-            if (auto v = entity.getComponent<sp::Physics>())
-                v->setAngularVelocity(text.toFloat());
-        });
+        ui->callback(
+            [this](string text)
+            {
+                if (auto v = entity.getComponent<sp::Physics>())
+                    v->setAngularVelocity(text.toFloat());
+            }
+        );
     }
 
     addPageToGroup(position_movement_group);
@@ -3985,56 +4088,74 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_LABEL("Damage types that can damage this hull");
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Energy damage"),
             [this](bool value)
             {
                 if (auto v = entity.getComponent<Hull>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::Energy));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::Energy));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::Energy));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::Energy));
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<Hull>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::Energy)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::Energy)));
         };
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Kinetic damage"),
             [this](bool value)
             {
                 if (auto v = entity.getComponent<Hull>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::Kinetic));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::Kinetic));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::Kinetic));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::Kinetic));
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<Hull>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::Kinetic)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::Kinetic)));
         };
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "EMP damage"),
             [this](bool value)
             {
                 if (auto v = entity.getComponent<Hull>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::EMP));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::EMP));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::EMP));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::EMP));
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<Hull>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::EMP)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::EMP)));
         };
     }
     addPageToGroup(ship_systems_group);
@@ -4056,9 +4177,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Impulse speed:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiSliderTweak(row, "", -1.0f, 1.0f, 0.0f,
             [this](float value)
             {
@@ -4072,9 +4195,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->addSnapValue(0.0f, 0.1f)
             ->addSnapValue(0.5f, 0.1f)
             ->addSnapValue(1.0f, 0.1f);
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             if (auto v = entity.getComponent<ImpulseEngine>())
                 return v->request;
+
             return ui->value_entry->getText().toFloat();
         };
     }
@@ -4091,21 +4216,28 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_LABEL(tr("tweak-text", "Heading command"));
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 60.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 60.0f)
+            ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Target heading:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiRotationDialTweak(row);
         // Convert player heading (0 = north) to/from internal rotation
         // (0 = east).
-        ui->callback = [this](float player_heading) {
+        ui->callback = [this](float player_heading)
+        {
             if (auto v = entity.getComponent<ManeuveringThrusters>())
                 v->target = fmodf(player_heading - 90.0f + 360.0f, 360.0f);
         };
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             auto v = entity.getComponent<ManeuveringThrusters>();
             if (v && v->target != std::numeric_limits<float>::min())
                 return fmodf(v->target + 90.0f, 360.0f);
+
             return ui->value_entry->getText().toFloat();
         };
     }
@@ -4278,12 +4410,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     for (int i = 0; i < static_cast<int>(CrewPosition::MAX); i++)
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, crewPositionToString(CrewPosition(i)),
             [this, i, vector_selector](bool value)
             {
                 auto v = entity.getComponent<Mounts>();
                 int mount_index = vector_selector->getSelectedVectorIndex();
+
                 if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
                 {
                     auto& mount = v->mounts[mount_index];
@@ -4292,9 +4428,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this, i, vector_selector]() -> bool {
+        ui->update_func = [this, i, vector_selector]() -> bool
+        {
             auto v = entity.getComponent<Mounts>();
-            return v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size()) && v->mounts[vector_selector->getSelectedVectorIndex()].crew_positions.has(CrewPosition(i));
+            return v
+                && vector_selector->getSelectedVectorIndex() >= 0
+                && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size())
+                && v->mounts[vector_selector->getSelectedVectorIndex()].crew_positions.has(CrewPosition(i));
         };
     }
     ADD_LABEL(tr("tweak-text", "Utility beam system"));
@@ -4321,12 +4461,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 if (auto v = entity.getComponent<MissileTubes>())
                     return static_cast<float>(v->storage[mwi]);
+
                 return value_max->val_input->getText().toFloat();
             };
             value_max->max_update_func = [this, value_max, mwi]() -> float
             {
                 if (auto v = entity.getComponent<MissileTubes>())
                     return static_cast<float>(v->storage_max[mwi]);
+
                 return value_max->max_input->getText().toFloat();
             };
             value_max->val_callback = [this, mwi](float value)
@@ -4342,6 +4484,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 if (auto v = entity.getComponent<MissileTubes>())
                     v->storage_max[mwi] = static_cast<int>(value);
             };
+
             return row;
         };
     }
@@ -4382,7 +4525,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     // the selected mount's type.
     auto mountTypeCondition = [this, vector_selector](MountType type) -> std::function<bool()>
     {
-        return [this, vector_selector, type]() -> bool {
+        return [this, vector_selector, type]() -> bool
+        {
             auto v = entity.getComponent<Mounts>();
             return v
                 && vector_selector->getSelectedVectorIndex() >= 0
@@ -4442,12 +4586,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     for (int i = 0; i < static_cast<int>(CrewPosition::MAX); i++)
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, crewPositionToString(CrewPosition(i)),
             [this, i, vector_selector](bool value)
             {
                 auto v = entity.getComponent<Mounts>();
                 int mount_index = vector_selector->getSelectedVectorIndex();
+
                 if (v && mount_index >= 0 && mount_index < static_cast<int>(v->mounts.size()))
                 {
                     auto& mount = v->mounts[mount_index];
@@ -4456,9 +4604,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this, i, vector_selector]() -> bool {
+        ui->update_func = [this, i, vector_selector]() -> bool
+        {
             auto v = entity.getComponent<Mounts>();
-            return v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size()) && v->mounts[vector_selector->getSelectedVectorIndex()].crew_positions.has(CrewPosition(i));
+            return v
+                && vector_selector->getSelectedVectorIndex() >= 0
+                && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->mounts.size())
+                && v->mounts[vector_selector->getSelectedVectorIndex()].crew_positions.has(CrewPosition(i));
         };
     }
     size_t utility_end = new_page->tweaks->getChildCount();
@@ -4513,9 +4665,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ui->addSnapValue(static_cast<float>(i), 0.5f);
 
         ui->addOverlay(0u, 20.0f);
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             if (auto v = entity.getComponent<WarpDrive>())
                 return static_cast<float>(v->request);
+
             return ui->value_entry->getText().toFloat();
         };
     }
@@ -4535,9 +4689,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Charge:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f,
             [this](float value)
             {
@@ -4546,7 +4702,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             }
         );
         ui->addOverlay(0u, 20.0f);
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             // Update slider range based on component's min/max distance
             if (auto v = entity.getComponent<JumpDrive>())
             {
@@ -4583,8 +4740,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
         auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f, [this](float value)
         {
-            if (auto v = entity.getComponent<JumpDrive>())
-                v->distance = value;
+            if (auto v = entity.getComponent<JumpDrive>()) v->distance = value;
         });
         ui->addOverlay(0u, 20.0f);
         ui->update_func = [this, ui]() -> float {
@@ -4626,8 +4782,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
         (new GuiButton(row, "", tr("tweak-button", "Abort jump"), [this]()
         {
-            if (auto v = entity.getComponent<JumpDrive>())
-                v->delay = 0.0f;
+            if (auto v = entity.getComponent<JumpDrive>()) v->delay = 0.0f;
         }))
             ->setTextSize(20.0f)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
@@ -4709,87 +4864,311 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 150.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Zone outline color:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 150.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Zone outline color:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiColorPicker(row);
-        ui->update_func = [this, ui]() -> glm::u8vec4 {
+        ui->update_func = [this, ui]() -> glm::u8vec4
+        {
             if (auto v = entity.getComponent<Zone>()) return v->color;
-            return glm::u8vec4(static_cast<uint8_t>(ui->r_slider->getValue()), static_cast<uint8_t>(ui->g_slider->getValue()), static_cast<uint8_t>(ui->b_slider->getValue()), static_cast<uint8_t>(ui->a_slider->getValue()));
+
+            return glm::u8vec4(
+                static_cast<uint8_t>(ui->r_slider->getValue()),
+                static_cast<uint8_t>(ui->g_slider->getValue()),
+                static_cast<uint8_t>(ui->b_slider->getValue()),
+                static_cast<uint8_t>(ui->a_slider->getValue())
+            );
         };
-        ui->callback = [this](glm::u8vec4 val) {
-            if (auto v = entity.getComponent<Zone>()) { v->color = val; v->zone_dirty = true; }
+        ui->callback = [this](glm::u8vec4 val)
+        {
+            if (auto v = entity.getComponent<Zone>())
+            {
+                v->color = val;
+                v->zone_dirty = true;
+            }
         };
-        new_page->apply_functions.push_back([this, ui]() {
-            if (auto v = entity.getComponent<Zone>()) { v->color = glm::u8vec4(static_cast<uint8_t>(ui->r_slider->getValue()), static_cast<uint8_t>(ui->g_slider->getValue()), static_cast<uint8_t>(ui->b_slider->getValue()), static_cast<uint8_t>(ui->a_slider->getValue())); v->zone_dirty = true; }
-        });
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                if (auto v = entity.getComponent<Zone>())
+                {
+                    v->color = glm::u8vec4(
+                        static_cast<uint8_t>(ui->r_slider->getValue()),
+                        static_cast<uint8_t>(ui->g_slider->getValue()),
+                        static_cast<uint8_t>(ui->b_slider->getValue()),
+                        static_cast<uint8_t>(ui->a_slider->getValue())
+                    );
+                    v->zone_dirty = true;
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 150.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Zone fill color:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 150.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Zone fill color:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiColorPicker(row);
-        ui->update_func = [this, ui]() -> glm::u8vec4 {
+        ui->update_func = [this, ui]() -> glm::u8vec4
+        {
             if (auto v = entity.getComponent<Zone>()) return v->fill_color;
-            return glm::u8vec4(static_cast<uint8_t>(ui->r_slider->getValue()), static_cast<uint8_t>(ui->g_slider->getValue()), static_cast<uint8_t>(ui->b_slider->getValue()), static_cast<uint8_t>(ui->a_slider->getValue()));
+
+            return glm::u8vec4(
+                static_cast<uint8_t>(ui->r_slider->getValue()),
+                static_cast<uint8_t>(ui->g_slider->getValue()),
+                static_cast<uint8_t>(ui->b_slider->getValue()),
+                static_cast<uint8_t>(ui->a_slider->getValue())
+            );
         };
         ui->callback = [this](glm::u8vec4 val) {
-            if (auto v = entity.getComponent<Zone>()) { v->fill_color = val; v->zone_dirty = true; }
+            if (auto v = entity.getComponent<Zone>())
+            {
+                v->fill_color = val;
+                v->zone_dirty = true;
+            }
         };
-        new_page->apply_functions.push_back([this, ui]() {
-            if (auto v = entity.getComponent<Zone>()) { v->fill_color = glm::u8vec4(static_cast<uint8_t>(ui->r_slider->getValue()), static_cast<uint8_t>(ui->g_slider->getValue()), static_cast<uint8_t>(ui->b_slider->getValue()), static_cast<uint8_t>(ui->a_slider->getValue())); v->zone_dirty = true; }
-        });
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                if (auto v = entity.getComponent<Zone>())
+                {
+                    v->fill_color = glm::u8vec4(
+                        static_cast<uint8_t>(ui->r_slider->getValue()),
+                        static_cast<uint8_t>(ui->g_slider->getValue()),
+                        static_cast<uint8_t>(ui->b_slider->getValue()),
+                        static_cast<uint8_t>(ui->a_slider->getValue())
+                    );
+                    v->zone_dirty = true;
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Label:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Label:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this, ui]() -> string { if (auto v = entity.getComponent<Zone>()) return v->label; return ui->getText(); };
+        ui->update_func = [this, ui]() -> string
+        {
+            if (auto v = entity.getComponent<Zone>()) return v->label;
+
+            return ui->getText();
+        };
         ui->callback([this](string text) { if (auto v = entity.getComponent<Zone>()) { v->label = text; v->zone_dirty = true; } });
         new_page->apply_functions.push_back([this, ui]() { string text = ui->getText(); if (!text.empty()) { if (auto v = entity.getComponent<Zone>()) { v->label = text; v->zone_dirty = true; } } });
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Label offset:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Label offset:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiVec2Tweak(row);
-        ui->update_func = [this, ui]() -> glm::vec2 { if (auto v = entity.getComponent<Zone>()) return v->label_offset; return glm::vec2(ui->x_input->getText().toFloat(), ui->y_input->getText().toFloat()); };
-        ui->callback = [this](glm::vec2 val) { if (auto v = entity.getComponent<Zone>()) { v->label_offset = val; v->zone_dirty = true; } };
-        new_page->apply_functions.push_back([this, ui]() { string x_text = ui->x_input->getText(); string y_text = ui->y_input->getText(); if (!x_text.empty() || !y_text.empty()) { if (auto v = entity.getComponent<Zone>()) { glm::vec2 val = v->label_offset; if (!x_text.empty()) val.x = x_text.toFloat(); if (!y_text.empty()) val.y = y_text.toFloat(); v->label_offset = val; v->zone_dirty = true; } } });
+        ui->update_func = [this, ui]() -> glm::vec2
+        {
+            if (auto v = entity.getComponent<Zone>()) return v->label_offset;
+
+            return glm::vec2(ui->x_input->getText().toFloat(), ui->y_input->getText().toFloat());
+        };
+        ui->callback = [this](glm::vec2 val)
+        {
+            if (auto v = entity.getComponent<Zone>())
+            {
+                v->label_offset = val;
+                v->zone_dirty = true;
+            }
+        };
+
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                string x_text = ui->x_input->getText();
+                string y_text = ui->y_input->getText();
+                if (!x_text.empty() || !y_text.empty())
+                {
+                    if (auto v = entity.getComponent<Zone>())
+                    {
+                        glm::vec2 val = v->label_offset;
+
+                        if (!x_text.empty()) val.x = x_text.toFloat();
+                        if (!y_text.empty()) val.y = y_text.toFloat();
+
+                        v->label_offset = val;
+                        v->zone_dirty = true;
+                    }
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Skybox:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Skybox:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this, ui]() -> string { if (auto v = entity.getComponent<Zone>()) return v->skybox; return ui->getText(); };
-        ui->callback([this](string text) { if (auto v = entity.getComponent<Zone>()) { v->skybox = text; v->zone_dirty = true; } });
-        new_page->apply_functions.push_back([this, ui]() { string text = ui->getText(); if (!text.empty()) { if (auto v = entity.getComponent<Zone>()) { v->skybox = text; v->zone_dirty = true; } } });
+        ui->update_func = [this, ui]() -> string
+        {
+            if (auto v = entity.getComponent<Zone>()) return v->skybox;
+
+            return ui->getText();
+        };
+        ui->callback(
+            [this](string text)
+            {
+                if (auto v = entity.getComponent<Zone>())
+                {
+                    v->skybox = text;
+                    v->zone_dirty = true;
+                }
+            }
+        );
+
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                string text = ui->getText();
+                if (!text.empty())
+                {
+                    if (auto v = entity.getComponent<Zone>())
+                    {
+                        v->skybox = text; v->zone_dirty = true;
+                    }
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Skybox fade distance:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Skybox fade distance:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this, ui]() -> string { if (auto v = entity.getComponent<Zone>()) return string(v->skybox_fade_distance, 3); return ui->getText(); };
-        ui->callback([this](string text) { if (auto v = entity.getComponent<Zone>()) { v->skybox_fade_distance = text.toFloat(); v->zone_dirty = true; } });
-        new_page->apply_functions.push_back([this, ui]() { string text = ui->getText(); if (!text.empty()) { if (auto v = entity.getComponent<Zone>()) { v->skybox_fade_distance = text.toFloat(); v->zone_dirty = true; } } });
+        ui->update_func = [this, ui]() -> string
+        {
+            if (auto v = entity.getComponent<Zone>())
+                return string(v->skybox_fade_distance, 3);
+
+            return ui->getText();
+        };
+        ui->callback(
+            [this](string text)
+            {
+                if (auto v = entity.getComponent<Zone>())
+                {
+                    v->skybox_fade_distance = text.toFloat();
+                    v->zone_dirty = true;
+                }
+            }
+        );
+
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                string text = ui->getText();
+                if (!text.empty())
+                {
+                    if (auto v = entity.getComponent<Zone>())
+                    {
+                        v->skybox_fade_distance = text.toFloat();
+                        v->zone_dirty = true;
+                    }
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Radius:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 30.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Radius:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this, ui]() -> string { if (auto v = entity.getComponent<Zone>()) return string(v->radius, 3); return ui->getText(); };
-        ui->callback([this](string text) { if (auto v = entity.getComponent<Zone>()) { v->radius = text.toFloat(); v->zone_dirty = true; } });
-        new_page->apply_functions.push_back([this, ui]() { string text = ui->getText(); if (!text.empty()) { if (auto v = entity.getComponent<Zone>()) { v->radius = text.toFloat(); v->zone_dirty = true; } } });
+        ui->update_func = [this, ui]() -> string
+        {
+            if (auto v = entity.getComponent<Zone>())
+                return string(v->radius, 3);
+
+            return ui->getText();
+        };
+        ui->callback(
+            [this](string text)
+            {
+                if (auto v = entity.getComponent<Zone>())
+                {
+                    v->radius = text.toFloat();
+                    v->zone_dirty = true;
+                }
+            }
+        );
+
+        new_page->apply_functions.push_back(
+            [this, ui]()
+            {
+                string text = ui->getText();
+                if (!text.empty())
+                {
+                    if (auto v = entity.getComponent<Zone>())
+                    {
+                        v->radius = text.toFloat();
+                        v->zone_dirty = true;
+                    }
+                }
+            }
+        );
     }
     {
         auto row = new GuiElement(new_page->tweaks, "");
-        row->setSize(GuiElement::GuiSizeMax, 150.0f)->setAttribute("layout", "horizontal");
-        (new GuiLabel(row, "", tr("tweak-text", "Outline points:"), 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        row
+            ->setSize(GuiElement::GuiSizeMax, 150.0f)
+            ->setAttribute("layout", "horizontal");
+
+        (new GuiLabel(row, "", tr("tweak-text", "Outline points:"), 20.0f))
+            ->setAlignment(sp::Alignment::CenterRight)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiVec2VectorTweak(row);
-        ui->update_func = [this]() -> std::vector<glm::vec2> { if (auto v = entity.getComponent<Zone>()) return v->outline; return {}; };
+        ui->update_func = [this]() -> std::vector<glm::vec2>
+        {
+            if (auto v = entity.getComponent<Zone>())
+                return v->outline;
+
+            return {};
+        };
+
         // When adding or removing points, reset Transform position to the
         // outline's centroid and make all points to relative to the new
         // Transform position. This aligns with Lua setPoints() behavior.
@@ -4821,9 +5200,12 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                     if (!v->outline.empty())
                     {
                         glm::vec2 new_center{0.0f, 0.0f};
+
                         for (auto& p : v->outline) new_center += p;
+
                         new_center /= static_cast<float>(v->outline.size());
                         t->setPosition(t->getPosition() + new_center);
+
                         for (auto& p : v->outline) p -= new_center;
                     }
                     v->updateTriangles();
@@ -4925,6 +5307,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 if (auto v = entity.getComponent<PickupCallback>())
                     return string(static_cast<float>(v->give_missile[mwi]));
+
                 return "";
             };
             entry->callback([this, mwi](string text)
@@ -4932,6 +5315,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 if (auto v = entity.getComponent<PickupCallback>())
                     v->give_missile[mwi] = text.toInt();
             });
+
             return row;
         };
     }
@@ -4953,6 +5337,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Share energy with docked entity"),
             [this](bool value)
             {
@@ -4963,7 +5348,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<DockingBay>();
             return v && (v->flags & DockingBay::ShareEnergy);
         };
@@ -4973,6 +5359,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Repair docked entity's hull"),
             [this](bool value)
             {
@@ -4983,7 +5370,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<DockingBay>();
             return v && (v->flags & DockingBay::Repair);
         };
@@ -4993,6 +5381,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Charge docked entity's shields"),
             [this](bool value)
             {
@@ -5003,7 +5392,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<DockingBay>();
             return v && (v->flags & DockingBay::ChargeShield);
         };
@@ -5013,6 +5403,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Restock docked entity's probes"),
             [this](bool value)
             {
@@ -5023,7 +5414,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<DockingBay>();
             return v && (v->flags & DockingBay::RestockProbes);
         };
@@ -5043,7 +5435,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<DockingBay>();
             return v && (v->flags & DockingBay::RestockMissiles);
         };
@@ -5051,11 +5444,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_LABEL("Berths");
     {
         auto ui = new GuiBerthVectorTweak(new_page->tweaks);
-        ui->update_func = [this]() -> std::vector<DockingBay::Berth> {
+        ui->update_func = [this]() -> std::vector<DockingBay::Berth>
+        {
             if (auto v = entity.getComponent<DockingBay>()) return v->berths;
             return {};
         };
-        ui->on_update = [this](int index, const DockingBay::Berth& b) {
+        ui->on_update = [this](int index, const DockingBay::Berth& b)
+        {
             auto v = entity.getComponent<DockingBay>();
             if (v && index >= 0 && index < static_cast<int>(v->berths.size()))
             {
@@ -5064,7 +5459,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 v->berths[index].transfer_rate = b.transfer_rate;
             }
         };
-        ui->on_remove = [this](int index) {
+        ui->on_remove = [this](int index)
+        {
             auto v = entity.getComponent<DockingBay>();
             if (v && index >= 0 && index < static_cast<int>(v->berths.size()))
                 v->berths.erase(v->berths.begin() + index);
@@ -5099,6 +5495,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, crewPositionToString(CrewPosition(i)),
             [this, i](bool value)
             {
@@ -5109,7 +5506,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this, i]() -> bool {
+        ui->update_func = [this, i]() -> bool
+        {
             auto v = entity.getComponent<PlayerControl>();
             return v && v->allowed_positions.has(CrewPosition(i));
         };
@@ -5201,9 +5599,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ui->addEntry(tr("hacking", "Normal"), "");
         ui->addEntry(tr("hacking", "Difficult"), "");
         ui->addEntry(tr("hacking", "Fiendish"), "");
-        ui->update_func = [this]() -> int {
+        ui->update_func = [this]() -> int
+        {
             if (auto v = entity.getComponent<HackingTarget>())
                 return v->difficulty + 1;
+
             return 0;
         };
     }
@@ -5228,9 +5628,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ui->addEntry(tr("hacking", "Mine"), "");
         ui->addEntry(tr("hacking", "Lights"), "");
         ui->addEntry(tr("hacking", "All"), "");
-        ui->update_func = [this]() -> int {
+        ui->update_func = [this]() -> int
+        {
             if (auto v = entity.getComponent<HackingTarget>())
                 return v->games + 1;
+
             return 0;
         };
     }
@@ -5252,46 +5654,167 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         auto add_selfdestruct_code = [this, &new_page](const string& label, int index)
         {
             auto row = new GuiElement(new_page->tweaks, "");
-            row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-            (new GuiLabel(row, "", label, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            (new GuiLabel(row, "", label, 20.0f))
+                ->setAlignment(sp::Alignment::CenterRight)
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
             auto ui = new GuiTextTweak(row);
-            ui->update_func = [this, ui, index]() -> string { if (auto v = entity.getComponent<SelfDestruct>()) return string(static_cast<float>(v->code[index]), 0); return ui->getText(); };
-            ui->callback([this, index](string text) { if (auto v = entity.getComponent<SelfDestruct>()) v->code[index] = text.toInt(); });
-            new_page->apply_functions.push_back([this, ui, index]() { string text = ui->getText(); if (!text.empty()) { if (auto v = entity.getComponent<SelfDestruct>()) v->code[index] = text.toInt(); } });
+            ui->update_func = [this, ui, index]() -> string
+            {
+                if (auto v = entity.getComponent<SelfDestruct>())
+                    return string(static_cast<float>(v->code[index]), 0);
+
+                return ui->getText();
+            };
+            ui->callback(
+                [this, index](string text)
+                {
+                    if (auto v = entity.getComponent<SelfDestruct>())
+                        v->code[index] = text.toInt();
+                }
+            );
+            new_page->apply_functions.push_back(
+                [this, ui, index]()
+                {
+                    string text = ui->getText();
+                    if (!text.empty())
+                    {
+                        if (auto v = entity.getComponent<SelfDestruct>())
+                            v->code[index] = text.toInt();
+                    }
+                }
+            );
         };
+
         auto add_selfdestruct_bool = [this, &new_page](const string& label, int index)
         {
             auto row = new GuiElement(new_page->tweaks, "");
-            row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-            auto ui = new GuiToggleTweak(row, label, [this, index](bool value) { if (auto v = entity.getComponent<SelfDestruct>()) v->confirmed[index] = value; });
-            ui->update_func = [this, ui, index]() -> bool { if (auto v = entity.getComponent<SelfDestruct>()) return v->confirmed[index]; return ui->getValue(); };
-            new_page->apply_functions.push_back([this, ui, index]() { if (auto v = entity.getComponent<SelfDestruct>()) v->confirmed[index] = ui->getValue(); });
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            auto ui = new GuiToggleTweak(row, label,
+                [this, index](bool value)
+                {
+                    if (auto v = entity.getComponent<SelfDestruct>())
+                        v->confirmed[index] = value;
+                }
+            );
+            ui->update_func = [this, ui, index]() -> bool
+            {
+                if (auto v = entity.getComponent<SelfDestruct>())
+                    return v->confirmed[index];
+
+                return ui->getValue();
+            };
+
+            new_page->apply_functions.push_back(
+                [this, ui, index]()
+                {
+                    if (auto v = entity.getComponent<SelfDestruct>())
+                        v->confirmed[index] = ui->getValue();
+                }
+            );
         };
+
         auto add_selfdestruct_crew = [this, &new_page](const string& label, int index, bool entry)
         {
             auto row = new GuiElement(new_page->tweaks, "");
-            row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
-            (new GuiLabel(row, "", label, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-            auto ui = new GuiSelectorTweak(row, "ENUM_SELECTOR", [this, index, entry](int selection_index, string value) {
-                if (auto v = entity.getComponent<SelfDestruct>()) { if (entry) v->entry_position[index] = static_cast<CrewPosition>(selection_index); else v->show_position[index] = static_cast<CrewPosition>(selection_index); }
-            });
+            row
+                ->setSize(GuiElement::GuiSizeMax, 30.0f)
+                ->setAttribute("layout", "horizontal");
+
+            (new GuiLabel(row, "", label, 20.0f))
+                ->setAlignment(sp::Alignment::CenterRight)
+                ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
+            auto ui = new GuiSelectorTweak(row, "ENUM_SELECTOR",
+                [this, index, entry](int selection_index, string value)
+                {
+                    if (auto v = entity.getComponent<SelfDestruct>())
+                    {
+                        if (entry)
+                            v->entry_position[index] = static_cast<CrewPosition>(selection_index);
+                        else
+                            v->show_position[index] = static_cast<CrewPosition>(selection_index);
+                    }
+                }
+            );
+
             for (int enum_value = 0; enum_value < static_cast<int>(CrewPosition::MAX); enum_value++)
-                ui->addEntry(crewPositionToString(static_cast<CrewPosition>(enum_value)), string(enum_value));
-            ui->update_func = [this, ui, index, entry]() -> int {
-                if (auto v = entity.getComponent<SelfDestruct>()) return static_cast<int>(entry ? v->entry_position[index] : v->show_position[index]);
+            {
+                ui->addEntry(
+                    crewPositionToString(static_cast<CrewPosition>(enum_value)),
+                    string(enum_value)
+                );
+            }
+
+            ui->update_func = [this, ui, index, entry]() -> int
+            {
+                if (auto v = entity.getComponent<SelfDestruct>())
+                {
+                    return static_cast<int>(
+                        entry
+                            ? v->entry_position[index]
+                            : v->show_position[index]
+                    );
+                }
+
                 return ui->getSelectionIndex();
             };
-            new_page->apply_functions.push_back([this, ui, index, entry]() {
-                int idx = ui->getSelectionIndex();
-                if (idx >= 0) { if (auto v = entity.getComponent<SelfDestruct>()) { if (entry) v->entry_position[index] = static_cast<CrewPosition>(idx); else v->show_position[index] = static_cast<CrewPosition>(idx); } }
-            });
+
+            new_page->apply_functions.push_back(
+                [this, ui, index, entry]()
+                {
+                    int idx = ui->getSelectionIndex();
+                    if (idx >= 0)
+                    {
+                        if (auto v = entity.getComponent<SelfDestruct>())
+                        {
+                            if (entry)
+                                v->entry_position[index] = static_cast<CrewPosition>(idx);
+                            else
+                                v->show_position[index] = static_cast<CrewPosition>(idx);
+                        }
+                    }
+                }
+            );
         };
+
         for (int i = 0; i < SelfDestruct::max_codes; i++)
         {
-            add_selfdestruct_code(tr("tweak-text", "Code {index}:").format({{"index", string(i + 1)}}), i);
-            add_selfdestruct_bool(tr("tweak-text", "Confirmed {index}:").format({{"index", string(i + 1)}}), i);
-            add_selfdestruct_crew(tr("tweak-text", "Entry position {index}:").format({{"index", string(i + 1)}}), i, true);
-            add_selfdestruct_crew(tr("tweak-text", "Show position {index}:").format({{"index", string(i + 1)}}), i, false);
+            const string index = string(i + 1);
+
+            add_selfdestruct_code(
+                tr("tweak-text", "Code {index}:").format({
+                    {"index", index}
+                }),
+                i
+            );
+            add_selfdestruct_bool(
+                tr("tweak-text", "Confirmed {index}:").format({
+                    {"index", index}
+                }),
+                i
+            );
+            add_selfdestruct_crew(
+                tr("tweak-text", "Entry position {index}:").format({
+                    {"index", index}
+                }),
+                i,
+                true
+            );
+            add_selfdestruct_crew(
+                tr("tweak-text", "Show position {index}:").format({
+                    {"index", index}
+                }),
+                i,
+                false
+            );
         }
     }
     addPageToGroup(countermeasures_group);
@@ -5332,6 +5855,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Align rotation with transform facing"),
             [this](bool value)
             {
@@ -5342,7 +5866,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<RadarTrace>();
             return v && (v->flags & RadarTrace::Rotate);
         };
@@ -5352,6 +5877,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Color by faction"),
             [this](bool value)
             {
@@ -5362,7 +5888,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<RadarTrace>();
             return v && (v->flags & RadarTrace::ColorByFaction);
         };
@@ -5372,6 +5899,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Render as arrow if not scanned"),
             [this](bool value)
             {
@@ -5382,7 +5910,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<RadarTrace>();
             return v && (v->flags & RadarTrace::ArrowIfNotScanned);
         };
@@ -5392,6 +5921,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         auto ui = new GuiToggleTweak(row, tr("tweak-text", "Use additive blending"),
             [this](bool value)
             {
@@ -5402,7 +5932,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<RadarTrace>();
             return v && (v->flags & RadarTrace::BlendAdd);
         };
@@ -5422,7 +5953,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        ui->update_func = [this]() -> bool {
+        ui->update_func = [this]() -> bool
+        {
             auto v = entity.getComponent<RadarTrace>();
             return v && (v->flags & RadarTrace::LongRange);
         };
@@ -5502,11 +6034,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Mesh:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return v->mesh.name;
 
@@ -5525,11 +6060,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Texture:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return v->texture.name;
 
@@ -5548,11 +6086,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Specular texture:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return v->specular_texture.name;
 
@@ -5571,11 +6112,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Illumination texture:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return v->illumination_texture.name;
 
@@ -5594,11 +6138,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         row
             ->setSize(GuiElement::GuiSizeMax, 30.0f)
             ->setAttribute("layout", "horizontal");
+
         (new GuiLabel(row, "", tr("tweak-text", "Normal texture:"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+
         auto ui = new GuiTextTweak(row);
-        ui->update_func = [this]() -> string {
+        ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return v->normal_texture.name;
 
@@ -5624,22 +6171,46 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
         auto x_ui = new GuiTextTweak(row);
-        x_ui->update_func = [this]() -> string {
+        x_ui->update_func = [this]() -> string
+        {
             if (auto v = entity.getComponent<MeshRenderComponent>())
                 return string(v->mesh_offset.x, 3);
+
             return "";
         };
-        x_ui->callback([this](string t) {
-            if (auto v = entity.getComponent<MeshRenderComponent>())
-                v->mesh_offset.x = t.toFloat();
-        });
+        x_ui->callback(
+            [this](string t)
+            {
+                if (auto v = entity.getComponent<MeshRenderComponent>())
+                    v->mesh_offset.x = t.toFloat();
+            }
+        );
 
         auto y_ui = new GuiTextTweak(row);
-        y_ui->update_func = [this]() -> string { if (auto v = entity.getComponent<MeshRenderComponent>()) return string(v->mesh_offset.y, 3); return ""; };
+        y_ui->update_func = [this]() -> string
+        {
+            if (auto v = entity.getComponent<MeshRenderComponent>())
+                return string(v->mesh_offset.y, 3);
+
+            return "";
+        };
         y_ui->callback([this](string t) { if (auto v = entity.getComponent<MeshRenderComponent>()) v->mesh_offset.y = t.toFloat(); });
+
         auto z_ui = new GuiTextTweak(row);
-        z_ui->update_func = [this]() -> string { if (auto v = entity.getComponent<MeshRenderComponent>()) return string(v->mesh_offset.z, 3); return ""; };
-        z_ui->callback([this](string t) { if (auto v = entity.getComponent<MeshRenderComponent>()) v->mesh_offset.z = t.toFloat(); });
+        z_ui->update_func = [this]() -> string
+        {
+            if (auto v = entity.getComponent<MeshRenderComponent>())
+                return string(v->mesh_offset.z, 3);
+
+            return "";
+        };
+        z_ui->callback(
+            [this](string t)
+            {
+                if (auto v = entity.getComponent<MeshRenderComponent>())
+                    v->mesh_offset.z = t.toFloat();
+            }
+        );
     }
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Bank angle:"), MeshRenderComponent, bank_angle);
     ADD_VEC4_COLOR_TWEAK(tr("tweak-text", "Illumination modulation:"), MeshRenderComponent, illumination_modulation);
@@ -5657,18 +6228,21 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
         auto ui = new GuiEngineEmittersTweak(row);
-        ui->update_func = [this]() -> std::vector<EngineEmitter::Emitter> {
+        ui->update_func = [this]() -> std::vector<EngineEmitter::Emitter>
+        {
             if (auto v = entity.getComponent<EngineEmitter>()) return v->emitters;
             return {};
         };
-        ui->on_add = [this](const EngineEmitter::Emitter& e) {
+        ui->on_add = [this](const EngineEmitter::Emitter& e)
+        {
             if (auto v = entity.getComponent<EngineEmitter>())
             {
                 v->emitters.push_back(e);
                 v->emitters_dirty = true;
             }
         };
-        ui->on_update = [this](int index, const EngineEmitter::Emitter& e) {
+        ui->on_update = [this](int index, const EngineEmitter::Emitter& e)
+        {
             auto v = entity.getComponent<EngineEmitter>();
             if (v && index >= 0 && index < static_cast<int>(v->emitters.size()))
             {
@@ -5676,7 +6250,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 v->emitters_dirty = true;
             }
         };
-        ui->on_remove = [this](int index) {
+        ui->on_remove = [this](int index)
+        {
             auto v = entity.getComponent<EngineEmitter>();
             if (v && index >= 0 && index < static_cast<int>(v->emitters.size()))
             {
@@ -5797,14 +6372,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 if (auto v = entity.getComponent<DestroyedByAreaDamage>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::Energy));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::Energy));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::Energy));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::Energy));
                 }
             }
         );
         ui->update_func = [this]() -> bool {
             auto v = entity.getComponent<DestroyedByAreaDamage>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::Energy)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::Energy)));
         };
     }
     {
@@ -5815,14 +6392,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 if (auto v = entity.getComponent<DestroyedByAreaDamage>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::Kinetic));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::Kinetic));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::Kinetic));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::Kinetic));
                 }
             }
         );
         ui->update_func = [this]() -> bool {
             auto v = entity.getComponent<DestroyedByAreaDamage>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::Kinetic)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::Kinetic)));
         };
     }
     {
@@ -5833,14 +6412,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             {
                 if (auto v = entity.getComponent<DestroyedByAreaDamage>())
                 {
-                    if (value) v->damaged_by_flags |= (1 << int(DamageType::EMP));
-                    else v->damaged_by_flags &= ~(1 << int(DamageType::EMP));
+                    if (value)
+                        v->damaged_by_flags |= (1 << static_cast<int>(DamageType::EMP));
+                    else
+                        v->damaged_by_flags &= ~(1 << static_cast<int>(DamageType::EMP));
                 }
             }
         );
         ui->update_func = [this]() -> bool {
             auto v = entity.getComponent<DestroyedByAreaDamage>();
-            return v && (v->damaged_by_flags & (1 << int(DamageType::EMP)));
+            return v && (v->damaged_by_flags & (1 << static_cast<int>(DamageType::EMP)));
         };
     }
     addPageToGroup(combat_group);
@@ -5974,9 +6555,11 @@ void GuiEntityTweak::open(sp::ecs::Entity e, string select_component)
                         }
                     }
                     for (auto page : pages) page->hide();
+
                     pages[page_index]->show();
                     showPageDescription(page_index);
                     show();
+
                     return;
                 }
             }
@@ -6072,10 +6655,7 @@ void GuiEntityTweak::showSearchResults(const string& query)
         pages[search_result_indices[0]]->show();
         showPageDescription(search_result_indices[0]);
     }
-    else
-    {
-        component_description->setText("");
-    }
+    else component_description->setText("");
 }
 
 void GuiEntityTweak::showPageDescription(int page_index)
@@ -6089,12 +6669,13 @@ void GuiEntityTweak::showPageDescription(int page_index)
 GuiTweakPage::GuiTweakPage(GuiContainer* owner)
 : GuiElement(owner, "")
 {
-    add_remove_button = new GuiButton(this, "ADD_REMOVE", "", [this](){
-        if (has_component(entity))
-            remove_component(entity);
-        else
-            add_component(entity);
-    });
+    add_remove_button = new GuiButton(this, "ADD_REMOVE", "",
+        [this]()
+        {
+            if (has_component(entity)) remove_component(entity);
+            else add_component(entity);
+        }
+    );
     add_remove_button
         ->setSize(300.0f, GuiElement::GuiSizeRow)
         ->setAttribute("alignment", "topcenter");
