@@ -42,6 +42,8 @@ public:
     string description;
     // Callbacks run when applying changes to the tweak page.
     std::vector<std::function<void()>> apply_functions;
+    // Optional callback run after direct edits, for components with dirty flags.
+    std::function<void()> mark_dirty;
     // Tweak rows with conditional visibility, for context-dependent properties.
     struct ConditionalTweaks
     {
