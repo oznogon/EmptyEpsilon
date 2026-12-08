@@ -237,3 +237,5 @@ gm-tweak-scroll XXXXXXXX -- GuiScrollContainer instead
 gm-tweaks-rewrite 20261207 -- tweaks, controls that weren't already added adapted to refactored panel
 2997-themable-minesweeper-flag 20261207 -- adapted to refactored minigame, themeing
 fix-missile-planet-collisions 20261207 -- addressed through Lua instead
+
+set-size 20261208
