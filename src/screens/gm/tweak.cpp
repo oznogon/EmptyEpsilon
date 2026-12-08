@@ -4373,6 +4373,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         };
     }
     addPageToGroup(ship_systems_group);
+    addPageToGroup(combat_group);
 
     // Custom impulse command control.
     ADD_PAGE(tr("tweak-tab", "Impulse engine"), ImpulseEngine);
