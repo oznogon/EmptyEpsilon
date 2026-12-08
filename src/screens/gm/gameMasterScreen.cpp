@@ -539,7 +539,7 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
             }
         }
     );
-    db_listbox->refresh_func = [this]() -> GuiAutoRefreshListbox::entry_list_t
+    db_listbox->refresh_func = []() -> GuiAutoRefreshListbox::entry_list_t
     {
         GuiAutoRefreshListbox::entry_list_t entries;
         for (auto [entity, db] : sp::ecs::Query<Database>())
