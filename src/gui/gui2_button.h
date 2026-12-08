@@ -17,6 +17,8 @@ protected:
     sp::Alignment icon_alignment;
     float icon_rotation;
     float icon_size = 0.8f;
+    glm::u8vec4 icon_color{255, 255, 255, 255};
+    bool icon_color_set = false;
     const GuiThemeStyle* back_style;
     const GuiThemeStyle* front_style;
 public:
@@ -30,6 +32,7 @@ public:
     GuiButton* setTextSize(float size);
     GuiButton* setIcon(string icon_name, sp::Alignment icon_alignment = sp::Alignment::CenterLeft, float rotation = 0);
     GuiButton* setIconSize(float size);
+    GuiButton* setIconColor(glm::u8vec4 color);
     GuiButton* setStyle(const string& style);
     string getText() const;
     string getIcon() const;
