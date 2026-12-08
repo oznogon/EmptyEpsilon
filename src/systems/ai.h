@@ -24,7 +24,7 @@ class AISystem : public sp::ecs::System
     float total_heavy_time = 0.0f;
     int total_ai_count = 0;
     int frame_count = 0;
-    int immediate_heavy_count = 0;
+    [[maybe_unused]] int immediate_heavy_count = 0; // metrics
 #endif
     struct LastAIState {
         AIOrder orders = AIOrder::Idle;
