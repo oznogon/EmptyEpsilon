@@ -8,6 +8,11 @@ local planetPrefab = Prefab("Planet", SpaceObjectPrefab, {
         physics = { type = "static", size = 5000 },
         avoid_object = { range = 6000 },
         never_radar_blocked = {},
+        hull = {
+            allow_destruction = false,
+            current = 1,
+            max = 1,
+        },
     },
     generate = function(ctx)
         return { transform = { rotation = random(0, 360) } }
