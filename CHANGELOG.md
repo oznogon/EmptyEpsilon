@@ -17,14 +17,20 @@
 - GM screen database entry, missile weapon data, and faction entity editing lists now include a button that creates a blank entity with only the corresponding component
   - Related lists update while open, so newly created components appear and removed components disappear immediately
 - GM screen now has toggle buttons for modifier-key toggled (<kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Ctrl</kbd>) pointer selection states, allowing pointer-only use of those states
-- GM screen info sidebar now lists order and weapon targets if the selected entity has them
+- GM screen info sidebar now lists AI orders and weapons target if the selected entity has them
 - On-fire callback functions for mounts (`mount.on_mount_fire`)
 - Lua APIs for missile weapon data callbacks, run for events involving missile instances of that type: `onSpawn`, `onCollision`, `onLifetimeExpire`, `onExplode`
+- New theming options
+  - Minesweeper and lights out hacking minigames can now be themed
+  - GuiButton/GuiToggleButton icon_color can now be themed across all states
 
 ### Changes
 
 - GM tweak lists and panels for missile weapon data, factions, and database entries now use localized display names
 - GM screen info key/value displays for distance and movement rates now use localized strings for values
+- Hull component page now appears in the Combat group of the GM tweaksp anel
+- "Delete waypoint" button on Operations now appears only when a waypoint is selected
+- "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
 - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
 - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
 
@@ -35,6 +41,11 @@
 - Restored AI ship orders to GM screen info sidebar
 - Fog effects affect distant objects only when inside of nebulae
 - Distant nebulae no longer render over billboards like black holes and wormholes
+- Lua `setSize()` now works across many types of entities to resize several other components' radii, and now correctly scales arbitrary meshes to the given radius in world units
+- Added a null hull to Planets and made them indestructible by damage, which means missiles and other entities that collide only with hulled entities now collide with planets
+- Mixed- and lower-case control codes are now handled as case-insensitive, as in legacy
+- Probe View can now target waypoints
+- GuiSelector popups correctly update selected button state and visibillity when keybinds change the selector's state instead of mouse/touch
 
 ## [2026-11]
 
@@ -199,7 +210,8 @@
 - 4K texture atlas detection and support
   - Default behavior uses largest available of 2K (old default) and 4K
   - If 4K, double font rendering texture size
-- Hull component added to missiles and asteroids, making them targetable and destroyable
+- Hull component added to missiles and asteroids, making them targetable and destroyable (BC parity)
+  - This is a **BREAKING CHANGE** from upstream, where missiles intentionally can't be targeted or destroyed, and don't collide with each other. Can be reverted by removing hull from Lua APIs for entities (missile.lua, asteroid.lua)
 - Fractional (<1x) time scales on GM screen (upstream 2887)
 - Multiline text entry now allowed in certain GuiTextEntry fields, primarily LuaConsole (shift+enter for linebreak; linebreaks also copy/paste correctly)
 - AI/pathfinding logic moved to background thread, reducing main thread blocking

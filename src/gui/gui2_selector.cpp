@@ -55,6 +55,16 @@ GuiSelector::GuiSelector(GuiContainer* owner, string id, func_t func)
         ->setAttribute("layout", "vertical");
 }
 
+GuiSelector::~GuiSelector()
+{
+    popup->destroy();
+}
+
+void GuiSelector::onUpdate()
+{
+    if (!isEffectivelyVisible()) popup->hide();
+}
+
 void GuiSelector::onDraw(sp::RenderTarget& renderer)
 {
     left->setEnable(enabled);
@@ -74,6 +84,14 @@ void GuiSelector::onDraw(sp::RenderTarget& renderer)
     // layout), so use it directly to position the popup.
     const float max_popup_height = button_height * 10.0f;
     float popup_height = std::min(static_cast<float>(entries.size()) * button_height, max_popup_height);
+
+    // Synchronize popup button state with selection.
+    if (popup->isEffectivelyVisible())
+    {
+        for (unsigned int n = 0; n < popup_buttons.size(); n++)
+            popup_buttons[n]->setValue(static_cast<int>(n) == selection_index);
+    }
+
     float top = rect.position.y;
     top = std::clamp(top, 0.0f, renderer.getVirtualSize().y - popup_height);
 

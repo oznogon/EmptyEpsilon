@@ -211,6 +211,7 @@ patch-2 20261125 -- addToShipLog color param issue, adapted to reformatted scena
 patch-3 20261125 -- addToShipLog color param issue, adapted to reformatted scenario scripts
 patch-4 20261125 -- addToShipLog color param issue, adapted to reformatted scenario scripts
 
+kzsh:issues/2948 XXXXXXXX -- previously addressed by scroll container
 kzsh:issues/2950 XXXXXXXX -- previously addressed in OLD.lua ShipTemplate refactoring
 
 patch-2 20261127 -- fix varname typo in string formatting
@@ -243,3 +244,10 @@ gm-tweaks-rewrite 20261207 -- tweaks, controls that weren't already added adapte
 fix-missile-planet-collisions 20261207 -- addressed through Lua instead
 
 set-size 20261208
+2978-hide-guiselector-popup 20261208 -- adapted to isEffectivelyVisible
+2978-sync-guiselection-button 20261208
+rotation-tweak XXXXXXXX -- previously implemented
+dkapell:collisionfix XXXXXXXX -- covered by pathfinding refactor
+fix-init-order-warnings XXXXXXXX -- unnecessary
+2978-missing-cinematic-tot-hotkey XXXXXXXX -- previously implemented in cinematic view refactor
+2978-hide-guiselector-popup XXXXXXXX -- previously fixed
