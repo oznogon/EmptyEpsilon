@@ -226,7 +226,7 @@ void MissileSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity e,
     auto physics = e.getComponent<sp::Physics>();
     if (!physics) return;
 
-    auto r = physics->getSize().x;
+    auto r = physics->getLargestDimension();
     if (r <= 0.0f) return;
 
     renderer.drawCircleOutline(
