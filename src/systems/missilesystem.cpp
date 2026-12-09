@@ -61,7 +61,7 @@ void MissileSystem::update(float delta)
                             if (auto target_transform = target_entity.getComponent<sp::Transform>())
                             {
                                 float target_angle = vec2ToAngle(target_transform->getPosition() - transform->getPosition());
-                                tube.direction = tube.rotateMountTurretTowards(tube.direction, transform->getRotation(), target_angle, tube.turret_direction, tube.turret_arc, rotation_rate);
+                                tube.direction = tube.rotateMountTurretToward(tube.direction, transform->getRotation(), target_angle, tube.turret_direction, tube.turret_arc, rotation_rate);
                             }
                             else
                                 tube.direction = tube.resetMountTurret(tube.direction, tube.turret_direction, rotation_rate);

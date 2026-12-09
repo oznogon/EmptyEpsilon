@@ -100,7 +100,7 @@ void UtilityBeamSystem::update(float delta)
                 if (auto aim_transform = aim_target.getComponent<sp::Transform>())
                 {
                     float target_angle = vec2ToAngle(aim_transform->getPosition() - position);
-                    utility_mount->direction = utility_mount->rotateMountTurretTowards(utility_mount->direction, rotation, target_angle, utility_mount->turret_direction, utility_mount->turret_arc, rotation_rate);
+                    utility_mount->direction = utility_mount->rotateMountTurretToward(utility_mount->direction, rotation, target_angle, utility_mount->turret_direction, utility_mount->turret_arc, rotation_rate);
                 }
                 else
                 {

@@ -125,7 +125,7 @@ struct Mount
     // turret arc, at the given rotation rate. If the target is outside of the
     // turret arc, rotate the aim angle back toward the mount's default turret
     // direction instead.
-    float rotateMountTurretTowards(float aim_angle, float ship_rotation, float target_angle, float turret_direction, float turret_arc, float rotation_rate)
+    float rotateMountTurretToward(float aim_angle, float ship_rotation, float target_angle, float turret_direction, float turret_arc, float rotation_rate)
     {
         const float turret_angle_diff = angleDifference(turret_direction + ship_rotation, target_angle);
 
