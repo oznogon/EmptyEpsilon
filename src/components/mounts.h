@@ -121,6 +121,28 @@ struct Mount
         return (type_allowed_mask == (1U << type_index));
     }
 
+    // Keep the turret's center direction within the mount's firing arc.
+    float getTurretDirection() const { return turret_direction; }
+    void setTurretDirection(float value)
+    {
+        // A mount with no firing arc can't fire, so don't constrain its turret
+        // direction. This also allows bulk component assignment to set
+        // turret_direction before arc and direction are set.
+        if (arc <= 0.0f)
+        {
+            turret_direction = value;
+            return;
+        }
+
+        const float half_arc = arc * 0.5f;
+        const float diff = angleDifference(direction, value);
+
+        if (diff > half_arc) value = direction + half_arc;
+        else if (diff < -half_arc) value = direction - half_arc;
+
+        turret_direction = value;
+    }
+
     // Rotate a turreted mount's aim angle toward a target angle within the mount's
     // turret arc, at the given rotation rate. If the target is outside of the
     // turret arc, rotate the aim angle back toward the mount's default turret
@@ -142,15 +164,13 @@ struct Mount
         return aim_angle + (angle_diff / fabsf(angle_diff)) * std::min(rotation_rate, fabsf(angle_diff));
     }
 
-    // Rotate a turreted mount's aim angle back toward its default turret direction,
-    // at the given rotation rate.
+    // Rotate a turreted mount's aim angle back toward the center of its turret
+    // arc, at the given rotation rate.
     float resetMountTurret(float aim_angle, float turret_direction, float rotation_rate)
     {
-        const float reset_angle_diff = angleDifference(aim_angle, turret_direction);
-
-        if (fabsf(reset_angle_diff) <= 0.0f) return aim_angle;
-
-        return aim_angle + (reset_angle_diff / fabsf(reset_angle_diff)) * std::min(rotation_rate, fabsf(reset_angle_diff));
+        // Aim at the center of a full-circle arc, which is always within the arc,
+        // so this never recurses back into resetMountTurret.
+        return rotateMountTurretToward(aim_angle, 0.0f, turret_direction, turret_direction, 360.0f, rotation_rate);
     }
 };
 

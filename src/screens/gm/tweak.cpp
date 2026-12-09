@@ -3013,6 +3013,25 @@ private:
             if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->VECTOR.size())) \
                 v->VECTOR[vector_selector->getSelectedVectorIndex()].VALUE = static_cast<std::remove_reference_t<decltype(v->VECTOR[0].VALUE)>>(normalizeAngle(val)); }; \
     } while(0)
+// Add a rotation dial to tweak a 0-360 float value in a vector of the given
+// component using getter and setter functions.
+#define ADD_VECTOR_ROTATION_TWEAK_GS(LABEL, COMPONENT, VECTOR, GET, SET) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row->setSize(GuiElement::GuiSizeMax, 60.0f)->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiRotationDialTweak(row); \
+        ui->update_func = [this, vector_selector, ui]() -> float { auto v = entity.getComponent<COMPONENT>(); \
+            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->VECTOR.size())) { \
+                const float value = v->VECTOR[vector_selector->getSelectedVectorIndex()].GET(); \
+                const float normalized = normalizeAngle(value); \
+                if (normalized != value) v->VECTOR[vector_selector->getSelectedVectorIndex()].SET(normalized); \
+                return normalizeAngle(v->VECTOR[vector_selector->getSelectedVectorIndex()].GET()); \
+            } \
+            return normalizeAngle(ui->value_entry->getText().toFloat()); }; \
+        ui->callback = [this, vector_selector](float val) { auto v = entity.getComponent<COMPONENT>(); \
+            if (v && vector_selector->getSelectedVectorIndex() >= 0 && vector_selector->getSelectedVectorIndex() < static_cast<int>(v->VECTOR.size())) \
+                v->VECTOR[vector_selector->getSelectedVectorIndex()].SET(normalizeAngle(val)); }; \
+    } while(0)
 // Add a selector to tweak an enumerated value in a vector of the given
 // component.
 #define ADD_VECTOR_NUM_BAR_TWEAK_DYNAMIC(LABEL, COMPONENT, VECTOR, MIN_VALUE, MAX_MEMBER, VALUE) do { \
@@ -4596,7 +4615,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_NUM_BAR_TWEAK(tr("tweak-text", "Cooldown:"), Mounts, mounts, 0.0f, 10.0f, cooldown);
     ADD_VECTOR_TEXT_TWEAK(tr("tweak-text", "Texture:"), Mounts, mounts, texture);
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
-    ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Turret direction:"), Mounts, mounts, turret_direction);
+    ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
 
     ADD_LABEL(tr("tweak-text", "Beam weapons system"));
@@ -4620,7 +4639,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_BOOL_TWEAK(tr("tweak-text", "Fixed arc:"), Mounts, mounts, fixed_arc);
     ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Beam direction:"), Mounts, mounts, direction);
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
-    ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Turret direction:"), Mounts, mounts, turret_direction);
+    ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
     ADD_VECTOR_BOOL_TWEAK(tr("tweak-text", "Turret locked:"), Mounts, mounts, turret_locked);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Range:"), Mounts, mounts, range);
@@ -4746,7 +4765,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_VEC3_TWEAK(tr("tweak-text", "Position:"), Mounts, mounts, position);
     ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Direction:"), Mounts, mounts, direction);
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
-    ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Turret direction:"), Mounts, mounts, turret_direction);
+    ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Cycle time:"), Mounts, mounts, cycle_time);
 
@@ -4802,7 +4821,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_BOOL_TWEAK(tr("tweak-text", "Fixed arc:"), Mounts, mounts, fixed_arc);
     ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Beam direction:"), Mounts, mounts, direction);
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
-    ADD_VECTOR_ROTATION_TWEAK(tr("tweak-text", "Turret direction:"), Mounts, mounts, turret_direction);
+    ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
     ADD_VECTOR_BOOL_TWEAK(tr("tweak-text", "Turret locked:"), Mounts, mounts, turret_locked);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Max range:"), Mounts, mounts, max_range);
