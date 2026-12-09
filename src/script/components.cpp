@@ -137,6 +137,18 @@
             t->A[n].MEMBER = sp::script::Convert<decltype(t->A[n].MEMBER)>::fromLua(L, -1); \
         } \
     };
+// Bind an array member using getter and setter functions for validation.
+// The getter must be const.
+#define BIND_ARRAY_MEMBER_GS(T, A, NAME, GET, SET) \
+    sp::script::ComponentHandler<T>::indexed_members[NAME] = { \
+        [](lua_State* L, const void* ptr, int n) { \
+            auto t = reinterpret_cast<const T*>(ptr); \
+            return sp::script::Convert<decltype(std::declval<T>().A[0].GET())>::toLua(L, t->A[n].GET()); \
+        }, [](lua_State* L, void* ptr, int n) { \
+            auto t = reinterpret_cast<T*>(ptr); \
+            t->A[n].SET(sp::script::Convert<decltype(std::declval<T>().A[0].GET())>::fromLua(L, -1)); \
+        } \
+    };
 #define BIND_ARRAY_MEMBER_FLAG(T, A, MEMBER, NAME, MASK) \
     sp::script::ComponentHandler<T>::indexed_members[NAME] = { \
         [](lua_State* L, const void* ptr, int n) { \
@@ -768,14 +780,14 @@ void initComponentScriptBindings()
     BIND_ARRAY_MEMBER(Mounts, mounts, type);
     // Common
     BIND_ARRAY_MEMBER(Mounts, mounts, position);
-    BIND_ARRAY_MEMBER(Mounts, mounts, direction);
+    BIND_ARRAY_MEMBER_GS(Mounts, mounts, "direction", getDirection, setDirection);
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_arc);
-    BIND_ARRAY_MEMBER(Mounts, mounts, turret_direction);
+    BIND_ARRAY_MEMBER_GS(Mounts, mounts, "turret_direction", getTurretDirection, setTurretDirection);
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_rotation_rate);
     BIND_ARRAY_MEMBER(Mounts, mounts, cycle_time);
     BIND_ARRAY_MEMBER(Mounts, mounts, on_mount_fire);
     // Beam-specific
-    BIND_ARRAY_MEMBER(Mounts, mounts, arc);
+    BIND_ARRAY_MEMBER_GS(Mounts, mounts, "arc", getArc, setArc);
     BIND_ARRAY_MEMBER(Mounts, mounts, range);
     BIND_ARRAY_MEMBER(Mounts, mounts, damage);
     BIND_ARRAY_MEMBER(Mounts, mounts, energy_per_beam_fire);

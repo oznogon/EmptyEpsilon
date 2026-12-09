@@ -252,3 +252,5 @@ fix-init-order-warnings XXXXXXXX -- unnecessary
 2978-missing-cinematic-tot-hotkey XXXXXXXX -- previously implemented in cinematic view refactor
 2978-hide-guiselector-popup XXXXXXXX -- previously fixed
 2962-wormhole-right-click XXXXXXXX -- previously fixed in tweak refactor and Teleporter component
+
+3001-validate-turret-direction 20261209 -- adapt to Mounts

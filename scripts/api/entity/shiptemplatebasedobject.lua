@@ -30,6 +30,12 @@ function Entity:setTemplate(template_name)
                     restructured[i] = m
                 end
                 comp[key] = restructured
+                -- Validate turret directions after assigning mounts.
+                for i = 1, #restructured do
+                    if restructured[i].turret_direction ~= nil then
+                        comp[key][i].turret_direction = restructured[i].turret_direction
+                    end
+                end
             else
                 comp[key] = value
             end
