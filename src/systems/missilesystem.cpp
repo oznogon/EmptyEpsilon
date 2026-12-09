@@ -1,13 +1,13 @@
 #include "systems/missilesystem.h"
 #include "systems/beamweapon.h"
 #include "multiplayer_server.h"
-#include "particleEffect.h"
 #include "random.h"
 #include "gameGlobalInfo.h"
 #include "ecs/query.h"
 
 #include "components/avoidobject.h"
 #include "components/collision.h"
+#include "components/constantParticleEmitter.h"
 #include "components/destroy.h"
 #include "components/docking.h"
 #include "components/faction.h"
@@ -154,30 +154,6 @@ void MissileSystem::update(float delta)
         else physics.setAngularVelocity(angle_diff * homing.turn_rate);
     }
 
-    // TODO: Not really part of missile
-    for (auto [entity, emitter, transform] : sp::ecs::Query<ConstantParticleEmitter, sp::Transform>())
-    {
-        emitter.delay -= delta;
-        if (emitter.delay <= 0.0f)
-        {
-            emitter.delay = emitter.interval;
-            auto pos = glm::vec3(transform.getPosition().x, transform.getPosition().y, 0);
-            ParticleEngine::spawn(
-                pos,
-                pos + glm::vec3(
-                    random(-emitter.travel_random_range, emitter.travel_random_range),
-                    random(-emitter.travel_random_range, emitter.travel_random_range),
-                    random(-emitter.travel_random_range, emitter.travel_random_range)
-                ),
-                emitter.start_color,
-                emitter.end_color,
-                emitter.start_size,
-                emitter.end_size,
-                emitter.life_time
-            );
-        }
-    }
-
     if (game_server.isAlive())
     {
         for (auto [entity, deot, transform] : sp::ecs::Query<DelayedExplodeOnTouch, sp::Transform>())
@@ -226,7 +202,7 @@ void MissileSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity e,
     auto physics = e.getComponent<sp::Physics>();
     if (!physics) return;
 
-    auto r = physics->getSize().x;
+    auto r = physics->getLargestDimension();
     if (r <= 0.0f) return;
 
     renderer.drawCircleOutline(
@@ -249,9 +225,8 @@ void MissileSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity en
         if (mount.type != MountType::MissileWeapon) continue;
         if (mount.turret_arc == 0.0f) continue;
 
-        // Draw the turret's bounds, at low opacity to visually distinguish
-        // from beam turret arcs.
-        glm::u8vec4 color{128, 160, 255, 48};
+        // Draw the turret's bounds.
+        glm::u8vec4 color = mount.state == MountState::Firing ? mount.arc_color_fire : mount.arc_color;
 
         auto arc_center = rotateVec2(glm::vec2(mount.position.x, mount.position.y) * scale, rotation) + screen_position;
         float display_range = 2000.0f * scale;

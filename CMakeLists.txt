@@ -606,6 +606,7 @@ set(MAIN_SOURCES
     src/components/teleporter.h
     src/components/avoidobject.h
     src/components/sfx.h
+    src/components/constantParticleEmitter.h
     src/components/missile.h
     src/components/database.h
     src/components/zone.h
@@ -633,6 +634,8 @@ set(MAIN_SOURCES
     src/systems/utilityBeam.cpp
     src/systems/lifetimesystem.h
     src/systems/lifetimesystem.cpp
+    src/systems/constantParticleEmitter.h
+    src/systems/constantParticleEmitter.cpp
     src/systems/missilesystem.h
     src/systems/missilesystem.cpp
     src/systems/warpsystem.h
@@ -761,6 +764,8 @@ set(MAIN_SOURCES
     src/multiplayer/scanning.cpp
     src/multiplayer/missile.h
     src/multiplayer/missile.cpp
+    src/multiplayer/constantParticleEmitter.h
+    src/multiplayer/constantParticleEmitter.cpp
     src/multiplayer/missiletubes.h
     src/multiplayer/missiletubes.cpp
     src/multiplayer/mounts.h

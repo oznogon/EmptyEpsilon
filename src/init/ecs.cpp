@@ -10,6 +10,7 @@
 #include "multiplayer/cinematicCamera.h"
 #include "multiplayer/collision.h"
 #include "multiplayer/comms.h"
+#include "multiplayer/constantParticleEmitter.h"
 #include "multiplayer/coolant.h"
 #include "multiplayer/customshipfunction.h"
 #include "multiplayer/database.h"
@@ -58,6 +59,7 @@
 #include "systems/cinematicCamera.h"
 #include "systems/collisionDamage.h"
 #include "systems/comms.h"
+#include "systems/constantParticleEmitter.h"
 #include "systems/coolantsystem.h"
 #include "systems/debugrender.h"
 #include "systems/destroy.h"
@@ -186,6 +188,7 @@ void initSystemsAndComponents()
     engine->registerSystem<BeamWeaponSystem>();
     engine->registerSystem<UtilityBeamSystem>();
     engine->registerSystem<LifeTimeSystem>();
+    engine->registerSystem<ConstantParticleEmitterSystem>();
     engine->registerSystem<MissileSystem>();
     engine->registerSystem<ShieldSystem>();
     engine->registerSystem<CoolantSystem>();

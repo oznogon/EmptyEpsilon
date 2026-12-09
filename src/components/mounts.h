@@ -55,6 +55,8 @@ struct Mount
     // Common (all types)
     glm::vec3 position{};
     float direction = 0.0f;
+    glm::u8vec4 arc_color{255, 0, 0, 128};
+    glm::u8vec4 arc_color_fire{255, 255, 0, 128};
     float cycle_time = 6.0f;
     float turret_arc = 0.0f;
     float turret_direction = 0.0f;
@@ -67,8 +69,6 @@ struct Mount
     float range = 0.0f;
     float energy_per_beam_fire = 3.0f;
     float heat_per_beam_fire = 0.02f;
-    glm::u8vec4 arc_color{255, 0, 0, 128};
-    glm::u8vec4 arc_color_fire{255, 255, 0, 128};
     string texture = "texture/beam_orange.png";
     float cooldown = 0.0f;
 
@@ -119,6 +119,20 @@ struct Mount
     {
         if (type_index < 0) return false;
         return (type_allowed_mask == (1U << type_index));
+    }
+
+    float getDirection() const { return direction; }
+    void setDirection(float value)
+    {
+        direction = value;
+        setTurretDirection(turret_direction);
+    }
+
+    float getArc() const { return arc; }
+    void setArc(float value)
+    {
+        arc = value;
+        setTurretDirection(turret_direction);
     }
 
     // Keep the turret's center direction within the mount's firing arc.

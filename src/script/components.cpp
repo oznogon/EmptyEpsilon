@@ -11,6 +11,7 @@
 #include "components/ai.h"
 #include "components/avoidobject.h"
 #include "components/beamweapon.h"
+#include "components/constantParticleEmitter.h"
 #include "components/beamWeaponTarget.h"
 #include "components/cinematicCamera.h"
 #include "components/collision.h"
@@ -780,14 +781,14 @@ void initComponentScriptBindings()
     BIND_ARRAY_MEMBER(Mounts, mounts, type);
     // Common
     BIND_ARRAY_MEMBER(Mounts, mounts, position);
-    BIND_ARRAY_MEMBER(Mounts, mounts, direction);
+    BIND_ARRAY_MEMBER_GS(Mounts, mounts, "direction", getDirection, setDirection);
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_arc);
     BIND_ARRAY_MEMBER_GS(Mounts, mounts, "turret_direction", getTurretDirection, setTurretDirection);
     BIND_ARRAY_MEMBER(Mounts, mounts, turret_rotation_rate);
     BIND_ARRAY_MEMBER(Mounts, mounts, cycle_time);
     BIND_ARRAY_MEMBER(Mounts, mounts, on_mount_fire);
     // Beam-specific
-    BIND_ARRAY_MEMBER(Mounts, mounts, arc);
+    BIND_ARRAY_MEMBER_GS(Mounts, mounts, "arc", getArc, setArc);
     BIND_ARRAY_MEMBER(Mounts, mounts, range);
     BIND_ARRAY_MEMBER(Mounts, mounts, damage);
     BIND_ARRAY_MEMBER(Mounts, mounts, energy_per_beam_fire);
