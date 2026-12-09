@@ -1,5 +1,6 @@
 #pragma once
 
+#include <glm/vec2.hpp>
 #include <glm/gtx/norm.hpp>
 
 static inline float polygonArea(const std::vector<glm::vec2>& path)
