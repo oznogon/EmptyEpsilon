@@ -95,7 +95,7 @@ void BeamWeaponSystem::update(float delta)
                             const float rotation_rate = mount.turret_rotation_rate * beamsys.getSystemEffectiveness();
                             if (rotation_rate > 0)
                             {
-                                mount.direction = mount.rotateMountTurretTowards(
+                                mount.direction = mount.rotateMountTurretToward(
                                     mount.direction,
                                     transform.getRotation(),
                                     angle,
