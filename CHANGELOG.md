@@ -24,6 +24,8 @@
 - "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
 - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
 - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
+- Arc colors can now be changed on all mounts, not just beams
+- Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
 
 ### Fixed
 
@@ -37,6 +39,7 @@
 - Mixed- and lower-case control codes are now handled as case-insensitive, as in legacy
 - Probe View can now target waypoints
 - GuiSelector popups correctly update selected button state and visibillity when keybinds change the selector's state instead of mouse/touch
+- Beam turret direction is now clamped to the beam arc (upstream 3001)
 
 ## [2026-11]
 
