@@ -5,4 +5,3 @@
 
 BASIC_REPLICATION_CLASS(MissileFlightReplication, MissileFlight);
 BASIC_REPLICATION_CLASS(MissileHomingReplication, MissileHoming);
-BASIC_REPLICATION_CLASS(ConstantParticleEmitterReplication, ConstantParticleEmitter);

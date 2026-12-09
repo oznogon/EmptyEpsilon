@@ -10,6 +10,7 @@
 #include "ecs/query.h"
 
 #include "components/collision.h"
+#include "components/constantParticleEmitter.h"
 #include "components/database.h"
 #include "components/name.h"
 #include "components/ai.h"

@@ -11,6 +11,7 @@
 #include "components/ai.h"
 #include "components/avoidobject.h"
 #include "components/beamweapon.h"
+#include "components/constantParticleEmitter.h"
 #include "components/beamWeaponTarget.h"
 #include "components/cinematicCamera.h"
 #include "components/collision.h"

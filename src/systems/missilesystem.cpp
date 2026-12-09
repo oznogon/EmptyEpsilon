@@ -1,13 +1,13 @@
 #include "systems/missilesystem.h"
 #include "systems/beamweapon.h"
 #include "multiplayer_server.h"
-#include "particleEffect.h"
 #include "random.h"
 #include "gameGlobalInfo.h"
 #include "ecs/query.h"
 
 #include "components/avoidobject.h"
 #include "components/collision.h"
+#include "components/constantParticleEmitter.h"
 #include "components/destroy.h"
 #include "components/docking.h"
 #include "components/faction.h"
@@ -152,30 +152,6 @@ void MissileSystem::update(float delta)
         else if (angle_diff < -1.0f)
             physics.setAngularVelocity(homing.turn_rate * -1.0f);
         else physics.setAngularVelocity(angle_diff * homing.turn_rate);
-    }
-
-    // TODO: Not really part of missile
-    for (auto [entity, emitter, transform] : sp::ecs::Query<ConstantParticleEmitter, sp::Transform>())
-    {
-        emitter.delay -= delta;
-        if (emitter.delay <= 0.0f)
-        {
-            emitter.delay = emitter.interval;
-            auto pos = glm::vec3(transform.getPosition().x, transform.getPosition().y, 0);
-            ParticleEngine::spawn(
-                pos,
-                pos + glm::vec3(
-                    random(-emitter.travel_random_range, emitter.travel_random_range),
-                    random(-emitter.travel_random_range, emitter.travel_random_range),
-                    random(-emitter.travel_random_range, emitter.travel_random_range)
-                ),
-                emitter.start_color,
-                emitter.end_color,
-                emitter.start_size,
-                emitter.end_size,
-                emitter.life_time
-            );
-        }
     }
 
     if (game_server.isAlive())
