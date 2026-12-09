@@ -249,9 +249,8 @@ void MissileSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity en
         if (mount.type != MountType::MissileWeapon) continue;
         if (mount.turret_arc == 0.0f) continue;
 
-        // Draw the turret's bounds, at low opacity to visually distinguish
-        // from beam turret arcs.
-        glm::u8vec4 color{128, 160, 255, 48};
+        // Draw the turret's bounds.
+        glm::u8vec4 color = mount.state == MountState::Firing ? mount.arc_color_fire : mount.arc_color;
 
         auto arc_center = rotateVec2(glm::vec2(mount.position.x, mount.position.y) * scale, rotation) + screen_position;
         float display_range = 2000.0f * scale;

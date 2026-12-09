@@ -4805,6 +4805,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Mount type:"), Mounts, mounts, type, static_cast<int>(MountType::BeamWeapon), static_cast<int>(MountType::UtilityBeam), mountTypeToString);
     ADD_VECTOR_VEC3_TWEAK(tr("tweak-text", "Position:"), Mounts, mounts, position);
     ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Direction:"), Mounts, mounts, getDirection, setDirection);
+    ADD_VECTOR_COLOR_TWEAK(tr("tweak-text", "Arc color:"), Mounts, mounts, arc_color);
+    ADD_VECTOR_COLOR_TWEAK(tr("tweak-text", "Arc color fire:"), Mounts, mounts, arc_color_fire);
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
     ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
@@ -4832,8 +4834,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Damage:"), Mounts, mounts, damage);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Energy per fire:"), Mounts, mounts, energy_per_beam_fire);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Heat per fire:"), Mounts, mounts, heat_per_beam_fire);
-    ADD_VECTOR_COLOR_TWEAK(tr("tweak-text", "Arc color:"), Mounts, mounts, arc_color);
-    ADD_VECTOR_COLOR_TWEAK(tr("tweak-text", "Arc color fire:"), Mounts, mounts, arc_color_fire);
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Damage type:"), Mounts, mounts, damage_type, static_cast<int>(DamageType::Energy), static_cast<int>(DamageType::EMP), damageTypeToString);
     ADD_VECTOR_NUM_BAR_TWEAK(tr("tweak-text", "Cooldown:"), Mounts, mounts, 0.0f, 10.0f, cooldown);
     ADD_VECTOR_TEXT_TWEAK(tr("tweak-text", "Texture:"), Mounts, mounts, texture);
