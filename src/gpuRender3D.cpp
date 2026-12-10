@@ -287,6 +287,11 @@ namespace Gpu3D
         return buffer;
     }
 
+    // MeshVertex buffer format shared by ships, planets, shields, decals and
+    // shader-based thrusters (object-shader variants consume all four
+    // attributes). Shared home for offset/format declaration, otherwise each
+    // mesh draw would carry its own copy, and a wrong offset would misbind
+    // uv/normal/tangent or cause SDL to reject and not draw the pipeline.
     const VertexInputLayout& meshLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3};
@@ -303,6 +308,12 @@ namespace Gpu3D
         return layout;
     }
 
+    // Subset of meshLayout() with only the attributes explosion.shader reads
+    // from the same MeshVertex sphere buffer.
+    // On macOS/Metal, declaring unused uv/tangent attributes corrupted the
+    // pipeline on creation. As such this probably shouldn't exist, but macOS is
+    // a wonderful operating system devoid of bugs and Metal is a very ergonomic
+    // interface.
     const VertexInputLayout& explosionLayout()
     {
         static const unsigned int locations[] = {0, 2};
@@ -317,6 +328,10 @@ namespace Gpu3D
         return layout;
     }
 
+    // Interleaved layout for per-draw generated quads like beams and decals.
+    // Declaration matches those shaders' inputs and the dynamic-upload buffer
+    // buffer layout. Without it each draw would need its own vertex
+    // declaration.
     const VertexInputLayout& quadLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -331,8 +346,9 @@ namespace Gpu3D
         return layout;
     }
 
-    // Split position/uv buffers (explosion fire ring): binding 0 = vec3
-    // positions, binding 1 = vec2 texcoords.
+    // Split position/UV buffers for quads, used for fire ring and explosion
+    // particles. Rewrite positions each frame, upload uv/index once in split
+    // streams to avoid re-uploading or binding the wrong buffer to a slot.
     const VertexInputLayout& splitQuadLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -347,6 +363,10 @@ namespace Gpu3D
         return layout;
     }
 
+    // Fullscreen post triangle, matching the warp/glitch shaders' vec2 inputs.
+    // Since it's one large triangle overlap and not a quad, using quadLayout()
+    // would read a vec3 position and a UV offset 4 bytes off from every 16-byte
+    // vertex.
     const VertexInputLayout& postLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -361,6 +381,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Position-only layout for the starbox cube.
     const VertexInputLayout& positionLayout()
     {
         static const unsigned int locations[] = {0};
@@ -372,7 +393,8 @@ namespace Gpu3D
         return layout;
     }
 
-    // Particles: binding 0 = ParticleData {pos3, color3, size}, binding 1 = uv2.
+    // Map particle streams onto particles.shader's non-sequential locations,
+    // otherwise particles draw with the wrong tints/sizes due to mismatches.
     const VertexInputLayout& particlesLayout()
     {
         static const unsigned int locations[] = {0, 2, 3, 1};
@@ -389,7 +411,9 @@ namespace Gpu3D
         return layout;
     }
 
-    // Spacedust lines: binding 0 = vec3 positions, binding 1 = float signs.
+    // spacedust.shader orients each spacedust line streak from the 2nd stream's
+    // sign float, so bind to the correct attribute to orient streaks in the
+    // correct direction.
     const VertexInputLayout& spacedustLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -404,7 +428,10 @@ namespace Gpu3D
         return layout;
     }
 
-    // Nebula batch: single interleaved buffer, center(0) corner(1) uv(2) params(3).
+    // Describe NebulaBatchVertex for billboardBatch.shader, which expands
+    // corners in the vertex shader so all clouds draw in one call. Without it,
+    // nebula rendering reverts to one billboard draw per cloud and performance
+    // tanks.
     const VertexInputLayout& nebulaLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3};

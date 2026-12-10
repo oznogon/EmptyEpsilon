@@ -58,8 +58,9 @@ namespace Gpu3D
         Points,
     };
 
-    // Vertex layouts shared by the 3D draws (locations match the .gpu shaders).
-    // Split layouts (particles, fire ring, spacedust) use two buffer slots.
+    // Wrap up SDL3 vertex buffer inputs for shaders.
+    // Vertex layouts are shared by 3D draws, locations match .gpu shaders.
+    // Split layouts (i.e. particles, fire ring, spacedust) use 2 buffer slots.
     struct VertexInputLayout
     {
         unsigned int attribute_count;
@@ -72,6 +73,8 @@ namespace Gpu3D
         const unsigned int* buffer_strides; // per buffer slot.
     };
 
+    // Translate VertexInputLayouts into SDL3 GPU’s SDL_GPUVertexInputState,
+    // then pass them to the SDL_CreateGPUGraphicsPipeline.
     SDL_GPUGraphicsPipeline* getPipeline(SDL_GPUDevice* device,
         const sp::gpu::ShaderStages* stages, const VertexInputLayout* layout,
         Blend blend, DepthWrite depth_write, DepthTest depth_test, Cull cull,
@@ -91,25 +94,60 @@ namespace Gpu3D
         unsigned int bytes, bool index_buffer);
 
     // MeshVertex: pos3(0) uv2(1) normal3(2) tangent4(3), stride 48.
+    // MeshVertex buffer format shared by ships, planets, shields, decals and
+    // shader-based thrusters (object-shader variants consume all four
+    // attributes). Shared home for offset/format declaration, otherwise each
+    // mesh draw would carry its own copy, and a wrong offset would misbind
+    // uv/normal/tangent or cause SDL to reject and not draw the pipeline.
     const VertexInputLayout& meshLayout();
     // MeshVertex subset the explosion shader consumes: pos3(0) normal3(2), stride 48.
+    // Subset of meshLayout() with only the attributes explosion.shader reads
+    // from the same MeshVertex sphere buffer.
+    // On macOS/Metal, declaring unused uv/tangent attributes corrupted the
+    // pipeline on creation. As such this probably shouldn't exist, but macOS is
+    // a wonderful operating system devoid of bugs and Metal is a very ergonomic
+    // interface.
     const VertexInputLayout& explosionLayout();
     // {vec3, vec2} billboard-style quads: pos3(0) uv2(1), stride 20.
+    // Interleaved layout for per-draw generated quads like beams and decals.
+    // Declaration matches those shaders' inputs and the dynamic-upload buffer
+    // buffer layout. Without it each draw would need its own vertex
+    // declaration.
     const VertexInputLayout& quadLayout();
     // Split position/uv (fire ring, explosion particles): vec3 @ binding 0,
     // vec2 @ binding 1.
+    // Split position/UV buffers for quads, used for fire ring and explosion
+    // particles. Rewrite positions each frame, upload uv/index once in split
+    // streams to avoid re-uploading or binding the wrong buffer to a slot.
     const VertexInputLayout& splitQuadLayout();
     // Fullscreen post triangle: pos2(0) uv2(1), stride 16.
+    // Fullscreen post triangle, matching the warp/glitch shaders' vec2 inputs.
+    // Since it's one large triangle overlap and not a quad, using quadLayout()
+    // would read a vec3 position and a UV offset 4 bytes off from every 16-byte
+    // vertex.
     const VertexInputLayout& postLayout();
     // Starbox cube: pos3(0), stride 12.
+    // Position-only layout for the starbox cube.
     const VertexInputLayout& positionLayout();
     // Particles: ParticleData @ binding 0, uv2 @ binding 1.
+    // Two-stream layout of particleEffect's buffers, interleaved
+    // {pos3, color3, size} on binding 0, static quad uv on binding 1. 
+    // particles.shader declares center@0, texcoords@1, color@2, size@3, and
+    // this layout is the only mapping of buffer offsets onto those locations.
     const VertexInputLayout& particlesLayout();
     // Spacedust: vec3 @ binding 0, float @ binding 1.
+    // Two-stream layout. spacedust.shader orients each spacedust line streak
+    // from the 2nd stream's sign float, so bind to the correct attribute to
+    // orient streaks in the correct direction.
     const VertexInputLayout& spacedustLayout();
     // Nebula batch: center vec3(0), rotated corner vec2(1), uv vec2(2),
     // params vec4(3) = {size, color_val, alpha, light}, stride 44.
+    // Describe NebulaBatchVertex for billboardBatch.shader, which expands
+    // corners in the vertex shader so all clouds draw in one call. Without it,
+    // nebula rendering reverts to one billboard draw per cloud and performance
+    // tanks.
     const VertexInputLayout& nebulaLayout();
+
     // Spacedust/particles are uploaded via custom two-block layouts inline.
 
     // Uniform pushes (vertex slot 0 / fragment slot 0). View/projection come
