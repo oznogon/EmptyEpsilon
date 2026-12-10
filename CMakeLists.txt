@@ -1072,6 +1072,14 @@ target_compile_options(${PROJECT_NAME} PUBLIC
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 
+if(EMSCRIPTEN)
+    # Current Emscripten defaults EXPORTED_RUNTIME_METHODS to empty, so no
+    # required exported methods are attached to Module and startup fails with
+    # "Module.callMain is not a function" in both Plan A and WebGPU clients.
+    target_link_options(${PROJECT_NAME} PRIVATE
+        "SHELL:-sEXPORTED_RUNTIME_METHODS=callMain,ccall,cwrap,FS")
+endif()
+
 set_target_properties(${PROJECT_NAME}
     PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/osx/MacOSXBundleInfo.plist.in

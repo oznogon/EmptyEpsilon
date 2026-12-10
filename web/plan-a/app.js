@@ -182,6 +182,9 @@ function loadWasm() {
           // Exports are safe to call once the runtime has initialized. Mark
           // readiness before callMain because the main loop does not return.
           Module.__eeReady = true;
+          if (typeof Module.callMain !== 'function') {
+            throw new Error('wasm build does not export Module.callMain (stale build?): rebuild/repackage with current CMake EXPORTED_RUNTIME_METHODS');
+          }
           Module.callMain(args);
           resolve(Module);
         } catch (error) {
