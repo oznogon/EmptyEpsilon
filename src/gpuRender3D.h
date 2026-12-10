@@ -92,6 +92,8 @@ namespace Gpu3D
 
     // MeshVertex: pos3(0) uv2(1) normal3(2) tangent4(3), stride 48.
     const VertexInputLayout& meshLayout();
+    // MeshVertex subset the explosion shader consumes: pos3(0) normal3(2), stride 48.
+    const VertexInputLayout& explosionLayout();
     // {vec3, vec2} billboard-style quads: pos3(0) uv2(1), stride 20.
     const VertexInputLayout& quadLayout();
     // Split position/uv (fire ring, explosion particles): vec3 @ binding 0,

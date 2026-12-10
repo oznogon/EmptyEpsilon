@@ -18,9 +18,7 @@ layout(set = 1, binding = 0) uniform VertUBO
 
 layout(location = 0) in vec3 a_position;
 layout(location = 2) in vec3 a_normal;
-layout(location = 1) in vec2 a_texcoords;
 
-layout(location = 0) out vec2 v_fragtexcoords;
 layout(location = 1) out float v_noise;
 
 // GLSL textureless classic 3D noise "cnoise",
@@ -214,8 +212,6 @@ float turbulence(vec3 p) {
 
 void main()
 {
-  v_fragtexcoords = a_texcoords;
-
   // Get a turbulent 3D noise using the normal, normal to high frequency.
   float turb_value = turbulence(0.5 * a_normal + 0.2 * u_time);
   float noise = 10.0 * (-0.15) * turb_value;
@@ -239,7 +235,6 @@ layout(set = 3, binding = 0) uniform FragUBO
     vec4 u_color;
 };
 
-layout(location = 0) in vec2 v_fragtexcoords;
 layout(location = 1) in float v_noise;
 
 float random(vec3 scale, float seed) {

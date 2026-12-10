@@ -944,7 +944,7 @@ void renderExplosionGpu(sp::ecs::Entity e, sp::Transform& transform, ExplosionEf
     auto drawSphere = [&](const glm::mat4& matrix) {
         const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("explosion");
         SDL_GPUGraphicsPipeline* pipeline = stages ? Gpu3D::getPipeline(device, stages,
-            &Gpu3D::meshLayout(), Gpu3D::Blend::Opaque, Gpu3D::DepthWrite::On,
+            &Gpu3D::explosionLayout(), Gpu3D::Blend::Opaque, Gpu3D::DepthWrite::On,
             Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
         if (!pipeline)
             return;
