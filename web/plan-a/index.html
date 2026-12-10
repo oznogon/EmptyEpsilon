@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmptyEpsilon</title>
+  <meta http-equiv="refresh" content="0; url=client.html">
+  <script>
+    const target = new URL('client.html', window.location.href);
+    target.search = window.location.search;
+    window.location.replace(target.toString());
+  </script>
+</head>
+<body>
+  <p>Redirecting to the EmptyEpsilon client… <a href="client.html">Open client</a></p>
+</body>
+</html>

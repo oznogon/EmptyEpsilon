@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EE asset loader test harness</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 2rem; }
+  #status { color: #2a7; }
+</style>
+</head>
+<body>
+<h1>Asset loader test harness</h1>
+<p id="status">booting</p>
+<p>Playwright drives <code>window.__createLoader()</code> and inspects
+<code>window.__fsWrites</code>.</p>
+
+<script>
+  // Minimal Emscripten FS stand-in: enough of the API for assets.js to create
+  // parent directories and write files, while recording everything for tests.
+  (function () {
+    const writes = Object.create(null);
+    const dirs = [];
+
+    function createPath(parent, path) {
+      const parts = String(path).split('/').filter(Boolean);
+      let current = String(parent === undefined ? '/' : parent).replace(/\/+$/, '');
+      for (const part of parts) {
+        current = (current || '') + '/' + part;
+        dirs.push(current);
+      }
+      return current;
+    }
+
+    const FS = {
+      mkdirTree(path) {
+        createPath('/', path);
+      },
+      FS_createPath(parent, path) {
+        createPath(parent, path);
+      },
+      writeFile(path, data) {
+        const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+        writes[path] = {
+          size: bytes.byteLength,
+          bytes: Array.from(bytes),
+          text: new TextDecoder().decode(bytes),
+        };
+      },
+    };
+
+    window.Module = { FS };
+    window.__fsWrites = writes;
+    window.__fsDirs = dirs;
+    window.__fsReset = function reset() {
+      for (const key of Object.keys(writes)) delete writes[key];
+      dirs.length = 0;
+    };
+  })();
+</script>
+
+<script type="module">
+  import defaultAssets, { AssetLoader, AssetError } from './assets.js';
+
+  // The module also installs the default singleton on window.EEAssets.
+  window.__defaultAssets = defaultAssets;
+  window.__AssetLoader = AssetLoader;
+  window.__AssetError = AssetError;
+  window.__createLoader = (options) => new AssetLoader(options);
+
+  window.__ready = true;
+  document.getElementById('status').textContent = 'ready';
+</script>
+</body>
+</html>
