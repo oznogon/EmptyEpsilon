@@ -163,9 +163,9 @@ enum class BasicReplicationRequest {
     flag <<= 1;
 #define BASIC_REPLICATION_VECTOR(FIELD) \
     switch(BRR) { \
-    case BasicReplicationRequest::SendAll: flags |= flag; tmp << target.FIELD.size(); break; \
-    case BasicReplicationRequest::Update: if (target.FIELD.size() != backup->FIELD.size()) { flags |= flag; tmp << target.FIELD.size(); backup->FIELD.resize(target.FIELD.size()); } break; \
-    case BasicReplicationRequest::Receive: if (flags & flag) { size_t size; packet >> size; target.FIELD.resize(sp::io::boundReplicatedVectorSize(size, packet.available())); } break; \
+    case BasicReplicationRequest::SendAll: flags |= flag; tmp << static_cast<uint64_t>(target.FIELD.size()); break; \
+    case BasicReplicationRequest::Update: if (target.FIELD.size() != backup->FIELD.size()) { flags |= flag; tmp << static_cast<uint64_t>(target.FIELD.size()); backup->FIELD.resize(target.FIELD.size()); } break; \
+    case BasicReplicationRequest::Receive: if (flags & flag) { uint64_t size; packet >> size; target.FIELD.resize(sp::io::boundReplicatedVectorSize(static_cast<size_t>(size), packet.available())); } break; \
     } \
     flag <<= 1; \
     for(size_t idx=0; (BRR==BasicReplicationRequest::Receive) || idx<target.FIELD.size(); idx++) { \
@@ -173,7 +173,7 @@ enum class BasicReplicationRequest {
         if (BRR == BasicReplicationRequest::Receive) { \
             packet >> vector_flags; \
             if (vector_flags == 0) break; \
-            packet >> idx; \
+            uint64_t _idx64; packet >> _idx64; idx = static_cast<size_t>(_idx64); \
             if (idx >= target.FIELD.size()) { LOG(Warning, "[basic] Vector replication index out of range."); break; } \
         } \
         auto vector_target = &target.FIELD[idx]; \
@@ -208,7 +208,7 @@ enum class BasicReplicationRequest {
         vector_flag <<= 1;
 
 #define VECTOR_REPLICATION_END() \
-        if (vector_tmp.getDataSize() > 0) tmp.write(vector_flags, idx, vector_tmp); \
+        if (vector_tmp.getDataSize() > 0) tmp.write(vector_flags, static_cast<uint64_t>(idx), vector_tmp); \
     } \
     if (tmp.getDataSize() > 0) tmp.write(uint32_t(0)); // end of vector update.
 

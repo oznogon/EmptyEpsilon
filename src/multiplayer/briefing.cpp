@@ -15,7 +15,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             case BasicReplicationRequest::SendAll:
                 vector_flags |= vector_flag;
                 vector_tmp << vector_target->map_data.duration;
-                vector_tmp << vector_target->map_data.keyframes.size();
+                vector_tmp << static_cast<uint64_t>(vector_target->map_data.keyframes.size());
                 break;
             case BasicReplicationRequest::Update:
                 if (vector_target->map_data.duration != vector_backup->map_data.duration
@@ -23,7 +23,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 {
                     vector_flags |= vector_flag;
                     vector_tmp << vector_target->map_data.duration;
-                    vector_tmp << vector_target->map_data.keyframes.size();
+                    vector_tmp << static_cast<uint64_t>(vector_target->map_data.keyframes.size());
                     vector_backup->map_data.duration = vector_target->map_data.duration;
                     vector_backup->map_data.keyframes.resize(vector_target->map_data.keyframes.size());
                 }
@@ -32,9 +32,9 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 if (vector_flags & vector_flag)
                 {
                     packet >> vector_target->map_data.duration;
-                    size_t kf_count;
+                    uint64_t kf_count;
                     packet >> kf_count;
-                    vector_target->map_data.keyframes.resize(kf_count);
+                    vector_target->map_data.keyframes.resize(static_cast<size_t>(kf_count));
                 }
                 break;
             }
@@ -53,7 +53,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 packet >> kf_flags;
                 if (kf_flags == 0) break;
 
-                packet >> kf_idx;
+                uint64_t kf_idx64; packet >> kf_idx64; kf_idx = static_cast<size_t>(kf_idx64);
                 if (kf_idx >= vector_target->map_data.keyframes.size())
                 {
                     LOG(Warning, "[briefing] Map keyframe replication index is out of range.");
@@ -144,22 +144,22 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             {
             case BasicReplicationRequest::SendAll:
                 kf_flags |= kf_flag;
-                kf_tmp << kf_target->entities.size();
+                kf_tmp << static_cast<uint64_t>(kf_target->entities.size());
                 break;
             case BasicReplicationRequest::Update:
                 if (kf_target->entities.size() != kf_backup->entities.size())
                 {
                     kf_flags |= kf_flag;
-                    kf_tmp << kf_target->entities.size();
+                    kf_tmp << static_cast<uint64_t>(kf_target->entities.size());
                     kf_backup->entities.resize(kf_target->entities.size());
                 }
                 break;
             case BasicReplicationRequest::Receive:
                 if (kf_flags & kf_flag)
                 {
-                    size_t ent_count;
+                    uint64_t ent_count;
                     packet >> ent_count;
-                    kf_target->entities.resize(ent_count);
+                    kf_target->entities.resize(static_cast<size_t>(ent_count));
                 }
                 break;
             }
@@ -176,7 +176,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                     packet >> ent_flags;
                     if (ent_flags == 0) break;
 
-                    packet >> ent_idx;
+                    uint64_t ent_idx64; packet >> ent_idx64; ent_idx = static_cast<size_t>(ent_idx64);
                     if (ent_idx >= kf_target->entities.size())
                     {
                         LOG(Warning, "[briefing] Briefing map entity replication index is out of range.");
@@ -218,14 +218,14 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
                 #undef REPLICATE_FIELD
 
                 if (ent_tmp.getDataSize() > 0)
-                    kf_tmp.write(ent_flags, ent_idx, ent_tmp);
+                    kf_tmp.write(ent_flags, static_cast<uint64_t>(ent_idx), ent_tmp);
             }
 
             if (BRR != BasicReplicationRequest::Receive && kf_tmp.getDataSize() > 0)
                 kf_tmp.write(uint32_t(0));
 
             if (kf_tmp.getDataSize() > 0)
-                vector_tmp.write(kf_flags, kf_idx, kf_tmp);
+                vector_tmp.write(kf_flags, static_cast<uint64_t>(kf_idx), kf_tmp);
         }
 
         if (BRR != BasicReplicationRequest::Receive)
@@ -233,7 +233,7 @@ BASIC_REPLICATION_IMPL(BriefingReplication, Briefing)
             sp::io::DataBuffer end_marker;
             end_marker << uint32_t(0);
             if (vector_tmp.getDataSize() > 0)
-                vector_tmp.write(uint32_t(0), size_t(0), end_marker);
+                vector_tmp.write(uint32_t(0), uint64_t(0), end_marker);
         }
 
     VECTOR_REPLICATION_END();
