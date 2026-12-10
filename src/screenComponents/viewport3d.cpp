@@ -176,10 +176,10 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // When the 3D screen is on the side of a station,
     // and the window is resized in a way that will hide the main screen,
     // this leaves a *one frame* gap where the 3D gui element is 'visible' but
-    // will try to render with a computed 0-width rect.
+    // will try to render with a computed empty rect.
     // Since some render paths don't support an empty viewport, just ignore the
     // draw.
-    if (rect.size.x == 0.f) return;
+    if (rect.size.x <= 0.0f || rect.size.y <= 0.0f) return;
 
     renderer.finish();
 
