@@ -303,6 +303,20 @@ namespace Gpu3D
         return layout;
     }
 
+    const VertexInputLayout& explosionLayout()
+    {
+        static const unsigned int locations[] = {0, 2};
+        static const unsigned int slots[] = {0, 0};
+        static const unsigned int offsets[] = {0, 12};
+        static const unsigned int formats[] = {
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
+        };
+        static const unsigned int strides[] = {48};
+        static const VertexInputLayout layout{2, locations, slots, offsets, formats, 1, strides};
+        return layout;
+    }
+
     const VertexInputLayout& quadLayout()
     {
         static const unsigned int locations[] = {0, 1};
