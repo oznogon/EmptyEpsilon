@@ -148,7 +148,9 @@ OperationScreen::OperationScreen(GuiContainer* owner)
                 my_player_info->commandRemoveWaypoint(science->targets.getWaypointIndex(), science->targets.getWaypointSetId());
         }
     );
-    delete_waypoint_button->setSize(200.0f, GuiElement::GuiSizeRow);
+    delete_waypoint_button
+        ->setVisible(science->targets.getWaypointIndex() >= 0)
+        ->setSize(200.0f, GuiElement::GuiSizeRow);
 
     auto stats = new GuiElement(this, "OPERATIONS_STATS");
     stats->setPosition(20, 60, sp::Alignment::TopLeft)->setSize(240, 80)->setAttribute("layout", "vertical");
