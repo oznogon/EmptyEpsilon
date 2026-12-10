@@ -56,8 +56,7 @@ const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Best effort: a missing optional shell file must not make the PWA
-    // uninstallable. The wasm bundle is cached lazily on first use.
+    // Prevent missing optional shell file from blocking PWA install.
     await Promise.allSettled(SHELL.map((url) => cache.add(url)));
     await self.skipWaiting();
   })());
@@ -113,8 +112,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // WebSocket traffic never reaches a service worker, but do not interfere
-  // with Caddy's /ee endpoint or non-static API paths.
+  // Don't interfere with the /ee websocket endpoint or EE's HTTP API endpoints.
   if (url.pathname.endsWith('/ee')) return;
   if (url.pathname.startsWith('/exec.lua')
     || url.pathname.startsWith('/get.lua')
@@ -125,16 +123,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Speed up iteration by preferring new packages.
   if (url.pathname.endsWith('/EmptyEpsilon.js')
     || url.pathname.endsWith('/EmptyEpsilon.wasm')) {
-    // Always prefer the freshly packaged wasm/JS while online so a rebuilt
-    // client is picked up immediately instead of after a second reload.
     event.respondWith(networkFirst(request));
     return;
   }
 
+  // Repackaged shell must take effect on the next load.
   if (SHELL_PATHS.has(url.pathname)
     || url.pathname.endsWith('/assets/manifest.json')) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(networkFirst(request));
   }
 });

@@ -11,6 +11,9 @@ if (sdlCanvas) {
   sdlCanvas.addEventListener('pointerdown', () => sdlCanvas.focus());
   sdlCanvas.focus();
 }
+// Suppress the browser's context menu on right-click anywhere on WebGPU.
+document.addEventListener('contextmenu', (event) => event.preventDefault(), true);
+
 // Only explicitly allowlisted URL parameters may override options.ini.
 const URL_PREFERENCE_ALLOWLIST = new Map([
   ['lang', 'language'],
