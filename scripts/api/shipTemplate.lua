@@ -672,7 +672,7 @@ function ShipTemplate:setSpeed(
         self.maneuvering_thrusters = {}
     end
     if self.impulse_engine == nil then
-        self.impulse_engine = {}
+        self.impulse_engine = { sound = "sfx/engine.wav" }
     end
     self.maneuvering_thrusters.speed = turn_rate
     self.impulse_engine.max_speed_forward = forward_speed
