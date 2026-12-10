@@ -31,10 +31,11 @@
 - Hull component page now appears in the Combat group of the GM tweaksp anel
 - "Delete waypoint" button on Operations now appears only when a waypoint is selected
 - "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
+- Mount arc colors can now be changed on all mounts, not just beams
+- Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
 - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
 - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
-- Arc colors can now be changed on all mounts, not just beams
-- Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
+- GLM updated from 1.0.1 (2024) to 1.0.3 (2026)
 
 ### Fixed
 
@@ -49,6 +50,8 @@
 - Probe View can now target waypoints
 - GuiSelector popups correctly update selected button state and visibillity when keybinds change the selector's state instead of mouse/touch
 - Beam turret direction is now clamped to the beam arc (upstream 3001)
+- Default impulse engine sound restored
+- Resizing the window on macOS should log an error about 0-sized windows or prevent a crash to desktop
 
 ## [2026-11]
 
