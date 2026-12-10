@@ -1,4 +1,4 @@
-local function defaultTeleport(target_coordinates, is_single_use, entity)
+local function defaultTeleport(target_coordinates, entity)
     if entity == nil or not entity:isValid() then
         return
     end
@@ -17,7 +17,6 @@ local teleporterPrefab = Prefab("Teleporter", SpaceObjectPrefab, {
             target_coordinates = { 0, 0 },
             on_teleportation = defaultTeleport,
             teleport_on_collision = true,
-            is_single_use = false,
         },
         physics = { type = "sensor", size = 100 },
     },
@@ -64,17 +63,8 @@ function Entity:setTeleportOnCollision(enabled)
     return self
 end
 
---- Sets whether this Teleporter removes itself after triggering.
---- Example: teleporter:setTeleporterSingleUse(true)
-function Entity:setTeleporterSingleUse(enabled)
-    if self.components.teleporter then
-        self.components.teleporter.is_single_use = enabled
-    end
-    return self
-end
-
 --- Sets this Teleporter's callback.
---- The callback receives target_coordinates, is_single_use, and the entity to teleport.
+--- The callback receives target_coordinates, and the entity to teleport.
 --- Example: teleporter:setTeleportCallback(function(target, single_use, entity) entity:setPosition(target[1], target[2]) end)
 function Entity:setTeleportCallback(callback)
     if self.components.teleporter then
@@ -86,21 +76,18 @@ end
 --- Triggers this Teleporter's on_teleportation callback for the given entity.
 --- Example: teleporter:teleport(ship)
 function Entity:teleport(entity)
-    local components = self.components
-    local teleporter = components.teleporter
+    local teleporter = self.components.teleporter
     if teleporter == nil then
         return self
     end
 
     local target_coordinates = teleporter.target_coordinates
-    local is_single_use = teleporter.is_single_use
+
     if teleporter.on_teleportation then
-        teleporter.on_teleportation(target_coordinates, is_single_use, entity)
-    elseif entity and entity:isValid() and target_coordinates then
-        entity:setPosition(target_coordinates[1], target_coordinates[2])
+        teleporter.on_teleportation(target_coordinates, entity)
+    else
+        defaultTeleport(target_coordinates, entity)
     end
-    if is_single_use then
-        components.teleporter = nil
-    end
+
     return self
 end

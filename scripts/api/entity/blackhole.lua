@@ -1,4 +1,4 @@
-local function defaultWormHoleTeleport(target_coordinates, is_single_use, entity)
+local function defaultWormHoleTeleport(target_coordinates, entity)
     -- A target of {0,0} means this wormhole has no destination yet.
     if target_coordinates == nil then
         return
@@ -50,7 +50,6 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
             target_coordinates = { 0, 0 },
             on_teleportation = defaultWormHoleTeleport,
             teleport_on_collision = false,
-            is_single_use = false,
         },
         avoid_object = { range = 2500 * 1.2 },
         radar_signature = { gravitational = 0.9 },
@@ -113,8 +112,8 @@ end
 --- wormhole:onTeleportation(function(this_wormhole,teleported_object) print(teleported_object:getCallSign() .. " teleported to " .. this_wormhole:getTargetPosition()) end)
 function Entity:onTeleportation(callback)
     if self.components.teleporter then
-        self.components.teleporter.on_teleportation = function(target_coordinates, is_single_use, teleported_object)
-            defaultWormHoleTeleport(target_coordinates, is_single_use, teleported_object)
+        self.components.teleporter.on_teleportation = function(target_coordinates, teleported_object)
+            defaultWormHoleTeleport(target_coordinates, teleported_object)
             if callback then
                 callback(self, teleported_object)
             end

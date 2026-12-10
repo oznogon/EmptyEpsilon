@@ -945,7 +945,6 @@ void initComponentScriptBindings()
     BIND_MEMBER(Teleporter, target_coordinates);
     BIND_MEMBER(Teleporter, on_teleportation);
     BIND_MEMBER(Teleporter, teleport_on_collision);
-    BIND_MEMBER(Teleporter, is_single_use);
 
     sp::script::ComponentHandler<InternalRooms>::name("internal_rooms");
     BIND_MEMBER(InternalRooms, auto_repair_enabled);

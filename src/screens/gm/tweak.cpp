@@ -6146,9 +6146,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_PAGE(tr("tweak-tab", "Teleporter"), Teleporter);
     new_page->description = tr("tweak-teleporter", "Defines a destination and callback for teleporting entities. The on_teleportation callback receives the target coordinates, whether the teleporter is single-use, and the entity to teleport, and is responsible for moving or otherwise handling that entity. The callback can't be tweaked via this dialog.\n\nIf this entity also has a Zone component, the callback fires when an entity enters the zone. Otherwise, if Teleport on collision is enabled, this entity must have a Physics component. If Single use is enabled, this component is removed after the callback runs.");
     ADD_VEC2_TWEAK(tr("tweak-text", "Target coordinates:"), Teleporter, target_coordinates);
-    ADD_BOOL_TWEAK(tr("tweak-text", "Teleport on collision"), Teleporter, teleport_on_collision);
-    ADD_BOOL_TWEAK(tr("tweak-text", "Single use"), Teleporter, is_single_use);
-    addPageToGroup(world_group);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Teleport on Physics/Zone collision"), Teleporter, teleport_on_collision);
 
     ADD_PAGE(tr("tweak-tab", "Radar trace"), RadarTrace);
     new_page->description = tr("tweak-radar-trace", "Controls how this entity appears on radar. Defines its icon, display size, color (if not set by faction), and visibility flags.");
