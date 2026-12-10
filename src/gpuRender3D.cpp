@@ -331,8 +331,9 @@ namespace Gpu3D
         return layout;
     }
 
-    // Split position/uv buffers (explosion fire ring): binding 0 = vec3
-    // positions, binding 1 = vec2 texcoords.
+    // Split position/UV buffers for quads, used for fire ring and explosion
+    // particles. Rewrite positions each frame, upload uv/index once in split
+    // streams to avoid re-uploading or binding the wrong buffer to a slot.
     const VertexInputLayout& splitQuadLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -372,7 +373,6 @@ namespace Gpu3D
         return layout;
     }
 
-    // Particles: binding 0 = ParticleData {pos3, color3, size}, binding 1 = uv2.
     const VertexInputLayout& particlesLayout()
     {
         static const unsigned int locations[] = {0, 2, 3, 1};
@@ -389,7 +389,6 @@ namespace Gpu3D
         return layout;
     }
 
-    // Spacedust lines: binding 0 = vec3 positions, binding 1 = float signs.
     const VertexInputLayout& spacedustLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -404,7 +403,6 @@ namespace Gpu3D
         return layout;
     }
 
-    // Nebula batch: single interleaved buffer, center(0) corner(1) uv(2) params(3).
     const VertexInputLayout& nebulaLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3};
