@@ -19,7 +19,10 @@ end
 local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
     components = {
         never_radar_blocked = {},
-        gravity = { range = 5000, damage = true },
+        gravity = {
+            range = 5000,
+            damage = true
+        },
         avoid_object = { range = 7000 },
         radar_signature = { gravitational = 0.9 },
         radar_trace = {
@@ -28,14 +31,21 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
             max_size = 2048,
             radius = 5000,
         },
-        billboard_render = { texture = "blackHole3d.png", size = 5000 },
+        billboard_render = {
+            texture = "blackHole3d.png",
+            size = 5000
+        },
     },
 })
 
 local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
     components = {
         never_radar_blocked = {},
-        gravity = { range = 2500, damage = false, on_singularity = wormHoleSingularity },
+        gravity = {
+            range = 2500,
+            damage = false,
+            on_singularity = wormHoleSingularity
+        },
         teleporter = {
             target_coordinates = { 0, 0 },
             on_teleportation = defaultWormHoleTeleport,
@@ -50,7 +60,10 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
             max_size = 2048,
             radius = 2500,
         },
-        billboard_render = { texture = "wormHole3d.png", size = 5000 },
+        billboard_render = {
+            texture = "wormHole3d.png",
+            size = 5000
+        },
     },
 })
 
