@@ -1,4 +1,5 @@
 #include "debugRenderer.h"
+#include "config.h"
 #include <i18n.h>
 #include "multiplayer_server.h"
 #include "hotkeyConfig.h"
@@ -73,6 +74,11 @@ DebugRenderer::DebugRenderer(GuiContainer* owner)
     random_latency_button
         ->setTextSize(18.0f)
         ->setSize(GuiElement::GuiSizeMax, 25.0f);
+
+    version_number_label = new GuiLabel(this, "DEBUG_VERSION_NUMBER", string(VERSION_NUMBER), 18.0f);
+    version_number_label
+        ->setAlignment(sp::Alignment::BottomRight)
+        ->setPosition(-40.0f, -18.0f, sp::Alignment::BottomRight);
 
     // Toolbar widgets
     toolbar = new GuiElement(this, "TOOLBAR");

@@ -56,6 +56,7 @@ private:
     GuiKeyValueDisplay* rate_display;
     GuiToggleButton* high_latency_button;
     GuiToggleButton* random_latency_button;
+    GuiLabel* version_number_label;
 
 public:
     DebugRenderer(GuiContainer* owner);
