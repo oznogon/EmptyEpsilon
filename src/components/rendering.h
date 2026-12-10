@@ -74,7 +74,11 @@ public:
         float rotation = -1.0f;
     };
 
-    float render_range = 10000.0f;
+    // Distance from the nebula edge (radius) beyond which clouds are not
+    // drawn at all in perspective views. The 100000 default keeps distant
+    // nebulae visible well past the default 25000-unit draw distance; the
+    // fade-out band at the limit prevents popping.
+    float render_range = 100000.0f;
     float radius = 5000.0f;
     string skybox;
     float skybox_fade_distance = 1000.0f;

@@ -115,7 +115,7 @@ if(WITH_SDL_GPU)
     sp_gpu_shaders(ee_gpu_headers
         SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
         OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
-        SHADERS basic basicColor billboard objectShader planet shield explosion
+        SHADERS basic basicColor billboard billboardBatch objectShader planet shield explosion
                 starbox particles spacedust warp glitch decal skyboxLayer engineThruster
         PERMS "objectShader:SPECULAR"
               "objectShader:ILLUMINATION"

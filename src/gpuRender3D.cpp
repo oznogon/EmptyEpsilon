@@ -390,6 +390,23 @@ namespace Gpu3D
         return layout;
     }
 
+    // Nebula batch: single interleaved buffer, center(0) corner(1) uv(2) params(3).
+    const VertexInputLayout& nebulaLayout()
+    {
+        static const unsigned int locations[] = {0, 1, 2, 3};
+        static const unsigned int slots[] = {0, 0, 0, 0};
+        static const unsigned int offsets[] = {0, 12, 20, 28};
+        static const unsigned int formats[] = {
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,
+        };
+        static const unsigned int strides[] = {44};
+        static const VertexInputLayout layout{4, locations, slots, offsets, formats, 1, strides};
+        return layout;
+    }
+
     void pushVertexModel(SDL_GPUCommandBuffer* commands, const glm::mat4& model)
     {
         sp::gpu::VertexUniforms uniforms;
@@ -417,6 +434,16 @@ namespace Gpu3D
         frag.lightIntensity = light_intensity;
         frag.proximityFade = glm::vec4(proximity_fade.x, proximity_fade.y, 0.0f, 0.0f);
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
+    }
+
+    void pushNebulaBatch(SDL_GPUCommandBuffer* commands, const glm::vec2& proximity_fade)
+    {
+        sp::gpu::BillboardBatchVertexUniforms vert{};
+        vert.view = ShaderRegistry::getActiveView();
+        vert.projection = ShaderRegistry::getActiveProjection();
+        vert.fogDistance = ShaderRegistry::getFogDistance();
+        vert.proximityFade = glm::vec4(proximity_fade.x, proximity_fade.y, 0.0f, 0.0f);
+        SDL_PushGPUVertexUniformData(commands, 0, &vert, sizeof(vert));
     }
 
     void pushBasic(SDL_GPUCommandBuffer* commands, const glm::vec4& color)
@@ -718,6 +745,59 @@ namespace Gpu3D
         bindOneSampler(pass, texture, sampler);
         SDL_GPUBuffer* vbos[1] = {billboard_vertex_buffer};
         bindBuffersAndDraw(pass, vbos, 1, billboard_index_buffer, 6, 4);
+    }
+
+    void drawNebulaBatch(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        NebulaBatchBuffer& buffers, const NebulaBatchVertex* verts, unsigned int vertex_count,
+        const uint16_t* indices, unsigned int index_count,
+        SDL_GPUTexture* texture, SDL_GPUSampler* sampler,
+        const glm::vec2& proximity_fade, Blend blend, DepthWrite depth_write)
+    {
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        if (!device || !pass || !commands || !stages || !texture || !sampler
+            || !verts || !vertex_count || !indices || !index_count)
+            return;
+        const unsigned int vertex_bytes = vertex_count * static_cast<unsigned int>(sizeof(NebulaBatchVertex));
+        const unsigned int index_bytes = index_count * sizeof(uint16_t);
+        auto ensure = [device](SDL_GPUBuffer*& buffer, unsigned int& capacity,
+            unsigned int needed, bool index_buffer) {
+            if (buffer && capacity >= needed)
+                return true;
+            if (buffer)
+                SDL_ReleaseGPUBuffer(device, buffer);
+            buffer = nullptr;
+            capacity = 0;
+            SDL_GPUBufferCreateInfo info{};
+            info.usage = index_buffer ? SDL_GPU_BUFFERUSAGE_INDEX : SDL_GPU_BUFFERUSAGE_VERTEX;
+            info.size = needed;
+            buffer = SDL_CreateGPUBuffer(device, &info);
+            if (!buffer)
+                return false;
+            capacity = needed;
+            return true;
+        };
+        if (!ensure(buffers.vertex_buffer, buffers.vertex_bytes, vertex_bytes, false)
+            || !ensure(buffers.index_buffer, buffers.index_bytes, index_bytes, true))
+            return;
+        // Each upload suspends/resumes the render pass; (re)bind everything
+        // after both uploads, on the resumed pass.
+        if (!sp::gpu::uploadBufferDynamic(device, buffers.vertex_buffer, 0, verts, vertex_bytes)
+            || !sp::gpu::uploadBufferDynamic(device, buffers.index_buffer, 0, indices, index_bytes))
+            return;
+        pass = sp::RenderTarget::getGpuPass();
+        commands = sp::RenderTarget::getGpuCommands();
+        if (!pass || !commands)
+            return;
+        SDL_GPUGraphicsPipeline* pipeline = getPipeline(device, stages, &nebulaLayout(),
+            blend, depth_write, DepthTest::On, Cull::None, Topology::Triangles);
+        if (!pipeline)
+            return;
+        SDL_BindGPUGraphicsPipeline(pass, pipeline);
+        pushNebulaBatch(commands, proximity_fade);
+        bindOneSampler(pass, texture, sampler);
+        SDL_GPUBuffer* vbos[1] = {buffers.vertex_buffer};
+        bindBuffersAndDraw(pass, vbos, 1, buffers.index_buffer, index_count, 0);
     }
 
     void drawPostQuad(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,

@@ -242,8 +242,9 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             const float fade_zone = info.skybox_fade_distance > 0.0f
                 ? info.skybox_fade_distance
                 : 1000.0f;
-            const float transition_start = info.radius + 1.0f * fade_zone;
-            const float transition_end = info.radius - 0.5f * fade_zone;
+            const float fog_radius = info.radius * 0.8f;
+            const float transition_start = fog_radius + 1.0f * fade_zone;
+            const float transition_end = fog_radius - 0.8f * fade_zone;
             const float transition_range = transition_start - transition_end;
 
             if (dist <= transition_start)
@@ -407,7 +408,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (engine->getElapsedTime() - ee.last_engine_particle_time > 0.1f)
             {
                 // Skip if ship is occluded by a nebula
-                if (!entity.hasComponent<NeverRadarBlocked>()
+                if (!ignore_nebula_occlusion
+                    && !entity.hasComponent<NeverRadarBlocked>()
                     && !entity.hasComponent<RadarBlock>()
                     && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), transform.getPosition())
                 ) {
@@ -606,7 +608,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         ParticleEngine::render(this->projection_matrix, this->view_matrix);
     };
     RenderSystem render_system;
-    render_system.render3D(rect.size.x / rect.size.y, camera_fov, projection_type, far_plane, ortho_height, ignore_nebula_occlusion);
+    render_system.render3D(rect.size.x / rect.size.y, camera_fov, projection_type, far_plane, ortho_height, ignore_nebula_occlusion, viewport_pixel_size);
     RenderSystem::post_opaque_render = nullptr;
 
     if (show_spacedust && my_spaceship)
@@ -698,7 +700,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (entity == my_spaceship) continue;
 
             // Skip callsigns of entities radar-obscured by nebula.
-            if (!entity.hasComponent<NeverRadarBlocked>()
+            if (!ignore_nebula_occlusion
+                && !entity.hasComponent<NeverRadarBlocked>()
                 && !entity.hasComponent<RadarBlock>()
                 && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), transform.getPosition())
             ) continue;

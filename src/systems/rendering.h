@@ -9,6 +9,7 @@
 #include "components/radarblock.h"
 #include "main.h"
 #include "systems/radar.h"
+#include "gpuRender3D.h"
 #include <glm/geometric.hpp>
 
 enum class ProjectionType
@@ -30,7 +31,13 @@ public:
         render_handlers.push_back({rif, &RenderSystem::findRenderObjects<COMPONENT, TRANSPARENT>});
     }
 
-    void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false);
+    void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f});
+    // Set by render3D() for the current frame; consumed by nebula LoD.
+    static bool current_orthographic;
+    static glm::vec2 current_viewport_pixel_size;
+    // Set by render3D() from its ignore_nebula_occlusion argument; checked
+    // by isOccludedByNebula so particle rendering follows the same opt-out.
+    static bool current_ignore_nebula_occlusion;
     struct NebulaOccluder {
         glm::vec2 position;
         float occlusion_radius;
@@ -71,6 +78,8 @@ private:
             float radius = 5000.0f;
             if (auto physics = entity.template getComponent<sp::Physics>())
                 radius = physics->getSize().x;
+            if (auto nr = entity.template getComponent<NebulaRenderer>())
+                radius = std::max(radius, nr->radius);
             // Near/bottom-edge test with object height: the bottom ray meets
             // the plane at depth z * cot, but an object of radius r reaches r
             // above the plane, so it stays visible while
@@ -159,6 +168,8 @@ class NebulaRenderSystem : public sp::ecs::System, public Render3DInterface<Nebu
 public:
     void update(float delta) override;
     void render3D(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr) override;
+    // Batched cloud geometry buffers, grown to the largest nebula drawn.
+    Gpu3D::NebulaBatchBuffer batch_buffer;
 };
 
 class ExplosionRenderSystem : public sp::ecs::System, public Render3DInterface<ExplosionEffect, true>, public RenderRadarInterface<ExplosionEffect, 15, RadarRenderSystem::FlagNone>

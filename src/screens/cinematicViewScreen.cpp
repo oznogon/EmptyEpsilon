@@ -42,6 +42,8 @@ CinematicViewScreen::CinematicViewScreen(RenderLayer* render_layer)
         ->showCallsigns()
         ->setPosition(0.0f, 0.0f)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    // Cinematic view is an observer camera: never hide objects behind nebulas.
+    viewport->setIgnoreNebulaOcclusion(true);
 
     // Lock onto player ship to start.
     for (auto [entity, pc] : sp::ecs::Query<PlayerControl>())

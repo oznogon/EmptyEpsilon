@@ -105,6 +105,9 @@ namespace Gpu3D
     const VertexInputLayout& particlesLayout();
     // Spacedust: vec3 @ binding 0, float @ binding 1.
     const VertexInputLayout& spacedustLayout();
+    // Nebula batch: center vec3(0), rotated corner vec2(1), uv vec2(2),
+    // params vec4(3) = {size, color_val, alpha, light}, stride 44.
+    const VertexInputLayout& nebulaLayout();
     // Spacedust/particles are uploaded via custom two-block layouts inline.
 
     // Uniform pushes (vertex slot 0 / fragment slot 0). View/projection come
@@ -113,6 +116,7 @@ namespace Gpu3D
     void pushBillboard(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
         float rotation = 0.0f);
+    void pushNebulaBatch(SDL_GPUCommandBuffer* commands, const glm::vec2& proximity_fade);
     void pushBasic(SDL_GPUCommandBuffer* commands, const glm::vec4& color);
     void pushObject(SDL_GPUCommandBuffer* commands, const glm::vec3& ambient_dir,
         const glm::vec3& specular_dir, float time, const glm::vec4& illumination_modulation);
@@ -166,6 +170,31 @@ namespace Gpu3D
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, const glm::vec3& center,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
         float rotation, Blend blend, DepthWrite depth_write);
+    // Batched billboard geometry (nebula clouds): caller-owned interleaved
+    // vertex/index buffers, grown as needed and uploaded per flush.
+    struct NebulaBatchVertex
+    {
+        glm::vec3 center{0.0f};
+        glm::vec2 corner{0.0f}; // rotated, in [-0.5, 0.5]
+        glm::vec2 uv{0.0f};
+        float params[4]{1.0f, 1.0f, 1.0f, 0.0f}; // size, color_val, alpha, light
+    };
+    static_assert(sizeof(NebulaBatchVertex) == 44, "NebulaBatchVertex packing");
+    struct NebulaBatchBuffer
+    {
+        SDL_GPUBuffer* vertex_buffer = nullptr;
+        SDL_GPUBuffer* index_buffer = nullptr;
+        unsigned int vertex_bytes = 0;
+        unsigned int index_bytes = 0;
+    };
+    // Uploads verts/indices (growing the buffers if needed) and draws them
+    // with the billboardBatch shader. The dynamic upload suspends/resumes
+    // the render pass, so pipeline/sampler are bound after uploading.
+    void drawNebulaBatch(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        NebulaBatchBuffer& buffers, const NebulaBatchVertex* verts, unsigned int vertex_count,
+        const uint16_t* indices, unsigned int index_count,
+        SDL_GPUTexture* texture, SDL_GPUSampler* sampler,
+        const glm::vec2& proximity_fade, Blend blend, DepthWrite depth_write);
     void drawPostQuad(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, bool glitch,
         float value0, float value1);

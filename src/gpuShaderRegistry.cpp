@@ -15,6 +15,7 @@
 #include "gpu_spv_basic.h"
 #include "gpu_spv_basicColor.h"
 #include "gpu_spv_billboard.h"
+#include "gpu_spv_billboardBatch.h"
 #include "gpu_spv_objectShader.h"
 #include "gpu_spv_objectShader_SPECULAR.h"
 #include "gpu_spv_objectShader_ILLUMINATION.h"
@@ -68,6 +69,7 @@ namespace GpuShaderRegistry
             EE_GPU_SHADER_ENTRY(basic, basic),
             EE_GPU_SHADER_ENTRY(basicColor, basicColor),
             EE_GPU_SHADER_ENTRY(billboard, billboard),
+            EE_GPU_SHADER_ENTRY(billboardBatch, billboardBatch),
             EE_GPU_SHADER_ENTRY(objectShader, objectShader),
             EE_GPU_SHADER_ENTRY(objectShader:SPECULAR, objectShader_SPECULAR),
             EE_GPU_SHADER_ENTRY(objectShader:ILLUMINATION, objectShader_ILLUMINATION),
