@@ -429,7 +429,7 @@ namespace Gpu3D
         SDL_PushGPUVertexUniformData(commands, 0, &vert, sizeof(vert));
         sp::gpu::BillboardFragmentUniforms frag{};
         frag.color = color;
-        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), 0.0f);
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         frag.lightIntensity = light_intensity;
         frag.proximityFade = glm::vec4(proximity_fade.x, proximity_fade.y, 0.0f, 0.0f);
@@ -442,6 +442,7 @@ namespace Gpu3D
         vert.view = ShaderRegistry::getActiveView();
         vert.projection = ShaderRegistry::getActiveProjection();
         vert.fogDistance = ShaderRegistry::getFogDistance();
+        vert.fogStrength = ShaderRegistry::getFogStrength();
         vert.proximityFade = glm::vec4(proximity_fade.x, proximity_fade.y, 0.0f, 0.0f);
         SDL_PushGPUVertexUniformData(commands, 0, &vert, sizeof(vert));
     }
@@ -461,7 +462,7 @@ namespace Gpu3D
         sp::gpu::ObjectFragmentUniforms frag{};
         frag.ambientLightDirection = glm::vec4(ambient_dir, 0.0f);
         frag.specularLightDirection = glm::vec4(specular_dir, 0.0f);
-        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), 0.0f);
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         frag.time = time;
         frag.illuminationModulation = illumination_modulation;
@@ -475,7 +476,7 @@ namespace Gpu3D
         frag.specularLightDirection = glm::vec4(specular_dir, 0.0f);
         frag.color = color;
         frag.atmosphereColor = atmosphere;
-        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), 0.0f);
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         frag.time = time;
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
@@ -542,7 +543,7 @@ namespace Gpu3D
         vert.farFade = glm::vec4(far_fade.x, far_fade.y, 0.0f, 0.0f);
         SDL_PushGPUVertexUniformData(commands, 0, &vert, sizeof(vert));
         sp::gpu::SpacedustFragmentUniforms frag{};
-        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), 0.0f);
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
     }

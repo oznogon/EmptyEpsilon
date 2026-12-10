@@ -100,7 +100,12 @@ namespace ShaderRegistry
     glm::mat4 getActiveView();
     glm::mat4 getActiveProjection();
     glm::vec3 getActiveCamera();
-    void setFog(glm::vec3 color, float distance);
+    // strength scales the fog effect itself (0 = no fog), so fog can ramp
+    // in gradually instead of jumping when it first enables. It travels in
+    // the alpha channel of the fog color uniform, which shaders otherwise
+    // ignore.
+    void setFog(glm::vec3 color, float distance, float strength = 1.0f);
     glm::vec3 getFogColor();
     float getFogDistance();
+    float getFogStrength();
 }

@@ -70,7 +70,7 @@ void main()
         {
             float alpha_range = max(u_fogDistance - 1000.0, 200.0);
             float alpha_factor = clamp(1.0 - (v_distance - 1000.0) / alpha_range, 0.0, 1.0);
-            alpha_factor = mix(alpha_factor, 1.0, u_lightIntensity);
+            alpha_factor = mix(1.0, mix(alpha_factor, 1.0, u_lightIntensity), u_fogColor.a);
             o_color.a *= alpha_factor;
         }
     }

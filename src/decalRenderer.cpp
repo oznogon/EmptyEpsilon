@@ -165,7 +165,7 @@ void renderMeshDecals(const glm::mat4& model_matrix, Mesh* mesh, const std::vect
         sp::gpu::DecalFragmentUniforms frag{};
         frag.decalTransform = buildDecalTransform(model_matrix, surface, decal, auto_size);
         frag.ambientLightDirection = glm::vec4(Gpu3D::ambientDirection(target), 0.0f);
-        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), 0.0f);
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
 

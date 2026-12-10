@@ -11,6 +11,7 @@ namespace ShaderRegistry
         glm::vec3 camera; // World space camera position.
         glm::vec3 fog_color{0.0f};
         float fog_distance = 0.0f;
+        float fog_strength = 1.0f;
     }
 
     void updateProjectionView(std::optional<std::reference_wrapper<const glm::mat4>> projection_in, std::optional<std::reference_wrapper<const glm::mat4>> view_in, float time)
@@ -40,10 +41,11 @@ namespace ShaderRegistry
         return camera;
     }
 
-    void setFog(glm::vec3 color, float distance)
+    void setFog(glm::vec3 color, float distance, float strength)
     {
         fog_color = color;
         fog_distance = distance;
+        fog_strength = strength;
     }
 
     glm::vec3 getFogColor()
@@ -54,5 +56,10 @@ namespace ShaderRegistry
     float getFogDistance()
     {
         return fog_distance;
+    }
+
+    float getFogStrength()
+    {
+        return fog_strength;
     }
 }

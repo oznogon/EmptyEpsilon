@@ -598,7 +598,10 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
 
     // Apply pre-computed nebula fog.
     if (fog_enabled && PreferencesManager::get("nebula_fog", "1") == "1")
-        ShaderRegistry::setFog(nebula_fog_color, effective_fog_distance);
+        // Ramp fog strength with the same influence factor so distant
+        // objects dim gradually on entry, instead of jumping when the fog
+        // curve first enables at the full draw distance.
+        ShaderRegistry::setFog(nebula_fog_color, effective_fog_distance, nebula_fog_factor);
     else ShaderRegistry::setFog(glm::vec3{0.0f}, 0.0f);
 
     // Update view matrix in shaders.

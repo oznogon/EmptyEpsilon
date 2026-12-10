@@ -5,7 +5,7 @@ layout(set = 1, binding = 0) uniform VertUBO
     mat4 u_view;
     mat4 u_projection;
     float u_fogDistance;
-    float _pad0;
+    float u_fogStrength;
     float _pad1;
     float _pad2;
     vec4 u_proximityFade;
@@ -36,7 +36,7 @@ void main()
     {
         float alpha_range = max(u_fogDistance - 1000.0, 200.0);
         float alpha_factor = clamp(1.0 - (dist - 1000.0) / alpha_range, 0.0, 1.0);
-        fog_factor = mix(alpha_factor, 1.0, light);
+        fog_factor = mix(1.0, mix(alpha_factor, 1.0, light), u_fogStrength);
     }
     v_data = vec4(a_params.y, light, near_fade, a_params.z * near_fade * fog_factor);
     gl_Position = u_projection * (modelview_pos + vec4(a_corner * size, 0.0, 0.0));

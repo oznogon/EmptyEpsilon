@@ -61,7 +61,7 @@ void main()
 
     if (u_fogDistance > 0.0)
     {
-        float color_fog = clamp(1.0 - v_distance / u_fogDistance, 0.0, 1.0);
+        float color_fog = mix(1.0, clamp(1.0 - v_distance / u_fogDistance, 0.0, 1.0), u_fogColor.a);
         o_color.rgb = mix(u_fogColor.rgb, o_color.rgb, color_fog);
     }
 }
