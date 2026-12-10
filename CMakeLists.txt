@@ -130,6 +130,81 @@ if(WITH_SDL_GPU)
     # compiled; a target-level dependency makes Ninja order parallel builds.
     add_custom_target(ee_gpu_headers_target DEPENDS ${ee_gpu_headers})
 
+    # Generate gpu_wgsl_all.h from the split GLSL stages above
+    # (EE + SeriousProton) and the cosmetic shaders, via
+    # tools/shader/{build_wgsl,gen_wgsl_headers}.py in the workspace root.
+    # Without this the wasm/WebGPU build fails with
+    # "'gpu_wgsl_all.h' file not found".
+    if(WITH_WEBGPU)
+        set(EE_WGSL_TOOLS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../tools/shader" CACHE PATH
+            "Directory containing build_wgsl.py and gen_wgsl_headers.py")
+        if(NOT EXISTS "${EE_WGSL_TOOLS_DIR}/gen_wgsl_headers.py")
+            message(FATAL_ERROR
+                "WITH_WEBGPU requires the shader tools at ${EE_WGSL_TOOLS_DIR} "
+                "(set EE_WGSL_TOOLS_DIR to the tools/shader directory)")
+        endif()
+        find_program(NAGA_EXECUTABLE NAMES naga
+            HINTS "$ENV{HOME}/.cargo/bin")
+        if(NOT NAGA_EXECUTABLE)
+            message(FATAL_ERROR
+                "WITH_WEBGPU requires naga (SPIR-V -> WGSL). Install with "
+                "'cargo install naga-cli' or set NAGA_EXECUTABLE")
+        endif()
+        if(GLSLANG_HOST_EXECUTABLE)
+            set(_ee_wgsl_glslang "${GLSLANG_HOST_EXECUTABLE}")
+        else()
+            find_program(_ee_wgsl_glslang NAMES glslangValidator glslang)
+            if(NOT _ee_wgsl_glslang AND TARGET glslang-standalone)
+                set(_ee_wgsl_glslang "$<TARGET_FILE:glslang-standalone>")
+            endif()
+        endif()
+        if(NOT _ee_wgsl_glslang)
+            message(FATAL_ERROR
+                "WITH_WEBGPU requires a host glslangValidator (set "
+                "GLSLANG_HOST_EXECUTABLE); the glslang-standalone target "
+                "cannot run on the host when cross-compiling")
+        endif()
+        find_program(_ee_wgsl_python NAMES python3 python)
+        if(NOT _ee_wgsl_python)
+            message(FATAL_ERROR "WITH_WEBGPU requires python3 for tools/shader/*.py")
+        endif()
+        set(_ee_wgsl_raw_dir "${CMAKE_CURRENT_BINARY_DIR}/generated/wgsl/raw")
+        set(_ee_wgsl_header "${PROJECT_BINARY_DIR}/SeriousProton/include/gpu_wgsl_all.h")
+        file(MAKE_DIRECTORY "${_ee_wgsl_raw_dir}" "${PROJECT_BINARY_DIR}/SeriousProton/include")
+        file(GLOB _ee_wgsl_cosmetic_sources CONFIGURE_DEPENDS
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic/*.shader")
+        file(GLOB _ee_wgsl_sp_headers CONFIGURE_DEPENDS
+            "${PROJECT_BINARY_DIR}/SeriousProton/generated/gpu_spv/gpu_spv_*.h")
+        add_custom_command(
+            OUTPUT "${_ee_wgsl_header}"
+            COMMAND "${_ee_wgsl_python}" "${EE_WGSL_TOOLS_DIR}/build_wgsl.py"
+                --from-build "${PROJECT_BINARY_DIR}"
+                --shader-dir "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/cosmetic"
+                --out-dir "${_ee_wgsl_raw_dir}"
+                --glslang "${_ee_wgsl_glslang}"
+                --naga "${NAGA_EXECUTABLE}"
+            COMMAND "${_ee_wgsl_python}" "${EE_WGSL_TOOLS_DIR}/gen_wgsl_headers.py"
+                --wgsl-dir "${_ee_wgsl_raw_dir}"
+                --out "${_ee_wgsl_header}"
+            DEPENDS "${EE_WGSL_TOOLS_DIR}/build_wgsl.py"
+                "${EE_WGSL_TOOLS_DIR}/gen_wgsl_headers.py"
+                ${_ee_wgsl_cosmetic_sources}
+                ${_ee_wgsl_sp_headers}
+                ${ee_gpu_headers}
+            COMMENT "Generating WGSL headers (gpu_wgsl_all.h) for WebGPU"
+            VERBATIM
+        )
+        add_custom_target(ee_wgsl_headers_target DEPENDS "${_ee_wgsl_header}")
+        add_dependencies(ee_wgsl_headers_target ee_gpu_headers_target)
+        if(TARGET sp_gpu_headers_target)
+            add_dependencies(ee_wgsl_headers_target sp_gpu_headers_target)
+        endif()
+        # SeriousProton sources include the generated header; build it first.
+        if(TARGET seriousproton_objects)
+            add_dependencies(seriousproton_objects ee_wgsl_headers_target)
+        endif()
+    endif()
+
     # Cosmetic post-processing shaders are discovered at runtime in
     # <name>.vert/frag.spv SPIR-V pairs in the resource provider, typically
     # resources/shaders/cosmetic.

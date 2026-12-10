@@ -53,7 +53,8 @@ void main()
     {
         vec2 screen_delta = (clip.xy / clip.w - clip_previous.xy / clip_previous.w) / u_pixel_size_and_streaks.xy;
         screen_length = length(screen_delta);
-        if (screen_length > 0.0001 && !isnan(screen_length))
+        // WGSL has no isnan(), so fall back on a value check.
+        if (screen_length > 0.0001 && screen_length == screen_length)
             screen_direction = screen_delta / screen_length;
     }
 
