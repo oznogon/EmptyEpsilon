@@ -1,4 +1,5 @@
 #include "shipSelectionScreen.h"
+#include <utility>
 #include "i18n.h"
 #include "featureDefs.h"
 #include "soundManager.h"
@@ -13,6 +14,7 @@
 #include "gameGlobalInfo.h"
 #include "scenarioInfo.h"
 #include "crewPositionRequirements.h"
+#include "client/webClientSession.h"
 
 #include "components/database.h"
 #include "components/name.h"
@@ -52,7 +54,7 @@ public:
             ->setPosition(0.0f, 350.0f, sp::Alignment::TopCenter)
             ->setSize(600.0f, 200.0f);
 
-        label = new GuiLabel(entry_box, "PASSWORD_LABEL", tr("Enter this ship's control code:"));
+        label = new GuiLabel(entry_box, "PASSWORD_LABEL", tr("control_code_dialog", "Enter this ship's control code:"));
         label
             ->setPosition(0.0f, 40.0f, sp::Alignment::TopCenter);
 
@@ -88,7 +90,7 @@ public:
             ->setPosition(0.0f, -20.0f, sp::Alignment::BottomCenter)
             ->setSize(250.0f, GuiElement::GuiSizeRow);
 
-        entry_ok = new GuiButton(entry_box, "PASSWORD_ENTRY_OK", tr("OK"),
+        entry_ok = new GuiButton(entry_box, "PASSWORD_ENTRY_OK", tr("button", "OK"),
             [this]()
             {
                 checkPassword();
@@ -99,7 +101,7 @@ public:
             ->setSize(160.0f, GuiElement::GuiSizeRow);
 
         // Control code confirmation button
-        confirmation = new GuiButton(entry_box, "PASSWORD_CONFIRMATION_BUTTON", tr("OK"),
+        confirmation = new GuiButton(entry_box, "PASSWORD_CONFIRMATION_BUTTON", tr("button", "OK"),
             [this]()
             {
                 // Hide the dialog.
@@ -138,11 +140,12 @@ private:
         if (this->on_password_check(password))
         {
             // Notify the player.
-            label->setText(tr("Control code accepted.\nGranting access."));
+            label->setText(tr("control_code_dialog", "Control code accepted.\nGranting access."));
 
             // Reset and hide the password field.
-            entry->setText("");
-            entry->hide();
+            entry
+                ->setText("")
+                ->hide();
             cancel->hide();
             entry_ok->hide();
 
@@ -151,7 +154,7 @@ private:
         }
         else
         {
-            label->setText(tr("Incorrect control code. Re-enter code:"));
+            label->setText(tr("control_code_dialog", "Incorrect control code. Re-enter code:"));
             entry->setText("");
         }
     }
@@ -165,8 +168,10 @@ public:
     GuiTextEntry* entry;
 };
 
-ShipSelectionScreen::ShipSelectionScreen()
+ShipSelectionScreen::ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew_screen_spawned)
+: on_crew_screen_spawned(std::move(on_crew_screen_spawned))
 {
+    LOG(Debug, "[client] Ready for ship selection");
     // Draw background decorations.
     new GuiOverlay(this, "", GuiTheme::getColor("background"));
     (new GuiOverlay(this, "", glm::u8vec4{255, 255, 255, 255}))
@@ -177,7 +182,7 @@ ShipSelectionScreen::ShipSelectionScreen()
     soundManager->disablePositionalSound();
 
     // Draw a container with two columns.
-    const int column_width = 550;
+    const float column_width = 550.0f;
     container = new GuiElement(this, "MAIN_CONTAINER");
     container
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
@@ -215,7 +220,7 @@ ShipSelectionScreen::ShipSelectionScreen()
     right_panel
         ->setAttribute("margin", "0, 0, 0, 20");
 
-    (new GuiLabel(right_panel, "DIRECT_OPTIONS_LABEL", tr("Additional views and options")))
+    (new GuiLabel(right_panel, "EXTRA_SCREEN_LABEL", tr("extra_screens", "Additional views and options")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -229,14 +234,14 @@ ShipSelectionScreen::ShipSelectionScreen()
     // Game Master button (server only)
     if (game_server.isAlive())
     {
-        auto game_master_button = new GuiButton(right_panel, "GAME_MASTER_BUTTON", tr("Game master"),
+        auto game_master_button = new GuiButton(right_panel, "GAME_MASTER_BUTTON", tr("extra_screens", "Game master"),
             [this]()
             {
                 if (gameGlobalInfo->gm_control_code.length() > 0)
                 {
                     LOG(Info, "[shipselect] Player selected game master mode, which requires a control code.");
                     focus(password_dialog->entry);
-                    password_dialog->open(tr("Enter the GM control code:"), "",
+                    password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                         [](string code)
                         {
                             return code == gameGlobalInfo->gm_control_code.upper();
@@ -268,7 +273,7 @@ ShipSelectionScreen::ShipSelectionScreen()
 
         game_master_button->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
         addTooltip(game_master_button, "GAME_MASTER_TOOLTIP",
-            tr("shipSelect", "Control the scenario as Game Master. Spawn and tweak objects, communicate with players, monitor activity, and trigger scenario events. Requires GM code if set.")
+            tr("tooltip", "Control the scenario as Game Master. Spawn and tweak objects, communicate with players, monitor activity, and trigger scenario events. Requires GM code if set.")
         );
     }
 
@@ -282,7 +287,7 @@ ShipSelectionScreen::ShipSelectionScreen()
                 {
                     LOG(Info, "[shipselect] Player selected limited game master mode, which requires a control code.");
                     focus(password_dialog->entry);
-                    password_dialog->open(tr("Enter the GM control code:"), "",
+                    password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                         [](string code)
                         {
                             return code == gameGlobalInfo->gm_control_code;
@@ -291,7 +296,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                         {
                             my_player_info->commandSetShip({});
                             destroy();
-                            new LimitedGameMasterScreen(getRenderLayer());
+                            auto* screen = new LimitedGameMasterScreen(getRenderLayer());
+                            if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                         },
                         [this]()
                         {
@@ -306,14 +312,15 @@ ShipSelectionScreen::ShipSelectionScreen()
                 {
                     my_player_info->commandSetShip({});
                     destroy();
-                    new LimitedGameMasterScreen(getRenderLayer());
+                    auto* screen = new LimitedGameMasterScreen(getRenderLayer());
+                    if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                 }
             }
         );
 
         limited_gm_button->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
         addTooltip(limited_gm_button, "LIMITED_GM_TOOLTIP",
-            tr("shipSelect", "Control the scenario with limited GM powers from a client. Move/delete entities, change factions, issue AI orders, manage waypoints, and send messages. Requires GM code if set.")
+            tr("tooltip", "Control the scenario with limited GM powers from a client. Move/delete entities, change factions, issue AI orders, manage waypoints, and send messages. Requires GM code if set.")
         );
     }
 
@@ -325,7 +332,7 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 LOG(Info, "[shipselect] Player selected spectate mode, which requires a control code.");
                 focus(password_dialog->entry);
-                password_dialog->open(tr("Enter the GM control code:"), "",
+                password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                     [](string code)
                     {
                         return code == gameGlobalInfo->gm_control_code.upper();
@@ -334,7 +341,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                     {
                         my_player_info->commandSetShip({});
                         destroy();
-                        new SpectatorScreen(getRenderLayer());
+                        auto* screen = new SpectatorScreen(getRenderLayer());
+                        if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                     },
                     [this]()
                     {
@@ -349,7 +357,8 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 my_player_info->commandSetShip({});
                 destroy();
-                new SpectatorScreen(getRenderLayer());
+                auto* screen = new SpectatorScreen(getRenderLayer());
+                if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
             }
         }
     );
@@ -367,7 +376,7 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 LOG(Info, "[shipselect] Player selected cinematic view mode, which requires a control code.");
                 focus(password_dialog->entry);
-                password_dialog->open(tr("Enter the GM control code:"), "",
+                password_dialog->open(tr("control_code_dialog", "Enter the GM control code:"), "",
                     [](string code)
                     {
                         return code == gameGlobalInfo->gm_control_code.upper();
@@ -376,7 +385,8 @@ ShipSelectionScreen::ShipSelectionScreen()
                     {
                         my_player_info->commandSetShip({});
                         destroy();
-                        new CinematicViewScreen(getRenderLayer());
+                        auto* screen = new CinematicViewScreen(getRenderLayer());
+                        if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
                     },
                     [this]()
                     {
@@ -391,7 +401,8 @@ ShipSelectionScreen::ShipSelectionScreen()
             {
                 my_player_info->commandSetShip({});
                 destroy();
-                new CinematicViewScreen(getRenderLayer());
+                auto* screen = new CinematicViewScreen(getRenderLayer());
+                if (auto* session = WebClientSession::getActive()) session->manageScreen(screen, false);
             }
         }
     );
@@ -404,8 +415,11 @@ ShipSelectionScreen::ShipSelectionScreen()
     auto options_button = new GuiButton(right_panel, "OPEN_OPTIONS", tr("mainMenu", "Options"),
         [this]()
         {
+            // Native screen flow: replace the selection with the options menu.
+            // The browser session adopts the new screen and recreates ship
+            // selection when the options menu returns.
+            destroy();
             new OptionsMenu(OptionsMenu::ReturnTo::ShipSelection);
-            this->destroy();
         }
     );
 
@@ -802,10 +816,11 @@ ShipSelectionScreen::ShipSelectionScreen()
 
         (new GuiTextTooltip(server_disconnect_button, "SERVER_DISCONNECT_TIP", tr("tooltips", "End the running scenario and return to the scenario selection screen.")))->setWidth();
     }
-    else
+    else if (!isGuiClient())
     {
         // If this is a client, the "back" button disconnects from the server
-        // and returns to the main menu.
+        // and returns to the main menu. Browser clients are managed by
+        // WebClientSession and return to the launcher instead.
         auto* client_disconnect_button = new GuiButton(disconnect_row, "DISCONNECT_AS_CLIENT", tr("ship_selection", "Disconnect from server"),
             [this]()
             {
@@ -835,7 +850,8 @@ ShipSelectionScreen::ShipSelectionScreen()
         {
             crew_position_selection->spawnUI(getRenderLayer());
             destroy();
-        }
+        },
+        on_crew_screen_spawned
     );
 }
 
@@ -983,7 +999,7 @@ void ShipSelectionScreen::joinPlayerShip(string entity_string)
 
             // Show the control code entry dialog.
             focus(password_dialog->entry);
-            password_dialog->open(tr("password_dialog", "Enter this ship's control code:"), my_player_info->last_ship_password,
+            password_dialog->open(tr("control_code_dialog", "Enter this ship's control code:"), my_player_info->last_ship_password,
                 [ship, pc](string code)
                 {
                     return ship && pc->control_code.upper() == code.upper();
@@ -1014,9 +1030,16 @@ void ShipSelectionScreen::joinPlayerShip(string entity_string)
     else my_player_info->commandSetShip({});
 }
 
-CrewPositionSelection::CrewPositionSelection(GuiContainer* owner, string id, int _window_index, std::function<void()> on_cancel, std::function<void()> on_ready)
-: GuiPanel(owner, id), window_index(_window_index)
+CrewPositionSelection::CrewPositionSelection(GuiContainer* owner, string id, int _window_index,
+    std::function<void()> on_cancel, std::function<void()> on_ready,
+    std::function<void(GuiCanvas*)> on_crew_screen_spawned)
+: GuiPanel(owner, id), window_index(_window_index), on_crew_screen_spawned(std::move(on_crew_screen_spawned))
 {
+    if (auto preferred = tryParseCrewPosition(PreferencesManager::get("crew_position")))
+    {
+        has_preferred_position = true;
+        preferred_position = *preferred;
+    }
     // Layout
     setSize(1120.0f, GuiElement::GuiSizeMax);
     setPosition(0.0f, 0.0f, sp::Alignment::Center);
@@ -1298,6 +1321,24 @@ void CrewPositionSelection::onUpdate()
         }
     }
 
+    // The launcher can provide a preferred crew station. Apply it once the
+    // selected ship has replicated its allowed positions and components.
+    if (has_preferred_position && !preferred_position_applied && my_spaceship)
+    {
+        auto* button = crew_position_button[static_cast<int>(preferred_position)];
+        if (button && button->isEnabled())
+        {
+            preferred_position_applied = true;
+            if (!button->getValue())
+            {
+                unselectSingleOptions();
+                button->setValue(true);
+                my_player_info->commandSetCrewPosition(window_index, preferred_position, true);
+                setCrewScreenInfo(preferred_position);
+            }
+        }
+    }
+
     if (crew_text.empty()) crew_text = tr("No crew members assigned");
     main_screen_button->setText(crew_position_selected ? tr("Main screen (split)") : tr("Main screen"));
 
@@ -1424,12 +1465,14 @@ void CrewPositionSelection::spawnUI(RenderLayer* render_layer)
     {
         destroy();
         uint8_t window_flags = PreferencesManager::get("ship_window_flags", "1").toInt();
-        new WindowScreen(render_layer, static_cast<float>(window_angle->getText().toInt()), window_flags);
+        auto* screen = new WindowScreen(render_layer, static_cast<float>(window_angle->getText().toInt()), window_flags);
+        if (on_crew_screen_spawned) on_crew_screen_spawned(screen);
     }
     else
     {
         destroy();
-        my_player_info->spawnUI(window_index, render_layer);
+        auto* screen = my_player_info->spawnUI(window_index, render_layer);
+        if (screen && on_crew_screen_spawned) on_crew_screen_spawned(screen);
     }
 }
 

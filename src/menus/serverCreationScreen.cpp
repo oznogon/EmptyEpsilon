@@ -34,7 +34,7 @@ ServerSetupScreen::ServerSetupScreen()
     container
         ->setAttribute("layout", "vertical");
 
-    (new GuiLabel(container, "HEADER", tr("title", "Host game")))
+    (new GuiLabel(container, "HEADER", tr("server_creation", "Host game")))
         ->addBackground()
         ->setSize(250.0f, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 20");
@@ -47,7 +47,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setAttribute("alignment", "topcenter");
 
     // Server configuration section.
-    (new GuiLabel(column, "CONFIG_LABEL", tr("Server configuration")))
+    (new GuiLabel(column, "CONFIG_LABEL", tr("server_creation", "Server configuration")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -58,7 +58,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("layout", "horizontal");
 
-    (new GuiLabel(row, "NAME_LABEL", tr("Server name:")))
+    (new GuiLabel(row, "NAME_LABEL", tr("server_creation", "Server name:")))
         ->setAlignment(sp::Alignment::CenterRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
@@ -73,7 +73,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("layout", "horizontal");
 
-    (new GuiLabel(row, "PASSWORD_LABEL", tr("Server password:")))
+    (new GuiLabel(row, "PASSWORD_LABEL", tr("server_creation", "Server password:")))
         ->setAlignment(sp::Alignment::CenterRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
@@ -88,7 +88,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("layout", "horizontal");
 
-    (new GuiLabel(row, "GM_CONTROL_CODE_LABEL", tr("GM control code:")))
+    (new GuiLabel(row, "GM_CONTROL_CODE_LABEL", tr("server_creation", "GM control code:")))
         ->setAlignment(sp::Alignment::CenterRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
@@ -103,16 +103,17 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("layout", "horizontal");
 
-    (new GuiLabel(row, "LAN_INTERNET_LABEL", tr("List on internet registry:")))
+    (new GuiLabel(row, "LAN_INTERNET_LABEL", tr("server_creation", "List on internet registry:")))
         ->setAlignment(sp::Alignment::CenterRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
 
-    server_visibility = new GuiToggleButton(row, "LAN_INTERNET_SELECT", tr("No"),
+    server_visibility = new GuiToggleButton(row, "LAN_INTERNET_SELECT", tr("server_creation", "No"),
         [this](bool active)
         {
-            if (active) server_visibility->setText("Yes (" + PreferencesManager::get("registry_registration_url", DEFAULT_REGISTRY) + ")");
-            else server_visibility->setText(tr("No"));
+            if (active)
+                server_visibility->setText(tr("server_creation", "Yes") + " (" + PreferencesManager::get("registry_registration_url", DEFAULT_REGISTRY) + ")");
+            else server_visibility->setText(tr("server_creation", "No"));
         }
     );
     server_visibility
@@ -127,7 +128,7 @@ ServerSetupScreen::ServerSetupScreen()
     row
         ->setAttribute("margin", "0, 0, 0, 20");
 
-    (new GuiLabel(row, "SERVER_PORT", tr("Server port:")))
+    (new GuiLabel(row, "SERVER_PORT", tr("server_creation", "Server port:")))
         ->setAlignment(sp::Alignment::CenterRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
@@ -137,7 +138,7 @@ ServerSetupScreen::ServerSetupScreen()
     (new GuiTextTooltip(server_port, "SERVER_PORT_TIP", tr("tooltips", "Set the network port for the server. Default is 35666.")))->setWidth();
 
     // Server info section.
-    (new GuiLabel(column, "INFO_LABEL", tr("Server information")))
+    (new GuiLabel(column, "INFO_LABEL", tr("server_creation", "Server information")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -149,7 +150,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, 80.0f)
         ->setVisible(reverse_proxy_value != "");
     // Serverproxy (reverse proxy) is directly configured as a preference.
-    (new GuiLabel(server_proxy_panel, "PROXY_LABEL", tr("Server configured to connect to reverse proxy at ")))
+    (new GuiLabel(server_proxy_panel, "PROXY_LABEL", tr("server_creation", "Server configured to connect to reverse proxy at ")))
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
     string proxy_ips;
@@ -169,7 +170,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("layout", "horizontal");
 
-    (new GuiLabel(row, "SERVER_IP_LABEL", tr("Server IPs:\n(click to copy)")))
+    (new GuiLabel(row, "SERVER_IP_LABEL", tr("server_creation", "Server IPs:\n(click to copy)")))
         ->setAlignment(sp::Alignment::TopRight)
         ->setSize(250.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 10, 0, 0");
@@ -199,7 +200,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setAttribute("layout", "horizontal");
 
     // Close server button.
-    auto* cancel_server = new GuiButton(row, "CANCEL_SERVER", tr("Cancel server"),
+    auto* cancel_server = new GuiButton(row, "CANCEL_SERVER", tr("server_creation", "Cancel server"),
         [this]()
         {
             destroy();
@@ -214,7 +215,7 @@ ServerSetupScreen::ServerSetupScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     // Start server button.
-    auto* start_server = new GuiButton(row, "START_SERVER", tr("Start server"),
+    auto* start_server = new GuiButton(row, "START_SERVER", tr("server_creation", "Start server"),
         [this, error_info]()
         {
             int port = server_port->getText().toInt();
@@ -229,11 +230,10 @@ ServerSetupScreen::ServerSetupScreen()
             }
             new EpsilonServer(port);
 
-            if (game_server.isAlive())
-                error_info->setText("");
+            if (game_server.isAlive()) error_info->setText("");
             else
             {
-                error_info->setText(tr("Failed to start server, port " + string(port) + " might be in use"));
+                error_info->setText(tr("server_creation", "Failed to start server, port {port} might be in use").format({{"port", string(port)}}));
                 LOG(Error, "[servercreation] Failed to start server, port " + string(port) + " might be in use.");
                 return;
             }
@@ -274,7 +274,7 @@ ServerSetupMasterServerRegistrationScreen::ServerSetupMasterServerRegistrationSc
     row
         ->setAttribute("layout", "horizontal");
 
-    auto* close_registration = new GuiButton(row, "CLOSE_SERVER", tr("Close"),
+    auto* close_registration = new GuiButton(row, "CLOSE_SERVER", tr("server_creation", "Close"),
         [this]()
         {
             disconnectFromServer();
@@ -290,7 +290,7 @@ ServerSetupMasterServerRegistrationScreen::ServerSetupMasterServerRegistrationSc
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     // Continue button.
-    continue_button = new GuiButton(row, "CONTINUE", tr("Continue"),
+    continue_button = new GuiButton(row, "CONTINUE", tr("server_creation", "Continue"),
         [this]()
         {
             new ServerScenarioSelectionScreen();
@@ -371,7 +371,7 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
         ->setAttribute("layout", "vertical");
 
     // Scenario categories.
-    (new GuiLabel(left, "CATEGORY_LABEL", tr("Category")))
+    (new GuiLabel(left, "CATEGORY_LABEL", tr("scenario_selection", "Category")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -386,7 +386,7 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
     (new GuiTextTooltip(category_list, "SCENARIO_CATEGORY_TIP", tr("tooltips", "Filter the scenario list by category.")))->setWidth();
 
     // Scenario list.
-    (new GuiLabel(middle, "LIST_LABEL", tr("Scenario")))
+    (new GuiLabel(middle, "LIST_LABEL", tr("scenario_selection", "Scenario")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
@@ -398,8 +398,8 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
             description_text->setText(info.description);
             start_button
                 ->setText(info.settings.empty()
-                    ? tr("Start scenario")
-                    : tr("Configure scenario")
+                    ? tr("scenario_selection", "Start scenario")
+                    : tr("scenario_selection", "Configure scenario")
                 )
                 ->enable();
         }
@@ -408,12 +408,12 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
     (new GuiTextTooltip(scenario_list, "SCENARIO_LIST_TIP", tr("tooltips", "Select a scenario to host. Its description appears on the right.")))->setWidth();
 
     // Scenario description.
-    (new GuiLabel(right, "DESCRIPTION_LABEL", tr("Description")))
+    (new GuiLabel(right, "DESCRIPTION_LABEL", tr("scenario_selection", "Description")))
         ->addBackground()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
         ->setAttribute("margin", "0, 0, 0, 10");
 
-    description_text = new GuiScrollFormattedText(right, "SCENARIO_DESCRIPTION", tr("Select a scenario..."));
+    description_text = new GuiScrollFormattedText(right, "SCENARIO_DESCRIPTION", tr("scenario_selection", "Select a scenario..."));
     description_text->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     for (const auto& category : ScenarioInfo::getCategories())
@@ -428,7 +428,7 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
         ->setAttribute("layout", "horizontal");
 
     // Close server button.
-    auto* close_server = new GuiButton(row, "CLOSE_SERVER", tr("Close server"),
+    auto* close_server = new GuiButton(row, "CLOSE_SERVER", tr("scenario_selection", "Close server"),
         [this]()
         {
             destroy();
@@ -443,7 +443,7 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     // Start server button.
-    start_button = new GuiButton(row, "START_SCENARIO", tr("Start scenario"),
+    start_button = new GuiButton(row, "START_SCENARIO", tr("scenario_selection", "Start scenario"),
         [this]()
         {
             if (scenario_list->getSelectionIndex() == -1) return;
@@ -497,8 +497,8 @@ ServerScenarioSelectionScreen::ServerScenarioSelectionScreen()
                     description_text->setText(info.description);
                     start_button
                         ->setText(info.settings.empty()
-                            ? tr("Start scenario")
-                            : tr("Configure scenario")
+                            ? tr("scenario_selection", "Start scenario")
+                            : tr("scenario_selection", "Configure scenario")
                         )
                         ->enable();
                     break;
@@ -521,9 +521,9 @@ void ServerScenarioSelectionScreen::loadScenarioList(const string& category)
         scenario_list->addEntry(info.name, info.filename);
 
     start_button
-        ->setText(tr("Start scenario"))
+        ->setText(tr("scenario_selection", "Start scenario"))
         ->disable();
-    description_text->setText(tr("Select a scenario..."));
+    description_text->setText(tr("scenario_selection", "Select a scenario..."));
 }
 
 ServerScenarioOptionsScreen::ServerScenarioOptionsScreen(string filename)
@@ -638,7 +638,7 @@ ServerScenarioOptionsScreen::ServerScenarioOptionsScreen(string filename)
         ->setAttribute("layout", "horizontal");
 
     // Back button.
-    auto* back_options = new GuiButton(row, "BACK", tr("Back"),
+    auto* back_options = new GuiButton(row, "BACK", tr("scenario_options", "Back"),
         [this]()
         {
             new ServerScenarioSelectionScreen();
@@ -652,7 +652,7 @@ ServerScenarioOptionsScreen::ServerScenarioOptionsScreen(string filename)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     // Start server button.
-    start_button = new GuiButton(row, "START_SCENARIO", tr("Start scenario"),
+    start_button = new GuiButton(row, "START_SCENARIO", tr("scenario_options", "Start scenario"),
         [this, info, filename]()
         {
             // Start the selected scenario.

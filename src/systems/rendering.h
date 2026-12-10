@@ -148,6 +148,9 @@ struct MeshDrawOptions
     // Model previews use a mirrored view matrix; that reverses triangle
     // winding, so backface culling must be disabled for them.
     bool cull_backfaces = true;
+    // Isolated preview cameras do not share the scene's main-pass depth
+    // contents; allow them to render without depth testing.
+    bool disable_depth_test = false;
 };
 
 // Variant selection for the GPU pipeline path.

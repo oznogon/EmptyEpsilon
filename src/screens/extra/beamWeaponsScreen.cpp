@@ -101,14 +101,14 @@ BeamWeaponsScreen::BeamWeaponsScreen(GuiContainer* owner)
 
     if (gameGlobalInfo->use_beam_shield_frequencies || gameGlobalInfo->use_system_damage)
     {
-        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("Beam targeting")))
+        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("beam_controls", "Beam targeting")))
             ->addBackground()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
-        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("Frequency"), 25.0f))
+        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("beam_controls", "Frequency"), 25.0f))
             ->setSize(GuiElement::GuiSizeMax, 40.0f);
         (new GuiBeamFrequencySelector(beam_info_box, "BEAM_FREQUENCY_SELECTOR"))
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
-        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("Target system"), 25.0f))
+        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("beam_controls", "Target system"), 25.0f))
             ->setSize(GuiElement::GuiSizeMax, 40.0f);
         (new GuiBeamTargetSelector(beam_info_box, "BEAM_TARGET_SELECTOR"))
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
@@ -181,20 +181,26 @@ BeamWeaponsScreen::BeamWeaponsScreen(GuiContainer* owner)
 
     if (custom_function_sidebar->hasEntries())
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
     }
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
-    if (mounts_comp) {
-        for (auto& m : mounts_comp->mounts) {
-            if (m.type == MountType::UtilityBeam) { ub_mount = &m; break; }
+    if (mounts_comp)
+    {
+        for (auto& m : mounts_comp->mounts)
+        {
+            if (m.type == MountType::UtilityBeam)
+            {
+                ub_mount = &m;
+                break;
+            }
         }
     }
     if (ub_mount && ub_mount->crew_positions.has(CrewPosition::weaponsOfficer))
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Utility beam"), "util");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Utility beam"), "util");
         sidebar_selector->show();
     }
 
@@ -345,7 +351,7 @@ void BeamWeaponsScreen::onUpdate()
     bool has_func_tab = sidebar_selector->indexByValue("func") != -1;
     if (should_have_func_tab && !has_func_tab)
     {
-        sidebar_selector->addEntry(tr("weaponsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
         if (sidebar_selector->getSelectionIndex() == -1)
         {

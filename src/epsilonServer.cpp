@@ -9,10 +9,30 @@
 #include "main.h"
 #include "config.h"
 
+#include <cstdlib>
+
 EpsilonServer::EpsilonServer(int server_port)
 : GameServer("Server", VERSION_NUMBER, server_port)
 {
     if (!game_server.isAlive()) return;
+
+#ifndef __EMSCRIPTEN__
+    // Optional WebSocket endpoint for browser clients.
+    const int websocket_port = PreferencesManager::get("websocket_port").toInt();
+    const string websocket_origin = PreferencesManager::get("websocket_origin");
+    const PortCheck websocket_check = checkPort(websocket_port, "[server]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+    if (websocket_check == PortCheck::Valid)
+    {
+        LOG(Info, "[server] WebSocket transport enabled at /ee on port ", websocket_port);
+        if (!websocket_origin.empty())
+            LOG(Info, "[server] WebSocket transport uses manually defined websocket_origin ", websocket_origin);
+        startWebsocketListener(websocket_port, websocket_origin);
+    }
+    else if (websocket_check == PortCheck::UnsetOrInvalid)
+        LOG(Debug, "[server] websocket_port is not set or not an integer; WebSocket transport not enabled.");
+    else
+        LOG(Warning, "[server] websocket_port ", string(websocket_port), " is outside of the valid range (", string(PORT_RANGE_MIN), " to ", string(PORT_RANGE_MAX), "); WebSocket transport not enabled.");
+#endif
 
     const int metrics_port = PreferencesManager::get("metrics_server").toInt();
     const PortCheck metrics_check = checkPort(metrics_port, "[server]", PORT_RANGE_MIN, PORT_RANGE_MAX);

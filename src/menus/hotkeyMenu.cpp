@@ -17,6 +17,7 @@
 #include "gui/gui2_selector.h"
 #include "gui/gui2_textentry.h"
 #include "gui/gui2_togglebutton.h"
+#include "client/webClientSession.h"
 
 HotkeyMenu::HotkeyMenu(OptionsMenu::ReturnTo return_to)
 : return_to(return_to)
@@ -156,6 +157,9 @@ HotkeyMenu::HotkeyMenu(OptionsMenu::ReturnTo return_to)
     // Show category 0 ("General")
     HotkeyMenu::setCategory(0);
     category_selector->setSelectionIndex(0);
+
+    if (auto* session = WebClientSession::getActive())
+        session->manageScreen(this, false);
 }
 
 void HotkeyMenu::update(float delta)

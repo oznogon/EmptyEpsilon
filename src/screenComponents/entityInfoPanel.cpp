@@ -124,6 +124,7 @@ void GuiEntityInfoPanel::onUpdate()
 GuiEntityInfoPanel* GuiEntityInfoPanel::setEntity(sp::ecs::Entity new_entity)
 {
     entity = new_entity;
+    model_view->refresh();
     return this;
 }
 

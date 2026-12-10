@@ -31,6 +31,8 @@ struct CosmeticShader
 };
 extern std::vector<CosmeticShader> cosmeticShaders;
 
+bool isGuiClient();
+
 enum class PortCheck
 {
     Valid,

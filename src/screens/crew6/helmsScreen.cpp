@@ -266,13 +266,13 @@ HelmsScreen::HelmsScreen(GuiContainer* owner)
 
     if (custom_function_sidebar->hasEntries())
     {
-        sidebar_selector->addEntry(tr("helmsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
     }
 
     if (ub_mount && ub_mount->crew_positions.has(CrewPosition::helmsOfficer))
     {
-        sidebar_selector->addEntry(tr("helmsTab", "Utility beam"), "util");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Utility beam"), "util");
         sidebar_selector->show();
     }
 
@@ -362,7 +362,7 @@ void HelmsScreen::onUpdate()
 
     if (SHOULD_HAVE_FUNC_TAB && !HAS_FUNC_TAB)
     {
-        sidebar_selector->addEntry(tr("helmsTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
 
         if (sidebar_selector->getSelectionIndex() == -1)

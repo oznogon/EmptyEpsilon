@@ -38,6 +38,9 @@
 // SP-owned 2D batch shaders (SeriousProton generated include dir).
 #include "gpu_spv_batch_textured.h"
 #include "gpu_spv_batch_color.h"
+#ifdef SP_WITH_WEBGPU
+#include "gpu_wgsl_all.h"
+#endif
 
 namespace GpuShaderRegistry
 {
@@ -120,6 +123,26 @@ namespace GpuShaderRegistry
         for (auto& entry : entries)
         {
             if (entry.compiled) continue;
+#ifdef SP_WITH_WEBGPU
+            std::string lookup_name = entry.name;
+            for (auto& c : lookup_name) if (c == ':') c = '_';
+            const char* wgsl_vert = ee_wgsl_lookup(lookup_name.c_str(), true);
+            const char* wgsl_frag = ee_wgsl_lookup(lookup_name.c_str(), false);
+            bool compiled = wgsl_vert && wgsl_frag
+                ? sp::gpu::compileShaderStagesWGSL(device, entry.name.c_str(),
+                    wgsl_vert, wgsl_frag,
+                    entry.vert.data(), entry.vert.size(),
+                    entry.frag.data(), entry.frag.size(), entry.stages)
+                : false;
+            if (!compiled)
+            {
+                // Permutations/cosmetic shaders without a generated WGSL are
+                // skipped for the 2D MVP; 3D wiring will add them.
+                LOG(Warning, "[gpu-shaders] No WGSL for ", entry.name, "; skipping");
+                continue;
+            }
+            entry.compiled = true;
+#else
             if (!sp::gpu::compileShaderStages(device, entry.name.c_str(),
                     entry.vert.data(), entry.vert.size(),
                     entry.frag.data(), entry.frag.size(), entry.stages))
@@ -134,6 +157,7 @@ namespace GpuShaderRegistry
                     LOG(Warning, "[gpu-shaders] Skipping optional shader: ", entry.name);
             }
             else entry.compiled = true;
+#endif
         }
 
         unsigned int done = 0;

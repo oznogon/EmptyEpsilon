@@ -121,7 +121,14 @@ bool GuiRenderedModelSprite::renderToTexture(sp::RenderTarget& renderer, glm::iv
     // The preview view matrix mirrors Z, which flips triangle winding. Keep
     // backface culling off so ships don't disappear on Metal.
     MeshDrawOptions options;
+    // The offscreen pass clears depth, so depth testing sorts the mirrored
+    // front/back faces correctly while culling stays off.
     options.cull_backfaces = false;
+    // The preview camera is not the active 3D camera, so the default light
+    // direction calculation degenerates to zero. Use a fixed studio light.
+    options.override_light_directions = true;
+    options.ambient_light_direction = glm::normalize(glm::vec3(0.3f, 0.6f, 0.5f));
+    options.specular_light_direction = glm::normalize(glm::vec3(-0.4f, 0.7f, 0.8f));
     renderMeshGpu(*mrc, model_matrix, static_cast<int>(Gpu3D::Blend::Opaque),
         static_cast<int>(Gpu3D::DepthWrite::On), engine->getElapsedTime(), &options);
     renderer.endGpuFrame();
@@ -153,13 +160,18 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
     {
         renderer.finish(); // Flush any pending 2D rendering
         bool render_success = renderToTexture(renderer, pixel_size);
-        last_render_size = pixel_size;
 
         Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 
-        // If render failed, don't try to draw
+        // If render failed, retry next frame. Do not record the size as
+        // successfully rendered: the first attempt may happen while textures
+        // are still loading.
         if (!render_success)
+        {
+            needs_rerender = true;
             return;
+        }
+        last_render_size = pixel_size;
     }
 
     // Draw the rendered texture as a sprite
@@ -175,11 +187,13 @@ void GuiRenderedModelSprite::onDraw(sp::RenderTarget& renderer)
         glm::u8vec4 color(255, 255, 255, 255);
 
         // Define the quad vertices (two triangles)
-        // Note: UV coordinates are flipped vertically (1.0 - v) because framebuffer Y is inverted
-        vertex_data.push_back({rect.position, color, {0.0f, 1.0f}});                                  // Top-left
-        vertex_data.push_back({{rect.position.x + rect.size.x, rect.position.y}, color, {1.0f, 1.0f}}); // Top-right
-        vertex_data.push_back({{rect.position.x, rect.position.y + rect.size.y}, color, {0.0f, 0.0f}}); // Bottom-left
-        vertex_data.push_back({rect.position + rect.size, color, {1.0f, 0.0f}});                      // Bottom-right
+        // Note: the preview camera mirrors Z, and the render target is sampled
+        // bottom-up. Flipping U (not V) cancels both and presents the sprite the
+        // same way as the direct-pass rotating model view.
+        vertex_data.push_back({rect.position, color, {1.0f, 0.0f}});                                  // Top-left
+        vertex_data.push_back({{rect.position.x + rect.size.x, rect.position.y}, color, {0.0f, 0.0f}}); // Top-right
+        vertex_data.push_back({{rect.position.x, rect.position.y + rect.size.y}, color, {1.0f, 1.0f}}); // Bottom-left
+        vertex_data.push_back({rect.position + rect.size, color, {0.0f, 1.0f}});                      // Bottom-right
 
         // Define indices for two triangles forming a quad
         index_data = {0, 1, 2, 1, 3, 2};

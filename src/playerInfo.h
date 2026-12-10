@@ -13,6 +13,7 @@ enum class AIOrder;
 
 class PlayerInfo;
 class RenderLayer;
+class GuiCanvas;
 extern P<PlayerInfo> my_player_info;
 extern sp::ecs::Entity my_spaceship;
 extern PVector<PlayerInfo> player_info_list;
@@ -139,7 +140,7 @@ public:
 
     virtual void onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& packet) override;
 
-    void spawnUI(int monitor_index, RenderLayer* render_layer);
+    GuiCanvas* spawnUI(int monitor_index, RenderLayer* render_layer);
 
     static bool hasPlayerAtPosition(sp::ecs::Entity entity, CrewPosition position);
 };

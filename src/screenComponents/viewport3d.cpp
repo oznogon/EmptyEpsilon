@@ -284,6 +284,13 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     else
         projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, 1.0f, far_plane);
 
+    // Every GPU 3D draw must use the same clip-space convention as the mesh
+    // path in ShaderRegistry. The starbox, decals, particles, and spacedust are
+    // handed this matrix directly rather than going through
+    // updateProjectionView(), so apply the backend flip here too. worldToScreen
+    // intentionally keeps the raw matrix because it applies its own Y mapping.
+    const glm::mat4 clip_projection_matrix = ShaderRegistry::toClipSpaceProjection(projection_matrix);
+
     // Camera coordinates: X across (left-to-right), Y up, Z towards.
     view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), {1.0f, 0.0f, 0.0f}); // -> X across (l-t-r), Y "towards", Z down
     view_matrix = glm::scale(view_matrix, {1.0f, 1.0f, -1.0f});  // -> X across (l-t-r), Y "towards", Z up
@@ -362,9 +369,13 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
         SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
         const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("starbox");
+        // The starbox is a cube viewed from the inside. Culling makes it
+        // disappear when the projection's Y flip reverses screen-space
+        // winding (WebGPU), so draw both faces; the depth buffer still keeps
+        // the scene in front.
         SDL_GPUGraphicsPipeline* pipeline = (device && pass && stages) ? Gpu3D::getPipeline(device,
             stages, &Gpu3D::positionLayout(), Gpu3D::Blend::Opaque,
-            Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::Back,
+            Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::None,
             Gpu3D::Topology::Triangles) : nullptr;
         float skybox_scale = 100.0f;
         if (projection_type == ProjectionType::Orthographic)
@@ -377,7 +388,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             glm::mat4 skybox_view = glm::mat4(glm::mat3(view_matrix));
             SDL_BindGPUGraphicsPipeline(pass, pipeline);
-            Gpu3D::pushStarbox(commands, projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
+            Gpu3D::pushStarbox(commands, clip_projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
             SDL_GPUTexture* skyboxes[] = {global_cubemap, local_cubemap};
             Gpu3D::bindSamplers(pass, skyboxes, sp::gpu::linearClampSampler(device), 2);
             SDL_GPUBuffer* vbos[] = {gpu_starbox_vertex};
@@ -386,7 +397,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         if (gameGlobalInfo)
         {
             DecalRenderer::renderBackgroundSkyboxLayers(
-                projection_matrix,
+                clip_projection_matrix,
                 view_matrix,
                 skybox_scale,
                 gameGlobalInfo->background_skybox_layers
@@ -607,8 +618,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // Update view matrix in shaders.
     ShaderRegistry::updateProjectionView({}, view_matrix, engine->getElapsedTime());
 
-    RenderSystem::post_opaque_render = [this]() {
-        ParticleEngine::render(this->projection_matrix, this->view_matrix);
+    RenderSystem::post_opaque_render = [this, clip_projection_matrix]() {
+        ParticleEngine::render(clip_projection_matrix, this->view_matrix);
     };
     RenderSystem render_system;
     render_system.render3D(rect.size.x / rect.size.y, camera_fov, projection_type, far_plane, ortho_height, ignore_nebula_occlusion, viewport_pixel_size);
@@ -655,7 +666,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             Gpu3D::DepthTest::On, Gpu3D::Cull::None, Gpu3D::Topology::Lines) : nullptr;
         if (pipeline && gpu_spacedust_buffer && gpu_spacedust_signs)
         {
-            Gpu3D::pushSpacedust(commands, projection_matrix, dust_rotation, previous_rotation,
+            Gpu3D::pushSpacedust(commands, clip_projection_matrix, dust_rotation, previous_rotation,
                 camera_mod, SPACEDUST_BOX_SIZE, camera_delta,
                 glm::vec2(2.0f / std::max(viewport_pixel_size.x, 1.0f),
                     2.0f / std::max(viewport_pixel_size.y, 1.0f)),

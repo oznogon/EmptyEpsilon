@@ -53,7 +53,11 @@ string initConfiguration(int argc, char** argv)
 #endif
     }
 
-    sp::io::Keybinding::loadKeybindings(configuration_path + "/keybindings.json");
+    // Keyboard bindings are meaningless without an input/display subsystem and
+    // SDL_GetKeyFromName touches Emscripten browser hints. Skip them for
+    // headless and client-only builds (which may run under Node).
+    if (PreferencesManager::get("headless") == "" && PreferencesManager::get("client_only") == "")
+        sp::io::Keybinding::loadKeybindings(configuration_path + "/keybindings.json");
 
     return configuration_path;
 }

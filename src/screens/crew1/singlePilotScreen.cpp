@@ -67,58 +67,88 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
 
     // 5U tactical radar with piloting features.
     radar = new GuiRadarView(this, "TACTICAL_RADAR", &targets);
-    radar->setPosition(0, 0, sp::Alignment::Center)->setSize(GuiElement::GuiSizeMatchHeight, 650);
-    radar->setRangeIndicatorStepSize(1000.0)->shortRange()->enableGhostDots()->enableWaypoints()->enableCallsigns()->enableHeadingIndicators()->setStyle(GuiRadarView::Circular);
-    radar->setCallbacks(
-        [this](sp::io::Pointer::Button button, glm::vec2 position) {
-            auto last_target = targets.get();
-            targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
-            if (my_spaceship && targets.get() && (targets.get() != last_target)) {
-                my_player_info->commandSetCommsTarget(targets.get());
-                my_player_info->commandSetBeamTarget(targets.get());
-                my_player_info->commandSetMissileTarget(targets.get());
-                drag_rotate = false;
-            } else if (auto transform = my_spaceship.getComponent<sp::Transform>()) {
-                my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
-                drag_rotate = true;
-            }
-        },
-        [this](glm::vec2 position) {
-            if (drag_rotate) {
-                if (auto transform = my_spaceship.getComponent<sp::Transform>())
+    radar
+        ->setRangeIndicatorStepSize(1000.0f)
+        ->shortRange()
+        ->enableGhostDots()
+        ->enableWaypoints()
+        ->enableCallsigns()
+        ->enableHeadingIndicators()
+        ->setStyle(GuiRadarView::Circular)
+        ->setCallbacks(
+            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            {
+                auto last_target = targets.get();
+                targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
+                if (my_spaceship && targets.get() && (targets.get() != last_target))
+                {
+                    my_player_info->commandSetCommsTarget(targets.get());
+                    my_player_info->commandSetBeamTarget(targets.get());
+                    my_player_info->commandSetMissileTarget(targets.get());
+                    drag_rotate = false;
+                }
+                else if (auto transform = my_spaceship.getComponent<sp::Transform>())
+                {
                     my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
-            }
-        },
-        [this](glm::vec2 position) {
-           drag_rotate=false;
-        }, nullptr
-    );
-    radar->setAutoRotating(PreferencesManager::get("single_pilot_radar_lock","0")=="1");
+                    drag_rotate = true;
+                }
+            },
+            [this](glm::vec2 position)
+            {
+                if (drag_rotate)
+                {
+                    if (auto transform = my_spaceship.getComponent<sp::Transform>())
+                        my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
+                }
+            },
+            [this](glm::vec2 position)
+            {
+                drag_rotate = false;
+            }, nullptr
+        )
+        ->setAutoRotating(PreferencesManager::get("single_pilot_radar_lock", "0") == "1")
+        ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
+        ->setSize(GuiElement::GuiSizeMatchHeight, 650.0f);
 
     // Ship stats and combat maneuver at bottom right corner of left panel.
+    // TODO: Layout attributes
     combat_maneuver = new GuiCombatManeuver(this, "COMBAT_MANEUVER");
-    combat_maneuver->setPosition(-20, -180, sp::Alignment::BottomRight)->setSize(200, 150)->setVisible(my_spaceship && my_spaceship.hasComponent<CombatManeuveringThrusters>());
+    combat_maneuver
+        ->setPosition(-20.0f, -180.0f, sp::Alignment::BottomRight)
+        ->setSize(200.0f, 150.0f)
+        ->setVisible(my_spaceship && my_spaceship.hasComponent<CombatManeuveringThrusters>());
 
     auto stats = new GuiElement(this, "STATS");
-    stats->setPosition(-20, -20, sp::Alignment::BottomRight)->setSize(240, 160)->setAttribute("layout", "vertical");
+    stats
+        ->setPosition(-20.0f, -20.0f, sp::Alignment::BottomRight)
+        ->setSize(240.0f, 160.0f)
+        ->setAttribute("layout", "vertical");
     auto energy_display = new EnergyInfoDisplay(stats, "ENERGY_DISPLAY", 0.45f);
-    energy_display->setIcon("gui/icons/energy")->setTextSize(20)->setSize(240, 40);
+    energy_display
+        ->setIcon("gui/icons/energy")
+        ->setTextSize(20.0f)
+        ->setSize(240.0f, 40.0f);
     auto heading_display = new HeadingInfoDisplay(stats, "HEADING_DISPLAY", 0.45f);
-    heading_display->setSize(240, 40);
+    heading_display->setSize(240.0f, 40.0f);
     auto velocity_display = new VelocityInfoDisplay(stats, "VELOCITY_DISPLAY", 0.45f);
-    velocity_display->setSize(240, 40);
+    velocity_display->setSize(240.0f, 40.0f);
     auto shields_display = new ShieldsInfoDisplay(stats, "SHIELDS_DISPLAY", 0.45f);
-    shields_display->setSize(240, 40);
+    shields_display->setSize(240.0f, 40.0f);
 
     // Unlocked missile aim dial and lock controls.
-    missile_aim = new AimLock(this, "MISSILE_AIM", radar, -90, 360 - 90, 0, [this](float value){
-        tube_controls->setMissileTargetAngle(value);
-    });
-    missile_aim->setPosition(0, 0, sp::Alignment::Center)->setSize(GuiElement::GuiSizeMatchHeight, 700);
+    missile_aim = new AimLock(this, "MISSILE_AIM", radar, -90, 360 - 90, 0,
+        [this](float value)
+        {
+            tube_controls->setMissileTargetAngle(value);
+        }
+    );
+    missile_aim
+        ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
+        ->setSize(GuiElement::GuiSizeMatchHeight, 700.0f);
 
     // Weapon tube controls.
     tube_controls = new GuiMissileTubeControls(this, "MISSILE_TUBES");
-    tube_controls->setPosition(20, -20, sp::Alignment::BottomLeft);
+    tube_controls->setPosition(20.0f, -20.0f, sp::Alignment::BottomLeft);
     radar->enableTargetProjections(tube_controls);
 
     beam_info_box = new GuiElement(this, "BEAM_INFO_BOX");
@@ -131,53 +161,88 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
     if (gameGlobalInfo->use_beam_shield_frequencies || gameGlobalInfo->use_system_damage)
     {
         beam_info_box->show();
-        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("Beams")))->addBackground()->setPosition(0, 0, sp::Alignment::BottomLeft)->setSize(80, 50);
-        (new GuiBeamFrequencySelector(beam_info_box, "BEAM_FREQUENCY_SELECTOR"))->setPosition(80, 0, sp::Alignment::BottomLeft)->setSize(132, 50);
-        (new GuiPowerDamageIndicator(beam_info_box, "", ShipSystem::Type::BeamWeapons, sp::Alignment::CenterLeft))->setPosition(0, 0, sp::Alignment::BottomLeft)->setSize(212, 50);
-        (new GuiBeamTargetSelector(beam_info_box, "BEAM_TARGET_SELECTOR"))->setPosition(0, 0, sp::Alignment::BottomRight)->setSize(288, 50);
+        (new GuiLabel(beam_info_box, "BEAM_INFO_LABEL", tr("beam_controls", "Beams")))
+            ->addBackground()
+            ->setPosition(0.0f, 0.0f, sp::Alignment::BottomLeft)
+            ->setSize(80.0f, GuiElement::GuiSizeRow);
+        (new GuiBeamFrequencySelector(beam_info_box, "BEAM_FREQUENCY_SELECTOR"))
+            ->setPosition(80.0f, 0.0f, sp::Alignment::BottomLeft)
+            ->setSize(132.0f, GuiElement::GuiSizeRow);
+        (new GuiPowerDamageIndicator(beam_info_box, "", ShipSystem::Type::BeamWeapons, sp::Alignment::CenterLeft))
+            ->setPosition(0.0f, 0.0f, sp::Alignment::BottomLeft)
+            ->setSize(212.0f, GuiElement::GuiSizeRow);
+        (new GuiBeamTargetSelector(beam_info_box, "BEAM_TARGET_SELECTOR"))
+            ->setPosition(0.0f, 0.0f, sp::Alignment::BottomRight)
+            ->setSize(288.0f, GuiElement::GuiSizeRow);
     }
 
     // Engine layout in top left corner of left panel.
     auto engine_layout = new GuiElement(this, "ENGINE_LAYOUT");
-    engine_layout->setPosition(20, 110, sp::Alignment::TopLeft)->setSize(GuiElement::GuiSizeMax, 250)->setAttribute("layout", "horizontal");
-    (new GuiImpulseControls(engine_layout, "IMPULSE"))->setSize(100, GuiElement::GuiSizeMax);
-    warp_controls = (new GuiWarpControls(engine_layout, "WARP"))->setSize(100, GuiElement::GuiSizeMax);
-    jump_controls = (new GuiJumpControls(engine_layout, "JUMP"))->setSize(100, GuiElement::GuiSizeMax);
+    engine_layout
+        ->setPosition(20.0f, 110.0f, sp::Alignment::TopLeft)
+        ->setSize(GuiElement::GuiSizeMax, 250.0f)
+        ->setAttribute("layout", "horizontal");
+    (new GuiImpulseControls(engine_layout, "IMPULSE"))
+        ->setSize(100.0f, GuiElement::GuiSizeMax);
+    warp_controls = (new GuiWarpControls(engine_layout, "WARP"))
+        ->setSize(100.0f, GuiElement::GuiSizeMax);
+    jump_controls = (new GuiJumpControls(engine_layout, "JUMP"))
+        ->setSize(100.0f, GuiElement::GuiSizeMax);
 
     // Docking, comms, and shields buttons across top.
-    (new GuiDockingButton(this, "DOCKING"))->setPosition(20, 20, sp::Alignment::TopLeft)->setSize(250, 50);
-    (new GuiOpenCommsButton(this, "OPEN_COMMS_BUTTON", tr("Open Comms"), &targets))->setPosition(270, 20, sp::Alignment::TopLeft)->setSize(250, 50);
-    (new GuiCommsOverlay(this))->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-    (new GuiShieldsEnableButton(this, "SHIELDS_ENABLE"))->setPosition(520, 20, sp::Alignment::TopLeft)->setSize(250, 50);
+    (new GuiDockingButton(this, "DOCKING"))
+        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
+    (new GuiOpenCommsButton(this, "OPEN_COMMS_BUTTON", tr("comms_controls", "Open comms"), &targets))
+        ->setPosition(270.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
+    (new GuiCommsOverlay(this))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    (new GuiShieldsEnableButton(this, "SHIELDS_ENABLE"))
+        ->setPosition(520.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
 
     // Missile lock button near top right of left panel.
     lock_aim = new AimLockButton(this, "LOCK_AIM", tube_controls, missile_aim);
-    lock_aim->setPosition(250, 70, sp::Alignment::TopCenter)->setSize(130, 50);
+    lock_aim
+        ->setPosition(250.0f, 70.0f, sp::Alignment::TopCenter)
+        ->setSize(130.0f, GuiElement::GuiSizeRow);
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
-    if (mounts_comp) {
-        for (auto& m : mounts_comp->mounts) {
-            if (m.type == MountType::UtilityBeam) { ub_mount = &m; break; }
+    if (mounts_comp)
+    {
+        for (auto& m : mounts_comp->mounts)
+        {
+            if (m.type == MountType::UtilityBeam)
+            {
+                ub_mount = &m;
+                break;
+            }
         }
     }
 
-    sidebar_selector = new GuiSelector(this, "SINGLEPILOT_SIDEBAR_SELECTOR", [this](int index, string value)
-    {
-        if (value == "func")
+    sidebar_selector = new GuiSelector(this, "SINGLEPILOT_SIDEBAR_SELECTOR",
+        [this](int index, string value)
         {
-            custom_function_sidebar->setVisible(custom_function_sidebar->hasEntries());
-            utility_beam_sidebar->hide();
-            utility_beam_dial->hide();
+            if (value == "func")
+            {
+                custom_function_sidebar->setVisible(custom_function_sidebar->hasEntries());
+                utility_beam_sidebar->hide();
+                utility_beam_dial->hide();
+            }
+            else if (value == "util")
+            {
+                custom_function_sidebar->hide();
+                utility_beam_sidebar->show();
+                utility_beam_dial->show();
+            }
         }
-        else if (value == "util")
-        {
-            custom_function_sidebar->hide();
-            utility_beam_sidebar->show();
-            utility_beam_dial->show();
-        }
-    });
-    sidebar_selector->setPosition(-20, 120, sp::Alignment::TopRight)->setSize(250, 50)->hide();
+    );
+    sidebar_selector
+        ->setPosition(-20.0f, 120.0f, sp::Alignment::TopRight)
+        ->setSize(250.0f, GuiElement::GuiSizeRow)
+        ->hide();
 
     custom_function_sidebar = new GuiCustomShipFunctions(this, CrewPosition::singlePilot, "SINGLEPILOT_CUSTOM_FUNCS");
     custom_function_sidebar
@@ -186,20 +251,25 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
         ->hide();
 
     utility_beam_sidebar = new GuiUtilityBeamControls(this, CrewPosition::singlePilot, "UTILITY_BEAM_CONTROLS");
-    utility_beam_sidebar->setPosition(-20, 170, sp::Alignment::TopRight)->setSize(250, GuiElement::GuiSizeMax)->setAttribute("layout", "vertical");
-    utility_beam_sidebar->hide();
+    utility_beam_sidebar
+        ->setPosition(-20.0f, 170.0f, sp::Alignment::TopRight)
+        ->setSize(250.0f, GuiElement::GuiSizeMax)
+        ->hide()
+        ->setAttribute("layout", "vertical");
 
     utility_beam_dial = new GuiUtilityBeamRotationDial(radar, "UTILITY_BEAM_DIAL", radar);
-    utility_beam_dial->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)->hide();
+    utility_beam_dial
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->hide();
 
     if (custom_function_sidebar->hasEntries())
     {
-        sidebar_selector->addEntry(tr("singlePilotTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
     }
     if (ub_mount && ub_mount->crew_positions.has(CrewPosition::singlePilot))
     {
-        sidebar_selector->addEntry(tr("singlePilotTab", "Utility beam"), "util");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Utility beam"), "util");
         sidebar_selector->show();
     }
 
@@ -367,7 +437,7 @@ void SinglePilotScreen::onUpdate()
     bool has_func_tab = sidebar_selector->indexByValue("func") != -1;
     if (should_have_func_tab && !has_func_tab)
     {
-        sidebar_selector->addEntry(tr("singlePilotTab", "Functions"), "func");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Functions"), "func");
         sidebar_selector->show();
         if (sidebar_selector->getSelectionIndex() == -1)
         {
@@ -399,8 +469,7 @@ void SinglePilotScreen::onUpdate()
                 sidebar_selector->hide();
             }
         }
-        if (sidebar_selector->entryCount() == 0)
-            sidebar_selector->hide();
+        if (sidebar_selector->entryCount() == 0) sidebar_selector->hide();
     }
 
     // Synchronize the Utility Beam sidebar tab with the current crew_positions mask.
@@ -408,7 +477,7 @@ void SinglePilotScreen::onUpdate()
     bool has_util_tab = sidebar_selector->indexByValue("util") != -1;
     if (should_have_util_tab && !has_util_tab)
     {
-        sidebar_selector->addEntry(tr("singlePilotTab", "Utility beam"), "util");
+        sidebar_selector->addEntry(tr("sidebar_tab", "Utility beam"), "util");
         sidebar_selector->show();
         if (sidebar_selector->getSelectionIndex() == -1)
         {
@@ -427,6 +496,7 @@ void SinglePilotScreen::onUpdate()
         sidebar_selector->removeEntry(sidebar_selector->indexByValue("util"));
         utility_beam_sidebar->hide();
         utility_beam_dial->hide();
+
         if (util_was_selected)
         {
             int func_idx = sidebar_selector->indexByValue("func");
@@ -441,13 +511,19 @@ void SinglePilotScreen::onUpdate()
                 sidebar_selector->hide();
             }
         }
-        if (sidebar_selector->entryCount() == 0)
-            sidebar_selector->hide();
+        if (sidebar_selector->entryCount() == 0) sidebar_selector->hide();
     }
 
     // Manual missile aiming keybinds.
-    auto aim_adjust = (keys.weapons_aim_left.getContinuousValue() + keys.weapons_aim_left.getAxis0Value() + keys.weapons_aim_left.getAxis1Value())
-        - (keys.weapons_aim_right.getContinuousValue() + keys.weapons_aim_right.getAxis0Value() + keys.weapons_aim_right.getAxis1Value());
+    auto aim_adjust = (
+        keys.weapons_aim_left.getContinuousValue()
+        + keys.weapons_aim_left.getAxis0Value()
+        + keys.weapons_aim_left.getAxis1Value()
+    ) - (
+        keys.weapons_aim_right.getContinuousValue()
+        + keys.weapons_aim_right.getAxis0Value()
+        + keys.weapons_aim_right.getAxis1Value()
+    );
     if (aim_adjust != 0.0f)
     {
         missile_aim->setValue(missile_aim->getValue() - 5.0f * aim_adjust);

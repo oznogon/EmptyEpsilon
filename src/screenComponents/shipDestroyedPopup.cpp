@@ -1,6 +1,7 @@
 #include "shipDestroyedPopup.h"
 #include "i18n.h"
 #include "playerInfo.h"
+#include "preferenceManager.h"
 #include "soundManager.h"
 #include "main.h"
 
@@ -18,11 +19,22 @@ GuiShipDestroyedPopup::GuiShipDestroyedPopup(GuiCanvas* owner)
     ship_destroyed_overlay = new GuiOverlay(this, "SHIP_DESTROYED", glm::u8vec4(0, 0, 0, 128));
     (new GuiPanel(ship_destroyed_overlay, "SHIP_DESTROYED_FRAME"))->setPosition(0, 0, sp::Alignment::Center)->setSize(500, 100);
     (new GuiLabel(ship_destroyed_overlay, "SHIP_DESTROYED_TEXT", tr("SHIP DESTROYED!"), 70))->setPosition(0, 0, sp::Alignment::Center)->setSize(500, 100);
-    (new GuiButton(ship_destroyed_overlay, "SHIP_DESTROYED_BUTTON", tr("shipdestroyed", "Return"), [this]() {
-        soundManager->stopMusic();
-        returnToShipSelection(this->owner->getRenderLayer());
-        this->owner->destroy();
-    }))->setPosition(0, 75, sp::Alignment::Center)->setSize(500, 50);
+    if (isGuiClient())
+    {
+        // Browser clients reconnect automatically; they have no ship
+        // selection screen to return to.
+        (new GuiLabel(ship_destroyed_overlay, "SHIP_DESTROYED_STATUS", tr("Connecting") + "...", 30))
+            ->setPosition(0, 75, sp::Alignment::Center)
+            ->setSize(500, 50);
+    }
+    else
+    {
+        (new GuiButton(ship_destroyed_overlay, "SHIP_DESTROYED_BUTTON", tr("shipdestroyed", "Return"), [this]() {
+            soundManager->stopMusic();
+            returnToShipSelection(this->owner->getRenderLayer());
+            this->owner->destroy();
+        }))->setPosition(0, 75, sp::Alignment::Center)->setSize(500, 50);
+    }
 
     show_timeout.start(5.0);
 }

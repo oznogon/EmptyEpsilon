@@ -14,10 +14,24 @@ namespace ShaderRegistry
         float fog_strength = 1.0f;
     }
 
+    glm::mat4 toClipSpaceProjection(glm::mat4 projection)
+    {
+#ifdef SP_WITH_WEBGPU
+        // WebGPU's clip-space Y runs opposite to SDL's native GPU backends.
+        // Flip the 3D projection once here so scenes match native instead
+        // of appearing upside down.
+        projection[1][1] *= -1.0f;
+#endif
+        return projection;
+    }
+
     void updateProjectionView(std::optional<std::reference_wrapper<const glm::mat4>> projection_in, std::optional<std::reference_wrapper<const glm::mat4>> view_in, float time)
     {
         (void)time;
-        if (projection_in.has_value()) projection = projection_in.value();
+        if (projection_in.has_value())
+        {
+            projection = toClipSpaceProjection(projection_in.value());
+        }
         if (view_in.has_value())
         {
             view = view_in.value();

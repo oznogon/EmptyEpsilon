@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <memory>
 #include <set>
+#include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <string.h>
 #include <i18n.h>
@@ -11,6 +13,9 @@
 #include "textureManager.h"
 #include "soundManager.h"
 #include "gui/theme.h"
+#include "gui/gui2_canvas.h"
+#include "gui/gui2_label.h"
+#include "gui/gui2_panel.h"
 #include "menus/mainMenus.h"
 #include "menus/autoConnectScreen.h"
 #include "menus/shipSelectionScreen.h"
@@ -29,6 +34,7 @@
 #include "init/ecs.h"
 #include "init/textureFiltering.h"
 #include "stdinLuaConsole.h"
+#include "client/webClientSession.h"
 
 #include "graphics/renderTarget.h"
 
@@ -44,6 +50,7 @@
 #include "shaderRegistry.h"
 #include "particleEffect.h"
 #include "engineThrusterEffect.h"
+#include "random.h"
 #include "script/environment.h"
 #include "gpuShaderRegistry.h"
 #include "gpuRender3D.h"
@@ -153,10 +160,30 @@ int main(int argc, char** argv)
 #endif
 
     LOG(Info, "[main] Starting EmptyEpsilon...");
+#ifdef __EMSCRIPTEN__
+    // Set this before SDL video initialization so the Emscripten backend binds
+    // keyboard handlers to the document rather than the default #window.
+    SDL_SetHint(SDL_HINT_EMSCRIPTEN_KEYBOARD_ELEMENT, "#document");
+#endif
     auto configuration_path = initConfiguration(argc, argv);
 
-    new Engine();
+    const bool client_only = PreferencesManager::get("client_only") != "";
+    const bool gui_client = PreferencesManager::get("gui_client") != "";
+    const bool render_smoke = PreferencesManager::get("render_smoke") != "";
+    const bool headless_mode = PreferencesManager::get("headless") != "";
+    // Client-only and headless builds must not initialize SDL video/audio. In
+    // Node-hosted wasm there is no `window`; on native headless this avoids
+    // opening devices that will never be used.
+    new Engine(!client_only && !headless_mode);
     engine->setFrameLimit(PreferencesManager::get("frame_limit", "0").toInt());
+    // Deterministic stepping is opt-in. Tests pass fixed_delta=... and
+    // frames=... so simulation time is independent of wall-clock speed.
+    if (PreferencesManager::get("fixed_delta") != "")
+        engine->setFixedTimestep(PreferencesManager::get("fixed_delta").toFloat());
+    if (PreferencesManager::get("frames") != "")
+        engine->setFrameCount(PreferencesManager::get("frames").toInt());
+    if (PreferencesManager::get("seed") != "")
+        setRandomSeed(std::strtoull(PreferencesManager::get("seed").c_str(), nullptr, 10));
     initSystemsAndComponents();
 
 #if !defined(DEBUG)
@@ -167,7 +194,7 @@ int main(int argc, char** argv)
         Logging::setLogFile("EmptyEpsilon.log");
 #endif
 
-    if (PreferencesManager::get("headless") == "")
+    if (PreferencesManager::get("headless") == "" && !client_only)
     {
         std::error_code ec;
         std::filesystem::create_directories(std::filesystem::path(configuration_path.c_str()), ec);
@@ -191,7 +218,7 @@ int main(int argc, char** argv)
 
     if (PreferencesManager::get("proxy") != "") return runProxyServer();
 
-    if (PreferencesManager::get("headless") != "")
+    if (PreferencesManager::get("headless") != "" || client_only)
     {
         textureManager.setDisabled(true);
         Logging::setLogStdout();
@@ -202,7 +229,8 @@ int main(int argc, char** argv)
     textureManager.setDefaultRepeated(true);
     applyTextureFilteringPreference();
     i18n::load("locale/main." + PreferencesManager::get("language", "en_US") + ".po");
-    keys.init();
+    if (!client_only && !headless_mode)
+        keys.init();
 
     if (PreferencesManager::get("httpserver").toInt() != 0)
     {
@@ -212,7 +240,7 @@ int main(int argc, char** argv)
         new EEHttpServer(port_nr, PreferencesManager::get("www_directory", "www"));
     }
 
-    if (PreferencesManager::get("headless") == "")
+    if (PreferencesManager::get("headless") == "" && !client_only)
     {
         string theme_name = PreferencesManager::get("guitheme", "default");
         if (!GuiTheme::loadTheme(theme_name, "gui/" + theme_name + ".theme.txt"))
@@ -257,7 +285,7 @@ int main(int argc, char** argv)
 
         sp::RenderTarget::setDefaultFont(main_font);
     }
-    else new StdinLuaConsole();
+    else if (!client_only) new StdinLuaConsole();
 
     soundManager->setMusicVolume(PreferencesManager::get("music_volume", "50").toFloat());
     soundManager->setMasterSoundVolume(PreferencesManager::get("sound_volume", "50").toFloat());
@@ -296,7 +324,48 @@ int main(int argc, char** argv)
     string tutorial = PreferencesManager::get("tutorial"); // use "00_all.lua" for all tutorials
     string server_scenario = PreferencesManager::get("server_scenario");
 
-    if (!tutorial.empty())
+    if (render_smoke)
+    {
+        // Renderer bring-up path: initialize the real window/theme/GUI stack
+        // without starting a server or connecting. Used by the WebGPU browser
+        // capture test and useful for native GPU debugging.
+        auto* canvas = new GuiCanvas(defaultRenderLayer);
+        auto* background = new GuiPanel(canvas, "SMOKE_BG");
+        background->setPosition(0.0f, 0.0f)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+        auto* label = new GuiLabel(canvas, "SMOKE_LABEL", "EmptyEpsilon WebGPU", 72.0f);
+        label->setPosition(0.0f, 0.0f, sp::Alignment::Center)
+             ->setSize(900.0f, 120.0f);
+        label->addBackground()->setBackgroundColor({28, 42, 66, 255});
+        auto* subtitle = new GuiLabel(canvas, "SMOKE_SUBTITLE", "2D GUI render smoke", 28.0f);
+        subtitle->setPosition(0.0f, 90.0f, sp::Alignment::Center)
+                ->setSize(900.0f, 60.0f);
+        const string test_post = PreferencesManager::get("test_post_effect");
+        if (test_post == "warp")
+        {
+            warpPostProcessor->enabled = true;
+            warpPostProcessor->setUniform("u_amount", 0.15f);
+        }
+        else if (test_post == "glitch")
+        {
+            glitchPostProcessor->enabled = true;
+            glitchPostProcessor->setUniform("u_magtitude", 4.0f);
+            glitchPostProcessor->setUniform("u_delta", 12.0f);
+        }
+        LOG(Info, "[main] RENDER_SMOKE_READY");
+    }
+    else if (client_only || gui_client)
+    {
+        const int server_port = getConfiguredServerPort();
+        const string server_host = PreferencesManager::get("server", "127.0.0.1");
+        // client_only is headless; gui_client runs the full window/theme stack
+        // and adds the 2D-only WebGuiScreen after the join completes.
+        LOG(Info, gui_client ? "[main] GUI client mode: connecting to " : "[main] Client-only mode: connecting to ",
+            server_host, ":", server_port);
+        new WebClientSession(server_host, server_port,
+            PreferencesManager::get("crew_position", "helms"),
+            PreferencesManager::get("ship"), gui_client);
+    }
+    else if (!tutorial.empty())
     {
         bool repeat_tutorial = PreferencesManager::get("repeat_tutorial", "false") == "true";
         LOG(Debug, "[main] Starting tutorial: ", tutorial);
@@ -374,8 +443,8 @@ int main(int argc, char** argv)
     if (PreferencesManager::get("engine_enabled").empty())
         PreferencesManager::set("engine_enabled", "2");
 
-    // Save options and keybindings unless running headless.
-    if (PreferencesManager::get("headless") == "")
+    // Save options and keybindings unless running headless/client-only.
+    if (!client_only && !headless_mode)
     {
         PreferencesManager::save(configuration_path + "/options.ini");
         sp::io::Keybinding::saveKeybindings(configuration_path + "/keybindings.json");
@@ -412,8 +481,24 @@ int main(int argc, char** argv)
     return 0;
 }
 
+bool isGuiClient()
+{
+    return PreferencesManager::get("gui_client") != "";
+}
+
 void returnToMainMenu(RenderLayer* render_layer)
 {
+    // Browser clients have no main menu. A screen-level return restores ship
+    // selection; a disconnect return goes back to the reconnect status owner.
+    if (isGuiClient())
+    {
+        if (auto* session = WebClientSession::getActive())
+            session->returnToMainMenu();
+        else
+            LOG(Warning, "[client] Blocked return to main menu for GUI client");
+        return;
+    }
+
     // Handle secondary monitors
     if (render_layer != defaultRenderLayer)
     {
@@ -439,6 +524,9 @@ void returnToMainMenu(RenderLayer* render_layer)
 
         if (PreferencesManager::get("startpaused") != "1")
             engine->setGameSpeed(1.0f);
+
+        // Test hook: tells fixtures that the scenario has finished loading.
+        LOG(Info, "[main] SCENARIO_READY scenario=", headless, " port=", headless_port);
     }
     else if (!PreferencesManager::get("autoconnect").empty())
     {
@@ -455,6 +543,13 @@ void returnToMainMenu(RenderLayer* render_layer)
 
 void returnToShipSelection(RenderLayer* render_layer)
 {
+    if (isGuiClient())
+    {
+        if (auto* session = WebClientSession::getActive())
+            session->showShipSelection();
+        return;
+    }
+
     if (render_layer != defaultRenderLayer)
     {
         for (size_t n = 0; n < window_render_layers.size(); n++)

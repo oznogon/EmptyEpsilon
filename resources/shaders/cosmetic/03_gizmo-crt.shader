@@ -116,7 +116,9 @@ vec2 saturateA(in vec2 x)
 vec2 magnify(in vec2 uv, in vec2 res)
 {
     uv *= res;
-    return (saturateA(fract(uv) / saturateA(fwidth(uv))) + floor(uv) - 0.5) / res.xy;
+    // uv has already been scaled by res, so one screen pixel is one unit.
+    // Using a constant avoids WGSL's uniform-control-flow restriction on fwidth.
+    return (saturateA(fract(uv) / saturateA(vec2(1.0))) + floor(uv) - 0.5) / res.xy;
 }
 
 vec4 textureVertical(in vec2 uv)
@@ -129,20 +131,20 @@ vec4 textureVertical(in vec2 uv)
     if (HORIZONTAL_BLUR == 1.0) {
         vec2 uv1 = vec2(uv + vec2(-0.5, -0.5)) / texSize.xy;
         vec2 uv2 = vec2(uv + vec2(-0.5 + BLUR_OFFSET, -0.5)) / texSize.xy;
-        vec4 col1 = linearize(texture(u_texture, uv1));
-        vec4 col2 = linearize(texture(u_texture, uv2));
+        vec4 col1 = linearize(textureLod(u_texture, uv1, 0.0));
+        vec4 col2 = linearize(textureLod(u_texture, uv2, 0.0));
         vec4 col = (col1 + col2) / vec4(2.0);
         if (VERTICAL_BLUR == 1.0) {
             vec2 uv3 = vec2(uv + vec2(-0.5, -0.5 + BLUR_OFFSET)) / texSize.xy;
             vec2 uv4 = vec2(uv + vec2(-0.5 + BLUR_OFFSET, -0.5 + BLUR_OFFSET)) / texSize.xy;
-            vec4 col3 = linearize(texture(u_texture, uv3));
-            vec4 col4 = linearize(texture(u_texture, uv4));
+            vec4 col3 = linearize(textureLod(u_texture, uv3, 0.0));
+            vec4 col4 = linearize(textureLod(u_texture, uv4, 0.0));
             col = ((col3 + col4) / vec4(2.0) + col) / vec4(2.0);
         }
         return col;
     } else {
         uv = vec2(uv + vec2(-0.5, -0.5)) / texSize.xy;
-        return linearize(texture(u_texture, uv));
+        return linearize(textureLod(u_texture, uv, 0.0));
     }
 }
 

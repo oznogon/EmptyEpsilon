@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include "playerInfo.h"
 #include "gameGlobalInfo.h"
 #include "gui/gui2_canvas.h"
@@ -48,8 +49,9 @@ private:
     std::vector<GameGlobalInfo::ShipSpawnInfo> ship_spawn_info;
 
     int last_selection_index = -1;
+    std::function<void(GuiCanvas*)> on_crew_screen_spawned;
 public:
-    ShipSelectionScreen();
+    explicit ShipSelectionScreen(std::function<void(GuiCanvas*)> on_crew_screen_spawned = {});
 
     virtual void update(float delta) override;
 };
@@ -57,7 +59,9 @@ public:
 class CrewPositionSelection : public GuiPanel
 {
 public:
-    CrewPositionSelection(GuiContainer* owner, string id, int window_index, std::function<void()> on_cancel, std::function<void()> on_ready);
+    CrewPositionSelection(GuiContainer* owner, string id, int window_index,
+        std::function<void()> on_cancel, std::function<void()> on_ready,
+        std::function<void(GuiCanvas*)> on_crew_screen_spawned = {});
 
     virtual void onUpdate() override;
     void spawnUI(RenderLayer* render_layer);
@@ -67,6 +71,10 @@ private:
     void setCrewScreenInfo(CrewPosition cp);
 
     int window_index;
+    std::function<void(GuiCanvas*)> on_crew_screen_spawned;
+    bool has_preferred_position = false;
+    bool preferred_position_applied = false;
+    CrewPosition preferred_position = CrewPosition::MAX;
     GuiButton* ready_button;
     GuiToggleButton* main_screen_button;
     GuiToggleButton* crew_position_button[static_cast<int>(CrewPosition::MAX)];

@@ -1,0 +1,14 @@
+{
+  "name": "ee-plan-a-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright end-to-end tests for the EmptyEpsilon Plan A static HUD prototype",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1 --directory ../../../web/plan-a"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

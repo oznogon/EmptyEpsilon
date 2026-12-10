@@ -4,6 +4,15 @@
 
 ### New features
 
+- **Experimental** client-only interfaces, built to WASM using Emscripten with WebSocket for network transport:
+  - WebGPU frontend rendering of EmptyEpsilon's GUI, including 3D rendering and input adapted to browser limitations.
+    - Requires a build of SDL3 that includes WebGPU support, which hasn't shipped as of 3.4 and remains unstable, as well as a TLS reverse proxy to satisfy browser restrictions (Caddyfile example included).
+    - Launcher page allows entering a server by IP/URL and port, crew screen/ship autoconnection, server password auth, and registry discovery.
+    - Only Google Chrome/Chromium provide full WebGPU support, Firefox support is limited, and only latest Safari (macOS 26+, iOS 18+) has any support.
+    - WASM build includes necessary assets, resulting in a large bundle that mightn't be appropriate for internet clients.
+    - Lacks a main menu or support for several preferences.
+  - Limited-functionality HTML/CSS/JS frontends, with WebSocket-driven updates and commands driven by the WASM client.
+  - Headless WASM client for driving tests.
 - Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
 - GM screen database entry, missile weapon data, and faction entity editing lists now include a button that creates a blank entity with only the corresponding component
   - Related lists update while open, so newly created components appear and removed components disappear immediately

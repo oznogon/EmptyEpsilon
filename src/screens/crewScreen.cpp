@@ -187,8 +187,9 @@ void CrewScreen::finishCreation()
     // touchscreen mode is enabled.
     if (PreferencesManager::get("touchscreen").toInt() == 1)
     {
+        const bool allow_exit = PreferencesManager::get("autoconnect") == "";
         int extra_buttons = 1;
-        if (PreferencesManager::get("autoconnect") == "") extra_buttons++;
+        if (allow_exit) extra_buttons++;
 
         (new GuiButton(button_strip, "HELP_BUTTON", tr("button", "Help"),
             [this]()
@@ -201,7 +202,7 @@ void CrewScreen::finishCreation()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
 
         // If we're using autoconnect, don't show an exit button.
-        if (PreferencesManager::get("autoconnect") == "")
+        if (allow_exit)
         {
             (new GuiButton(button_strip, "EXIT_BUTTON", tr("button", "Exit to ship selection"),
                 [this]()
@@ -238,7 +239,9 @@ void CrewScreen::finishCreation()
 
 void CrewScreen::update(float delta)
 {
-    // Destroy the screen on disconnect.
+    // Native screen flow: destroy this screen and return to the owner. For the
+    // browser client, returnToMainMenu() shows the reconnect status owner and
+    // restores the appropriate screen after reconnecting.
     if (game_client && game_client->getStatus() == GameClient::Disconnected)
     {
         destroy();
@@ -250,7 +253,7 @@ void CrewScreen::update(float delta)
     }
 
     // If we're using autoconnect, do nothing on escape. Otherwise, go back to
-    // ship selection.
+    // ship selection as in the native client.
     if (keys.escape.getDown() && PreferencesManager::get("autoconnect") == "")
     {
         destroy();

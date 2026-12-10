@@ -97,6 +97,11 @@ namespace ShaderRegistry
     using Attributes_t = std::underlying_type<Attributes>::type;
 
     void updateProjectionView(std::optional<std::reference_wrapper<const glm::mat4>> projection, std::optional<std::reference_wrapper<const glm::mat4>> view, float time = 0.0f);
+    // Convert a GL-style projection to the backend's clip-space convention.
+    // WebGPU's clip-space Y runs opposite to SDL's native GPU backends. Call
+    // this before handing a projection straight to a Gpu3D draw that does not
+    // go through updateProjectionView().
+    glm::mat4 toClipSpaceProjection(glm::mat4 projection);
     glm::mat4 getActiveView();
     glm::mat4 getActiveProjection();
     glm::vec3 getActiveCamera();

@@ -62,7 +62,9 @@ void main()
         && local.y >= 0.0 && local.y <= 1.0
         && dot(normalize(v_world_normal), decal_normal) >= 0.1)
     {
-        vec4 decal = texture(u_decalMap, local.xy);
+        // Explicit LOD avoids WGSL's uniform-control-flow requirement for
+        // implicit derivatives inside this conditional.
+        vec4 decal = textureLod(u_decalMap, local.xy, 0.0);
         float decal_alpha = decal.a * local.w;
         premultiplied = decal.rgb * decal_alpha;
         alpha = decal_alpha;

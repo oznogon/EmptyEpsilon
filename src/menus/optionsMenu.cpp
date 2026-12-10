@@ -39,6 +39,7 @@
 #include "gui/gui2_keyvaluedisplay.h"
 #include "gui/gui2_textentry.h"
 #include "gui/gui2_tooltip.h"
+#include "client/webClientSession.h"
 
 static string getFullscreenText(bool is_fullscreen)
 {
@@ -191,6 +192,11 @@ OptionsMenu::OptionsMenu(OptionsMenu::ReturnTo return_to)
     );
     save_options_button->setSize(250.0f, GuiElement::GuiSizeMax);
     (new GuiTextTooltip(save_options_button, "SAVE_OPTIONS_TIP", tr("tooltips", "Save all current settings to the preferences file.")))->setWidth();
+
+    // Browser client: adopt this screen so disconnects tear it down and the
+    // session can restore the appropriate screen afterward.
+    if (auto* session = WebClientSession::getActive())
+        session->manageScreen(this, false);
 }
 
 void OptionsMenu::update(float delta)
