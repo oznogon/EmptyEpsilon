@@ -217,7 +217,7 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
         {
             glm::vec4 color(pr.atmosphere_color, pr.atmosphere_size * 2.0f);
             Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
-                glm::vec3(position, 0.0f), color, 0.0f, {0.0f, 0.0f}, 0.0f,
+                glm::vec3(position, pr.distance_from_movement_plane), color, 0.0f, {0.0f, 0.0f}, 0.0f,
                 Gpu3D::currentBlend(), Gpu3D::currentDepthWrite());
         }
     }
