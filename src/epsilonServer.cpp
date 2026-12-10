@@ -16,7 +16,7 @@ EpsilonServer::EpsilonServer(int server_port)
 {
     if (!game_server.isAlive()) return;
 
-#ifndef EMSCRIPTEN
+#ifndef __EMSCRIPTEN__
     // Optional WebSocket endpoint for browser clients.
     const int websocket_port = PreferencesManager::get("websocket_port").toInt();
     const string websocket_origin = PreferencesManager::get("websocket_origin");
