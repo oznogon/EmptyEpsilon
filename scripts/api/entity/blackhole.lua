@@ -87,25 +87,20 @@ function WormHole()
 end
 
 local Entity = getLuaEntityFunctionTable()
---- Sets the target teleportation coordinates for entities that pass through the center of this wormhole.
---- Avoid the default value of {0,0}, which should be treated as no destination.
---- Example: wormhole:setTargetPosition(10000,10000)
+--- [DEPRECATED]
+--- Replaced by Entity:setTeleporterTarget(x, y)
 function Entity:setTargetPosition(x, y)
-    if self.components.teleporter then
-        self.components.teleporter.target_coordinates = { x, y }
-    end
-    return self
+    return Entity:setTeleporterTarget(x, y)
 end
---- Returns the target teleportation coordinates for entities that pass through the center of this wormhole.
---- The default value of {0,0} should be treated as no destination.
---- Example: wormhole:getTargetPosition()
+--- [DEPRECATED]
+--- Replaced by Entity:getTeleporterTarget()
 function Entity:getTargetPosition()
-    if self.components.teleporter then
-        return self.components.teleporter.target_coordinates
-    end
-    return nil
+    return Entity:getTeleporterTarget()
 end
---- Defines a function to call when this WormHole teleports an entity.
+--- [DEPRECATED]
+--- Prefer Entity:setOnTeleportation()
+--- Overrides on_teleportation to replicate legacy wormhole onTeleportation() callback behavior.
+--- Defines a function to call after this WormHole teleports an entity.
 --- Passes the WormHole object and the teleported entity.
 --- Example:
 --- -- Outputs teleportation details to the console window and logging file

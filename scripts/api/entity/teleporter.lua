@@ -63,10 +63,10 @@ function Entity:setTeleportOnCollision(enabled)
     return self
 end
 
---- Sets this Teleporter's callback.
---- The callback receives target_coordinates, and the entity to teleport.
---- Example: teleporter:setTeleportCallback(function(target, single_use, entity) entity:setPosition(target[1], target[2]) end)
-function Entity:setTeleportCallback(callback)
+--- Sets this Teleporter's on_teleportation callback.
+--- The callback receives target_coordinates and the entity to teleport.
+--- Example: teleporter:setOnTeleportation(function(target, entity) entity:setPosition(target[1], target[2]) end)
+function Entity:setOnTeleportation(callback)
     if self.components.teleporter then
         self.components.teleporter.on_teleportation = callback
     end
