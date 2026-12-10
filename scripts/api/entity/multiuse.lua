@@ -324,3 +324,20 @@ function Entity:onCollision(callback)
     self.components.collision_callback = { player = false, callback = callback }
     return self
 end
+
+--- If the entity has a BillboardRender component, sets its texture to the given texture.
+--- Typically used for wormholes and black holes, for which this also sets the radar trace. Also used for beam effects.
+--- Valid values are filenames of PNG files relative to the resources path.
+--- Example:
+--- wormhole:setTexture("wormHole3d.png")
+function Entity:setTexture(texture_file)
+    if self.components.billboard_render then
+        self.components.billboard_render.texture = texture_file
+        if self.components.radar_trace then
+            self.components.radar_trace.icon = texture_file
+        end
+    elseif self.components.beam_effect then
+        self.components.beam_effect.beam_texture = texture_file
+    end
+    return self
+end
