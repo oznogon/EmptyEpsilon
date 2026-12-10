@@ -1,21 +1,3 @@
-local function defaultWormHoleTeleport(target_coordinates, entity)
-    -- A target of {0,0} means this wormhole has no destination yet.
-    if target_coordinates == nil then
-        return
-    end
-    if target_coordinates[1] == 0 and target_coordinates[2] == 0 then
-        return
-    end
-    if entity == nil or not entity:isValid() then
-        return
-    end
-    entity:setPosition(target_coordinates[1], target_coordinates[2])
-end
-
-local function wormHoleSingularity(self, entity)
-    self:teleport(entity)
-end
-
 local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
     components = {
         never_radar_blocked = {},
@@ -38,34 +20,6 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
     },
 })
 
-local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
-    components = {
-        never_radar_blocked = {},
-        gravity = {
-            range = 2500,
-            damage = false,
-            on_singularity = wormHoleSingularity
-        },
-        teleporter = {
-            target_coordinates = { 0, 0 },
-            on_teleportation = defaultWormHoleTeleport,
-            teleport_on_collision = false,
-        },
-        avoid_object = { range = 2500 * 1.2 },
-        radar_signature = { gravitational = 0.9 },
-        radar_trace = {
-            icon = "radar/wormHole.png",
-            min_size = 0,
-            max_size = 2048,
-            radius = 2500,
-        },
-        billboard_render = {
-            texture = "wormHole3d.png",
-            size = 5000
-        },
-    },
-})
-
 --- A BlackHole is a piece of space terrain that pulls all nearby entities within a 5U radius, including otherwise immobile entities like stations, toward its center.
 --- An entity capable of taking damage is dealt an increasing amount of damage as it approaches the BlackHole's center.
 --- Upon reaching the center, any entity is instantly destroyed even if it's otherwise incapable of taking damage.
@@ -75,44 +29,4 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
 --- @type creation
 function BlackHole()
     return blackHolePrefab:spawn()
-end
-
---- A WormHole is a piece of space terrain that pulls all nearby entities within a 2.5U radius, including otherwise immobile entities like stations, toward its center.
---- Any entity that reaches its center is teleported to another point in space by its Teleporter component.
---- AI behaviors avoid WormHoles by a 0.5U margin.
---- Example: wormhole = WormHole():setPosition(1000,1000):setTargetPosition(10000,10000)
---- @type creation
-function WormHole()
-    return wormHolePrefab:spawn()
-end
-
-local Entity = getLuaEntityFunctionTable()
---- [DEPRECATED]
---- Replaced by Entity:setTeleporterTarget(x, y)
-function Entity:setTargetPosition(x, y)
-    return Entity:setTeleporterTarget(x, y)
-end
---- [DEPRECATED]
---- Replaced by Entity:getTeleporterTarget()
-function Entity:getTargetPosition()
-    return Entity:getTeleporterTarget()
-end
---- [DEPRECATED]
---- Prefer Entity:setOnTeleportation()
---- Overrides on_teleportation to replicate legacy wormhole onTeleportation() callback behavior.
---- Defines a function to call after this WormHole teleports an entity.
---- Passes the WormHole object and the teleported entity.
---- Example:
---- -- Outputs teleportation details to the console window and logging file
---- wormhole:onTeleportation(function(this_wormhole,teleported_object) print(teleported_object:getCallSign() .. " teleported to " .. this_wormhole:getTargetPosition()) end)
-function Entity:onTeleportation(callback)
-    if self.components.teleporter then
-        self.components.teleporter.on_teleportation = function(target_coordinates, teleported_object)
-            defaultWormHoleTeleport(target_coordinates, teleported_object)
-            if callback then
-                callback(self, teleported_object)
-            end
-        end
-    end
-    return self
 end

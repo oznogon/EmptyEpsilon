@@ -1,4 +1,5 @@
-local function defaultTeleport(target_coordinates, entity)
+-- By default, on_teleportation teleports the given entity to the given target coordinates, but only if the coordinates exist and aren't { 0, 0 }.
+local function defaulOnTeleportation(target_coordinates, entity)
     if entity == nil or not entity:isValid() then
         return
     end
@@ -11,24 +12,45 @@ local function defaultTeleport(target_coordinates, entity)
     entity:setPosition(target_coordinates[1], target_coordinates[2])
 end
 
-local teleporterPrefab = Prefab("Teleporter", SpaceObjectPrefab, {
+local function wormHoleSingularity(self, entity)
+    self:teleport(entity)
+end
+
+local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
     components = {
+        never_radar_blocked = {},
+        gravity = {
+            range = 2500,
+            damage = false,
+            on_singularity = wormHoleSingularity
+        },
         teleporter = {
             target_coordinates = { 0, 0 },
-            on_teleportation = defaultTeleport,
-            teleport_on_collision = true,
+            on_teleportation = defaultWormHoleTeleport,
+            teleport_on_collision = false,
         },
-        physics = { type = "sensor", size = 100 },
+        avoid_object = { range = 2500 * 1.2 },
+        radar_signature = { gravitational = 0.9 },
+        radar_trace = {
+            icon = "radar/wormHole.png",
+            min_size = 0,
+            max_size = 2048,
+            radius = 2500,
+        },
+        billboard_render = {
+            texture = "wormHole3d.png",
+            size = 5000
+        },
     },
 })
 
---- A Teleporter moves entities to a target when they collide with it or when triggered by a script.
---- If it also has a Zone component, entities are teleported when they enter the zone instead of on Physics collision.
---- The default on_teleportation callback moves the entity to target_coordinates.
---- Example: teleporter = Teleporter():setPosition(1000,1000):setTeleporterTarget(5000,5000)
+--- A WormHole is a piece of space terrain that pulls all nearby entities within a 2.5U radius, including otherwise immobile entities like stations, toward its center.
+--- Any entity that reaches its center is teleported to another point in space by its Teleporter component.
+--- AI behaviors avoid WormHoles by a 0.5U margin.
+--- Example: wormhole = WormHole():setPosition(1000,1000):setTargetPosition(10000,10000)
 --- @type creation
-function Teleporter()
-    return teleporterPrefab:spawn()
+function WormHole()
+    return wormHolePrefab:spawn()
 end
 
 local Entity = getLuaEntityFunctionTable()
@@ -41,6 +63,11 @@ function Entity:setTeleporterTarget(x, y)
     end
     return self
 end
+--- [DEPRECATED]
+--- Replaced by Entity:setTeleporterTarget(x, y)
+function Entity:setTargetPosition(x, y)
+    return Entity:setTeleporterTarget(x, y)
+end
 
 --- Returns this Teleporter's destination coordinates.
 --- Example: x,y = teleporter:getTeleporterTarget()
@@ -50,6 +77,11 @@ function Entity:getTeleporterTarget()
         return teleporter.target_coordinates[1], teleporter.target_coordinates[2]
     end
     return nil
+end
+--- [DEPRECATED]
+--- Replaced by Entity:getTeleporterTarget()
+function Entity:getTargetPosition()
+    return Entity:getTeleporterTarget()
 end
 
 --- Sets whether this Teleporter triggers when another entity collides with it.
@@ -72,6 +104,25 @@ function Entity:setOnTeleportation(callback)
     end
     return self
 end
+--- [DEPRECATED]
+--- Prefer Entity:setOnTeleportation()
+--- Overrides on_teleportation to replicate legacy wormhole onTeleportation() callback behavior.
+--- Defines a function to call after this WormHole teleports an entity.
+--- Passes the WormHole object and the teleported entity.
+--- Example:
+--- -- Outputs teleportation details to the console window and logging file
+--- wormhole:onTeleportation(function(this_wormhole,teleported_object) print(teleported_object:getCallSign() .. " teleported to " .. this_wormhole:getTargetPosition()) end)
+function Entity:onTeleportation(callback)
+    if self.components.teleporter then
+        self.components.teleporter.on_teleportation = function(target_coordinates, teleported_object)
+            defaultWormHoleTeleport(target_coordinates, teleported_object)
+            if callback then
+                callback(self, teleported_object)
+            end
+        end
+    end
+    return self
+end
 
 --- Triggers this Teleporter's on_teleportation callback for the given entity.
 --- Example: teleporter:teleport(ship)
@@ -86,7 +137,7 @@ function Entity:teleport(entity)
     if teleporter.on_teleportation then
         teleporter.on_teleportation(target_coordinates, entity)
     else
-        defaultTeleport(target_coordinates, entity)
+        defaulOnTeleportation(target_coordinates, entity)
     end
 
     return self
