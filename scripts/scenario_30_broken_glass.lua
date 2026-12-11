@@ -1892,38 +1892,38 @@ function SpawnEnemies(xOrigin, yOrigin, danger, enemyFaction)
     }
     --Ship Template Name List
     local stnl = {
-        "MT52 Hornet",
-        "MU52 Hornet",
-        "Adder MK5",
-        "Adder MK4",
-        "WX-Lindworm",
-        "Adder MK6",
-        "Phobos T3",
-        "Phobos M3",
-        "Piranha F8",
-        "Piranha F12",
-        "Ranus U",
-        "Nirvana R5A",
-        "Stalker Q7",
-        "Stalker R7",
-        "Atlantis X23",
-        "Starhammer II",
-        "Fighter",
-        "Cruiser",
-        "Missile Cruiser",
-        "Strix",
-        "Magpie",
-        "Dreadnought",
-        "Battlestation",
-        "Blockade Runner",
-        "Ktlitan Fighter",
-        "Ktlitan Breaker",
-        "Ktlitan Worker",
-        "Ktlitan Drone",
-        "Ktlitan Feeder",
-        "Ktlitan Scout",
-        "Ktlitan Destroyer",
-        "Storm",
+        ST.MT52_HORNET,
+        ST.MU52_HORNET,
+        ST.ADDER_MK5,
+        ST.ADDER_MK4,
+        ST.WX_LINDWORM,
+        ST.ADDER_MK6,
+        ST.PHOBOS_T3,
+        ST.PHOBOS_M3,
+        ST.PIRANHA_F8,
+        ST.PIRANHA_F12,
+        ST.RANUS_U,
+        ST.NIRVANA_R5A,
+        ST.STALKER_Q7,
+        ST.STALKER_R7,
+        ST.ATLANTIS_X23,
+        ST.STARHAMMER_II,
+        ST.FIGHTER,
+        ST.CRUISER,
+        ST.MISSILE_CRUISER,
+        ST.STRIX,
+        ST.MAGPIE,
+        ST.DREADNOUGHT,
+        ST.BATTLESTATION,
+        ST.BLOCKADE_RUNNER,
+        ST.KTLITAN_FIGHTER,
+        ST.KTLITAN_BREAKER,
+        ST.KTLITAN_WORKER,
+        ST.KTLITAN_DRONE,
+        ST.KTLITAN_FEEDER,
+        ST.KTLITAN_SCOUT,
+        ST.KTLITAN_DESTROYER,
+        ST.STORM,
     }
     --Ship Template Score List
     local stsl = {
@@ -2070,7 +2070,9 @@ function ConvoyGoAggro(__, instigator)
                 Player,
                 _(
                     "defenceStn-incCall",
-                    "It looks like you've aggro'd the convoy.\nGood luck to you! Try to keep them from destroying our stations!"
+                    [[It looks like you've aggro'd the convoy.
+
+Good luck to you! Try to keep them from destroying our stations!]]
                 )
             )
             Player.aggro_message = "sent"
@@ -2610,7 +2612,9 @@ function CommsDefenceStation(comms_source, comms_target)
             string.format(
                 _(
                     "defenceStn-comms",
-                    "You are on 'patrol'.\nSee that you make it to %s next."
+                    [[You are on 'patrol'.
+
+See that you make it to %s next.]]
                 ),
                 Defence_station.next_station
             )
@@ -2623,7 +2627,7 @@ function CommsDefenceStation(comms_source, comms_target)
         setCommsMessage(
             _(
                 "defenceStn-comms",
-                [[Your orders are to follow the convoy to see where it goes]]
+                [[Your orders are to follow the convoy to see where it goes.]]
             )
         )
         return
@@ -2639,7 +2643,7 @@ function CommsDefenceStation(comms_source, comms_target)
         setCommsMessage(
             _(
                 "defenceStn-comms",
-                [[Your orders are to scan those beacons and find the defense grid controller]]
+                [[Your orders are to scan those beacons and find the defense grid controller.]]
             )
         )
         return
@@ -2652,14 +2656,18 @@ function CommsDefenceStation(comms_source, comms_target)
         if DroneShip ~= nil then
             extra_string = _(
                 "defenceStn-comms",
-                "We are keeping the 007, and you can continue to fly it, or switch back to the Propitious 1 at any time. We'll keep it docked here at the station for you."
+                [[We are keeping the 007, and you can continue to fly it, or switch back to the Propitious 1 at any time. We'll keep it docked here at the station for you.]]
             )
         end
         setCommsMessage(
             string.format(
                 _(
                     "defenceStn-comms",
-                    "Great work, Captain!\nDestroying the central control eliminated all the other drone stations and stopped the convoys in their tracks! Of course, you are authorized to mop up any resistance that might remain, but we're calling this a job well done.\n%s"
+                    [[Great work, Captain!
+
+Destroying the central control eliminated all the other drone stations and stopped the convoys in their tracks! Of course, you are authorized to mop up any resistance that might remain, but we're calling this a job well done.
+
+%s]]
                 ),
                 extra_string
             )
@@ -2674,7 +2682,7 @@ function CommsDefenceStation(comms_source, comms_target)
                 "defenceStn-comms",
                 [[Good day, soldier.
 
-We shouldn't talk over this channel, please dock to the station when you have a chance.]]
+We shouldn't talk over this channel. Please dock to the station when you have a chance.]]
             )
         )
     else
@@ -2791,7 +2799,23 @@ function CommsAdminStation(comms_source, comms_target)
             string.format(
                 _(
                     "adminStnEndTips-comms",
-                    "VICTORY!\nYour tour of duty is complete and your accomplishments will be the talk of legends.\nCHEEVOS!\n* Experienced treasure hunter - %s\n* Clean up the useless space junk - %s\n* Historical relic preservation - %s\n* Social distancing - %s\n* Our ship is all we need - %s\n* No DMCA violations - %s\n* I ain't afraid of no ghosts - %s\n* Keep an eye on that doctor - %s\n* Ban wormhole research - %s\n* Heros for the ages - %s\n* Grand slam - %s"
+                    [[VICTORY!
+
+Your tour of duty is complete and your accomplishments will be the talk of legends.
+
+CHEEVOS!
+
+* Experienced treasure hunter - %s
+* Clean up the useless space junk - %s
+* Historical relic preservation - %s
+* Social distancing - %s
+* Our ship is all we need - %s
+* No DMCA violations - %s
+* I ain't afraid of no ghosts - %s
+* Keep an eye on that doctor - %s
+* Ban wormhole research - %s
+* Heros for the ages - %s
+* Grand slam - %s]]
                 ),
                 CheevoString("treasure"),
                 CheevoString("junk"),
@@ -2964,7 +2988,7 @@ function CommsAdminStation(comms_source, comms_target)
             setCommsMessage(
                 _(
                     "adminStn-comms",
-                    [[We are the station that co-ordinates research activities in the nearby nebulae.
+                    [[We are the station that coordinates research activities in the nearby nebulae.
 
 If you're not busy, please drop by to learn more about our projects.]]
                 )
@@ -3247,7 +3271,9 @@ function CommsBeingAttacked(self, instigator)
             string.format(
                 _(
                     "attack-incCall",
-                    "HELP!\nWe are taking damage from %s and might need assistance."
+                    [[HELP!
+
+We are taking damage from %s and might need assistance.]]
                 ),
                 instigator:getCallSign()
             )
@@ -3593,7 +3619,11 @@ function CheckConvoyArrived()
             Player,
             _(
                 "defenceStn-incCall",
-                "Come in, Captain.\nWe have the info we need about that convoy and strongly discourage any further engagement.\nYour assistance is required with a secret mission. Dock with us to receive further instructions when you're ready."
+                [[Come in, Captain.
+
+We have the info we need about that convoy and strongly discourage any further engagement.
+
+Your assistance is required with a secret mission. Dock with us to receive further instructions when you're ready.]]
             )
         )
         Player:addToShipLog(
@@ -3669,7 +3699,13 @@ function StartMissionSpareParts()
         string.format(
             _(
                 "wormhole-comms",
-                "Great!\nThere is an old Exuari station, callsign X472, to the SE on the other side of the wormhole. It used to study the planet forming nearby, but it's been abandoned for over a century now, no one aboard and no weapons, a historical relic, really. We need you to demolish it and bring us the stabilizers from its jump drive which we can use to maintain our Hawking Scanners.\nWe have hacked the emergency integrity field so that the station can be destroyed, but there were strange disturbances when we deactivated it. We're not sure what it means, but we advise you to exercise caution...\n%s"
+                [[Great!
+
+There is an old Exuari station, callsign X472, to the SE on the other side of the wormhole. It used to study the planet forming nearby, but it's been abandoned for over a century now, no one aboard and no weapons, a historical relic, really. We need you to demolish it and bring us the stabilizers from its jump drive which we can use to maintain our Hawking Scanners.
+
+We have hacked the emergency integrity field so that the station can be destroyed, but there were strange disturbances when we deactivated it. We're not sure what it means, but we advise you to exercise caution...
+
+%s]]
             ),
             lastpart
         )
@@ -4229,7 +4265,11 @@ function UpdateDroneStations()
                     string.format(
                         _(
                             "defenceStn-incCall",
-                            "Great work!\nOur boffins were able to piece together the data and figure out where the commands are coming from.\nYou must destroy station %s"
+                            [[Great work!
+
+Our boffins were able to piece together the data and figure out where the commands are coming from.
+
+You must destroy station %s.]]
                         ),
                         Drone_control_station:getCallSign()
                     )
