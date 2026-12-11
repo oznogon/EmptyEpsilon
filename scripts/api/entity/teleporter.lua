@@ -9,6 +9,7 @@ local function defaultOnTeleportation(target_coordinates, entity)
     if target_coordinates[1] == 0 and target_coordinates[2] == 0 then
         return
     end
+
     entity:setPosition(target_coordinates[1], target_coordinates[2])
 end
 
@@ -25,7 +26,6 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
             on_singularity = defaultWormHoleOnSingularity,
         },
         teleporter = {
-            target_coordinates = { 0, 0 },
             on_teleportation = defaultOnTeleportation,
             teleport_on_collision = false,
         },
@@ -124,7 +124,7 @@ function Entity:onTeleportation(callback)
     return self
 end
 
---- Triggers this Teleporter's on_teleportation callback for the given entity.
+--- Triggers this Teleporter's on_teleportation callback for the given entity, or falls back to the default if none is defined.
 --- Example: teleporter:teleport(ship)
 function Entity:teleport(entity)
     local teleporter = self.components.teleporter
@@ -134,7 +134,7 @@ function Entity:teleport(entity)
 
     local target_coordinates = teleporter.target_coordinates
 
-    if teleporter.on_teleportation then
+    if teleporter.on_teleportation == nil then
         teleporter.on_teleportation(target_coordinates, entity)
     else
         defaultOnTeleportation(target_coordinates, entity)

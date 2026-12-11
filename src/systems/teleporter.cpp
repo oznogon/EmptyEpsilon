@@ -64,8 +64,7 @@ void TeleporterSystem::update(float delta)
     {
         if (active_zones.find(it->first) == active_zones.end())
             it = entities_in_zone.erase(it);
-        else
-            ++it;
+        else ++it;
     }
 }
 
