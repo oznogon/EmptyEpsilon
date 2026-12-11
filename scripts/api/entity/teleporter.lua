@@ -1,5 +1,5 @@
 -- By default, on_teleportation teleports the given entity to the given target coordinates, but only if the coordinates exist and aren't { 0, 0 }.
-local function defaulOnTeleportation(target_coordinates, entity)
+local function defaultOnTeleportation(target_coordinates, entity)
     if entity == nil or not entity:isValid() then
         return
     end
@@ -12,7 +12,7 @@ local function defaulOnTeleportation(target_coordinates, entity)
     entity:setPosition(target_coordinates[1], target_coordinates[2])
 end
 
-local function wormHoleSingularity(self, entity)
+local function defaultWormHoleOnSingularity(self, entity)
     self:teleport(entity)
 end
 
@@ -22,11 +22,11 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
         gravity = {
             range = 2500,
             damage = false,
-            on_singularity = wormHoleSingularity
+            on_singularity = defaultWormHoleOnSingularity,
         },
         teleporter = {
             target_coordinates = { 0, 0 },
-            on_teleportation = defaultWormHoleTeleport,
+            on_teleportation = defaultOnTeleportation,
             teleport_on_collision = false,
         },
         avoid_object = { range = 2500 * 1.2 },
@@ -39,7 +39,7 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
         },
         billboard_render = {
             texture = "wormHole3d.png",
-            size = 5000
+            size = 5000,
         },
     },
 })
@@ -115,7 +115,7 @@ end
 function Entity:onTeleportation(callback)
     if self.components.teleporter then
         self.components.teleporter.on_teleportation = function(target_coordinates, teleported_object)
-            defaultWormHoleTeleport(target_coordinates, teleported_object)
+            defaultOnTeleportation(target_coordinates, teleported_object)
             if callback then
                 callback(self, teleported_object)
             end
@@ -137,7 +137,7 @@ function Entity:teleport(entity)
     if teleporter.on_teleportation then
         teleporter.on_teleportation(target_coordinates, entity)
     else
-        defaulOnTeleportation(target_coordinates, entity)
+        defaultOnTeleportation(target_coordinates, entity)
     end
 
     return self

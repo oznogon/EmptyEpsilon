@@ -93,7 +93,7 @@ void TeleporterSystem::trigger(sp::ecs::Entity teleporter_entity, sp::ecs::Entit
     if (teleporter->on_teleportation)
         LuaConsole::checkResult(teleporter->on_teleportation.call<void>(target_coordinates, teleportee));
     else
-        LOG(Warn, "[teleporter] on_teleportation triggered without a defined callback");
+        LOG(Warning, "[teleporter] on_teleportation triggered without a defined callback");
 }
 
 void TeleporterSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity e, glm::vec2 screen_position, float scale, float rotation, Teleporter& component)

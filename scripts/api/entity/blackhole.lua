@@ -1,9 +1,20 @@
+function defaultBlackHoleSingularity(self, entity)
+    -- Try to destroy the object by inflicting a huge amount of damage
+    entity:takeDamage(100000.0, "kinetic")
+
+    -- Destroy the object if it doesn't have a hull
+    if entity.components.hull == nil or entity.components.hull.allow_destruction then
+        entity:destroy()
+    end
+end
+
 local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
     components = {
         never_radar_blocked = {},
         gravity = {
             range = 5000,
-            damage = true
+            damage = true,
+            on_singularity = defaultBlackHoleSingularity,
         },
         avoid_object = { range = 7000 },
         radar_signature = { gravitational = 0.9 },
@@ -15,7 +26,7 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
         },
         billboard_render = {
             texture = "blackHole3d.png",
-            size = 5000
+            size = 5000,
         },
     },
 })
