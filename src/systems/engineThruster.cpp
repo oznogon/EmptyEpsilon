@@ -28,8 +28,7 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
     const float power = std::abs(impulse->actual);
     if (power <= 0.001f) return;
 
-    // Render each emitter as a cone and pass impulse engine properties to the
-    // shader.
+    // Render each emitter and pass impulse engine properties to the shader.
     for (size_t i = 0; i < ee.emitters.size(); i++)
     {
         // Don't bother if the emitter scale is near-zero.
