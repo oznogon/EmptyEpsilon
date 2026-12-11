@@ -233,14 +233,18 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         {
             if (info.transparent
                 && !info.entity.hasComponent<NebulaRenderer>()
-                && !info.entity.hasComponent<BillboardRenderer>())
+                && !info.entity.hasComponent<BillboardRenderer>()
+                // Engine thrusters render in the nebula/billboard pass, let
+                // distant nebula billboards blend over nearby plumes because
+                // the additive plume writes no depth.
+                && !info.entity.hasComponent<EngineEmitter>())
                 info.call_rif(info.rif, info.entity, *info.transform, info.component_ptr);
         }
     }
 
-    // Nebulae and static billboards (black holes, wormholes) are interleaved
-    // by depth so a nearer billboard renders in front of a distant nebula,
-    // while a farther billboard is still covered by it.
+    // Nebulae, static billboards (black/wormholes) and engine thrusters are
+    // interleaved by depth so a nearer billboard renders in front of a distant
+    // nebula, while a farther billboard is still covered by it.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -252,7 +256,8 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         {
             if (info.transparent
                 && (info.entity.hasComponent<NebulaRenderer>()
-                    || info.entity.hasComponent<BillboardRenderer>()))
+                    || info.entity.hasComponent<BillboardRenderer>()
+                    || info.entity.hasComponent<EngineEmitter>()))
                 info.call_rif(info.rif, info.entity, *info.transform, info.component_ptr);
         }
     }
