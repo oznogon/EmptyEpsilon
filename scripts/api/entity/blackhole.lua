@@ -3,9 +3,8 @@ function defaultBlackHoleSingularity(self, entity)
     entity:takeDamage(100000.0, "kinetic")
 
     -- Destroy the object if it doesn't have a hull
-    if entity.components.hull == nil or entity.components.hull.allow_destruction then
+    if entity.components.hull == nil or entity.components.hull.allow_destruction or entity.prefab.name == "Planet" then
         entity:destroy()
-    end
 end
 
 local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
