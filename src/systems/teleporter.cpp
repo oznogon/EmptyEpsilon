@@ -64,8 +64,7 @@ void TeleporterSystem::update(float delta)
     {
         if (active_zones.find(it->first) == active_zones.end())
             it = entities_in_zone.erase(it);
-        else
-            ++it;
+        else ++it;
     }
 }
 
@@ -89,15 +88,11 @@ void TeleporterSystem::trigger(sp::ecs::Entity teleporter_entity, sp::ecs::Entit
     if (!teleporter) return;
 
     const glm::vec2 target_coordinates = teleporter->target_coordinates;
-    const bool is_single_use = teleporter->is_single_use;
 
     if (teleporter->on_teleportation)
-        LuaConsole::checkResult(teleporter->on_teleportation.call<void>(target_coordinates, is_single_use, teleportee));
-    else if (auto transform = teleportee.getComponent<sp::Transform>())
-        transform->setPosition(target_coordinates);
-
-    if (is_single_use && teleporter_entity)
-        teleporter_entity.removeComponent<Teleporter>();
+        LuaConsole::checkResult(teleporter->on_teleportation.call<void>(target_coordinates, teleportee));
+    else
+        LOG(Warning, "[teleporter] on_teleportation triggered without a defined callback");
 }
 
 void TeleporterSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity e, glm::vec2 screen_position, float scale, float rotation, Teleporter& component)

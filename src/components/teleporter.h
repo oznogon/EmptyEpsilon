@@ -10,5 +10,4 @@ public:
     glm::vec2 target_coordinates{};
     sp::script::Callback on_teleportation;
     bool teleport_on_collision = true;
-    bool is_single_use = false;
 };

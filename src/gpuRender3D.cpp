@@ -287,6 +287,11 @@ namespace Gpu3D
         return buffer;
     }
 
+    // MeshVertex buffer format shared by ships, planets, shields, decals and
+    // shader-based thrusters (object-shader variants consume all four
+    // attributes). Shared home for offset/format declaration, otherwise each
+    // mesh draw would carry its own copy, and a wrong offset would misbind
+    // uv/normal/tangent or cause SDL to reject and not draw the pipeline.
     const VertexInputLayout& meshLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3};
@@ -348,6 +353,10 @@ namespace Gpu3D
         return layout;
     }
 
+    // Fullscreen post triangle, matching the warp/glitch shaders' vec2 inputs.
+    // Since it's one large triangle overlap and not a quad, using quadLayout()
+    // would read a vec3 position and a UV offset 4 bytes off from every 16-byte
+    // vertex.
     const VertexInputLayout& postLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -362,6 +371,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Position-only layout for the starbox cube.
     const VertexInputLayout& positionLayout()
     {
         static const unsigned int locations[] = {0};

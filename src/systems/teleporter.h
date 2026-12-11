@@ -8,7 +8,6 @@
 #include "systems/radar.h"
 #include "components/teleporter.h"
 
-
 class TeleporterSystem : public sp::ecs::System, public sp::CollisionHandler, public RenderRadarInterface<Teleporter, 13, RadarRenderSystem::FlagGM>
 {
 public:

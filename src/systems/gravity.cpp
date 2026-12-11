@@ -22,38 +22,31 @@ void GravitySystem::update(float delta)
             if (!tt) continue;
             auto diff = source_transform.getPosition() - tt->getPosition();
             float dist2 = std::max(1.0f, glm::length2(diff));
-            if (dist2 > grav.range*grav.range)
+            if (dist2 > grav.range * grav.range)
                 continue;
             float force = (grav.range * grav.range * grav.force) / dist2;
             if (force >= max_force)
                 force = max_force;
             tt->setPosition(tt->getPosition() + diff / std::sqrt(dist2) * delta * force);
 
-            // Trigger at the center of the gravity well. The callback can
-            // teleport, destroy, or otherwise modify the target, so stop
-            // processing if either entity is gone.
-            if (force >= max_force && grav.on_singularity && game_server.isAlive())
+            if (game_server.isAlive())
             {
-                LuaConsole::checkResult(grav.on_singularity.call<void>(source, target));
-                if (!source) break;
-                if (!target) continue;
-            }
-
-            // Damage at center
-            if (grav.damage && game_server) {
-                DamageInfo info({}, DamageType::Kinetic, source_transform.getPosition());
-                if (force >= max_force)
+                // Trigger at the center of the gravity well. The callback can
+                // teleport, destroy, or otherwise modify the target, so stop
+                // processing if either entity is gone.
+                if (force >= max_force && grav.on_singularity)
                 {
-                    DamageSystem::applyDamage(target, 100000.0, info); //try to destroy the object by inflicting a huge amount of damage
-                    if (target)
-                    {
-                        if (!target.hasComponent<Hull>() || target.getComponent<Hull>()->allow_destruction)
-                            target.destroy();
-                        return;
-                    }
+                    LuaConsole::checkResult(grav.on_singularity.call<void>(source, target));
+                    if (!source) break;
+                    if (!target) continue;
                 }
-                if (force > 100.0f)
+
+                // Deal damage while pulling entities toward center
+                if (grav.damage && force > 100.0f)
+                {
+                    const DamageInfo info({}, DamageType::Kinetic, source_transform.getPosition());
                     DamageSystem::applyDamage(target, force * delta / 10.0f, info);
+                }
             }
         }
     }

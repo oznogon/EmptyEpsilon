@@ -22,12 +22,27 @@ public:
         handlers.push_back({
             PRIO, FLAGS, rrif, [](sp::RenderTarget& renderer, void* interface) {
                 auto rr = reinterpret_cast<RenderRadarInterface<T, PRIO, FLAGS>*>(interface);
-                for(auto [entity, component, transform] : sp::ecs::Query<T, sp::Transform>()) {
-                    if (!visible_objects.has(entity.getIndex())) continue;
+                // On FlagGM screens, draw entities with non-sensor Physics
+                // colliders on top of other entities.
+                const bool gm_ordering = (current_flags & FlagGM) != 0;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    if (pass == 1 && !gm_ordering) break;
+                    for (auto [entity, component, transform] : sp::ecs::Query<T, sp::Transform>())
+                    {
+                        if (!visible_objects.has(entity.getIndex())) continue;
 
-                    auto radar_position = rotateVec2((transform.getPosition() - view_position) * current_scale, current_rotation_offset);
-                    radar_position += radar_screen_center;
-                    rr->renderOnRadar(renderer, entity, radar_position, current_scale, transform.getRotation() + current_rotation_offset, component);
+                        if (gm_ordering)
+                        {
+                            auto physics = entity.template getComponent<sp::Physics>();
+                            bool has_collider = physics && physics->getType() != sp::Physics::Type::Sensor;
+                            if (has_collider != (pass == 1)) continue;
+                        }
+
+                        auto radar_position = rotateVec2((transform.getPosition() - view_position) * current_scale, current_rotation_offset);
+                        radar_position += radar_screen_center;
+                        rr->renderOnRadar(renderer, entity, radar_position, current_scale, transform.getRotation() + current_rotation_offset, component);
+                    }
                 }
             }
         });
