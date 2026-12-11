@@ -374,6 +374,7 @@ template<> struct Convert<MainScreenSetting> {
         case MainScreenSetting::Tactical: lua_pushstring(L, "tactical"); break;
         case MainScreenSetting::LongRange: lua_pushstring(L, "longrange"); break;
         case MainScreenSetting::Strategic: lua_pushstring(L, "strategic"); break;
+        case MainScreenSetting::Camera: lua_pushstring(L, "camera"); break;
         default: lua_pushstring(L, "none"); break;
         }
         return 1;
@@ -396,6 +397,8 @@ template<> struct Convert<MainScreenSetting> {
             return MainScreenSetting::LongRange;
         else if (str == "strategic")
             return MainScreenSetting::Strategic;
+        else if (str == "camera")
+            return MainScreenSetting::Camera;
         luaL_error(L, "Unknown MainScreenSetting: %s", str.c_str());
         return MainScreenSetting::Front;
     }
