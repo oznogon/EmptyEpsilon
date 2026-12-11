@@ -63,6 +63,9 @@ void main()
     // Fresnel edges
     vec3 normal = normalize(v_normal);
     vec3 view_direction = normalize(-v_view_position);
+    // Draw only the far side of the cone.
+    if (dot(normal, view_direction) > 0.0)
+        discard;
     float edge = pow(1.0 - abs(dot(normal, view_direction)), 2.0);
     alpha *= pow(clamp(1.0 - edge, 0.0, 1.0), 1.15);
 
