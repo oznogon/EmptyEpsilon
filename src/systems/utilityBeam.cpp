@@ -314,8 +314,8 @@ void UtilityBeamSystem::render3D(sp::ecs::Entity entity, sp::Transform& transfor
         return;
     glm::vec2 startRel = toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y));
     glm::vec2 endRel = toVec2(beam_effect.target_location - glm::dvec2(camera_position.x, camera_position.y));
-    glm::vec3 startPoint(startRel.x, startRel.y, beam_effect.source_offset.z);
-    glm::vec3 endPoint(endRel.x, endRel.y, beam_effect.target_offset.z);
+    glm::vec3 startPoint(startRel.x, startRel.y, static_cast<float>(beam_effect.source_offset.z - camera_position.z));
+    glm::vec3 endPoint(endRel.x, endRel.y, static_cast<float>(beam_effect.target_offset.z - camera_position.z));
     glm::vec3 eyeNormal = glm::normalize(glm::cross(-startPoint, endPoint - startPoint));
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
     auto drawQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,

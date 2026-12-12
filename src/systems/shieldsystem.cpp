@@ -78,7 +78,7 @@ void ShieldSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Shields
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
     auto relative_position = toVec2(position - glm::dvec2(camera_position.x, camera_position.y));
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ relative_position.x, relative_position.y, 0.f });
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ relative_position.x, relative_position.y, static_cast<float>(-camera_position.z) });
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{ 0.f, 0.f, 1.f });
 
     // Try to get the ship's mesh for shield rendering

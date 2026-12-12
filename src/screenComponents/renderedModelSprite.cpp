@@ -117,7 +117,7 @@ bool GuiRenderedModelSprite::renderToTexture(sp::RenderTarget& renderer, glm::iv
         return false;
     }
     ShaderRegistry::updateProjectionView(projection_matrix, view_matrix);
-    auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.0f, mrc->mesh_offset, mrc->scale);
+    auto model_matrix = calculateModelMatrix(glm::vec3{}, 0.0f, mrc->mesh_offset, mrc->scale);
     // The preview view matrix mirrors Z, which flips triangle winding. Keep
     // backface culling off so ships don't disappear on Metal.
     MeshDrawOptions options;

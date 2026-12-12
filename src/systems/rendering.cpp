@@ -409,9 +409,10 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     }
 }
 
-glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mesh_offset, float scale)
+glm::mat4 calculateModelMatrix(glm::vec3 position, float rotation, glm::vec3 mesh_offset, float scale)
 {
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, 0.0f });
+    // `position` is camera-relative (including z); previews pass zero.
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), position);
     model_matrix = glm::rotate(model_matrix, glm::pi<float>(), glm::vec3{ 0.0f, 0.0f, 1.0f });
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{ 0.0f, 0.0f, 1.0f });
     model_matrix = glm::translate(model_matrix, mesh_offset);
@@ -607,7 +608,7 @@ void MeshRenderSystem::update(float delta)
 void MeshRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, MeshRenderComponent& mrc)
 {
     auto model_matrix = calculateModelMatrix(
-        toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y)),
+        toVec3(glm::dvec3(transform.getPosition(), 0.0) - camera_position),
         transform.getRotation(),
         mrc.mesh_offset,
         mrc.scale
@@ -769,7 +770,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
     const auto& lights = DynamicLightManager::getLights();
     // Dynamic lights and GPU batch vertices are camera-relative (see
     // GuiViewport3D's light collection); keep ring_center in that space.
-    glm::vec3 ring_center = glm::vec3(toVec2(nebula_pos - camera_pos2), 0.0f);
+    glm::vec3 ring_center = glm::vec3(toVec2(nebula_pos - camera_pos2), static_cast<float>(-camera_position.z));
     auto insideNebula = [&](const glm::vec2& light_pos_2d) {
         return glm::length(light_pos_2d - glm::vec2(ring_center)) <= nr.radius;
     };
@@ -1107,7 +1108,7 @@ void renderExplosionGpu(sp::ecs::Entity e, sp::Transform& transform, ExplosionEf
 
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{toVec2(position - glm::dvec2(camera_position.x, camera_position.y)), 0.0f});
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), toVec3(glm::dvec3(position, 0.0) - camera_position));
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.0f});
     auto explosion_matrix = glm::scale(model_matrix, glm::vec3(scale * ee.size));
     float time = engine->getElapsedTime() + e.getIndex() * 1.771f;
@@ -1314,7 +1315,7 @@ void BillboardRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform
         return;
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
-    const glm::vec3 relative_position{toVec2(position - glm::dvec2(camera_position.x, camera_position.y)), 0.0f};
+    const glm::vec3 relative_position = toVec3(glm::dvec3(position, 0.0) - camera_position);
     auto model_matrix = glm::translate(glm::identity<glm::mat4>(), relative_position);
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.f});
 

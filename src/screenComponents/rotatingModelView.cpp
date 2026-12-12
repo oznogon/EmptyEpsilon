@@ -88,7 +88,7 @@ void GuiRotatingModelView::onDraw(sp::RenderTarget& renderer)
 
     ShaderRegistry::updateProjectionView(projection_matrix, view_matrix);
 
-    auto model_matrix = calculateModelMatrix(glm::vec2{}, 0.f, mrc->mesh_offset, mrc->scale);
+    auto model_matrix = calculateModelMatrix(glm::vec3{}, 0.f, mrc->mesh_offset, mrc->scale);
 
     MeshDrawOptions options;
     // The preview view matrix mirrors Z, which flips triangle winding. Keep

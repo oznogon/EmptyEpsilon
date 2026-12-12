@@ -689,7 +689,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             && Gpu3D::resolveTexture(device, textureManager.getTexture("redicule2.png"), gpu_texture, sampler))
         {
             Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
-                position ? glm::vec3(toVec2(position->getPosition() - camera_pos2), 0.0f) : glm::vec3(0.0f),
+                position ? glm::vec3(toVec2(position->getPosition() - camera_pos2), static_cast<float>(-camera_position.z)) : glm::vec3(0.0f),
                 glm::vec4(0.5f, 0.5f, 0.5f, radius * 2.5f), 0.0f, {0.0f, 0.0f},
                 0.0f, Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
         }

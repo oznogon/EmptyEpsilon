@@ -223,8 +223,8 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
     if (!device || !commands || !pass) return;
     glm::vec2 startRel = toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y));
     glm::vec2 endRel = toVec2(be.target_location - glm::dvec2(camera_position.x, camera_position.y));
-    glm::vec3 startPoint(startRel.x, startRel.y, be.source_offset.z);
-    glm::vec3 endPoint(endRel.x, endRel.y, be.target_offset.z);
+    glm::vec3 startPoint(startRel.x, startRel.y, static_cast<float>(be.source_offset.z - camera_position.z));
+    glm::vec3 endPoint(endRel.x, endRel.y, static_cast<float>(be.target_offset.z - camera_position.z));
     glm::vec3 eyeNormal = glm::normalize(glm::cross(-startPoint, endPoint - startPoint));
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
     auto drawBeamQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,
