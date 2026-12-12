@@ -66,7 +66,7 @@ end
 --- [DEPRECATED]
 --- Replaced by Entity:setTeleporterTarget(x, y)
 function Entity:setTargetPosition(x, y)
-    return Entity:setTeleporterTarget(x, y)
+    return self:setTeleporterTarget(x, y)
 end
 
 --- Returns this Teleporter's destination coordinates.
@@ -81,7 +81,7 @@ end
 --- [DEPRECATED]
 --- Replaced by Entity:getTeleporterTarget()
 function Entity:getTargetPosition()
-    return Entity:getTeleporterTarget()
+    return self:getTeleporterTarget()
 end
 
 --- Sets whether this Teleporter triggers when another entity collides with it.
