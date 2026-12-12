@@ -1,6 +1,7 @@
 #include "targetsContainer.h"
 #include "playerInfo.h"
 #include "ecs/query.h"
+#include "vectorUtils.h"
 
 #include "systems/collision.h"
 #include "systems/radarblock.h"
@@ -70,15 +71,16 @@ sp::ecs::Entity TargetsContainer::get()
     return entries[0];
 }
 
-std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
+std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::dvec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
 {
     std::vector<sp::ecs::Entity> entities;
+    const auto& position_d = position;
 
     for (auto [entity, transform] : sp::ecs::Query<sp::Transform>())
     {
         if (isValidTarget(entity, selection_type)
-            && glm::distance(position, transform.getPosition()) <= max_range
-            && (short_range < 0.0f || !RadarBlockSystem::isRadarBlockedFrom(position, entity, short_range))
+            && glm::distance(position_d, transform.getPosition()) <= max_range
+            && (short_range < 0.0f || !RadarBlockSystem::isRadarBlockedFrom(position_d, entity, short_range))
             && filter(entity))
         {
             entities.push_back(entity);
@@ -89,15 +91,16 @@ std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::vec2 positi
     return entities;
 }
 
-std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
+std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::dvec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
 {
     std::vector<sp::ecs::Entity> entities;
+    const auto& position_d = position;
 
     for (auto [entity, transform] : sp::ecs::Query<sp::Transform>())
     {
         if (isValidTarget(entity, selection_type)
-            && glm::distance(position, transform.getPosition()) <= max_range
-            && (short_range < 0.0f || !RadarBlockSystem::isRadarBlockedFrom(position, entity, short_range)))
+            && glm::distance(position_d, transform.getPosition()) <= max_range
+            && (short_range < 0.0f || !RadarBlockSystem::isRadarBlockedFrom(position_d, entity, short_range)))
         {
             switch (known_fof)
             {
@@ -190,17 +193,18 @@ std::vector<sp::ecs::Entity> TargetsContainer::populateEntities(glm::vec2 positi
     return entities;
 }
 
-void TargetsContainer::setToClosestTo(glm::vec2 position, float max_range, ESelectionType selection_type)
+void TargetsContainer::setToClosestTo(glm::dvec2 position, float max_range, ESelectionType selection_type)
 {
+    const auto& position_d = position;
     sp::ecs::Entity target;
-    glm::vec2 target_position;
-    for(auto entity : sp::TransformQuery::queryArea(position - glm::vec2(max_range, max_range), position + glm::vec2(max_range, max_range)))
+    glm::dvec2 target_position;
+    for(auto entity : sp::TransformQuery::queryArea(position_d - glm::dvec2(static_cast<double>(max_range), static_cast<double>(max_range)), position_d + glm::dvec2(static_cast<double>(max_range), static_cast<double>(max_range))))
     {
         if (!isValidTarget(entity, selection_type)) continue;
         auto transform = entity.getComponent<sp::Transform>();
         if (!transform) continue;
 
-        if (!target || glm::length2(position - transform->getPosition()) < glm::length2(position - target_position))
+        if (!target || glm::length2(position_d - transform->getPosition()) < glm::length2(position_d - target_position))
         {
             target = entity;
             target_position = transform->getPosition();
@@ -213,10 +217,10 @@ void TargetsContainer::setToClosestTo(glm::vec2 position, float max_range, ESele
         {
             for (size_t n = 0; n < waypoints->waypoints.size(); n++)
             {
-                if (glm::length2(waypoints->waypoints[n].position - position) < max_range * max_range
-                    && (!target || glm::length2(position - waypoints->waypoints[n].position) < glm::length2(position - target_position)))
+                if (glm::length2(waypoints->waypoints[n].position - position_d) < static_cast<double>(max_range) * static_cast<double>(max_range)
+                    && (!target || glm::length2(position_d - waypoints->waypoints[n].position) < glm::length2(position_d - target_position)))
                 {
-                    if (!target || glm::length2(position - waypoints->waypoints[n].position) < glm::length2(position - target_position))
+                    if (!target || glm::length2(position_d - waypoints->waypoints[n].position) < glm::length2(position_d - target_position))
                     {
                         clear();
                         waypoint_selection_index = waypoints->waypoints[n].id;
@@ -266,22 +270,22 @@ bool TargetsContainer::isFoFKnown(sp::ecs::Entity entity)
     return ss->getStateFor(my_spaceship) >= ScanState::State::FriendOrFoeIdentified;
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
+void TargetsContainer::setNextTarget(glm::dvec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
 {
     setNextTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
+void TargetsContainer::setPrevTarget(glm::dvec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
 {
     setPrevTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type);
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
+void TargetsContainer::setNextTarget(glm::dvec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
 {
     setNextTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
+void TargetsContainer::setPrevTarget(glm::dvec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
 {
     setPrevTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type);
 }
@@ -312,7 +316,7 @@ void TargetsContainer::setTarget(ESelectionType selection_type)
     }
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
+void TargetsContainer::setNextTarget(glm::dvec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
 {
     // Find the first valid entity (closest in the distance-sorted list) for
     // wrap-around.
@@ -348,7 +352,7 @@ void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::e
     setTarget(selection_type);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
+void TargetsContainer::setPrevTarget(glm::dvec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
 {
     // Find the last valid entity (furthest in the distance-sorted list) for
     // wrap-around.
@@ -382,17 +386,18 @@ void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::e
     setTarget(selection_type);
 }
 
-void TargetsContainer::sortByDistance(glm::vec2 position, std::vector<sp::ecs::Entity>& entities)
+void TargetsContainer::sortByDistance(glm::dvec2 position, std::vector<sp::ecs::Entity>& entities)
 {
+    const auto& position_d = position;
     sort (entities.begin(), entities.end(),
-        [position](sp::ecs::Entity a, sp::ecs::Entity b)
+        [position_d](sp::ecs::Entity a, sp::ecs::Entity b)
         {
             auto transform_a = a.getComponent<sp::Transform>();
             auto transform_b = b.getComponent<sp::Transform>();
             if (!transform_a) return static_cast<bool>(transform_b);
             if (!transform_b) return static_cast<bool>(transform_a);
 
-            return glm::distance(position, transform_a->getPosition()) < glm::distance(position, transform_b->getPosition());
+            return glm::distance(position_d, transform_a->getPosition()) < glm::distance(position_d, transform_b->getPosition());
         }
     );
 }

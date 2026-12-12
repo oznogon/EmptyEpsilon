@@ -148,5 +148,5 @@ private:
     constexpr static int16_t CMD_PLAY_CLIENT_SOUND = 0x0001;
 };
 
-string getSectorName(glm::vec2 position);
-glm::vec2 sectorToXY(string sectorName);
+string getSectorName(glm::dvec2 position);
+glm::dvec2 sectorToXY(string sectorName);

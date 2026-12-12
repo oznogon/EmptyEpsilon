@@ -43,7 +43,7 @@ void JumpSystem::update(float delta)
                 jump.just_jumped = 2.0f;
 
                 auto distance = (jump.distance * f) + (jump.distance * (1.0f - f) * random(0.5, 1.5));
-                auto target_position = position.getPosition() + vec2FromAngle(position.getRotation()) * distance;
+                auto target_position = position.getPosition() + toDVec2(vec2FromAngle(position.getRotation()) * distance);
                 target_position = WarpSystem::getFirstNonJammedPosition(position.getPosition(), target_position);
                 position.setPosition(target_position);
                 if (game_server && entity.hasComponent<Coolant>())

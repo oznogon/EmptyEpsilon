@@ -174,7 +174,7 @@ void FighterAI::runAttack(sp::ecs::Entity target)
         }else{
             auto target_position = tt->getPosition();
             float circle_distance = 3000.0f;
-            target_position += vec2FromAngle(vec2ToAngle(target_position - transform->getPosition()) + 170.0f) * circle_distance;
+            target_position += toDVec2(vec2FromAngle(vec2ToAngle(target_position - transform->getPosition()) + 170.0f) * circle_distance);
             flyTowards(target_position);
         }
         break;

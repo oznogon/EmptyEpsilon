@@ -3,6 +3,7 @@
 #include "gameGlobalInfo.h"
 #include "playerInfo.h"
 #include "ecs/query.h"
+#include "vectorUtils.h"
 
 #include "components/collision.h"
 #include "components/docking.h"
@@ -109,7 +110,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
         ->setFogOfWarStyle(GuiRadarView::FriendlysShortRangeFogOfWar)
         ->setAutoCentering(false)
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            [this](sp::io::Pointer::Button button, glm::dvec2 position)
             { // Down
                 if (mode == TargetSelection && targets.getWaypointIndex() > -1)
                 {
@@ -128,14 +129,14 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
                 }
                 mouse_down_position = position;
             },
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             { // Drag
                 if (mode == TargetSelection)
                     radar->setViewPosition(radar->getViewPosition() - (position - mouse_down_position));
                 if (mode == MoveWaypoint && my_spaceship)
                     my_player_info->commandMoveWaypoint(drag_waypoint_index, position, drag_waypoint_set);
             },
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             { // Up
                 switch(mode)
                 {
@@ -181,7 +182,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
                 );
 
                 // Get the world coordinates under the pointer before zooming.
-                const glm::vec2 world_position_before_zoom = radar->screenToWorld(position);
+                const glm::dvec2 world_position_before_zoom = radar->screenToWorld(position);
 
                 // Set the new zoom level.
                 radar->setDistance(view_distance);

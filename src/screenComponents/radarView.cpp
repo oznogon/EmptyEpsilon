@@ -178,7 +178,7 @@ void GuiRadarView::onDraw(sp::RenderTarget& renderer)
     // Draw off-screen target indicators for Relay/GM screen.
     if (style == Rectangular && transform)
     {
-        auto ship_offset = (transform->getPosition() - view_position) / distance * std::min(rect.size.x, rect.size.y) / 2.0f;
+        auto ship_offset = toVec2(transform->getPosition() - view_position) / distance * std::min(rect.size.x, rect.size.y) / 2.0f;
         if (ship_offset.x < -rect.size.x / 2.0f || ship_offset.x > rect.size.x / 2.0f || ship_offset.y < -rect.size.y / 2.0f || ship_offset.y > rect.size.y / 2.0f)
         {
             glm::vec2 position(rect.position.x + rect.size.x / 2.0f, rect.position.y + rect.size.y / 2.0f);
@@ -276,15 +276,15 @@ void GuiRadarView::drawSectorGrid(sp::RenderTarget& renderer)
     {
         for (int sector_x = sector_x_min - 1; sector_x <= sector_x_max; sector_x++)
         {
-            float x = sector_x * sector_size;
+            double x = static_cast<double>(sector_x) * static_cast<double>(sector_size);
             for (int sector_y = sector_y_min - 1; sector_y <= sector_y_max; sector_y++)
             {
-                float y = sector_y * sector_size;
-                auto pos = worldToScreen(glm::vec2(x + (10 / scale), y + (10 / scale)));
+                double y = static_cast<double>(sector_y) * static_cast<double>(sector_size);
+                auto pos = worldToScreen(glm::dvec2(x + (10 / scale), y + (10 / scale)));
 
                 renderer.drawText(
                     sp::Rect(pos.x, pos.y, 0, 0),
-                    getSectorName(glm::vec2(sector_x * sector_size + sub_sector_size, sector_y * sector_size + sub_sector_size)),
+                    getSectorName(glm::dvec2(static_cast<double>(sector_x) * static_cast<double>(sector_size) + static_cast<double>(sub_sector_size), static_cast<double>(sector_y) * static_cast<double>(sector_size) + static_cast<double>(sub_sector_size))),
                     sp::Alignment::TopLeft,
                     sector_grid_style.size,
                     font,
@@ -296,13 +296,13 @@ void GuiRadarView::drawSectorGrid(sp::RenderTarget& renderer)
 
     for (int sector_x = sector_x_min; sector_x <= sector_x_max; sector_x++)
     {
-        float x = sector_x * sector_size;
-        renderer.drawLine(worldToScreen(glm::vec2(x, (sector_y_min - 1) * sector_size)), worldToScreen(glm::vec2(x, (sector_y_max + 1) * sector_size)), 1.0f, color);
+        double x = static_cast<double>(sector_x) * static_cast<double>(sector_size);
+        renderer.drawLine(worldToScreen(glm::dvec2(x, static_cast<double>(sector_y_min - 1) * static_cast<double>(sector_size))), worldToScreen(glm::dvec2(x, static_cast<double>(sector_y_max + 1) * static_cast<double>(sector_size))), 1.0f, color);
     }
     for (int sector_y = sector_y_min; sector_y <= sector_y_max; sector_y++)
     {
-        float y = sector_y * sector_size;
-        renderer.drawLine(worldToScreen(glm::vec2((sector_x_min - 1) * sector_size, y)), worldToScreen(glm::vec2((sector_x_max + 1) * sector_size, y)), 1.0f, color);
+        double y = static_cast<double>(sector_y) * static_cast<double>(sector_size);
+        renderer.drawLine(worldToScreen(glm::dvec2(static_cast<double>(sector_x_min - 1) * static_cast<double>(sector_size), y)), worldToScreen(glm::dvec2(static_cast<double>(sector_x_max + 1) * static_cast<double>(sector_size), y)), 1.0f, color);
     }
 
     int sub_sector_x_min = static_cast<int>(floor((view_position.x - (radar_screen_center.x - rect.position.x) / scale) / sub_sector_size)) + 1;
@@ -312,11 +312,11 @@ void GuiRadarView::drawSectorGrid(sp::RenderTarget& renderer)
 
     for(int sector_x = sub_sector_x_min; sector_x <= sub_sector_x_max; sector_x++)
     {
-        float x = sector_x * sub_sector_size;
+        double x = static_cast<double>(sector_x) * static_cast<double>(sub_sector_size);
         for(int sector_y = sub_sector_y_min; sector_y <= sub_sector_y_max; sector_y++)
         {
-            float y = sector_y * sub_sector_size;
-            renderer.drawPoint(worldToScreen(glm::vec2(x,y)), color);
+            double y = static_cast<double>(sector_y) * static_cast<double>(sub_sector_size);
+            renderer.drawPoint(worldToScreen(glm::dvec2(x,y)), color);
         }
     }
 
@@ -357,11 +357,11 @@ void GuiRadarView::drawNebulaBlockedAreas(sp::RenderTarget& renderer)
                     float diff_angle = vec2ToAngle(diff);
                     float angle = glm::degrees(acosf(radarblock.range / diff_len));
 
-                    auto pos_a = transform.getPosition() - vec2FromAngle(diff_angle + angle) * radarblock.range;
-                    auto pos_b = transform.getPosition() - vec2FromAngle(diff_angle - angle) * radarblock.range;
-                    auto pos_c = scan_center + glm::normalize(pos_a - scan_center) * distance * 3.0f;
-                    auto pos_d = scan_center + glm::normalize(pos_b - scan_center) * distance * 3.0f;
-                    auto pos_e = scan_center + diff / diff_len * distance * 3.0f;
+                    auto pos_a = transform.getPosition() - toDVec2(vec2FromAngle(diff_angle + angle) * radarblock.range);
+                    auto pos_b = transform.getPosition() - toDVec2(vec2FromAngle(diff_angle - angle) * radarblock.range);
+                    auto pos_c = scan_center + glm::normalize(pos_a - scan_center) * (static_cast<double>(distance) * 3.0);
+                    auto pos_d = scan_center + glm::normalize(pos_b - scan_center) * (static_cast<double>(distance) * 3.0);
+                    auto pos_e = scan_center + diff / static_cast<double>(diff_len) * (static_cast<double>(distance) * 3.0);
 
                     renderer.drawTriangleStrip({worldToScreen(pos_a), worldToScreen(pos_b), worldToScreen(pos_c), worldToScreen(pos_d), worldToScreen(pos_e)}, glm::u8vec4(0, 0, 0, 255));
                 }
@@ -594,7 +594,7 @@ void GuiRadarView::drawTargetProjections(sp::RenderTarget& renderer)
             {
                 if (mount.type != MountType::MissileWeapon) continue;
                 if (mount.state != MountState::Loaded) continue;
-                auto fire_position = transform->getPosition() + rotateVec2(glm::vec2(mount.position), transform->getRotation());
+                auto fire_position = transform->getPosition() + rotateVec2(toDVec2(glm::vec2(mount.position)), transform->getRotation());
 
                 auto& registry = MissileWeaponDataRegistry::instance();
                 float data_speed = registry.getSpeed(mount.type_loaded);
@@ -659,10 +659,10 @@ void GuiRadarView::drawTargetProjections(sp::RenderTarget& renderer)
                 missile_path.push_back(worldToScreen(fire_position));
 
                 for (int cnt = 0; cnt < 10; cnt++)
-                    missile_path.push_back(worldToScreen(fire_position + (turn_center + vec2FromAngle(fire_angle - angle_diff / 10.0f * cnt - left_or_right) * turn_radius)));
+                    missile_path.push_back(worldToScreen(fire_position + toDVec2(turn_center + vec2FromAngle(fire_angle - angle_diff / 10.0f * cnt - left_or_right) * turn_radius)));
 
-                missile_path.push_back(worldToScreen(fire_position + turn_exit));
-                missile_path.push_back(worldToScreen(fire_position + (turn_exit + vec2FromAngle(missile_target_angle) * length_after_turn)));
+                missile_path.push_back(worldToScreen(fire_position + toDVec2(turn_exit)));
+                missile_path.push_back(worldToScreen(fire_position + toDVec2(turn_exit + vec2FromAngle(missile_target_angle) * length_after_turn)));
                 renderer.drawLine(
                     missile_path,
                     1.0f,
@@ -678,11 +678,11 @@ void GuiRadarView::drawTargetProjections(sp::RenderTarget& renderer)
                     if (offset < turn_distance)
                     {
                         n = vec2FromAngle(fire_angle - (angle_diff * offset / turn_distance) - left_or_right);
-                        p = worldToScreen(fire_position + (turn_center + n * turn_radius));
+                        p = worldToScreen(fire_position + toDVec2(turn_center + n * turn_radius));
                     }
                     else
                     {
-                        p = worldToScreen(fire_position + (turn_exit + vec2FromAngle(missile_target_angle) * (offset - turn_distance)));
+                        p = worldToScreen(fire_position + toDVec2(turn_exit + vec2FromAngle(missile_target_angle) * (offset - turn_distance)));
                         n = vec2FromAngle(missile_target_angle + 90.0f);
                     }
 
@@ -716,7 +716,7 @@ void GuiRadarView::drawTargetProjections(sp::RenderTarget& renderer)
             auto start = worldToScreen(transform->getPosition());
             renderer.drawLine(
                 start,
-                worldToScreen(transform->getPosition() + physics->getVelocity() * 60.0f),
+                worldToScreen(transform->getPosition() + toDVec2(physics->getVelocity() * 60.0f)),
                 2.0f,
                 glm::u8vec4(color.r, color.g, color.b, color.a / 2),
                 glm::u8vec4(color.r, color.g, color.b, 0)
@@ -748,7 +748,7 @@ void GuiRadarView::drawMissileTubes(sp::RenderTarget& renderer)
     for (auto& mount : mounts->mounts)
     {
         if (mount.type != MountType::MissileWeapon) continue;
-        auto fire_position = transform->getPosition() + rotateVec2(glm::vec2(mount.position), transform->getRotation());
+        auto fire_position = transform->getPosition() + rotateVec2(toDVec2(glm::vec2(mount.position)), transform->getRotation());
         auto fire_draw_position = worldToScreen(fire_position);
 
         float fire_angle = transform->getRotation() + mount.direction - view_rotation;
@@ -807,7 +807,7 @@ void GuiRadarView::drawObjects(sp::RenderTarget& renderer)
 
             // For each of those objects, check if it is at least partially
             // inside the revealed radius. If so, reveal the object on the map.
-            for (auto entity2 : sp::TransformQuery::queryArea(position - glm::vec2(r, r), position + glm::vec2(r, r)))
+            for (auto entity2 : sp::TransformQuery::queryArea(position - glm::dvec2(static_cast<double>(r), static_cast<double>(r)), position + glm::dvec2(static_cast<double>(r), static_cast<double>(r))))
             {
                 //TODO: This isn't great, as not everything will collision attached...
                 auto trace = entity2.getComponent<RadarTrace>();
@@ -950,22 +950,22 @@ void GuiRadarView::drawHeadingIndicators(sp::RenderTarget& renderer)
     }
 }
 
-glm::vec2 GuiRadarView::worldToScreen(glm::vec2 world_position)
+glm::vec2 GuiRadarView::worldToScreen(glm::dvec2 world_position)
 {
     glm::vec2 radar_screen_center = rect.center();
     float scale = std::min(rect.size.x, rect.size.y) / 2.0f / distance;
 
-    auto radar_position = rotateVec2((world_position - view_position) * scale, -view_rotation);
-    return glm::vec2(radar_position.x, radar_position.y) + radar_screen_center;
+    auto radar_position = rotateVec2((world_position - view_position) * static_cast<double>(scale), -view_rotation);
+    return toVec2(radar_position) + radar_screen_center;
 }
 
-glm::vec2 GuiRadarView::screenToWorld(glm::vec2 screen_position)
+glm::dvec2 GuiRadarView::screenToWorld(glm::vec2 screen_position)
 {
     glm::vec2 radar_screen_center = rect.center();
     float scale = std::min(rect.size.x, rect.size.y) / 2.0f / distance;
 
     glm::vec2 radar_position = rotateVec2((screen_position - radar_screen_center) / scale, view_rotation);
-    return view_position + glm::vec2(radar_position.x, radar_position.y);
+    return view_position + toDVec2(radar_position);
 }
 
 bool GuiRadarView::onMouseDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id)
@@ -1022,9 +1022,9 @@ void GuiRadarView::onMouseDrag(glm::vec2 position, sp::io::Pointer::ID id)
                 float new_distance = distance * pinch_ratio;
                 new_distance = std::clamp(new_distance, min_zoom_distance, max_zoom_distance);
 
-                glm::vec2 world_before = screenToWorld(gesture_start_centroid);
+                glm::dvec2 world_before = screenToWorld(gesture_start_centroid);
                 setDistance(new_distance);
-                glm::vec2 world_after = screenToWorld(gesture_start_centroid);
+                glm::dvec2 world_after = screenToWorld(gesture_start_centroid);
                 setViewPosition(getViewPosition() + world_before - world_after);
 
                 gesture_prev_pinch = pinch;

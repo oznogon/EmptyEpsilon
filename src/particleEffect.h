@@ -16,6 +16,10 @@ struct ParticleData
 class Particle
 {
 public:
+    // World positions stay double until render time, where they are made
+    // camera-relative and uploaded as float.
+    glm::dvec3 start_position{};
+    glm::dvec3 end_position{};
     ParticleData start;
     ParticleData end;
     float life_time;
@@ -35,13 +39,14 @@ public:
     static void render(const glm::mat4& projection, const glm::mat4& view);
     virtual void update(float delta) override;
 
-    static void spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
+    static void spawn(glm::dvec3 position, glm::dvec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
+    static void spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time) { spawn(glm::dvec3(position), glm::dvec3(end_position), color, end_color, size, end_size, life_time); }
     static void cleanup();
 
 private:
     ParticleEngine();
     void doRender(const glm::mat4& projection, const glm::mat4& view);
-    void doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
+    void doSpawn(glm::dvec3 position, glm::dvec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
 
     // GPU mirrors: interleaved ParticleData block + uv block + indices.
     SDL_GPUBuffer* gpu_vertex_buffer = nullptr;

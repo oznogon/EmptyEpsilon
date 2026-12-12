@@ -76,26 +76,26 @@ HelmsScreen::HelmsScreen(GuiContainer* owner)
         ->setStyle(GuiRadarView::Circular)
         ->enableMissileTubeIndicators()
         ->setCallbacks(
-            [radar, this](sp::io::Pointer::Button button, glm::vec2 position)
+            [radar, this](sp::io::Pointer::Button button, glm::dvec2 position)
             // onMouseDown
             {
                 if (auto transform = my_spaceship.getComponent<sp::Transform>())
                 {
                     auto r = radar->getRect();
-                    const float angle = vec2ToAngle(position - transform->getPosition());
+                    const float angle = static_cast<float>(vec2ToAngle(position - transform->getPosition()));
 
                     // Rotate the position to match radar's rotation.
                     glm::vec2 draw_position;
                     if (radar->getAutoRotating())
                     {
                         auto rotation = -radar->getViewRotation();
-                        glm::vec2 position_from_center = position - transform->getPosition();
+                        glm::vec2 position_from_center = toVec2(position - transform->getPosition());
                         draw_position = {
                             position_from_center.x * cosf(glm::radians(rotation)) - position_from_center.y * sinf(glm::radians(rotation)),
                             position_from_center.x * sinf(glm::radians(rotation)) + position_from_center.y * cosf(glm::radians(rotation))
                         };
                     }
-                    else draw_position = (position - transform->getPosition());
+                    else draw_position = toVec2(position - transform->getPosition());
 
                     draw_position = rect.center() + draw_position / radar->getDistance() * std::min(r.size.x, r.size.y) * 0.5f;
                     heading_hint
@@ -105,24 +105,24 @@ HelmsScreen::HelmsScreen(GuiContainer* owner)
                     my_player_info->commandTargetRotation(angle);
                 }
             },
-            [radar, this](glm::vec2 position)
+            [radar, this](glm::dvec2 position)
             // onMouseDrag
             {
                 if (auto transform = my_spaceship.getComponent<sp::Transform>())
                 {
                     auto r = radar->getRect();
-                    float angle = vec2ToAngle(position - transform->getPosition());
+                    float angle = static_cast<float>(vec2ToAngle(position - transform->getPosition()));
 
                     // Rotate the position to match radar's rotation.
                     glm::vec2 draw_position;
                     if (radar->getAutoRotating())
                     {
                         auto rotation = -radar->getViewRotation();
-                        glm::vec2 position_from_center = position - transform->getPosition();
+                        glm::vec2 position_from_center = toVec2(position - transform->getPosition());
                         draw_position.x = position_from_center.x * cosf(glm::radians(rotation)) - position_from_center.y * sinf(glm::radians(rotation));
                         draw_position.y = position_from_center.x * sinf(glm::radians(rotation)) + position_from_center.y * cosf(glm::radians(rotation));
                     }
-                    else draw_position = (position - transform->getPosition());
+                    else draw_position = toVec2(position - transform->getPosition());
 
                     draw_position = rect.center() + draw_position / radar->getDistance() * std::min(r.size.x, r.size.y) * 0.5f;
                     heading_hint
@@ -132,11 +132,11 @@ HelmsScreen::HelmsScreen(GuiContainer* owner)
                     my_player_info->commandTargetRotation(angle);
                 }
             },
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             // onMouseUp
             {
                 if (auto transform = my_spaceship.getComponent<sp::Transform>())
-                    my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
+                    my_player_info->commandTargetRotation(static_cast<float>(vec2ToAngle(position - transform->getPosition())));
 
                 heading_hint->hide();
             }, nullptr

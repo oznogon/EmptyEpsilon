@@ -21,24 +21,24 @@ void BasicMovementSystem::update(float delta)
         if (auto tt = orbit.target.getComponent<sp::Transform>())
             orbit.center = tt->getPosition();
 
-        float angle = vec2ToAngle(transform.getPosition() - orbit.center);
+        float angle = static_cast<float>(vec2ToAngle(transform.getPosition() - orbit.center));
         if (orbit.time != 0)
             angle += delta / orbit.time * 360.0f;
-        transform.setPositionNoReplication(orbit.center + vec2FromAngle(angle) * orbit.distance);
+        transform.setPositionNoReplication(orbit.center + toDVec2(vec2FromAngle(angle) * orbit.distance));
     }
 
     for(auto [entity, moveto, transform] : sp::ecs::Query<MoveTo, sp::Transform>()) {
         auto diff = moveto.target - transform.getPosition();
         float movement = delta * moveto.speed;
-        float distance = glm::length2(diff);
+        double distance = glm::length2(diff);
 
-        if (distance > 100.0f * 100.0f)
+        if (distance > 100.0 * 100.0)
         {
             auto v = glm::normalize(diff);
-            transform.setRotationNoReplication(vec2ToAngle(v));
-            if (distance < movement * movement)
-                movement = std::sqrt(distance);
-            transform.setPositionNoReplication(transform.getPosition() + v * movement);
+            transform.setRotationNoReplication(static_cast<float>(vec2ToAngle(v)));
+            if (distance < static_cast<double>(movement) * movement)
+                movement = static_cast<float>(std::sqrt(distance));
+            transform.setPositionNoReplication(transform.getPosition() + v * static_cast<double>(movement));
         }
         else if (game_server.isAlive())
         {

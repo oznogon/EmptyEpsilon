@@ -1,6 +1,7 @@
 #include "systems/engineThruster.h"
 #include "engineThrusterEffect.h"
 #include "engine.h"
+#include "vectorUtils.h"
 
 #include "components/impulse.h"
 
@@ -43,7 +44,7 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
 
         if (radius <= 0.001f) continue;
 
-        glm::mat4 model_matrix = glm::translate(glm::mat4(1.0f), calculateEngineEmitterPosition(transform, *mrc, emitter));
+        glm::mat4 model_matrix = glm::translate(glm::mat4(1.0f), toVec3(calculateEngineEmitterPosition(transform, *mrc, emitter) - camera_position));
         model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3(0.0f, 0.0f, 1.0f));
         model_matrix = glm::scale(model_matrix, glm::vec3(thruster_scale.length, radius, radius));
 

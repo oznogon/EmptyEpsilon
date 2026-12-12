@@ -103,7 +103,7 @@ private:
     float max_camera_distance = 1000.0f;
     float camera_sensitivity = 0.15f;
     glm::vec2 camera_rotation_vector{0.0f, 0.0f};
-    glm::vec2 camera_destination{0.0f, 0.0f};
+    glm::dvec2 camera_destination{0.0, 0.0};
     // camera_position, _yaw, _pitch are intiialized in main()
     P<MouseRenderer> mouse_renderer;
 
@@ -114,15 +114,15 @@ private:
     float keybind_hint_timer = 5.0f; // Show keybind hint for 5 seconds when UI is hidden
 
     // Initialize measurement caches
-    glm::vec2 diff_2D{0.0f, 0.0f};
-    glm::vec3 diff_3D{0.0f, 0.0f, 0.0f};
+    glm::dvec2 diff_2D{0.0, 0.0};
+    glm::dvec3 diff_3D{0.0, 0.0, 0.0};
     float distance_2D = 0.0f;
     float distance_3D = 0.0f;
 
-    glm::vec2 target_position_2D{0.0f, 0.0f};
-    glm::vec2 target_position_smoothed{0.0f, 0.0f}; // Damped version to smooth high-speed/network jitter
-    glm::vec3 target_position_3D{0.0f, 0.0f, 0.0f};
-    glm::vec2 camera_position_2D{0.0f, 0.0f};
+    glm::dvec2 target_position_2D{0.0, 0.0};
+    glm::dvec2 target_position_smoothed{0.0, 0.0}; // Damped version to smooth high-speed/network jitter
+    glm::dvec3 target_position_3D{0.0, 0.0, 0.0};
+    glm::dvec2 camera_position_2D{0.0, 0.0};
     float target_rotation = 0.0f;
 
     // Shared cinematic cycle timer for auto-orbit, flyby, and target cycling
@@ -135,7 +135,7 @@ private:
     float orbit_yaw = -90.0f;
     float orbit_pitch = 45.0f;
     float orbit_distance = 700.0f;
-    glm::vec2 orbit_center{0.0f, 0.0f};
+    glm::dvec2 orbit_center{0.0, 0.0};
     bool orbit_auto_rotate = false;
     bool orbit_tot_tracking_was_active = false; // Tracks previous frame's ToT state for reset detection
     float orbit_target_yaw = -90.0f;
@@ -158,7 +158,7 @@ private:
     // Fly-by camera mode state
     float flyby_height = 200.0f;
     float flyby_fov_modifier = 0.0f;
-    glm::vec2 flyby_camera_pos{0.0f, 0.0f};
+    glm::dvec2 flyby_camera_pos{0.0, 0.0};
 
     // Chase camera mode state
     enum class ChaseAngle {
@@ -198,14 +198,14 @@ private:
 
     // Max target-of-target tracking distance
     sp::ecs::Entity target_of_target;
-    glm::vec2 tot_cached_position_2D;
+    glm::dvec2 tot_cached_position_2D;
     const float tot_max_distance = 6000.0f;
     const float tot_linger_period = 5.0f;
     float tot_linger_timer = 0.0f;
 
     // Camera entity smoothing state (client-side only, for network jitter)
     sp::ecs::Entity previous_camera_entity;
-    glm::vec3 camera_entity_target_position{0.0f, 0.0f, 0.0f};
+    glm::dvec3 camera_entity_target_position{0.0, 0.0, 0.0};
     float camera_entity_target_yaw = -90.0f;
     float camera_entity_target_pitch = 45.0f;
     float camera_entity_target_roll = 0.0f;
@@ -230,13 +230,13 @@ private:
     float getScaledCameraDistance(float base_distance) const;
 
     // Camera aiming function
-    void pointCameraAt(const glm::vec2& aim_point, float fallback_yaw = 0.0f);
+    void pointCameraAt(const glm::dvec2& aim_point, float fallback_yaw = 0.0f);
 
     // Target-of-target functions
     bool updateToTState(sp::Transform* tot_transform, float delta);
     bool isToTActive(sp::Transform* tot_transform) const;
     bool isToTInRange(sp::Transform* tot_transform) const;
-    glm::vec2 getMedianPoint() const;
+    glm::dvec2 getMedianPoint() const;
     float getToTDistance() const;
 
     // Auto-zoom helper functions
@@ -265,7 +265,8 @@ private:
 
     // Damping functions (debug-switchable in DEBUG builds)
     float applyDamping(float source, float target, float speed, float delta);
-    glm::vec2 applyDamping(const glm::vec2& source, const glm::vec2& target, float speed, float delta);
+    double applyDamping(double source, double target, float speed, float delta);
+    glm::dvec2 applyDamping(const glm::dvec2& source, const glm::dvec2& target, float speed, float delta);
     float applyAngleDamping(float source, float target, float speed, float delta);
 
     virtual void update(float delta) override;

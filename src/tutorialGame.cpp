@@ -5,6 +5,7 @@
 #include "main.h"
 #include "script.h"
 #include "gameGlobalInfo.h"
+#include "vectorUtils.h"
 
 #include "components/collision.h"
 
@@ -165,10 +166,10 @@ void TutorialGame::update(float delta)
 
     const float camera_ship_distance = 420.0f;
     const float camera_ship_height = 420.0f;
-    glm::vec2 cameraPosition2D = (physics ? physics->getPosition() : glm::vec2{0, 0}) + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
-    glm::vec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, camera_ship_height);
+    glm::dvec2 cameraPosition2D = (physics ? physics->getPosition() : glm::dvec2{0, 0}) + toDVec2(vec2FromAngle(target_camera_yaw) * -camera_ship_distance);
+    glm::dvec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, static_cast<double>(camera_ship_height));
 
-    camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
+    camera_position = camera_position * 0.9 + targetCameraPosition * 0.1;
     camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
 }
 

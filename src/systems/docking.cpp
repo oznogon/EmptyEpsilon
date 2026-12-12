@@ -91,8 +91,8 @@ void DockingSystem::update(float delta)
                 // ship still having a Transform.
                 if (transform)
                 {
-                    transform->setPosition(target_transform->getPosition() + rotateVec2(docking_port.docked_offset, target_transform->getRotation()));
-                    transform->setRotation(vec2ToAngle(transform->getPosition() - target_transform->getPosition()));
+                    transform->setPosition(target_transform->getPosition() + toDVec2(rotateVec2(docking_port.docked_offset, target_transform->getRotation())));
+                    transform->setRotation(static_cast<float>(vec2ToAngle(transform->getPosition() - target_transform->getPosition())));
                     if (auto thrusters = entity.getComponent<ManeuveringThrusters>()) thrusters->stop();
                 }
 
@@ -782,7 +782,7 @@ void DockingSystem::requestUndock(sp::ecs::Entity entity)
         if (!target_transform) return;
 
         auto& t = entity.addComponent<sp::Transform>();
-        t.setPosition(target_transform->getPosition() + rotateVec2(docking_port->docked_offset, target_transform->getRotation()));
+        t.setPosition(target_transform->getPosition() + toDVec2(rotateVec2(docking_port->docked_offset, target_transform->getRotation())));
         t.setRotation(target_transform->getRotation() + vec2ToAngle(docking_port->docked_offset));
 
         // Prevent AIController ships previously ordered to dock from

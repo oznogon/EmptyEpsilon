@@ -7,7 +7,7 @@
 #include "postProcessManager.h"
 #include "menus/optionsMenu.h"
 
-extern glm::vec3 camera_position;
+extern glm::dvec3 camera_position;
 extern float camera_yaw;
 extern float camera_pitch;
 extern float camera_roll;

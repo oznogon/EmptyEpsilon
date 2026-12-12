@@ -58,6 +58,15 @@
 
 namespace {
     constexpr float game_speed_values[] = {0.1f, 0.25f, 0.5f, 1.0f, 2.0f, 4.0f, 8.0f};
+
+    // Format a double world coordinate for embedding in a Lua script string
+    // without losing precision (string(double) is ambiguous).
+    string formatWorldCoord(double v)
+    {
+        char buf[64];
+        std::snprintf(buf, sizeof(buf), "%.17g", v);
+        return string(buf);
+    }
 }
 
 static std::vector<std::pair<string, string>> getGMInfo(sp::ecs::Entity entity)
@@ -344,7 +353,7 @@ private:
         });
     }
 
-    void addVec2Tweak(GuiElement* page, const string& label, const string& lua_path, std::function<glm::vec2()> getter, std::vector<std::function<void()>>& update_funcs)
+    void addVec2Tweak(GuiElement* page, const string& label, const string& lua_path, std::function<glm::dvec2()> getter, std::vector<std::function<void()>>& update_funcs)
     {
         auto row = new GuiElement(page, "");
         row
@@ -398,7 +407,7 @@ private:
             [this]()
             {
                 if (auto t = entity.getComponent<sp::Transform>()) return t->getPosition();
-                return glm::vec2(0, 0);
+                return glm::dvec2(0, 0);
             },
             page.update_funcs);
         addFloatTweak(page.page, tr("tweak-text", "Rotation:"), ".components.transform.rotation",
@@ -431,8 +440,8 @@ private:
         addVec2Tweak(page.page, tr("tweak-text", "Velocity:"), ".components.physics.velocity",
             [this]()
             {
-                if (auto v = entity.getComponent<sp::Physics>()) return v->getVelocity();
-                return glm::vec2(0.0f, 0.0f);
+                if (auto v = entity.getComponent<sp::Physics>()) return toDVec2(v->getVelocity());
+                return glm::dvec2(0.0, 0.0);
             },
             page.update_funcs
         );
@@ -602,7 +611,7 @@ private:
             [this]()
             {
                 if (auto v = entity.getComponent<AIController>()) return v->order_target_location;
-                return glm::vec2(0.0f, 0.0f);
+                return glm::dvec2(0.0, 0.0);
             },
             page.update_funcs
         );
@@ -952,9 +961,9 @@ LimitedGameMasterScreen::LimitedGameMasterScreen(RenderLayer* render_layer)
         ->enableTargetProjections(nullptr)
         ->setAutoCentering(false)
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position) { this->onMouseDown(button, position); },
-            [this](glm::vec2 position) { this->onMouseDrag(position); },
-            [this](glm::vec2 position) { this->onMouseUp(position); },
+            [this](sp::io::Pointer::Button button, glm::dvec2 position) { this->onMouseDown(button, position); },
+            [this](glm::dvec2 position) { this->onMouseDrag(position); },
+            [this](glm::dvec2 position) { this->onMouseUp(position); },
             [this](float value, glm::vec2 position) { this->onMouseWheel(value, position); }
         )
         ->setOverlayCallback(
@@ -1756,14 +1765,15 @@ void LimitedGameMasterScreen::update(float delta)
     }
 }
 
-void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 position)
+void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::dvec2 position)
 {
+    const auto& position_d = position;
     if (click_and_drag_state != ClickAndDragState::None) return;
 
     if (button == sp::io::Pointer::Button::Left && main_radar->getWaypoints())
     {
         float min_drag_distance = main_radar->getDistance() / 450.0f * 10.0f;
-        glm::vec2 click_screen = main_radar->worldToScreen(position);
+        glm::vec2 click_screen = main_radar->worldToScreen(position_d);
         int max_sets = (gameGlobalInfo && gameGlobalInfo->enable_multiple_waypoint_sets) ? Waypoints::MAX_SETS : 1;
         for (auto [entity, waypoints] : sp::ecs::Query<Waypoints>())
         {
@@ -1780,7 +1790,7 @@ void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::v
                         return;
                     }
                 }
-                else if (glm::length(wp.position - position) < min_drag_distance)
+                else if (glm::length(wp.position - position_d) < min_drag_distance)
                 {
                     gm_drag_waypoint_id  = wp.id;
                     gm_drag_waypoint_set = wp.set_id;
@@ -1812,7 +1822,7 @@ void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::v
         {
             if (auto transform = obj.getComponent<sp::Transform>())
             {
-                if (glm::length(transform->getPosition() - position) < min_drag_distance)
+                if (glm::length(transform->getPosition() - position_d) < min_drag_distance)
                     click_and_drag_state = ClickAndDragState::ClickSelectOrDragObjects;
             }
         }
@@ -1821,12 +1831,13 @@ void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::v
     drag_previous_position = position;
 }
 
-void LimitedGameMasterScreen::onMouseDrag(glm::vec2 position)
+void LimitedGameMasterScreen::onMouseDrag(glm::dvec2 position)
 {
+    const auto& position_d = position;
     if (gm_drag_waypoint_id >= 0)
     {
         if (auto wp = gm_drag_waypoint_ship.getComponent<Waypoints>())
-            wp->move(gm_drag_waypoint_id, position, gm_drag_waypoint_set);
+            wp->move(gm_drag_waypoint_id, position_d, gm_drag_waypoint_set);
         drag_previous_position = position;
         return;
     }
@@ -1844,7 +1855,7 @@ void LimitedGameMasterScreen::onMouseDrag(glm::vec2 position)
         if (click_and_drag_state == ClickAndDragState::ClickSelectOrDragObjects)
         {
             drag_entity_original_positions.clear();
-            drag_total_offset = {0.0f, 0.0f};
+            drag_total_offset = {0.0, 0.0};
             for (auto entity : targets.getTargets())
                 if (auto transform = entity.getComponent<sp::Transform>())
                     drag_entity_original_positions.emplace_back(entity, transform->getPosition());
@@ -1857,8 +1868,8 @@ void LimitedGameMasterScreen::onMouseDrag(glm::vec2 position)
     case ClickAndDragState::BoxSelect:
         click_and_drag_state = ClickAndDragState::BoxSelect;
         {
-            auto p0 = main_radar->worldToScreen(drag_start_position);
-            auto p1 = main_radar->worldToScreen(position);
+            auto p0 = main_radar->worldToScreen(toDVec2(drag_start_position));
+            auto p1 = main_radar->worldToScreen(position_d);
             if (p0.x > p1.x) std::swap(p0.x, p1.x);
             if (p0.y > p1.y) std::swap(p0.y, p1.y);
             box_selection_overlay->show();
@@ -1872,11 +1883,12 @@ void LimitedGameMasterScreen::onMouseDrag(glm::vec2 position)
     drag_previous_position = position;
 }
 
-void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
+void LimitedGameMasterScreen::onMouseUp(glm::dvec2 position)
 {
+    const auto& position_d = position;
     if (gm_drag_waypoint_id >= 0)
     {
-        runScript("commandMoveWaypoint(entityFromString('" + getEntityStringForLua(gm_drag_waypoint_ship) + "'), " + string(gm_drag_waypoint_id) + ", " + string(position.x) + ", " + string(position.y) + ", " + string(gm_drag_waypoint_set) + ")");
+        runScript("commandMoveWaypoint(entityFromString('" + getEntityStringForLua(gm_drag_waypoint_ship) + "'), " + string(gm_drag_waypoint_id) + ", " + formatWorldCoord(position.x) + ", " + formatWorldCoord(position.y) + ", " + string(gm_drag_waypoint_set) + ")");
         gm_drag_waypoint_id  = -1;
         gm_drag_waypoint_set = -1;
         gm_drag_waypoint_ship = {};
@@ -1886,7 +1898,7 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
     if (gm_add_waypoint_mode && gm_waypoint_target_ship)
     {
         string entity_str = getEntityStringForLua(gm_waypoint_target_ship);
-        runScript("commandAddWaypoint(entityFromString('" + entity_str + "'), " + string(position.x) + ", " + string(position.y) + ", " + string(gm_waypoint_set) + ")");
+        runScript("commandAddWaypoint(entityFromString('" + entity_str + "'), " + formatWorldCoord(position.x) + ", " + formatWorldCoord(position.y) + ", " + string(gm_waypoint_set) + ")");
         gm_add_waypoint_mode = false;
         gm_waypoint_target_ship = {};
         gm_add_waypoint_button->setValue(false);
@@ -1899,7 +1911,7 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
         for (auto& [entity, original_pos] : drag_entity_original_positions)
         {
             auto final_pos = original_pos + drag_total_offset;
-            runScriptForEntity(getEntityStringForLua(entity), ".components.transform.position = {" + string(final_pos.x) + ", " + string(final_pos.y) + "}");
+            runScriptForEntity(getEntityStringForLua(entity), ".components.transform.position = {" + formatWorldCoord(final_pos.x) + ", " + formatWorldCoord(final_pos.y) + "}");
         }
         drag_entity_original_positions.clear();
         goto cleanup;
@@ -1916,21 +1928,21 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
     case ClickAndDragState::DragViewOrOrder:
         {
             sp::ecs::Entity target_entity;
-            glm::vec2 target_position;
+            glm::dvec2 target_position;
 
-            for (auto entity : sp::TransformQuery::queryArea(position, position))
+            for (auto entity : sp::TransformQuery::queryArea(position_d, position_d))
             {
                 auto transform = entity.getComponent<sp::Transform>();
                 if (!transform) continue;
-                if (!target_entity || glm::length(position - transform->getPosition()) < glm::length(position - target_position))
+                if (!target_entity || glm::length(position_d - transform->getPosition()) < glm::length(position_d - target_position))
                 {
                     target_entity = entity;
                     target_position = transform->getPosition();
                 }
             }
 
-            glm::vec2 upper_bound(-std::numeric_limits<float>::max(), -std::numeric_limits<float>::max());
-            glm::vec2 lower_bound(std::numeric_limits<float>::max(), std::numeric_limits<float>::max());
+            glm::dvec2 upper_bound(-std::numeric_limits<double>::max(), -std::numeric_limits<double>::max());
+            glm::dvec2 lower_bound(std::numeric_limits<double>::max(), std::numeric_limits<double>::max());
 
             for (auto entity : targets.getTargets())
             {
@@ -1943,7 +1955,7 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
                 upper_bound.x = std::max(upper_bound.x, transform->getPosition().x);
                 upper_bound.y = std::max(upper_bound.y, transform->getPosition().y);
             }
-            glm::vec2 objects_center = (upper_bound + lower_bound) / 2.0f;
+            glm::dvec2 objects_center = (upper_bound + lower_bound) / 2.0;
 
             for (auto entity : targets.getTargets())
             {
@@ -1974,19 +1986,19 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
                     }
                     else
                     {
-                        glm::vec2 target_loc;
+                        glm::dvec2 target_loc;
                         if (auto transform = entity.getComponent<sp::Transform>())
-                            target_loc = position + transform->getPosition() - objects_center;
+                            target_loc = position_d + transform->getPosition() - objects_center;
                         else
-                            target_loc = position;
+                            target_loc = position_d;
 
                         string order_str = shift_down ? "Fly towards (ignore all)" : "Fly towards";
-                        runScriptForEntity(getEntityStringForLua(entity), ".components.ai_controller.orders = '" + order_str + "'; " + getEntityStringForLua(entity) + ".components.ai_controller.order_target_location = {" + string(target_loc.x) + ", " + string(target_loc.y) + "}");
+                        runScriptForEntity(getEntityStringForLua(entity), ".components.ai_controller.orders = '" + order_str + "'; " + getEntityStringForLua(entity) + ".components.ai_controller.order_target_location = {" + formatWorldCoord(target_loc.x) + ", " + formatWorldCoord(target_loc.y) + "}");
                     }
                 }
                 else if (entity.hasComponent<Teleporter>())
                 {
-                    runScriptForEntity(getEntityStringForLua(entity), ".components.teleporter.target_coordinates = {" + string(position.x) + ", " + string(position.y) + "}");
+                    runScriptForEntity(getEntityStringForLua(entity), ".components.teleporter.target_coordinates = {" + formatWorldCoord(position.x) + ", " + formatWorldCoord(position.y) + "}");
                 }
             }
         }
@@ -2037,7 +2049,7 @@ void LimitedGameMasterScreen::onMouseUp(glm::vec2 position)
                 {
                     findTargets(add_radius, [&](sp::ecs::Entity entity, sp::Transform& transform)
                         {
-                            const float dist2 = glm::length2(transform.getPosition() - position);
+                            const float dist2 = static_cast<float>(glm::length2(transform.getPosition() - position_d));
 
                             if (dist2 < closest_dist2)
                             {
@@ -2089,7 +2101,7 @@ void LimitedGameMasterScreen::onMouseWheel(float value, glm::vec2 position)
         MAX_ZOOM_DISTANCE
     );
 
-    const glm::vec2 world_position_before_zoom = main_radar->screenToWorld(position);
+    const glm::dvec2 world_position_before_zoom = main_radar->screenToWorld(position);
 
     main_radar->setDistance(view_distance);
     zoom_slider->setValue(view_distance);

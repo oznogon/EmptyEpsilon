@@ -15,13 +15,13 @@ private:
     float current_map_time = 0.0f;
     float last_update_time = -1.0f;
     float map_duration = 0.0f;
-    glm::vec2 camera_position{0.0f, 0.0f};
+    glm::dvec2 camera_position{0.0, 0.0};
     float zoom = 5000.0f;
     std::vector<BriefingMapEntity> active_entities;
 
     const GuiThemeStyle* map_grid_style = nullptr;
 
-    glm::vec2 worldToScreen(glm::vec2 world_position);
+    glm::vec2 worldToScreen(glm::dvec2 world_position);
     void tweenToTime(float time);
 
 public:

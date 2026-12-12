@@ -7,7 +7,7 @@ class EvasionAI : public ShipAI
 private:
     float evasion_calculation_delay;
     bool is_evading;
-    glm::vec2 evasion_location{0, 0};
+    glm::dvec2 evasion_location{0, 0};
 public:
     EvasionAI(sp::ecs::Entity owner);
 

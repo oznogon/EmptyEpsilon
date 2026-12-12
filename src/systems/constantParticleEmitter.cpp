@@ -16,10 +16,10 @@ void ConstantParticleEmitterSystem::update(float delta)
         if (emitter.delay <= 0.0f)
         {
             emitter.delay = emitter.interval;
-            auto pos = glm::vec3(transform.getPosition().x, transform.getPosition().y, 0);
+            auto pos = glm::dvec3(transform.getPosition().x, transform.getPosition().y, 0);
             ParticleEngine::spawn(
                 pos,
-                pos + glm::vec3(
+                pos + glm::dvec3(
                     random(-emitter.travel_random_range, emitter.travel_random_range),
                     random(-emitter.travel_random_range, emitter.travel_random_range),
                     random(-emitter.travel_random_range, emitter.travel_random_range)

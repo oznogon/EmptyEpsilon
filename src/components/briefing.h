@@ -8,7 +8,7 @@
 struct BriefingMapEntity
 {
     int32_t id = 0;
-    glm::vec2 position{0.0f, 0.0f};
+    glm::dvec2 position{0.0, 0.0};
     float rotation = 0.0f;
     float world_size = 1000.0f;
     string radar_trace_image;
@@ -32,7 +32,7 @@ struct BriefingMapEntity
 struct BriefingMapKeyframe
 {
     float timestamp = 0.0f;
-    glm::vec2 camera_position{0.0f, 0.0f};
+    glm::dvec2 camera_position{0.0, 0.0};
     float zoom = 5000.0f;
     std::vector<BriefingMapEntity> entities;
 

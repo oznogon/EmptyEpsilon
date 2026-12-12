@@ -5,6 +5,7 @@
 #include "multiplayer_server.h"
 #include "playerInfo.h"
 #include "ecs/query.h"
+#include "vectorUtils.h"
 
 #include "components/name.h"
 #include "components/hull.h"
@@ -37,9 +38,9 @@ SpectatorScreen::SpectatorScreen(RenderLayer* render_layer)
         ->setAutoCentering(false)
         ->enableCallsigns()
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position) { this->onMouseDown(position); },
-            [this](glm::vec2 position) { this->onMouseDrag(position); },
-            [this](glm::vec2 position) { this->onMouseUp(position); },
+            [this](sp::io::Pointer::Button button, glm::dvec2 position) { this->onMouseDown(position); },
+            [this](glm::dvec2 position) { this->onMouseDrag(position); },
+            [this](glm::dvec2 position) { this->onMouseUp(position); },
             [this](float value, glm::vec2 position) { this->onMouseWheel(value, position); }
         )
         ->setPosition(0.0f, 0.0f, sp::Alignment::TopLeft)
@@ -212,7 +213,7 @@ void SpectatorScreen::update(float delta)
         const float pan_y = pan_dn - pan_up;
 
         if (pan_x != 0.0f || pan_y != 0.0f)
-            main_radar->setViewPosition(view_position + glm::vec2(pan_x, pan_y) * main_radar->getDistance() * 0.01f);
+            main_radar->setViewPosition(view_position + toDVec2(glm::vec2(pan_x, pan_y) * main_radar->getDistance() * 0.01f));
     }
 
     if (keys.escape.getDown())
@@ -250,8 +251,8 @@ void SpectatorScreen::update(float delta)
     info_clock->setValue(gameGlobalInfo->getMissionTime());
 
     // Update coordinates
-    info_coordinates_x->setValue(string(view_position.x));
-    info_coordinates_y->setValue(string(view_position.y));
+    info_coordinates_x->setValue(string(static_cast<float>(view_position.x)));
+    info_coordinates_y->setValue(string(static_cast<float>(view_position.y)));
     info_coordinates_sector->setValue(tr("spectator", "{sector}").format({
         {"sector", getSectorName(view_position)}
     }));
@@ -264,7 +265,7 @@ void SpectatorScreen::update(float delta)
         std::unordered_map<string, string> info;
 
         if (target_transform)
-            info_position->setValue(string(target_transform->getPosition().x) + ", " + string(target_transform->getPosition().y))->show();
+            info_position->setValue(string(static_cast<float>(target_transform->getPosition().x)) + ", " + string(static_cast<float>(target_transform->getPosition().y)))->show();
         else
             info_position->hide();
         if (auto cs = target.getComponent<CallSign>())
@@ -331,14 +332,14 @@ void SpectatorScreen::update(float delta)
     }
 }
 
-void SpectatorScreen::onMouseDown(glm::vec2 position)
+void SpectatorScreen::onMouseDown(glm::dvec2 position)
 {
     drag_start_position = position;
     drag_previous_position = position;
     dragging = false;
 }
 
-void SpectatorScreen::onMouseDrag(glm::vec2 position)
+void SpectatorScreen::onMouseDrag(glm::dvec2 position)
 {
     if (!main_radar->getAutoCentering())
     {
@@ -349,7 +350,7 @@ void SpectatorScreen::onMouseDrag(glm::vec2 position)
     }
 }
 
-void SpectatorScreen::onMouseUp(glm::vec2 position)
+void SpectatorScreen::onMouseUp(glm::dvec2 position)
 {
     // Clear current target on click unless locked
     if (!main_radar->getAutoCentering() && target != sp::ecs::Entity() && !dragging)
@@ -359,13 +360,15 @@ void SpectatorScreen::onMouseUp(glm::vec2 position)
     }
     dragging = false;
 
-    glm::vec2 target_position;
+    glm::dvec2 target_position;
+    const auto& position_d = position;
+    const auto query_offset = toDVec2(glm::vec2{300.0f, 300.0f} * main_radar->getDistance() / LONG_RANGE_DISTANCE);
 
-    for (auto entity : sp::TransformQuery::queryArea(position - (glm::vec2{300.0f, 300.0f} * main_radar->getDistance() / LONG_RANGE_DISTANCE), position + (glm::vec2{300.0f, 300.0f} * main_radar->getDistance() / LONG_RANGE_DISTANCE)))
+    for (auto entity : sp::TransformQuery::queryArea(position_d - query_offset, position_d + query_offset))
     {
         if (auto transform = entity.getComponent<sp::Transform>())
         {
-            if (target == sp::ecs::Entity() || glm::length(position - transform->getPosition()) < glm::length(position - target_position))
+            if (target == sp::ecs::Entity() || glm::length(position_d - transform->getPosition()) < glm::length(position_d - target_position))
             {
                 target = entity;
                 target_position = transform->getPosition();
@@ -394,7 +397,7 @@ void SpectatorScreen::onMouseWheel(float value, glm::vec2 position)
     );
 
     // Get the world coordinates under the pointer before zooming.
-    const glm::vec2 world_position_before_zoom = main_radar->screenToWorld(position);
+    const glm::dvec2 world_position_before_zoom = main_radar->screenToWorld(position);
 
     // Set the new zoom level.
     main_radar->setDistance(view_distance);

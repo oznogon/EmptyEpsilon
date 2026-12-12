@@ -555,11 +555,11 @@ static int lettersToBlockNZ(const string& s, int& pos)
     return block;
 }
 
-string getSectorName(glm::vec2 position)
+string getSectorName(glm::dvec2 position)
 {
-    constexpr float sector_size = 20000.0f;
-    int sector_x = static_cast<int>(floorf(position.x / sector_size)) + 50;
-    int sector_y = static_cast<int>(floorf(position.y / sector_size)) + 50;
+    constexpr double sector_size = 20000.0;
+    int sector_x = static_cast<int>(std::floor(position.x / sector_size)) + 50;
+    int sector_y = static_cast<int>(std::floor(position.y / sector_size)) + 50;
 
     int block_x = sector_x >= 0
         ? sector_x / 100
@@ -587,9 +587,9 @@ string getSectorName(glm::vec2 position)
     return row_prefix + string(row_buf) + col_sep + string(col_buf);
 }
 
-glm::vec2 sectorToXY(const std::string& sector_name)
+glm::dvec2 sectorToXY(const std::string& sector_name)
 {
-    constexpr float SECTOR_SIZE = 20000.0f;
+    constexpr double SECTOR_SIZE = 20000.0;
     constexpr int BLOCK_SIZE = 100;
     constexpr float SECTOR_OFFSET = 50.0f;
     constexpr int MIN_LENGTH = 5;

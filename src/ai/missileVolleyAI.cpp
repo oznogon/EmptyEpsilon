@@ -61,8 +61,8 @@ void MissileVolleyAI::runAttack(sp::ecs::Entity target)
     if (flank_position == Unknown)
     {
         //No flanking position. Do we want to go left or right of the target?
-        auto left_point = target_transform->getPosition() + vec2FromAngle(target_angle - 120) * 3500.0f;
-        auto right_point = target_transform->getPosition() + vec2FromAngle(target_angle + 120) * 3500.0f;
+        auto left_point = target_transform->getPosition() + toDVec2(vec2FromAngle(target_angle - 120) * 3500.0f);
+        auto right_point = target_transform->getPosition() + toDVec2(vec2FromAngle(target_angle + 120) * 3500.0f);
         if (angleDifference(vec2ToAngle(left_point - transform->getPosition()), transform->getRotation()) < angleDifference(vec2ToAngle(right_point - transform->getPosition()), transform->getRotation()))
         {
             flank_position = Left;
@@ -126,12 +126,12 @@ void MissileVolleyAI::runAttack(sp::ecs::Entity target)
         }
     }
 
-    glm::vec2 target_position{};
+    glm::dvec2 target_position{};
     if (flank_position == Left)
     {
-        target_position = target_transform->getPosition() + vec2FromAngle(target_angle - 120) * 3500.0f;
+        target_position = target_transform->getPosition() + toDVec2(vec2FromAngle(target_angle - 120) * 3500.0f);
     }else{
-        target_position = target_transform->getPosition() + vec2FromAngle(target_angle + 120) * 3500.0f;
+        target_position = target_transform->getPosition() + toDVec2(vec2FromAngle(target_angle + 120) * 3500.0f);
     }
 
     auto ai = owner.getComponent<AIController>();

@@ -139,17 +139,17 @@ void PathFindingSystem::rebuildSpatialHashGrid()
     }
 }
 
-void PathFindingSystem::queryObstaclesAlongLine(glm::vec2 a, glm::vec2 b, float my_radius, std::function<bool(const Obstacle&)> callback) const
+void PathFindingSystem::queryObstaclesAlongLine(glm::dvec2 a, glm::dvec2 b, float my_radius, std::function<bool(const Obstacle&)> callback) const
 {
     // Exit early if there aren't any obstacles.
     if (obstacles.empty()) return;
 
     // Measure the line size and coordinates.
     const float margin = max_obstacle_radius + my_radius;
-    const float min_x = std::min(a.x, b.x) - margin;
-    const float max_x = std::max(a.x, b.x) + margin;
-    const float min_y = std::min(a.y, b.y) - margin;
-    const float max_y = std::max(a.y, b.y) + margin;
+    const double min_x = std::min(a.x, b.x) - margin;
+    const double max_x = std::max(a.x, b.x) + margin;
+    const double min_y = std::min(a.y, b.y) - margin;
+    const double max_y = std::max(a.y, b.y) + margin;
 
     const int cx0 = static_cast<int>(std::floor(min_x / HASH_CELL_SIZE));
     const int cx1 = static_cast<int>(std::floor(max_x / HASH_CELL_SIZE));
@@ -195,25 +195,25 @@ void PathPlanner::clear()
     route.clear();
 }
 
-float PathPlanner::segmentPointDistance2(glm::vec2 p, glm::vec2 a, glm::vec2 b) const
+float PathPlanner::segmentPointDistance2(glm::dvec2 p, glm::dvec2 a, glm::dvec2 b) const
 {
-    const glm::vec2 ab = b - a;
-    const glm::vec2 ap = p - a;
-    const float t = glm::dot(ap, ab);
+    const glm::dvec2 ab = b - a;
+    const glm::dvec2 ap = p - a;
+    const double t = glm::dot(ap, ab);
 
     // p projects before a for distance to endpoint a.
-    if (t <= 0.0f) return glm::length2(ap);
-    const float d2 = glm::length2(ab);
+    if (t <= 0.0) return static_cast<float>(glm::length2(ap));
+    const double d2 = glm::length2(ab);
 
     // p projects after b for distance to endpoint b.
-    if (t >= d2) return glm::length2(p - b);
+    if (t >= d2) return static_cast<float>(glm::length2(p - b));
 
     // p projects inside the segment for perpendicular distance.
-    glm::vec2 proj = a + ab * (t / d2);
-    return glm::length2(p - proj);
+    glm::dvec2 proj = a + ab * (t / d2);
+    return static_cast<float>(glm::length2(p - proj));
 }
 
-bool PathPlanner::lineOfSight(glm::vec2 a, glm::vec2 b, float my_radius, sp::ecs::Entity exclude_entity) const
+bool PathPlanner::lineOfSight(glm::dvec2 a, glm::dvec2 b, float my_radius, sp::ecs::Entity exclude_entity) const
 {
     bool blocked = false;
 
@@ -244,9 +244,9 @@ bool PathPlanner::lineOfSight(glm::vec2 a, glm::vec2 b, float my_radius, sp::ecs
     return !blocked;
 }
 
-bool PathPlanner::cellPassable(int cx, int cy, float cell_size, glm::vec2 grid_offset, const std::vector<Obstacle>& obstacles, float my_radius) const
+bool PathPlanner::cellPassable(int cx, int cy, float cell_size, glm::dvec2 grid_offset, const std::vector<Obstacle>& obstacles, float my_radius) const
 {
-    const glm::vec2 center = grid_offset + glm::vec2(static_cast<float>(cx) * cell_size, static_cast<float>(cy) * cell_size);
+    const glm::dvec2 center = grid_offset + glm::dvec2(static_cast<double>(cx) * cell_size, static_cast<double>(cy) * cell_size);
 
     for (const auto& obs : obstacles)
     {
@@ -258,7 +258,7 @@ bool PathPlanner::cellPassable(int cx, int cy, float cell_size, glm::vec2 grid_o
     return true;
 }
 
-void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs::Entity exclude_entity)
+void PathPlanner::plan(float my_radius, glm::dvec2 start, glm::dvec2 end, sp::ecs::Entity exclude_entity)
 {
     my_size = my_radius;
 
@@ -301,12 +301,12 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
     const float cell_size = std::max(std::min(max_or / 4.0f, MAX_CELL_SIZE), MIN_CELL_SIZE);
     const float margin = std::max(max_or * 4.0f, MAX_CELL_MARGIN);
 
-    const float half_x = std::max(margin, std::abs(end.x - start.x) + cell_size * 2.0f);
-    const float half_y = std::max(margin, std::abs(end.y - start.y) + cell_size * 2.0f);
-    const float bb_min_x = end.x - half_x;
-    const float bb_min_y = end.y - half_y;
-    const float bb_max_x = end.x + half_x;
-    const float bb_max_y = end.y + half_y;
+    const float half_x = std::max(margin, static_cast<float>(std::abs(end.x - start.x)) + cell_size * 2.0f);
+    const float half_y = std::max(margin, static_cast<float>(std::abs(end.y - start.y)) + cell_size * 2.0f);
+    const double bb_min_x = end.x - half_x;
+    const double bb_min_y = end.y - half_y;
+    const double bb_max_x = end.x + half_x;
+    const double bb_max_y = end.y + half_y;
 
     const int x_min = static_cast<int>(std::floor(bb_min_x / cell_size));
     const int y_min = static_cast<int>(std::floor(bb_min_y / cell_size));
@@ -336,9 +336,9 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
     // Hardblock cells that are inside of obstacles.
     std::vector<bool> hard_blocked(total_cells, false);
 
-    const glm::vec2 grid_offset(
-        static_cast<float>(x_min) * cell_size + cell_size * 0.5f,
-        static_cast<float>(y_min) * cell_size + cell_size * 0.5f
+    const glm::dvec2 grid_offset(
+        static_cast<double>(x_min) * cell_size + cell_size * 0.5,
+        static_cast<double>(y_min) * cell_size + cell_size * 0.5
     );
 
     // Rasterise each obstacle onto the grid. Mark hard-blocked cells and
@@ -372,8 +372,8 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
             for (int cx = cx0; cx <= cx1; cx++)
             {
                 const int idx = cx + cy * grid_w;
-                const glm::vec2 center = grid_offset + glm::vec2(static_cast<float>(cx) * cell_size, static_cast<float>(cy) * cell_size);
-                const float dist = std::sqrt(glm::length2(center - obs.position));
+                const glm::dvec2 center = grid_offset + glm::dvec2(static_cast<double>(cx) * cell_size, static_cast<double>(cy) * cell_size);
+                const float dist = static_cast<float>(std::sqrt(glm::length2(center - obs.position)));
 
                 // Cell center is within the inner core of the obstacle, so it's
                 // hardblocked.
@@ -395,8 +395,8 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
         }
     }
 
-    auto cellCenter = [&](int cx, int cy) -> glm::vec2 {
-        return grid_offset + glm::vec2(static_cast<float>(cx) * cell_size, static_cast<float>(cy) * cell_size);
+    auto cellCenter = [&](int cx, int cy) -> glm::dvec2 {
+        return grid_offset + glm::dvec2(static_cast<double>(cx) * cell_size, static_cast<double>(cy) * cell_size);
     };
 
     auto cellKey = [&](int cx, int cy) -> int {
@@ -405,7 +405,7 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
 
     // Straight-line distance to the goal, as the A* heuristic.
     auto heuristic = [&](int cx, int cy) -> float {
-        return glm::length(cellCenter(cx, cy) - end);
+        return static_cast<float>(glm::length(cellCenter(cx, cy) - end));
     };
 
     // Map start and end positions to cell coordinates.
@@ -458,7 +458,7 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
         }
 
         expansions++;
-        glm::vec2 pos = cellCenter(cx, cy);
+        glm::dvec2 pos = cellCenter(cx, cy);
 
         for (int n = 0; n < 8; n++)
         {
@@ -471,8 +471,8 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
             if (closed[nkey] || hard_blocked[nkey])
                 continue;
 
-            const glm::vec2 npos = cellCenter(nx, ny);
-            const float dist = glm::length(npos - pos);
+            const glm::dvec2 npos = cellCenter(nx, ny);
+            const float dist = static_cast<float>(glm::length(npos - pos));
             const float new_g = g_score[key] + dist + cell_penalty[nkey];
 
             // Found a better path to this neighbor, so relax.
@@ -491,7 +491,7 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
     if (found)
     {
         // Reconstruct the path from the parent pointers.
-        std::vector<glm::vec2> raw_path;
+        std::vector<glm::dvec2> raw_path;
         int key = end_key;
         while (key != -1)
         {
@@ -507,7 +507,7 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
 
         // Smooth line-of-sight by removing unnecessary intermediate waypoints.
         // Skip to the most distant visible point on the path.
-        std::vector<glm::vec2> smoothed;
+        std::vector<glm::dvec2> smoothed;
         smoothed.push_back(raw_path[0]);
 
         for (size_t i = 1; i < raw_path.size(); /* */)
@@ -546,7 +546,7 @@ void PathPlanner::plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs:
     }
 }
 
-void PathPlanner::planAsync(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs::Entity exclude_entity,
+void PathPlanner::planAsync(float my_radius, glm::dvec2 start, glm::dvec2 end, sp::ecs::Entity exclude_entity,
                              const std::vector<uint32_t>& extra_exclude_ids)
 {
     if (!PathWorker::instance)

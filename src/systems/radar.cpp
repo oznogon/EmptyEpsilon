@@ -11,7 +11,7 @@ int RadarRenderSystem::current_flags;
 float RadarRenderSystem::current_scale;
 float RadarRenderSystem::current_rotation_offset;
 glm::vec2 RadarRenderSystem::radar_screen_center;
-glm::vec2 RadarRenderSystem::view_position;
+glm::dvec2 RadarRenderSystem::view_position;
 sp::Bitset RadarRenderSystem::visible_objects;
 float RadarRenderSystem::current_opacity = 1.0f;
 std::vector<RadarRenderSystem::Handler> RadarRenderSystem::handlers;

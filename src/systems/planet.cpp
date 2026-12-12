@@ -1,4 +1,5 @@
 #include "planet.h"
+#include "vectorUtils.h"
 #include "components/rendering.h"
 #include "engine.h"
 #include "textureManager.h"
@@ -101,7 +102,7 @@ void PlanetRenderSystem::update(float delta)
 
 void PlanetRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, PlanetRender& pr)
 {
-    float distance = glm::length(camera_position - glm::vec3(transform.getPosition().x, transform.getPosition().y, pr.distance_from_movement_plane));
+    float distance = static_cast<float>(glm::length(camera_position - glm::dvec3(transform.getPosition(), static_cast<double>(pr.distance_from_movement_plane))));
 
     //view_scale ~= about the size the planet is on the screen.
     float view_scale = pr.size / distance;
@@ -120,7 +121,8 @@ void PlanetRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, P
         }
 
         auto position = transform.getPosition();
-        auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, pr.distance_from_movement_plane });
+        auto relative_position = toVec2(position - glm::dvec2(camera_position.x, camera_position.y));
+        auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ relative_position.x, relative_position.y, pr.distance_from_movement_plane });
         model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3{ 0.f, 0.f, 1.f });
 
         SDL_GPUDevice* device = sp::gpu::getDevice();
@@ -161,7 +163,7 @@ void PlanetTransparentRenderSystem::update(float delta)
 
 void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, PlanetRender& pr)
 {
-    float distance = glm::length(camera_position - glm::vec3(transform.getPosition().x, transform.getPosition().y, pr.distance_from_movement_plane));
+    float distance = static_cast<float>(glm::length(camera_position - glm::dvec3(transform.getPosition(), static_cast<double>(pr.distance_from_movement_plane))));
 
     //view_scale ~= about the size the planet is on the screen.
     float view_scale = pr.size / distance;
@@ -172,7 +174,8 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
         level_of_detail = 3;
 
     auto position = transform.getPosition();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, pr.distance_from_movement_plane });
+    auto relative_position = toVec2(position - glm::dvec2(camera_position.x, camera_position.y));
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ relative_position.x, relative_position.y, pr.distance_from_movement_plane });
     model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3{ 0.f, 0.f, 1.f });
 
     if (pr.cloud_texture != "" && pr.cloud_size > 0)
@@ -217,7 +220,7 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
         {
             glm::vec4 color(pr.atmosphere_color, pr.atmosphere_size * 2.0f);
             Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
-                glm::vec3(position, pr.distance_from_movement_plane), color, 0.0f, {0.0f, 0.0f}, 0.0f,
+                glm::vec3(relative_position, pr.distance_from_movement_plane), color, 0.0f, {0.0f, 0.0f}, 0.0f,
                 Gpu3D::currentBlend(), Gpu3D::currentDepthWrite());
         }
     }

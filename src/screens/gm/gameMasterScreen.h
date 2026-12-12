@@ -85,8 +85,8 @@ private:
         CreateWithDrag
     } click_and_drag_state = ClickAndDragState::None;
 
-    glm::vec2 drag_start_position{};
-    glm::vec2 drag_previous_position{};
+    glm::dvec2 drag_start_position{};
+    glm::dvec2 drag_previous_position{};
 
     // Treat cursor mode as bitwise, since modifier keys can apply multiple
     // simultaneous states.
@@ -155,9 +155,9 @@ public:
 
     virtual void update(float delta) override;
 
-    void onMouseDown(sp::io::Pointer::Button button, glm::vec2 position);
-    void onMouseDrag(glm::vec2 position);
-    void onMouseUp(glm::vec2 position);
+    void onMouseDown(sp::io::Pointer::Button button, glm::dvec2 position);
+    void onMouseDrag(glm::dvec2 position);
+    void onMouseUp(glm::dvec2 position);
     void onMouseWheel(float value, glm::vec2 position);
 
     std::vector<sp::ecs::Entity> getSelection();

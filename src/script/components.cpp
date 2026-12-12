@@ -231,19 +231,19 @@ void initComponentScriptBindings()
     sp::script::ComponentHandler<sp::Transform>::members["x"] = {
         [](lua_State* L, const void* ptr) {
             auto t = reinterpret_cast<const sp::Transform*>(ptr);
-            return sp::script::Convert<float>::toLua(L, t->getPosition().x);
+            return sp::script::Convert<double>::toLua(L, t->getPosition().x);
         }, [](lua_State* L, void* ptr) {
             auto t = reinterpret_cast<sp::Transform*>(ptr);
-            t->setPosition({sp::script::Convert<float>::fromLua(L, -1), t->getPosition().y});
+            t->setPosition(glm::dvec2(sp::script::Convert<double>::fromLua(L, -1), t->getPosition().y));
         }
     };
     sp::script::ComponentHandler<sp::Transform>::members["y"] = {
         [](lua_State* L, const void* ptr) {
             auto t = reinterpret_cast<const sp::Transform*>(ptr);
-            return sp::script::Convert<float>::toLua(L, t->getPosition().y);
+            return sp::script::Convert<double>::toLua(L, t->getPosition().y);
         }, [](lua_State* L, void* ptr) {
             auto t = reinterpret_cast<sp::Transform*>(ptr);
-            t->setPosition({t->getPosition().x, sp::script::Convert<float>::fromLua(L, -1)});
+            t->setPosition(glm::dvec2(t->getPosition().x, sp::script::Convert<double>::fromLua(L, -1)));
         }
     };
     BIND_MEMBER_GS(sp::Transform, "position", getPosition, setPosition);

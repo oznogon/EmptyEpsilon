@@ -31,12 +31,12 @@ void TeleporterSystem::update(float delta)
         auto& previously_inside = entities_in_zone[zone_entity];
         std::unordered_set<sp::ecs::Entity> now_inside;
 
-        glm::vec2 lower_bound = transform.getPosition();
-        glm::vec2 upper_bound = transform.getPosition();
+        glm::dvec2 lower_bound = transform.getPosition();
+        glm::dvec2 upper_bound = transform.getPosition();
         for (auto point : zone.outline)
         {
-            lower_bound = glm::min(lower_bound, transform.getPosition() + point);
-            upper_bound = glm::max(upper_bound, transform.getPosition() + point);
+            lower_bound = glm::min(lower_bound, transform.getPosition() + toDVec2(point));
+            upper_bound = glm::max(upper_bound, transform.getPosition() + toDVec2(point));
         }
 
         for (auto other : sp::TransformQuery::queryArea(lower_bound, upper_bound))
@@ -45,7 +45,7 @@ void TeleporterSystem::update(float delta)
 
             auto other_transform = other.getComponent<sp::Transform>();
             if (!other_transform) continue;
-            if (!insidePolygon(zone.outline, other_transform->getPosition() - transform.getPosition())) continue;
+            if (!insidePolygon(zone.outline, toVec2(other_transform->getPosition() - transform.getPosition()))) continue;
 
             now_inside.insert(other);
 
@@ -100,6 +100,6 @@ void TeleporterSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity
     if (component.target_coordinates.x != 0.0f || component.target_coordinates.y != 0.0f)
     {
         if (auto transform = e.getComponent<sp::Transform>())
-            renderer.drawLine(screen_position, screen_position + (component.target_coordinates - transform->getPosition()) * scale, 1.0f, glm::u8vec4(255, 255, 255, 32));
+            renderer.drawLine(screen_position, screen_position + toVec2(component.target_coordinates - transform->getPosition()) * scale, 1.0f, glm::u8vec4(255, 255, 255, 32));
     }
 }

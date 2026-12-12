@@ -107,7 +107,7 @@ bool EvasionAI::evadeIfNecessary()
     // NOT AN OBJECT ON THE PLANE, but it represents an escape vector.
     // It tracks which direction is the best to run to (angle) and the strength of the desire to go there (distance from origin)
     glm::vec2 evasion_vector = glm::vec2(0, 0);
-    for(auto entity : sp::CollisionSystem::queryArea(position - glm::vec2(scan_radius, scan_radius), position + glm::vec2(scan_radius, scan_radius)))
+    for(auto entity : sp::CollisionSystem::queryArea(position - glm::dvec2(static_cast<double>(scan_radius), static_cast<double>(scan_radius)), position + glm::dvec2(static_cast<double>(scan_radius), static_cast<double>(scan_radius))))
     {
         if (Faction::getRelation(owner, entity) != FactionRelation::Enemy)
             continue;
@@ -120,8 +120,8 @@ bool EvasionAI::evadeIfNecessary()
             continue;
 
         auto vec = position - et->getPosition();
-        vec = glm::normalize(vec) * score;
-        evasion_vector += vec;
+        vec = glm::normalize(vec) * static_cast<double>(score);
+        evasion_vector += toVec2(vec);
     }
 
     if (glm::length2(evasion_vector) > 0.0f) // if: evasion is necessary
@@ -139,13 +139,13 @@ bool EvasionAI::evadeIfNecessary()
         if (glm::length(target_position) > 0.0f)
         {
             // ships with warp or jump drives have a tendency to fly past enemies quickly
-            evasion_vector += glm::normalize(target_position - position) * ((owner.hasComponent<WarpDrive>() || owner.hasComponent<JumpDrive>()) ? 15.0f : 5.0f);
-            distance = std::min(distance, glm::length(target_position - position));
+            evasion_vector += toVec2(glm::normalize(target_position - position) * static_cast<double>((owner.hasComponent<WarpDrive>() || owner.hasComponent<JumpDrive>()) ? 15.0f : 5.0f));
+            distance = std::min(distance, static_cast<float>(glm::length(target_position - position)));
         }
 
         evasion_vector = glm::normalize(evasion_vector) * float(distance);
 
-        evasion_location = position + evasion_vector;
+        evasion_location = position + toDVec2(evasion_vector);
         flyTowards(evasion_location, 100.0);
         is_evading = true;
     }

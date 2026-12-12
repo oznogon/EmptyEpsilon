@@ -16,6 +16,7 @@
 #include "components/name.h"
 #include "components/cinematicCamera.h"
 #include "math/damp.h"
+#include "vectorUtils.h"
 
 #include "screenComponents/indicatorOverlays.h"
 #include "screenComponents/scrollingBanner.h"
@@ -100,7 +101,7 @@ CinematicViewScreen::CinematicViewScreen(RenderLayer* render_layer)
                 case CameraMode::Flyby:
                     // Reset flyby camera
                     flyby_fov_modifier = viewport->modifyFoV(0.0f);
-                    flyby_camera_pos = {0.0f, 0.0f};  // Force reposition on next update
+                    flyby_camera_pos = {0.0, 0.0};  // Force reposition on next update
                     camera_reset->setValue(false);
                     break;
                 case CameraMode::Orbital:
@@ -146,8 +147,8 @@ CinematicViewScreen::CinematicViewScreen(RenderLayer* render_layer)
                     {
                         if (auto target_transform = target.getComponent<sp::Transform>())
                         {
-                            glm::vec2 target_pos = target_transform->getPosition();
-                            camera_position = {target_pos.x, target_pos.y, 200.0f};
+                            glm::dvec2 target_pos = target_transform->getPosition();
+                            camera_position = {target_pos.x, target_pos.y, 200.0};
                             camera_yaw = target_transform->getRotation();
                             camera_pitch = 45.0f;
                         }
@@ -505,8 +506,8 @@ void CinematicViewScreen::update(float delta)
             if (tot_transform)
             {
                 // Check if ToT is in range or linger timer is active
-                float tot_distance = glm::length(tot_transform->getPosition() - target_position_2D);
-                is_orbital_tot_tracking_active = (tot_distance <= tot_max_distance) || (tot_linger_timer > 0.0f);
+                double tot_distance = glm::length(tot_transform->getPosition() - target_position_2D);
+                is_orbital_tot_tracking_active = (tot_distance <= static_cast<double>(tot_max_distance)) || (tot_linger_timer > 0.0f);
             }
         }
     }
@@ -954,7 +955,7 @@ void CinematicViewScreen::update(float delta)
         auto target_of_target_transform = target_of_target.getComponent<sp::Transform>();
 
         // Don't track ToTs > 10U away.
-        if (target_of_target && target_of_target_transform && glm::length(target_of_target_transform->getPosition() - target_position_2D) > 10000.0f)
+        if (target_of_target && target_of_target_transform && glm::length(target_of_target_transform->getPosition() - target_position_2D) > 10000.0)
             target_of_target_transform = nullptr;
 
         updateCamera(target_transform, target_of_target_transform, delta);
@@ -1018,16 +1019,16 @@ void CinematicViewScreen::setTargetTransform(sp::Transform* transform, float del
     // while smoothing discrete jumps.
     target_position_smoothed = applyDamping(target_position_smoothed, target_position_2D, 10.0f, delta);
 
-    // Copy the selected transform's position into a vec3 and camera position
-    // into a vec2 for camera angle calculations.
-    target_position_3D = {target_position_smoothed.x, target_position_smoothed.y, 0.0f};
+    // Copy the selected transform's position into a dvec3 and camera position
+    // into a dvec2 for camera angle calculations.
+    target_position_3D = {target_position_smoothed.x, target_position_smoothed.y, 0.0};
     camera_position_2D = {camera_position.x, camera_position.y};
 
     // Calculate the 2D and 3D distances from the camera to the target.
     diff_2D = target_position_smoothed - camera_position_2D;
     diff_3D = target_position_3D - camera_position;
-    distance_2D = glm::length(diff_2D);
-    distance_3D = glm::length(diff_3D);
+    distance_2D = static_cast<float>(glm::length(diff_2D));
+    distance_3D = static_cast<float>(glm::length(diff_3D));
 
     // Always keep the camera less than 1U from the lock target transform.
     // If it has a physics collider and velocity, factor that into the distance.
@@ -1170,14 +1171,14 @@ void CinematicViewScreen::updateOrbitCamera(sp::Transform* main_transform, sp::T
     if (is_tracking_tot)
     {
         // Calculate direction from ToT toward player ship and beyond.
-        glm::vec2 tot_to_ship = target_position_smoothed - tot_cached_position_2D;
-        float ship_to_tot_distance = glm::length(tot_to_ship);
+        glm::dvec2 tot_to_ship = target_position_smoothed - tot_cached_position_2D;
+        double ship_to_tot_distance = glm::length(tot_to_ship);
 
-        if (ship_to_tot_distance > 0.1f)
+        if (ship_to_tot_distance > 0.1)
         {
             // Calculate total span including ship sizes with padding.
             const float padding_factor = 1.2f;
-            float total_span = (ship_to_tot_distance + getShipRadius(target) + getShipRadius(target_of_target)) * padding_factor;
+            float total_span = (static_cast<float>(ship_to_tot_distance) + getShipRadius(target) + getShipRadius(target_of_target)) * padding_factor;
 
             // Use current orbit_distance for camera positioning.
             float effective_distance = orbit_distance;
@@ -1188,7 +1189,7 @@ void CinematicViewScreen::updateOrbitCamera(sp::Transform* main_transform, sp::T
 
             // Position camera with player ship between camera and target-of-target.
             camera_position = {
-                target_position_smoothed + (tot_to_ship / ship_to_tot_distance) * effective_distance, // x,y
+                target_position_smoothed + (tot_to_ship / ship_to_tot_distance) * static_cast<double>(effective_distance), // x,y
                 effective_distance * glm::tan(glm::radians(orbit_pitch)) // z
             };
         }
@@ -1209,11 +1210,11 @@ void CinematicViewScreen::updateOrbitCamera(sp::Transform* main_transform, sp::T
         }
 
         glm::vec2 horizontal_offset = vec2FromAngle(orbit_yaw) * orbit_horizontal_distance_cached;
-        camera_position = {orbit_center.x + horizontal_offset.x, orbit_center.y + horizontal_offset.y, orbit_vertical_offset_cached};
+        camera_position = {orbit_center.x + static_cast<double>(horizontal_offset.x), orbit_center.y + static_cast<double>(horizontal_offset.y), static_cast<double>(orbit_vertical_offset_cached)};
     }
 
     // Point camera at target-of-target if tracking, otherwise at the ship
-    glm::vec2 camera_look_target = is_tracking_tot ? tot_cached_position_2D : orbit_center;
+    glm::dvec2 camera_look_target = is_tracking_tot ? tot_cached_position_2D : orbit_center;
     pointCameraAt(camera_look_target, orbit_yaw);
 }
 
@@ -1239,20 +1240,20 @@ void CinematicViewScreen::updateFlybyCamera(sp::Transform* main_transform, sp::T
     {
         // Calculate lead point: midpoint of where ship will be in 20 seconds
         glm::vec2 forward = vec2FromAngle(target_rotation);
-        glm::vec2 ship_front = target_position_smoothed + forward * ship_half_width;
-        glm::vec2 lead_point = ship_front + target_velocity * 10.0f;
+        glm::dvec2 ship_front = target_position_smoothed + toDVec2(forward) * static_cast<double>(ship_half_width);
+        glm::dvec2 lead_point = ship_front + toDVec2(target_velocity) * 10.0;
 
         // Position camera perpendicular to forward direction
         // Scale distance from ship edge based on ship size for consistent visual framing
         float distance_from_edge = ship_half_width * 2.0f;
         float perpendicular_angle = target_rotation + 90.0f + (random_flyby_angle ? random(-20.0f, 20.0f) : 0.0f);
-        glm::vec2 perpendicular_offset = vec2FromAngle(perpendicular_angle) * (distance_from_edge + ship_half_width);
+        glm::dvec2 perpendicular_offset = toDVec2(vec2FromAngle(perpendicular_angle)) * static_cast<double>(distance_from_edge + ship_half_width);
 
         flyby_camera_pos = lead_point + perpendicular_offset;
     };
 
     // Set initial position or explicitly reset.
-    if (flyby_camera_pos == glm::vec2{0.0f, 0.0f})
+    if (flyby_camera_pos == glm::dvec2{0.0, 0.0})
     {
         cinematic_cycle_timer = 0.0f;
         flyby_fov_modifier = viewport->modifyFoV(0.0f);
@@ -1277,22 +1278,22 @@ void CinematicViewScreen::updateFlybyCamera(sp::Transform* main_transform, sp::T
 
     // Check if ship has moved beyond velocity-scaled threshold.
     // Enforce minimum 5-second cooldown using shared timer.
-    glm::vec2 camera_to_ship = target_position_smoothed - flyby_camera_pos;
-    float horizontal_dist = glm::length(camera_to_ship);
+    glm::dvec2 camera_to_ship = target_position_smoothed - flyby_camera_pos;
+    float horizontal_dist = static_cast<float>(glm::length(camera_to_ship));
 
     if (horizontal_dist > distance_threshold && cinematic_cycle_timer >= 5.0f)
     {
         repositionCamera();
         cinematic_cycle_timer = 0.0f;
         camera_to_ship = target_position_smoothed - flyby_camera_pos;
-        horizontal_dist = glm::length(camera_to_ship);
+        horizontal_dist = static_cast<float>(glm::length(camera_to_ship));
     }
 
     // Move camera to flyby position.
     camera_position = {flyby_camera_pos, flyby_height};
 
     // Check if ship has a weapons target and ToT lock is enabled.
-    glm::vec2 aim_point = target_position_smoothed;
+    glm::dvec2 aim_point = target_position_smoothed;
     float frame_distance = horizontal_dist;
 
     bool is_tracking_tot = updateToTState(tot_transform, delta);
@@ -1310,8 +1311,8 @@ void CinematicViewScreen::updateFlybyCamera(sp::Transform* main_transform, sp::T
     }
 
     // Pan and zoom camera at aim point.
-    glm::vec2 camera_to_aim = aim_point - flyby_camera_pos;
-    float aim_horizontal_dist = glm::length(camera_to_aim);
+    glm::dvec2 camera_to_aim = aim_point - flyby_camera_pos;
+    float aim_horizontal_dist = static_cast<float>(glm::length(camera_to_aim));
 
     if (aim_horizontal_dist > 0.1f)
     {
@@ -1366,12 +1367,12 @@ void CinematicViewScreen::updateChaseCamera(sp::Transform* main_transform, sp::T
     const float focal_lead_distance = 500.0f;
     glm::vec2 front = vec2FromAngle(target_rotation - 180.0f) * (ship_half_length + focal_lead_distance);
     glm::vec2 right = vec2FromAngle(target_rotation + 90.0f) * (ship_half_width + focal_lead_distance);
-    glm::vec2 focal_point;
-    glm::vec2 camera_offset;
+    glm::dvec2 focal_point;
+    glm::dvec2 camera_offset;
     float camera_angle = 0.0f;
 
     // Determine at what to point the camera.
-    glm::vec2 camera_target;
+    glm::dvec2 camera_target;
     bool should_use_tot_target = updateToTState(tot_transform, delta);
 
     // Use ToT only if in range or lingering.
@@ -1385,7 +1386,7 @@ void CinematicViewScreen::updateChaseCamera(sp::Transform* main_transform, sp::T
     // Set camera target based on ToT state.
     if (should_use_tot_target)
     {
-        camera_angle = vec2ToAngle(target_position_smoothed - tot_cached_position_2D) + 180.0f;
+        camera_angle = static_cast<float>(vec2ToAngle(target_position_smoothed - tot_cached_position_2D) + 180.0);
         camera_target = tot_cached_position_2D;
     }
     else
@@ -1393,16 +1394,16 @@ void CinematicViewScreen::updateChaseCamera(sp::Transform* main_transform, sp::T
         switch (chase_direction)
         {
         case ChaseAngle::Front: // Camera behind ship, looking ahead of ship
-            focal_point = target_position_smoothed + front;
+            focal_point = target_position_smoothed + toDVec2(front);
             break;
         case ChaseAngle::Back:  // Camera in front, looking behind
-            focal_point = target_position_smoothed - front;
+            focal_point = target_position_smoothed - toDVec2(front);
             break;
         case ChaseAngle::Right: // Camera on left side, looking off right side
-            focal_point = target_position_smoothed + right;
+            focal_point = target_position_smoothed + toDVec2(right);
             break;
         case ChaseAngle::Left:  // Camera on right side, looking off left side
-            focal_point = target_position_smoothed - right;
+            focal_point = target_position_smoothed - toDVec2(right);
             break;
         }
 
@@ -1411,16 +1412,16 @@ void CinematicViewScreen::updateChaseCamera(sp::Transform* main_transform, sp::T
         camera_target = focal_point;
     }
 
-    camera_offset = vec2FromAngle(camera_angle) * chase_distance * (should_use_tot_target ? -1.0f : 1.0f);
+    camera_offset = toDVec2(vec2FromAngle(camera_angle)) * static_cast<double>(chase_distance) * (should_use_tot_target ? -1.0 : 1.0);
     camera_position = {target_position_smoothed + camera_offset, chase_height};
 
     // Apply aspect-ratio aware auto-zoom when tracking ToT.
     if (should_use_tot_target && camera_auto_zoom_toggle->getValue())
     {
         // Calculate distance from camera to median point between ship and ToT.
-        glm::vec2 median_point = getMedianPoint();
-        glm::vec2 camera_to_median = median_point - glm::vec2(camera_position.x, camera_position.y);
-        float camera_to_median_dist = glm::length(camera_to_median);
+        glm::dvec2 median_point = getMedianPoint();
+        glm::dvec2 camera_to_median = median_point - glm::dvec2(camera_position.x, camera_position.y);
+        float camera_to_median_dist = static_cast<float>(glm::length(camera_to_median));
 
         if (camera_to_median_dist > 0.1f)
         {
@@ -1450,7 +1451,7 @@ void CinematicViewScreen::updateIsometricCamera(sp::Transform* main_transform, s
 
     // Auto-zoom: adjust distance to keep both ships visible when ToT is active
     float target_distance = isometric_distance;
-    glm::vec2 camera_aim_point = target_position_smoothed;
+    glm::dvec2 camera_aim_point = target_position_smoothed;
 
     if (updateToTState(tot_transform, delta) && (isToTInRange(tot_transform) || tot_linger_timer > 0.0f))
     {
@@ -1478,7 +1479,7 @@ void CinematicViewScreen::updateIsometricCamera(sp::Transform* main_transform, s
     glm::vec2 horizontal_offset = vec2FromAngle(horizontal_angle) * horizontal_distance;
     float vertical_offset = isometric_distance * sin(elevation_rad);
 
-    camera_position = {camera_aim_point + horizontal_offset, vertical_offset};
+    camera_position = {camera_aim_point + toDVec2(horizontal_offset), vertical_offset};
 
     // Point at aim point (ship or median)
     pointCameraAt(camera_aim_point, target_rotation);
@@ -1492,7 +1493,7 @@ void CinematicViewScreen::updateTopdownCamera(sp::Transform* main_transform, sp:
     // Auto-zoom adjusts camera position and zoom to keep both camera lock
     // target and ToT visible in the same frame.
     float target_zoom = topdown_zoom;
-    glm::vec2 camera_aim_point = target_position_smoothed;
+    glm::dvec2 camera_aim_point = target_position_smoothed;
 
     if (updateToTState(tot_transform, delta) && (isToTInRange(tot_transform) || tot_linger_timer > 0.0f))
     {
@@ -1526,15 +1527,15 @@ void CinematicViewScreen::updateFreeCamera(float delta)
 }
 
 // Camera aiming helper function
-void CinematicViewScreen::pointCameraAt(const glm::vec2& aim_point, float fallback_yaw)
+void CinematicViewScreen::pointCameraAt(const glm::dvec2& aim_point, float fallback_yaw)
 {
-    glm::vec2 camera_to_aim = aim_point - glm::vec2(camera_position.x, camera_position.y);
-    float horizontal_dist = glm::length(camera_to_aim);
+    glm::dvec2 camera_to_aim = aim_point - glm::dvec2(camera_position.x, camera_position.y);
+    double horizontal_dist = glm::length(camera_to_aim);
 
-    if (horizontal_dist > 0.1f)
+    if (horizontal_dist > 0.1)
     {
-        camera_yaw = vec2ToAngle(camera_to_aim);
-        camera_pitch = glm::degrees(atan(camera_position.z / horizontal_dist));
+        camera_yaw = static_cast<float>(vec2ToAngle(camera_to_aim));
+        camera_pitch = static_cast<float>(glm::degrees(std::atan(camera_position.z / horizontal_dist)));
     }
     else
     {
@@ -1580,15 +1581,15 @@ bool CinematicViewScreen::isToTInRange(sp::Transform* tot_transform) const
 
 // Return a median point between the camera lock target and the ToT position to
 // serve as the camera's focal point.
-glm::vec2 CinematicViewScreen::getMedianPoint() const
+glm::dvec2 CinematicViewScreen::getMedianPoint() const
 {
-    return (target_position_smoothed + tot_cached_position_2D) * 0.5f;
+    return (target_position_smoothed + tot_cached_position_2D) * 0.5;
 }
 
 // Return the distance from the camera lock target to the ToT.
 float CinematicViewScreen::getToTDistance() const
 {
-    return glm::length(tot_cached_position_2D - target_position_smoothed);
+    return static_cast<float>(glm::length(tot_cached_position_2D - target_position_smoothed));
 }
 
 // Auto-zoom helper functions
@@ -1738,20 +1739,55 @@ float CinematicViewScreen::applyDamping(float source, float target, float speed,
     }
 }
 
-glm::vec2 CinematicViewScreen::applyDamping(const glm::vec2& source, const glm::vec2& target, float speed, float delta)
+double CinematicViewScreen::applyDamping(double source, double target, float speed, float delta)
 {
     switch (current_damping_type)
     {
     case DampingType::Exponential:
-        return exponentialDamp(source, target, speed, delta);
+        return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
     case DampingType::CriticalSpring:
         {
-            glm::vec2 position = source;
-            criticalSpringDamp(position, camera_velocity_2d, target, delta);
+            // Mirror criticalSpringDamp(float&...) in double; the velocity is a
+            // bounded local rate, so its float storage is kept in camera_velocity_zoom.
+            double position = source;
+            double velocity = static_cast<double>(camera_velocity_zoom);
+            constexpr double y = static_cast<double>(CRITICAL_SPRING_Y);
+            double j0 = position - target;
+            double j1 = velocity + j0 * y;
+            double eydt = std::exp(-y * static_cast<double>(delta));
+            position = eydt * (j0 + j1 * static_cast<double>(delta)) + target;
+            velocity = eydt * (velocity - j1 * y * static_cast<double>(delta));
+            camera_velocity_zoom = static_cast<float>(velocity);
             return position;
         }
     default:
-        return exponentialDamp(source, target, speed, delta);
+        return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
+    }
+}
+
+glm::dvec2 CinematicViewScreen::applyDamping(const glm::dvec2& source, const glm::dvec2& target, float speed, float delta)
+{
+    switch (current_damping_type)
+    {
+    case DampingType::Exponential:
+        return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
+    case DampingType::CriticalSpring:
+        {
+            // Mirror criticalSpringDamp(glm::vec2&...) in double; the velocity is a
+            // bounded local rate, so its float storage is kept in camera_velocity_2d.
+            glm::dvec2 position = source;
+            glm::dvec2 velocity = toDVec2(camera_velocity_2d);
+            constexpr double y = static_cast<double>(CRITICAL_SPRING_Y);
+            glm::dvec2 j0 = position - target;
+            glm::dvec2 j1 = velocity + j0 * y;
+            double eydt = std::exp(-y * static_cast<double>(delta));
+            position = eydt * (j0 + j1 * static_cast<double>(delta)) + target;
+            velocity = eydt * (velocity - j1 * y * static_cast<double>(delta));
+            camera_velocity_2d = toVec2(velocity);
+            return position;
+        }
+    default:
+        return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
     }
 }
 
@@ -1778,9 +1814,14 @@ float CinematicViewScreen::applyDamping(float source, float target, float speed,
     return exponentialDamp(source, target, speed, delta);
 }
 
-glm::vec2 CinematicViewScreen::applyDamping(const glm::vec2& source, const glm::vec2& target, float speed, float delta)
+double CinematicViewScreen::applyDamping(double source, double target, float speed, float delta)
 {
-    return exponentialDamp(source, target, speed, delta);
+    return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
+}
+
+glm::dvec2 CinematicViewScreen::applyDamping(const glm::dvec2& source, const glm::dvec2& target, float speed, float delta)
+{
+    return glm::lerp(source, target, 1.0 - std::exp(-static_cast<double>(speed) * static_cast<double>(delta)));
 }
 
 float CinematicViewScreen::applyAngleDamping(float source, float target, float speed, float delta)
@@ -1817,7 +1858,7 @@ void CinematicViewScreen::updateCameraFromUI(CinematicCamera* cam, sp::Transform
     // Update camera entity transform from UI
     if (transform)
     {
-        transform->setPosition(glm::vec2(camera_position.x, camera_position.y));
+        transform->setPosition(glm::dvec2(camera_position.x, camera_position.y));
         transform->setRotation(camera_yaw); // Yaw goes to Transform rotation
     }
 }
@@ -1831,7 +1872,7 @@ void CinematicViewScreen::updateCameraSmoothing(CinematicCamera* cam, sp::Transf
     // Update target values from camera component (replicated from server)
     camera_entity_target_position.x = transform->getPosition().x;
     camera_entity_target_position.y = transform->getPosition().y;
-    camera_entity_target_position.z = cam->z_position;
+    camera_entity_target_position.z = static_cast<double>(cam->z_position);
     camera_entity_target_yaw = transform->getRotation(); // Yaw comes from Transform rotation
     camera_entity_target_pitch = cam->pitch;
     camera_entity_target_roll = cam->roll;

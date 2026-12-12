@@ -278,9 +278,9 @@ static void luaVictory(string faction)
     engine->setGameSpeed(0.0f);
 }
 
-static string luaGetSectorName(float x, float y)
+static string luaGetSectorName(double x, double y)
 {
-    return getSectorName({x, y});
+    return getSectorName(glm::dvec2(x, y));
 }
 
 static string luaGetScenarioSetting(string key)
@@ -411,7 +411,7 @@ static int luaCreateAdditionalScript(lua_State* L)
 static int luaSectorToXY(lua_State* L)
 {
     string sector = luaL_checkstring(L, 1);
-    constexpr float sector_size = 20000.0f;
+    constexpr double sector_size = 20000.0;
 
     if (sector.length() < 5)
     {
@@ -506,8 +506,8 @@ static int luaSectorToXY(lua_State* L)
     int sector_x = block_x * 100 + local_col;
     int sector_y = block_y * 100 + local_row;
 
-    float x = (sector_x - 50.0f) * sector_size;
-    float y = (sector_y - 50.0f) * sector_size;
+    double x = (sector_x - 50.0) * sector_size;
+    double y = (sector_y - 50.0) * sector_size;
 
     lua_pushnumber(L, static_cast<lua_Number>(x));
     lua_pushnumber(L, static_cast<lua_Number>(y));
@@ -516,7 +516,7 @@ static int luaSectorToXY(lua_State* L)
     return 3;
 }
 
-static bool luaIsInsideZone(float x, float y, sp::ecs::Entity e)
+static bool luaIsInsideZone(double x, double y, sp::ecs::Entity e)
 {
     auto zone = e.getComponent<Zone>();
     if (!zone) return false;
@@ -524,7 +524,7 @@ static bool luaIsInsideZone(float x, float y, sp::ecs::Entity e)
     auto t = e.getComponent<sp::Transform>();
     if (!t) return false;
 
-    return insidePolygon(zone->outline, glm::vec2(x, y) - t->getPosition());
+    return insidePolygon(zone->outline, toVec2(glm::dvec2(x, y) - t->getPosition()));
 }
 
 static void luaSetBanner(string banner)
@@ -772,10 +772,10 @@ static int luaAddBriefingMapKeyframe(lua_State* L)
         keyframes[zero_kf].timestamp = static_cast<float>(luaL_checknumber(L, 4));
 
     if (lua_gettop(L) >= 5 && !lua_isnil(L, 5))
-        keyframes[zero_kf].camera_position.x = static_cast<float>(luaL_checknumber(L, 5));
+        keyframes[zero_kf].camera_position.x = luaL_checknumber(L, 5);
 
     if (lua_gettop(L) >= 6 && !lua_isnil(L, 6))
-        keyframes[zero_kf].camera_position.y = static_cast<float>(luaL_checknumber(L, 6));
+        keyframes[zero_kf].camera_position.y = luaL_checknumber(L, 6);
 
     if (lua_gettop(L) >= 7 && !lua_isnil(L, 7))
         keyframes[zero_kf].zoom = static_cast<float>(luaL_checknumber(L, 7));
@@ -816,10 +816,10 @@ static int luaAddBriefingMapEntity(lua_State* L)
         ent.id = static_cast<int32_t>(luaL_checkinteger(L, 4));
 
     if (lua_gettop(L) >= 5 && !lua_isnil(L, 5))
-        ent.position.x = static_cast<float>(luaL_checknumber(L, 5));
+        ent.position.x = luaL_checknumber(L, 5);
 
     if (lua_gettop(L) >= 6 && !lua_isnil(L, 6))
-        ent.position.y = static_cast<float>(luaL_checknumber(L, 6));
+        ent.position.y = luaL_checknumber(L, 6);
 
     if (lua_gettop(L) >= 7 && !lua_isnil(L, 7))
         ent.rotation = static_cast<float>(luaL_checknumber(L, 7));
@@ -930,8 +930,8 @@ static int luaSetBriefingMapEntityPosition(lua_State* L)
     auto* target = findBriefingMapEntity(L, 1, 2, 3, 4);
     if (!target) return 0;
 
-    target->position.x = static_cast<float>(luaL_checknumber(L, 5));
-    target->position.y = static_cast<float>(luaL_checknumber(L, 6));
+    target->position.x = luaL_checknumber(L, 5);
+    target->position.y = luaL_checknumber(L, 6);
     return 0;
 }
 
@@ -1018,15 +1018,15 @@ static int luaGetAllObjects(lua_State* L)
 
 static int luaGetObjectsInRadius(lua_State* L)
 {
-    float x = static_cast<float>(luaL_checknumber(L, 1));
-    float y = static_cast<float>(luaL_checknumber(L, 2));
-    float r = static_cast<float>(luaL_checknumber(L, 3));
+    double x = luaL_checknumber(L, 1);
+    double y = luaL_checknumber(L, 2);
+    double r = luaL_checknumber(L, 3);
 
-    glm::vec2 position(x, y);
+    glm::dvec2 position(x, y);
     lua_newtable(L);
     int idx = 1;
 
-    for (auto entity : sp::TransformQuery::queryArea(position - glm::vec2(r, r), position + glm::vec2(r, r)))
+    for (auto entity : sp::TransformQuery::queryArea(position - glm::dvec2(r, r), position + glm::dvec2(r, r)))
     {
         if (auto entity_transform = entity.getComponent<sp::Transform>())
         {
@@ -1049,12 +1049,12 @@ static int luaGetEnemiesInRadiusFor(lua_State* L)
 
     if (!source) return 1;
 
-    float r = static_cast<float>(luaL_checknumber(L, 2));
+    double r = luaL_checknumber(L, 2);
     auto source_transform = source.getComponent<sp::Transform>();
     if (!source_transform) return 1;
 
     auto position = source_transform->getPosition();
-    for (auto entity : sp::TransformQuery::queryArea(position - glm::vec2(r, r), position + glm::vec2(r, r)))
+    for (auto entity : sp::TransformQuery::queryArea(position - glm::dvec2(r, r), position + glm::dvec2(r, r)))
     {
         if (auto entity_transform = entity.getComponent<sp::Transform>())
         {
@@ -2263,15 +2263,15 @@ void luaCommandSetShieldFrequency(sp::ecs::Entity ship, int frequency)
     }
 }
 
-static void luaCommandAddWaypoint(sp::ecs::Entity ship, float x, float y, int set_id = 1)
+static void luaCommandAddWaypoint(sp::ecs::Entity ship, double x, double y, int set_id = 1)
 {
     if (my_player_info && my_player_info->ship == ship)
     {
-        my_player_info->commandAddWaypoint({x, y}, set_id);
+        my_player_info->commandAddWaypoint(glm::dvec2(x, y), set_id);
         return;
     }
 
-    if (auto wp = ship.getComponent<Waypoints>()) wp->addNew({x, y}, set_id);
+    if (auto wp = ship.getComponent<Waypoints>()) wp->addNew(glm::dvec2(x, y), set_id);
 }
 
 static void luaCommandRemoveWaypoint(sp::ecs::Entity ship, int index, int set_id = 1)
@@ -2285,16 +2285,16 @@ static void luaCommandRemoveWaypoint(sp::ecs::Entity ship, int index, int set_id
     if (auto wp = ship.getComponent<Waypoints>()) wp->remove(index, set_id);
 }
 
-static void luaCommandMoveWaypoint(sp::ecs::Entity ship, int index, float x, float y, int set_id = 1)
+static void luaCommandMoveWaypoint(sp::ecs::Entity ship, int index, double x, double y, int set_id = 1)
 {
     if (my_player_info && my_player_info->ship == ship)
     {
-        my_player_info->commandMoveWaypoint(index, {x, y}, set_id);
+        my_player_info->commandMoveWaypoint(index, glm::dvec2(x, y), set_id);
         return;
     }
 
     if (auto wp = ship.getComponent<Waypoints>())
-        wp->move(index, {x, y}, set_id);
+        wp->move(index, glm::dvec2(x, y), set_id);
 }
 
 static void luaCommandSetWaypointRoute(sp::ecs::Entity ship, bool is_route, int set_id = 1)
@@ -2371,15 +2371,15 @@ static void luaCommandCombatManeuverStrafe(sp::ecs::Entity ship, float amount)
         combat->strafe.request = amount;
 }
 
-static void luaCommandLaunchProbe(sp::ecs::Entity ship, float x, float y)
+static void luaCommandLaunchProbe(sp::ecs::Entity ship, double x, double y)
 {
     if (my_player_info && my_player_info->ship == ship)
     {
-        my_player_info->commandLaunchProbe({x, y});
+        my_player_info->commandLaunchProbe(glm::dvec2(x, y));
         return;
     }
 
-    ProbeSystem::launch(ship, {x, y});
+    ProbeSystem::launch(ship, glm::dvec2(x, y));
 }
 
 static void luaCommandSetScienceLink(sp::ecs::Entity ship, sp::ecs::Entity probe)
@@ -2699,7 +2699,7 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// (The GM can unpause the game, but the scenario with its update function is destroyed.)
     /// Example: victory("Exuari") -- ends the scenario, Exuari win
     env.setGlobal("victory", &luaVictory);
-    /// string getSectorName(float x, float y)
+    /// string getSectorName(double x, double y)
     /// Returns the name of the sector containing the given x/y coordinates.
     /// Sectors are 20U square zones defined in a 100x100 grid centered on the origin point 0,0.
     /// Sector names are in the format `RR-CC`, where RR is the row (00-99) and CC is the column (00-99).
@@ -2709,14 +2709,14 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// See also SpaceObject:getSectorName().
     /// Example: getSectorName(20000,-40000) -- returns "48-51"
     env.setGlobal("getSectorName", &luaGetSectorName);
-    /// glm::vec2 sectorToXY(string sector_name)
+    /// glm::dvec2 sectorToXY(string sector_name)
     /// Returns the top-left ("northwest") x/y coordinates for the given sector name.
     /// If the sector name is invalid, this returns coordinates 0, 0. This function also returns a third optional Boolean value that indicates whether the sector name was valid.
     /// Examples:
     /// x, y = sectorToXY("50-50") -- x = 0, y = 0
     /// x, y = sectorToXY("00-00") -- x = -1000000, y = -1000000
     /// x, y = sectorToXY("50-63") -- x = 260000, y = 0
-    /// x, y, valid = sectorToXY("50N00") -- x = 2800000, y = 0, valid = true
+    /// x, y, valid = sectorToXY("50N00") -- x = 1000000, y = 0, valid = true
     /// x, y, valid = sectorToXY("A00-00") -- x = -1000000, y = -3000000, valid = true
     /// x, y, valid = sectorToXY("FOOBAR9000") -- x = 0, y = 0, valid = false
     env.setGlobal("sectorToXY", &luaSectorToXY);

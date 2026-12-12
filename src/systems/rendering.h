@@ -39,12 +39,12 @@ public:
     // by isOccludedByNebula so particle rendering follows the same opt-out.
     static bool current_ignore_nebula_occlusion;
     struct NebulaOccluder {
-        glm::vec2 position;
+        glm::dvec2 position;
         float occlusion_radius;
     };
     static void refreshNebulaCache();
-    static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target);
-    static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target,
+    static bool isOccludedByNebula(glm::dvec2 source, glm::dvec2 target);
+    static bool isOccludedByNebula(glm::dvec2 source, glm::dvec2 target,
                                    const std::vector<NebulaOccluder>& occluders);
     static std::function<void()> post_opaque_render;
 private:
@@ -74,7 +74,7 @@ private:
     template<typename COMPONENT, bool TRANSPARENT> void findRenderObjects(void* rif_ptr) {
         for(auto [entity, t, transform] : sp::ecs::Query<COMPONENT, sp::Transform>())
         {
-            float depth = glm::dot(view_vector, transform.getPosition() - glm::vec2(camera_position.x, camera_position.y));
+            float depth = glm::dot(view_vector, toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y)));
             float radius = 5000.0f;
             if (auto physics = entity.template getComponent<sp::Physics>())
                 radius = physics->getSize().x;
@@ -117,7 +117,7 @@ template<typename COMPONENT, bool TRANSPARENT> Render3DInterface<COMPONENT, TRAN
 
 // FIX: This is obviously not the right place to define these utility functions
 glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mesh_offset, float scale);
-glm::vec3 calculateEngineEmitterPosition(
+glm::dvec3 calculateEngineEmitterPosition(
     const sp::Transform& transform,
     const MeshRenderComponent& mrc,
     const EngineEmitter::Emitter& emitter);

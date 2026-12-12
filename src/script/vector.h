@@ -29,6 +29,53 @@ template<> struct Convert<glm::vec2> {
         return result;
     }
 };
+template<> struct Convert<glm::dvec2> {
+    static int toLua(lua_State* L, glm::dvec2 value) {
+        lua_createtable(L, 3, 0);
+        lua_pushnumber(L, static_cast<lua_Number>(value.x));
+        lua_rawseti(L, -2, 1);
+        lua_pushnumber(L, static_cast<lua_Number>(value.y));
+        lua_rawseti(L, -2, 2);
+        return 1;
+    }
+    static glm::dvec2 fromLua(lua_State* L, int idx) {
+        glm::dvec2 result{};
+        luaL_checktype(L, idx, LUA_TTABLE);
+        lua_geti(L, idx, 1);
+        result.x = static_cast<double>(lua_tonumber(L, -1));
+        lua_pop(L, 1);
+        lua_geti(L, idx, 2);
+        result.y = static_cast<double>(lua_tonumber(L, -1));
+        lua_pop(L, 1);
+        return result;
+    }
+};
+template<> struct Convert<glm::dvec3> {
+    static int toLua(lua_State* L, glm::dvec3 value) {
+        lua_createtable(L, 3, 0);
+        lua_pushnumber(L, static_cast<lua_Number>(value.x));
+        lua_rawseti(L, -2, 1);
+        lua_pushnumber(L, static_cast<lua_Number>(value.y));
+        lua_rawseti(L, -2, 2);
+        lua_pushnumber(L, static_cast<lua_Number>(value.z));
+        lua_rawseti(L, -2, 3);
+        return 1;
+    }
+    static glm::dvec3 fromLua(lua_State* L, int idx) {
+        glm::dvec3 result{};
+        luaL_checktype(L, idx, LUA_TTABLE);
+        lua_geti(L, idx, 1);
+        result.x = static_cast<double>(lua_tonumber(L, -1));
+        lua_pop(L, 1);
+        lua_geti(L, idx, 2);
+        result.y = static_cast<double>(lua_tonumber(L, -1));
+        lua_pop(L, 1);
+        lua_geti(L, idx, 3);
+        result.z = static_cast<double>(lua_tonumber(L, -1));
+        lua_pop(L, 1);
+        return result;
+    }
+};
 template<> struct Convert<glm::vec3> {
     static int toLua(lua_State* L, glm::vec3 value) {
         lua_createtable(L, 3, 0);

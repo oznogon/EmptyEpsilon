@@ -7,7 +7,7 @@
 class Teleporter
 {
 public:
-    glm::vec2 target_coordinates{};
+    glm::dvec2 target_coordinates{};
     sp::script::Callback on_teleportation;
     bool teleport_on_collision = true;
 };

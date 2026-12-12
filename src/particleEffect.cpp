@@ -53,7 +53,7 @@ void ParticleEngine::cleanup()
     }
 }
 
-void ParticleEngine::spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
+void ParticleEngine::spawn(glm::dvec3 position, glm::dvec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
 {
     if (glm::length2(position - camera_position) / (size + end_size) < 0.1f*0.1f)
         return;
@@ -142,18 +142,18 @@ void ParticleEngine::doRender(const glm::mat4& projection, const glm::mat4& view
         for (auto instance = 0U; instance < instance_count; ++instance)
         {
             const auto& p = particles[n + instance];
-            auto position = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.position, p.end.position);
+            auto position = Tween<glm::dvec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start_position, p.end_position);
             auto color = Tween<glm::vec3>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.color, p.end.color);
             auto size = Tween<float>::easeOutQuad(p.life_time, 0, p.max_life_time, p.start.size, p.end.size);
 
             // Hide particles occluded by nebulae (rendered after the 3D scene, so not covered by cloud billboards)
-            if (size > 0.0f && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), glm::vec2(position.x, position.y)))
+            if (size > 0.0f && RenderSystem::isOccludedByNebula(glm::dvec2(camera_position.x, camera_position.y), glm::dvec2(position.x, position.y)))
                 size = 0.0f;
 
             auto base_vertex = vertices_per_instance * instance;
             for (auto v = 0U; v < vertices_per_instance; ++v)
             {
-                particles_renderdata[base_vertex + v].position = position;
+                particles_renderdata[base_vertex + v].position = glm::vec3(position - camera_position);
                 particles_renderdata[base_vertex + v].color = color;
                 particles_renderdata[base_vertex + v].size = size;
             }
@@ -175,7 +175,7 @@ void ParticleEngine::doRender(const glm::mat4& projection, const glm::mat4& view
     return;
 }
 
-void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
+void ParticleEngine::doSpawn(glm::dvec3 position, glm::dvec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
 {
     if (first_expired == std::end(particles))
     {
@@ -186,8 +186,8 @@ void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::ve
     }
 
     // Update particle at first_expired.
-    first_expired->start.position = position;
-    first_expired->end.position = end_position;
+    first_expired->start_position = position;
+    first_expired->end_position = end_position;
     first_expired->start.color = color;
     first_expired->end.color = end_color;
     first_expired->start.size = size;

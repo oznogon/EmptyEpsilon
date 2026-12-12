@@ -8,6 +8,7 @@
 #include "engine.h"
 #include "ai/ai.h"
 #include "ecs/query.h"
+#include "vectorUtils.h"
 
 #include "components/collision.h"
 #include "components/constantParticleEmitter.h"
@@ -5488,7 +5489,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                     glm::vec2 new_center{0.0f, 0.0f};
                     for (auto& p : v->outline) new_center += p;
                     new_center /= static_cast<float>(v->outline.size());
-                    t->setPosition(t->getPosition() + new_center);
+                    t->setPosition(t->getPosition() + toDVec2(new_center));
                     for (auto& p : v->outline) p -= new_center;
                     v->updateTriangles();
                     v->zone_dirty = true;
@@ -5510,7 +5511,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                         for (auto& p : v->outline) new_center += p;
 
                         new_center /= static_cast<float>(v->outline.size());
-                        t->setPosition(t->getPosition() + new_center);
+                        t->setPosition(t->getPosition() + toDVec2(new_center));
 
                         for (auto& p : v->outline) p -= new_center;
                     }

@@ -25,7 +25,7 @@ class AIController
 {
 public:
     AIOrder orders = AIOrder::Idle;
-    glm::vec2 order_target_location{};
+    glm::dvec2 order_target_location{};
     sp::ecs::Entity order_target;
 
     std::unique_ptr<ShipAI> ai;

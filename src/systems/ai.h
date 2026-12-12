@@ -28,7 +28,7 @@ class AISystem : public sp::ecs::System
 #endif
     struct LastAIState {
         AIOrder orders = AIOrder::Idle;
-        glm::vec2 order_target_location{};
+        glm::dvec2 order_target_location{};
         sp::ecs::Entity order_target;
     };
     std::unordered_map<uint32_t, LastAIState> last_ai_state;

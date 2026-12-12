@@ -24,8 +24,8 @@ private:
 
     GuiRadarView* main_radar;
 
-    glm::vec2 drag_start_position{};
-    glm::vec2 drag_previous_position{};
+    glm::dvec2 drag_start_position{};
+    glm::dvec2 drag_previous_position{};
 
     void toggleUI();
 public:
@@ -51,8 +51,8 @@ public:
 
     virtual void update(float delta) override;
 
-    void onMouseDown(glm::vec2 position);
-    void onMouseDrag(glm::vec2 position);
-    void onMouseUp(glm::vec2 position);
+    void onMouseDown(glm::dvec2 position);
+    void onMouseDrag(glm::dvec2 position);
+    void onMouseUp(glm::dvec2 position);
     void onMouseWheel(float value, glm::vec2 position);
 };

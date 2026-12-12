@@ -71,7 +71,7 @@ void UtilityBeamSystem::update(float delta)
             bool found = false;
             if (utility_mount->active && utility_mount->range > 0.0f)
             {
-                for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::vec2(utility_mount->range, utility_mount->range), position + glm::vec2(utility_mount->range, utility_mount->range)))
+                for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::dvec2(utility_mount->range, utility_mount->range), position + glm::dvec2(utility_mount->range, utility_mount->range)))
                 {
                     // Don't match ourselves.
                     if (entity_in_range == this_entity) continue;
@@ -80,7 +80,7 @@ void UtilityBeamSystem::update(float delta)
                     {
                         auto diff = target_transform->getPosition() - position;
                         if (glm::length(diff) > utility_mount->range) continue;
-                        float angle = vec2ToAngle(diff);
+                        float angle = static_cast<float>(vec2ToAngle(diff));
                         float turret_angle_diff = angleDifference(utility_mount->turret_direction + rotation, angle);
                         if (fabsf(turret_angle_diff) >= utility_mount->turret_arc * 0.5f) continue;
 
@@ -142,7 +142,7 @@ void UtilityBeamSystem::update(float delta)
                         utility_beam.effect_target_entity.removeComponent<sp::Transform>();
 
                         // Get a list of all entities with transforms within range.
-                        for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::vec2(utility_mount->range, utility_mount->range), position + glm::vec2(utility_mount->range, utility_mount->range)))
+                        for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::dvec2(utility_mount->range, utility_mount->range), position + glm::dvec2(utility_mount->range, utility_mount->range)))
                         {
                             // Don't match ourselves.
                             if (entity_in_range == this_entity) continue;
@@ -151,14 +151,14 @@ void UtilityBeamSystem::update(float delta)
                             // If it doesn't have a transform, skip it.
                             if (auto target_transform = entity_in_range.getComponent<sp::Transform>())
                             {
-                                auto diff = target_transform->getPosition() - (position + rotateVec2(glm::vec2(utility_mount->position.x, utility_mount->position.y), rotation));
-                                float angle_diff = angleDifference(utility_mount->direction + rotation, vec2ToAngle(diff));
+                                auto diff = target_transform->getPosition() - (position + toDVec2(rotateVec2(glm::vec2(utility_mount->position.x, utility_mount->position.y), rotation)));
+                                float angle_diff = angleDifference(utility_mount->direction + rotation, static_cast<float>(vec2ToAngle(diff)));
 
                                 // If the entity is in the beam's arc and range, calculate the distance between us and
                                 // the entity.
                                 if (fabsf(angle_diff) < utility_mount->arc * 0.5f)
                                 {
-                                    float distance = glm::length(diff);
+                                    float distance = static_cast<float>(glm::length(diff));
 
                                     // If the target entity has a physics body, factor
                                     // its size into the distance between us.
@@ -193,9 +193,9 @@ void UtilityBeamSystem::update(float delta)
                         auto& effect_target_transform = utility_beam.effect_target_entity.getOrAddComponent<sp::Transform>();
 
                         glm::vec2 offset = vec2FromAngle(utility_mount->direction + rotation) * utility_mount->range;
-                        effect_target_transform.setPosition(position + offset);
-                        auto diff = effect_target_transform.getPosition() - (position + rotateVec2(glm::vec2(utility_mount->position.x, utility_mount->position.y), rotation));
-                        float angle_diff = angleDifference(utility_mount->direction + rotation, vec2ToAngle(diff));
+                        effect_target_transform.setPosition(position + toDVec2(offset));
+                        auto diff = effect_target_transform.getPosition() - (position + toDVec2(rotateVec2(glm::vec2(utility_mount->position.x, utility_mount->position.y), rotation)));
+                        float angle_diff = angleDifference(utility_mount->direction + rotation, static_cast<float>(vec2ToAngle(diff)));
 
                         fire(this_entity, *utility_mount, beam_mode, transform, utility_beam.effect_target_entity, utility_mount->range, angle_diff);
                     }
@@ -222,7 +222,7 @@ void UtilityBeamSystem::update(float delta)
                             utility_beam.effect_target_entity.removeComponent<sp::Transform>();
 
                             // Get a list of all entities with transforms within range.
-                            for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::vec2(utility_mount->range, utility_mount->range), position + glm::vec2(utility_mount->range, utility_mount->range)))
+                            for (auto entity_in_range : sp::CollisionSystem::queryArea(position - glm::dvec2(utility_mount->range, utility_mount->range), position + glm::dvec2(utility_mount->range, utility_mount->range)))
                             {
                                 // Don't match ourselves.
                                 if (entity_in_range == this_entity) continue;
@@ -276,7 +276,7 @@ void UtilityBeamSystem::fire(sp::ecs::Entity firing_entity, Mount& utility_mount
             {
                 auto direction = target_transform->getPosition() - transform.getPosition();
                 if (glm::length(direction) > 0.0f)
-                    hit_location -= glm::normalize(direction) * target_physics->getSize().x;
+                    hit_location -= glm::normalize(direction) * static_cast<double>(target_physics->getSize().x);
             }
 
             auto utility_beam = firing_entity.getComponent<UtilityBeam>();
@@ -298,7 +298,7 @@ void UtilityBeamSystem::fire(sp::ecs::Entity firing_entity, Mount& utility_mount
 
             auto local_hit = hit_location - target_transform->getPosition();
             beam_effect.target_location = hit_location;
-            beam_effect.target_offset = glm::vec3(local_hit.x, local_hit.y, 0.0f);
+            beam_effect.target_offset = glm::vec3(static_cast<float>(local_hit.x), static_cast<float>(local_hit.y), 0.0f);
             if (beam_effect.target_offset != glm::vec3(0.0f))
                 beam_effect.hit_normal = glm::normalize(beam_effect.target_offset);
         }
@@ -312,9 +312,11 @@ void UtilityBeamSystem::render3D(sp::ecs::Entity entity, sp::Transform& transfor
     SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
     if (!device || !commands || !pass)
         return;
-    glm::vec3 startPoint(transform.getPosition().x, transform.getPosition().y, beam_effect.source_offset.z);
-    glm::vec3 endPoint(beam_effect.target_location.x, beam_effect.target_location.y, beam_effect.target_offset.z);
-    glm::vec3 eyeNormal = glm::normalize(glm::cross(camera_position - startPoint, endPoint - startPoint));
+    glm::vec2 startRel = toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y));
+    glm::vec2 endRel = toVec2(beam_effect.target_location - glm::dvec2(camera_position.x, camera_position.y));
+    glm::vec3 startPoint(startRel.x, startRel.y, beam_effect.source_offset.z);
+    glm::vec3 endPoint(endRel.x, endRel.y, beam_effect.target_offset.z);
+    glm::vec3 eyeNormal = glm::normalize(glm::cross(-startPoint, endPoint - startPoint));
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
     auto drawQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,
         const glm::vec4& color, Gpu3D::Blend blend)
@@ -344,7 +346,7 @@ void UtilityBeamSystem::render3D(sp::ecs::Entity entity, sp::Transform& transfor
         Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::currentDepthWrite());
         glm::vec3 side = glm::cross(beam_effect.hit_normal, glm::vec3(0, 0, 1));
         glm::vec3 up = glm::cross(side, beam_effect.hit_normal);
-        glm::vec3 center(beam_effect.target_location.x, beam_effect.target_location.y, beam_effect.target_offset.z);
+        glm::vec3 center = endPoint;
         float ring_size = Tween<float>::easeOutCubic(beam_effect.lifetime, 1.0, 0.0, 10.0f, 80.0f);
         const glm::vec3 ring_quad[4] = {
             center + side * ring_size + up * ring_size,

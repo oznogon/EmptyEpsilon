@@ -60,7 +60,7 @@ private:
     ShipsLog* ships_log = nullptr;
     bool allow_comms = false;
 
-    glm::vec2 mouse_down_position{};
+    glm::dvec2 mouse_down_position{};
 public:
     RelayScreen(GuiContainer* owner, bool allow_comms);
 

@@ -10,6 +10,7 @@
 #include "tween.h"
 
 #include "engine.h"
+#include "vectorUtils.h"
 #include "mesh.h"
 #include "shaderRegistry.h"
 #include "textureManager.h"
@@ -76,7 +77,8 @@ void ShieldSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Shields
 
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, 0.f });
+    auto relative_position = toVec2(position - glm::dvec2(camera_position.x, camera_position.y));
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ relative_position.x, relative_position.y, 0.f });
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{ 0.f, 0.f, 1.f });
 
     // Try to get the ship's mesh for shield rendering

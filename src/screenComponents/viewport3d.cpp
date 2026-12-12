@@ -19,6 +19,7 @@
 #include "particleEffect.h"
 #include "engineThrusterEffect.h"
 #include "shaderRegistry.h"
+#include "vectorUtils.h"
 #include "decalRenderer.h"
 
 #include "components/collision.h"
@@ -71,11 +72,11 @@ static float viewRotationAngle(const glm::mat4& a, const glm::mat4& b)
     return glm::acos(glm::clamp((trace - 1.0f) * 0.5f, -1.0f, 1.0f));
 }
 
-static glm::vec3 wrapCameraPosition(const glm::vec3& position)
+static glm::vec3 wrapCameraPosition(const glm::dvec3& position)
 {
     const glm::dvec3 box(SPACEDUST_BOX_SIZE);
     const glm::dvec3 value(position);
-    return glm::vec3(value - glm::floor(value / box) * box);
+    return toVec3(value - glm::floor(value / box) * box);
 }
 
 
@@ -184,9 +185,9 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     renderer.finish();
 
     if (auto transform = my_spaceship.getComponent<sp::Transform>())
-        soundManager->setListenerPosition(transform->getPosition(), transform->getRotation());
+        soundManager->setListenerPosition(toVec2(transform->getPosition()), transform->getRotation());
     else
-        soundManager->setListenerPosition(glm::vec2(camera_position.x, camera_position.y), camera_yaw);
+        soundManager->setListenerPosition(toVec2(glm::dvec2(camera_position.x, camera_position.y)), camera_yaw);
 
     float camera_fov = std::clamp(base_fov + fov_modifier, 30.0f, 140.0f);
 
@@ -205,7 +206,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // Collect all nebula data in a single pass for fog + skybox computation.
     struct NebulaInfo
     {
-        glm::vec2 position;
+        glm::dvec2 position;
         float radius;
         float skybox_fade_distance;
         string skybox;
@@ -213,7 +214,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         float visibility_distance;
     };
     std::vector<NebulaInfo> nebula_infos;
-    glm::vec2 camera_pos2{camera_position.x, camera_position.y};
+    glm::dvec2 camera_pos2{camera_position.x, camera_position.y};
 
     for (auto [entity, nr, t] : sp::ecs::Query<NebulaRenderer, sp::Transform>())
     {
@@ -238,7 +239,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     {
         for (const auto& info : nebula_infos)
         {
-            const float dist = glm::length(info.position - camera_pos2);
+            const float dist = static_cast<float>(glm::length(info.position - camera_pos2));
             const float fade_zone = info.skybox_fade_distance > 0.0f
                 ? info.skybox_fade_distance
                 : 1000.0f;
@@ -277,7 +278,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     {
         ortho_height = orthographic_view_height > 0.0f
             ? orthographic_view_height
-            : std::max(100.0f, camera_position.z) * glm::tan(glm::radians(camera_fov * 0.5f));
+            : std::max(100.0f, static_cast<float>(camera_position.z)) * glm::tan(glm::radians(camera_fov * 0.5f));
         ortho_width = ortho_height * (rect.size.x / rect.size.y);
         projection_matrix = glm::ortho(-ortho_width, ortho_width, -ortho_height, ortho_height, 1.0f, far_plane);
     }
@@ -291,8 +292,9 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     view_matrix = glm::rotate(view_matrix, glm::radians(-camera_pitch), {1.0f, 0.0f, 0.0f}); // Then pitch around X
     view_matrix = glm::rotate(view_matrix, glm::radians(-(camera_yaw + 90.f)), {0.0f, 0.0f, 1.0f}); // Finally yaw around Z
 
-    // Translate camera
-    view_matrix = glm::translate(view_matrix, -camera_position);
+    // Rotation-only view (camera at origin): model matrices are made
+    // camera-relative in double before being cast to float, so no large
+    // translation is applied here.
 
     // Draw starbox.
     if (starbox_enabled)
@@ -310,7 +312,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             if (zone.skybox.empty()) continue;
 
-            auto pos = t.getPosition() - glm::vec2(camera_position.x, camera_position.y);
+            auto pos = toVec2(t.getPosition() - camera_pos2);
             float factor = 0.0f;
             if (insidePolygon(zone.outline, pos))
             {
@@ -333,7 +335,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (info.skybox.empty() || info.radius <= 0.0f) continue;
 
             auto pos = info.position - camera_pos2;
-            float dist = glm::length(pos);
+            float dist = static_cast<float>(glm::length(pos));
 
             if (dist < info.radius)
             {
@@ -371,7 +373,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             skybox_scale = orthographic_view_height > 0.0f
                 ? std::max(ortho_width, ortho_height)
-                : std::max(100.0f, camera_position.z * 2.0f);
+                : std::max(100.0f, static_cast<float>(camera_position.z * 2.0));
         }
         if (pipeline && global_cubemap && local_cubemap && gpu_starbox_vertex && gpu_starbox_index)
         {
@@ -411,7 +413,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                 if (!ignore_nebula_occlusion
                     && !entity.hasComponent<NeverRadarBlocked>()
                     && !entity.hasComponent<RadarBlock>()
-                    && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), transform.getPosition())
+                    && RenderSystem::isOccludedByNebula(glm::dvec2(camera_position.x, camera_position.y), transform.getPosition())
                 ) {
                     ee.last_engine_particle_time = engine->getElapsedTime();
                     continue;
@@ -432,7 +434,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                     if (thruster_scale.radius <= 0.001f) continue;
 
                     // Calculate emitter positions, including banking.
-                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, mrc, ed);
+                    const glm::dvec3 pos3d = calculateEngineEmitterPosition(transform, mrc, ed);
                     // Apply emitter color and alpha modifications.
                     const glm::vec3 color = ed.color * (thruster_scale.color_intensity * thruster_scale.opacity);
 
@@ -464,21 +466,21 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             if (be.lifetime <= 0.0f) continue;
 
-            glm::vec3 start_point(transform.getPosition().x, transform.getPosition().y, be.source_offset.z);
-            glm::vec3 end_point(be.target_location.x, be.target_location.y, be.target_offset.z);
-            float beam_length = glm::length(end_point - start_point);
+            glm::dvec3 start_point(transform.getPosition(), static_cast<double>(be.source_offset.z));
+            glm::dvec3 end_point(be.target_location, static_cast<double>(be.target_offset.z));
+            double beam_length = glm::length(end_point - start_point);
             glm::vec3 color = glm::vec3(be.beam_color.r, be.beam_color.g, be.beam_color.b) / 255.0f;
             float intensity = std::min(be.lifetime * 2.0f, 1.0f);
-            int num_lights = std::max(1, static_cast<int>(beam_length / 800.0f));
+            int num_lights = std::max(1, static_cast<int>(beam_length / 800.0));
 
             for (int i = 0; i <= num_lights; i++)
             {
                 DynamicLightManager::add({
-                    glm::mix(
+                    toVec3(glm::mix(
                         start_point,
                         end_point,
-                        static_cast<float>(i) / static_cast<float>(num_lights)
-                    ),
+                        static_cast<double>(i) / static_cast<double>(num_lights)
+                    ) - camera_position),
                     color,
                     250.0f,
                     intensity
@@ -491,21 +493,21 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             if (ube.lifetime <= 0.0f) continue;
 
-            glm::vec3 start_point(transform.getPosition().x, transform.getPosition().y, ube.source_offset.z);
-            glm::vec3 end_point(ube.target_location.x, ube.target_location.y, ube.target_offset.z);
-            float beam_length = glm::length(end_point - start_point);
+            glm::dvec3 start_point(transform.getPosition(), static_cast<double>(ube.source_offset.z));
+            glm::dvec3 end_point(ube.target_location, static_cast<double>(ube.target_offset.z));
+            double beam_length = glm::length(end_point - start_point);
             // TODO: UtilityBeamEFfect color
             float intensity = std::min(ube.lifetime * 2.0f, 1.0f);
-            int num_lights = std::max(1, static_cast<int>(beam_length / 800.0f));
+            int num_lights = std::max(1, static_cast<int>(beam_length / 800.0));
 
             for (int i = 0; i <= num_lights; i++)
             {
                 DynamicLightManager::add({
-                    glm::mix(
+                    toVec3(glm::mix(
                         start_point,
                         end_point,
-                        static_cast<float>(i) / static_cast<float>(num_lights)
-                    ),
+                        static_cast<double>(i) / static_cast<double>(num_lights)
+                    ) - camera_position),
                     glm::vec3(0.6f, 0.4f, 0.8f),
                     250.0f,
                     intensity
@@ -538,7 +540,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             else color = glm::vec3(1.0f, 0.5f, 0.15f);
 
             DynamicLightManager::add({
-                glm::vec3(transform.getPosition(), 0.0f),
+                toVec3(glm::dvec3(transform.getPosition(), 0.0) - camera_position),
                 color,
                 explosion_scale * ee.size * 2.0f,
                 std::min((1.0f - progress) * 2.0f, 1.0f)
@@ -567,7 +569,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             for (auto ed : ee.emitters)
             {
                 DynamicLightManager::add({
-                    calculateEngineEmitterPosition(transform, mrc, ed),
+                    toVec3(calculateEngineEmitterPosition(transform, mrc, ed) - camera_position),
                     ed.color,
                     light_radius,
                     std::abs(impulse.actual)
@@ -588,7 +590,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                 ship_radius = std::max(physics->getSize().x, physics->getSize().y);
 
             DynamicLightManager::add({
-                glm::vec3(transform.getPosition(), 0.0f),
+                toVec3(glm::dvec3(transform.getPosition(), 0.0) - camera_position),
                 glm::vec3(0.5f, 0.7f, 1.0f),
                 ship_radius * 3.0f,
                 std::min(max_hit * 2.0f, 1.0f)
@@ -625,8 +627,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
 
         if (spacedust_camera_history_valid)
         {
-            const glm::vec3 camera_movement = camera_position - spacedust_last_camera_position;
-            const bool camera_teleported = glm::length2(camera_movement) >= SPACEDUST_MAX_CAMERA_JUMP * SPACEDUST_MAX_CAMERA_JUMP;
+            const glm::dvec3 camera_movement = camera_position - spacedust_last_camera_position;
+            const bool camera_teleported = glm::length2(camera_movement) >= static_cast<double>(SPACEDUST_MAX_CAMERA_JUMP) * static_cast<double>(SPACEDUST_MAX_CAMERA_JUMP);
             const bool camera_snapped = viewRotationAngle(spacedust_last_rotation, dust_rotation) >= SPACEDUST_MAX_ROTATION_JUMP;
 
             // Cap delta if the camera suddenly moved, or else we'll have weird
@@ -634,7 +636,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (!camera_teleported && !camera_snapped)
             {
                 const float delta_time = std::max(now - spacedust_last_camera_time, 1.0f / 240.0f);
-                camera_delta = camera_movement * (SPACEDUST_EXPOSURE / delta_time);
+                camera_delta = toVec3(camera_movement * static_cast<double>(SPACEDUST_EXPOSURE / delta_time));
                 previous_rotation = spacedust_last_rotation;
             }
         }
@@ -687,7 +689,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             && Gpu3D::resolveTexture(device, textureManager.getTexture("redicule2.png"), gpu_texture, sampler))
         {
             Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
-                glm::vec3(position ? position->getPosition() : glm::vec2(0.0f), 0.0f),
+                position ? glm::vec3(toVec2(position->getPosition() - camera_pos2), 0.0f) : glm::vec3(0.0f),
                 glm::vec4(0.5f, 0.5f, 0.5f, radius * 2.5f), 0.0f, {0.0f, 0.0f},
                 0.0f, Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
         }
@@ -706,7 +708,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (!ignore_nebula_occlusion
                 && !entity.hasComponent<NeverRadarBlocked>()
                 && !entity.hasComponent<RadarBlock>()
-                && RenderSystem::isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y), transform.getPosition())
+                && RenderSystem::isOccludedByNebula(glm::dvec2(camera_position.x, camera_position.y), transform.getPosition())
             ) continue;
 
             float radius = 300.0f;
@@ -716,7 +718,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             if (auto physics = entity.getComponent<sp::Physics>())
                 radius = std::min(physics->getSize().x, physics->getSize().y);
 
-            glm::vec3 screen_position = worldToScreen(renderer, glm::vec3(transform.getPosition().x, transform.getPosition().y, radius));
+            glm::vec3 screen_position = worldToScreen(renderer, glm::dvec3(transform.getPosition(), static_cast<double>(radius)));
             if (screen_position.z < 0.0f) continue;
             if (screen_position.z > 10000.0f) continue;
 
@@ -742,8 +744,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             for (int angle = 0; angle < 360; angle += 30)
             {
-                const glm::vec2 world_pos = transform->getPosition() + vec2FromAngle(angle - 90.0f) * distance;
-                const glm::vec3 screen_pos = worldToScreen(renderer, glm::vec3(world_pos.x, world_pos.y, 0.0f));
+                const glm::dvec2 world_pos = transform->getPosition() + toDVec2(vec2FromAngle(angle - 90.0f) * distance);
+                const glm::vec3 screen_pos = worldToScreen(renderer, glm::dvec3(world_pos, 0.0));
 
                 if (screen_pos.z > 0.0f)
                 {
@@ -764,9 +766,9 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     Gpu3D::setViewportFromPixels(0, 0, renderer.getPhysicalSize().x, renderer.getPhysicalSize().y);
 }
 
-glm::vec3 GuiViewport3D::worldToScreen(sp::RenderTarget& renderer, glm::vec3 world)
+glm::vec3 GuiViewport3D::worldToScreen(sp::RenderTarget& renderer, glm::dvec3 world)
 {
-    auto view_pos = view_matrix * glm::vec4(world, 1.0f);
+    auto view_pos = view_matrix * glm::vec4(toVec3(world - camera_position), 1.0f);
     auto pos = projection_matrix * view_pos;
 
     // Perspective division

@@ -70,7 +70,7 @@ bool RenderSystem::current_ignore_nebula_occlusion = false;
 void RenderSystem::refreshNebulaCache()
 {
     nebula_occluder_cache.clear();
-    glm::vec2 source{ camera_position.x, camera_position.y };
+    glm::dvec2 source{ camera_position.x, camera_position.y };
 
     for (auto [entity, radar_block, transform] : sp::ecs::Query<RadarBlock, sp::Transform>())
     {
@@ -83,7 +83,7 @@ void RenderSystem::refreshNebulaCache()
             const float fade_zone = nr->skybox_fade_distance > 0.0f
                 ? nr->skybox_fade_distance
                 : 1000.0f;
-            const float camera_dist = glm::length(source - occ.position);
+            const float camera_dist = static_cast<float>(glm::length(source - occ.position));
             const float transition_start = nr->radius + 1.5f * fade_zone;
             const float transition_end = std::max(0.0f, nr->radius - 0.5f * fade_zone);
 
@@ -104,13 +104,13 @@ void RenderSystem::refreshNebulaCache()
     }
 }
 
-bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target)
+bool RenderSystem::isOccludedByNebula(glm::dvec2 source, glm::dvec2 target)
 {
     refreshNebulaCache();
     return isOccludedByNebula(source, target, nebula_occluder_cache);
 }
 
-bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target, const std::vector<NebulaOccluder>& occluders)
+bool RenderSystem::isOccludedByNebula(glm::dvec2 source, glm::dvec2 target, const std::vector<NebulaOccluder>& occluders)
 {
     if (current_ignore_nebula_occlusion)
         return false;
@@ -127,12 +127,12 @@ bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target, const 
 
         // Target occluded due to the line from camera to target passing through
         // the occlusion radius.
-        const glm::vec2 diff = target - source;
-        const float dist = glm::length(diff);
-        if (dist < 0.01f) continue;
+        const glm::dvec2 diff = target - source;
+        const double dist = glm::length(diff);
+        if (dist < 0.01) continue;
 
-        const float f = std::clamp(glm::dot(diff, occ.position - source) / dist, 0.0f, dist);
-        const glm::vec2 q = source + diff * (f / dist);
+        const double f = std::clamp(glm::dot(diff, occ.position - source) / dist, 0.0, dist);
+        const glm::dvec2 q = source + diff * (f / dist);
 
         if (glm::length2(q - occ.position) < occ.occlusion_radius * occ.occlusion_radius)
             return true;
@@ -188,7 +188,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             {
                 if (!it->entity.hasComponent<NeverRadarBlocked>()
                     && !it->entity.hasComponent<RadarBlock>()
-                    && isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y),
+                    && isOccludedByNebula(glm::dvec2(camera_position.x, camera_position.y),
                                           it->transform->getPosition(),
                                           nebula_occluder_cache))
                     it = render_list.erase(it);
@@ -213,7 +213,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             // otherwise derive it from the camera distance and field of view.
             const float height = orthographic_height > 0.0f
                 ? orthographic_height
-                : std::max(100.0f, camera_position.z) * glm::tan(glm::radians(camera_fov * 0.5f));
+                : std::max(100.0f, static_cast<float>(camera_position.z)) * glm::tan(glm::radians(camera_fov * 0.5f));
             const float width = height * aspect;
             return glm::ortho(-width, width, -height, height, 1.0f, unified_far_plane);
         }
@@ -281,11 +281,11 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         float best = std::numeric_limits<float>::max();
         for (const auto& emitter : ee.emitters)
         {
-            glm::vec3 pos = calculateEngineEmitterPosition(transform, mrc, emitter);
-            best = std::min(best, glm::length2(camera_position - pos));
+            glm::dvec3 pos = calculateEngineEmitterPosition(transform, mrc, emitter);
+            best = std::min(best, static_cast<float>(glm::length2(camera_position - pos)));
         }
         if (best == std::numeric_limits<float>::max())
-            best = glm::length2(camera_position - glm::vec3{transform.getPosition(), 0.0f});
+            best = static_cast<float>(glm::length2(camera_position - glm::dvec3{transform.getPosition(), 0.0}));
         thruster_anchors.push_back({entity, best});
     }
 
@@ -294,7 +294,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         for (const auto& anchor : thruster_anchors)
             if (anchor.entity == entity)
                 return anchor.dist2;
-        return glm::length2(camera_position - glm::vec3{transform.getPosition(), 0.0f});
+        return static_cast<float>(glm::length2(camera_position - glm::dvec3{transform.getPosition(), 0.0}));
     };
 
     // Nebulae, static billboards (black/wormholes) and engine thrusters are
@@ -388,7 +388,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             }
             else if (info.entity.hasComponent<BillboardRenderer>())
             {
-                const float key = glm::length2(camera_position - glm::vec3{info.transform->getPosition(), 0.0f});
+                const float key = static_cast<float>(glm::length2(camera_position - glm::dvec3{info.transform->getPosition(), 0.0}));
                 events.push_back({key, 1, &info, 0, 0, 0});
             }
             else if (info.entity.hasComponent<EngineEmitter>())
@@ -420,7 +420,7 @@ glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mes
     return model_matrix;
 }
 
-glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, const MeshRenderComponent& mrc, const EngineEmitter::Emitter& emitter)
+glm::dvec3 calculateEngineEmitterPosition(const sp::Transform& transform, const MeshRenderComponent& mrc, const EngineEmitter::Emitter& emitter)
 {
     glm::vec3 local_offset = emitter.position;
 
@@ -434,12 +434,12 @@ glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, const M
         local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
     }
 
-    return glm::vec3(
+    return glm::dvec3(
         transform.getPosition() + rotateVec2(
-            glm::vec2(local_offset.x, local_offset.y),
+            toDVec2(glm::vec2(local_offset.x, local_offset.y)),
             transform.getRotation()
         ),
-        local_offset.z
+        static_cast<double>(local_offset.z)
     );
 }
 
@@ -607,7 +607,7 @@ void MeshRenderSystem::update(float delta)
 void MeshRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, MeshRenderComponent& mrc)
 {
     auto model_matrix = calculateModelMatrix(
-        transform.getPosition(),
+        toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y)),
         transform.getRotation(),
         mrc.mesh_offset,
         mrc.scale
@@ -739,8 +739,9 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
     if (!device || !pass || !stages)
         return {};
 
-    glm::vec2 nebula_pos = transform.getPosition();
-    float dist_to_center = glm::length(nebula_pos - glm::vec2{camera_position.x, camera_position.y});
+    glm::dvec2 nebula_pos = transform.getPosition();
+    const glm::dvec2 camera_pos2{camera_position.x, camera_position.y};
+    float dist_to_center = static_cast<float>(glm::length(nebula_pos - camera_pos2));
     const bool ortho_view = RenderSystem::current_orthographic;
     // Measure render_range from nebula's edge, fade out smoothly on non-ortho
     // views.
@@ -766,9 +767,11 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
         return {};
 
     const auto& lights = DynamicLightManager::getLights();
-    glm::vec3 ring_center = glm::vec3(nebula_pos.x, nebula_pos.y, 0.0f);
+    // Dynamic lights and GPU batch vertices are camera-relative (see
+    // GuiViewport3D's light collection); keep ring_center in that space.
+    glm::vec3 ring_center = glm::vec3(toVec2(nebula_pos - camera_pos2), 0.0f);
     auto insideNebula = [&](const glm::vec2& light_pos_2d) {
-        return glm::length(light_pos_2d - nebula_pos) <= nr.radius;
+        return glm::length(light_pos_2d - glm::vec2(ring_center)) <= nr.radius;
     };
 
     // Fade billboards out as visibility origin approaches them.
@@ -822,7 +825,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
             entries.push_back({ring_center, volume_size, glm::radians(rotation),
                 volume_color_val, volume_alpha, ring_light, cloud.texture.ptr,
                 nebulaAtlasTile(cloud.texture.name),
-                glm::length2(camera_position - ring_center)});
+                static_cast<float>(glm::length2(camera_position - glm::dvec3(nebula_pos, 0.0)))});
         }
     }
 
@@ -858,7 +861,8 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
         if (ndc.x < -1.0f - margin || ndc.x > 1.0f + margin
             || ndc.y < -1.0f - margin || ndc.y > 1.0f + margin)
             continue;
-        const float dist2 = glm::length2(camera_position - pos);
+        const float dist2 = static_cast<float>(glm::length2(camera_position -
+            glm::dvec3(nebula_pos + toDVec2(nr.clouds[i].offset), 0.0)));
         float diam_px = std::numeric_limits<float>::max();
 
         if (viewport_height_px > 0.0f)
@@ -1103,7 +1107,7 @@ void renderExplosionGpu(sp::ecs::Entity e, sp::Transform& transform, ExplosionEf
 
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{position.x, position.y, 0.0f});
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{toVec2(position - glm::dvec2(camera_position.x, camera_position.y)), 0.0f});
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.0f});
     auto explosion_matrix = glm::scale(model_matrix, glm::vec3(scale * ee.size));
     float time = engine->getElapsedTime() + e.getIndex() * 1.771f;
@@ -1310,7 +1314,8 @@ void BillboardRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform
         return;
     auto position = transform.getPosition();
     auto rotation = transform.getRotation();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{position.x, position.y, 0.f});
+    const glm::vec3 relative_position{toVec2(position - glm::dvec2(camera_position.x, camera_position.y)), 0.0f};
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), relative_position);
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.f});
 
     SDL_GPUTexture* gpu_texture = nullptr;
@@ -1318,7 +1323,7 @@ void BillboardRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform
     if (!Gpu3D::resolveTexture(device, textureManager.getTexture(bbr.texture), gpu_texture, sampler))
         return;
     Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
-        glm::vec3(transform.getPosition(), 0.0f),
+        relative_position,
         glm::vec4(1.0f, 1.0f, 1.0f, bbr.size), 0.0f, {0.0f, 0.0f},
         glm::radians(rotation), Gpu3D::Blend::Alpha, Gpu3D::currentDepthWrite());
 }

@@ -27,8 +27,8 @@ public:
         FriendlysShortRangeFogOfWar
     };
 
-    typedef std::function<void(sp::io::Pointer::Button button, glm::vec2 position)> bpfunc_t;
-    typedef std::function<void(glm::vec2 position)> pfunc_t;
+    typedef std::function<void(sp::io::Pointer::Button button, glm::dvec2 position)> bpfunc_t;
+    typedef std::function<void(glm::dvec2 position)> pfunc_t;
     typedef std::function<void(float value, glm::vec2 position)> fpfunc_t;
 private:
     class GhostDot
@@ -36,10 +36,10 @@ private:
     public:
         constexpr static float total_lifetime = 60.0f;
 
-        glm::vec2 position{};
+        glm::dvec2 position{};
         float end_of_life;
 
-        GhostDot(glm::vec2 pos) : position(pos), end_of_life(engine->getElapsedTime() + total_lifetime) {}
+        GhostDot(glm::dvec2 pos) : position(pos), end_of_life(engine->getElapsedTime() + total_lifetime) {}
     };
     std::vector<GhostDot> ghost_dots;
     float next_ghost_dot_update = 0.0f;
@@ -50,7 +50,7 @@ private:
     std::function<bool()> target_projection_manual_aim_func;
     std::function<float()> target_projection_angle_func;
 
-    glm::vec2 view_position{0.0f, 0.0f};
+    glm::dvec2 view_position{0.0, 0.0};
     float view_rotation = 0.0f;
     sp::ecs::Entity auto_center_target;
     bool track_my_spaceship = true;
@@ -155,15 +155,15 @@ public:
     // RenderTarget and runs near the end of the frame.
     GuiRadarView* setOverlayCallback(std::function<void(sp::RenderTarget&)> f) { overlay_func = f; return this; }
     float getScale() { return std::min(rect.size.x, rect.size.y) / 2.0f / distance; }
-    GuiRadarView* setViewPosition(glm::vec2 view_position) { this->view_position = view_position; return this; }
-    glm::vec2 getViewPosition() { return view_position; }
+    GuiRadarView* setViewPosition(glm::dvec2 view_position) { this->view_position = view_position; return this; }
+    glm::dvec2 getViewPosition() { return view_position; }
     GuiRadarView* setViewRotation(float view_rotation) { this->view_rotation = view_rotation; return this; }
     float getViewRotation() { return view_rotation; }
     GuiRadarView* setGesturesEnabled(bool enabled) { this->enable_gestures = enabled; return this; }
     GuiRadarView* setZoomBounds(float min_distance, float max_distance) { this->min_zoom_distance = min_distance; this->max_zoom_distance = max_distance; return this; }
 
-    glm::vec2 worldToScreen(glm::vec2 world_position);
-    glm::vec2 screenToWorld(glm::vec2 screen_position);
+    glm::vec2 worldToScreen(glm::dvec2 world_position);
+    glm::dvec2 screenToWorld(glm::vec2 screen_position);
 
     virtual bool onMouseDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id) override;
     virtual void onMouseDrag(glm::vec2 position, sp::io::Pointer::ID id) override;

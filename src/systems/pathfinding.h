@@ -10,7 +10,7 @@
 
 struct Obstacle
 {
-    glm::vec2 position;
+    glm::dvec2 position;
     float radius;
     sp::ecs::Entity entity;
 };
@@ -30,7 +30,7 @@ public:
     // callback; if the callback returns false the search stops immediately.
     // Uses a generation counter for per-query deduplication since an obstacle may
     // span multiple hash cells.
-    void queryObstaclesAlongLine(glm::vec2 a, glm::vec2 b, float my_radius, std::function<bool(const Obstacle&)> callback) const;
+    void queryObstaclesAlongLine(glm::dvec2 a, glm::dvec2 b, float my_radius, std::function<bool(const Obstacle&)> callback) const;
 
 private:
     // Rebuilds the spatial hash grid from the current obstacle list so that
@@ -56,10 +56,10 @@ class PathPlanner
 public:
     PathPlanner();
 
-    std::vector<glm::vec2> route;
+    std::vector<glm::dvec2> route;
 
-    void plan(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs::Entity exclude_entity = {});
-    void planAsync(float my_radius, glm::vec2 start, glm::vec2 end, sp::ecs::Entity exclude_entity = {},
+    void plan(float my_radius, glm::dvec2 start, glm::dvec2 end, sp::ecs::Entity exclude_entity = {});
+    void planAsync(float my_radius, glm::dvec2 start, glm::dvec2 end, sp::ecs::Entity exclude_entity = {},
                    const std::vector<uint32_t>& extra_exclude_ids = {});
     bool tryCollectResult();
     bool hasPendingAsyncJob() const { return pending_async_job; }
@@ -76,8 +76,8 @@ private:
     float my_size = 0.0f;
 
     // Cache state to avoid replanning identical routes.
-    glm::vec2 cached_start;
-    glm::vec2 cached_end;
+    glm::dvec2 cached_start;
+    glm::dvec2 cached_end;
     std::chrono::steady_clock::time_point cached_time;
 
     // Async pathfinding state.
@@ -87,11 +87,11 @@ private:
     // Checks whether the line segment is free of obstacles that would block an
     // entity of radius my_radius. Uses the spatial hash grid to test only
     // obstacles near the segment.
-    bool lineOfSight(glm::vec2 a, glm::vec2 b, float my_radius, sp::ecs::Entity exclude_entity = {}) const;
+    bool lineOfSight(glm::dvec2 a, glm::dvec2 b, float my_radius, sp::ecs::Entity exclude_entity = {}) const;
     // Returns true if the grid cell isn't within range of any obstacle.
     // (Unused; cell passability is computed inline in plan() via
     // hard_blocked[] / cell_penalty[].)
-    bool cellPassable(int cx, int cy, float cell_size, glm::vec2 grid_offset, const std::vector<Obstacle>& obstacles, float my_radius) const;
+    bool cellPassable(int cx, int cy, float cell_size, glm::dvec2 grid_offset, const std::vector<Obstacle>& obstacles, float my_radius) const;
     // Returns the squared distance from point p to the line segment a-b.
-    float segmentPointDistance2(glm::vec2 p, glm::vec2 a, glm::vec2 b) const;
+    float segmentPointDistance2(glm::dvec2 p, glm::dvec2 a, glm::dvec2 b) const;
 };

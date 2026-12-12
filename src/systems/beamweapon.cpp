@@ -76,8 +76,8 @@ void BeamWeaponSystem::update(float delta)
                 if (auto target_transform = target_entity.getComponent<sp::Transform>())
                 {
                     // Get the angle to the target.
-                    auto diff = target_transform->getPosition() - (transform.getPosition() + rotateVec2(glm::vec2(mount.position.x, mount.position.y), transform.getRotation()));
-                    float distance = glm::length(diff);
+                    auto diff = target_transform->getPosition() - (transform.getPosition() + toDVec2(rotateVec2(glm::vec2(mount.position.x, mount.position.y), transform.getRotation())));
+                    float distance = static_cast<float>(glm::length(diff));
 
                     if (auto physics = target_entity.getComponent<sp::Physics>())
                         distance -= std::max(physics->getSize().x, physics->getSize().y);
@@ -87,7 +87,7 @@ void BeamWeaponSystem::update(float delta)
                     // the turret.
                     if (distance < mount.range * 1.3f)
                     {
-                        float angle = vec2ToAngle(diff);
+                        float angle = static_cast<float>(vec2ToAngle(diff));
                         float angle_diff = angleDifference(mount.direction + transform.getRotation(), angle);
 
                         if (mount.turret_arc > 0)
@@ -133,7 +133,7 @@ void BeamWeaponSystem::update(float delta)
                             auto r = 100.0f;
                             if (auto physics = target_entity.getComponent<sp::Physics>())
                             {
-                                hit_location -= glm::normalize(target_transform->getPosition() - transform.getPosition()) * physics->getSize().x;
+                                hit_location -= glm::normalize(target_transform->getPosition() - transform.getPosition()) * static_cast<double>(physics->getSize().x);
                                 r = physics->getSize().x;
                             }
 
@@ -156,8 +156,8 @@ void BeamWeaponSystem::update(float delta)
                                 const float r_half = r * 0.5f;
                                 auto local_hit_location = hit_location - target_transform->getPosition();
                                 be.target_offset = glm::vec3(
-                                    local_hit_location.x + random(-r_half, r_half),
-                                    local_hit_location.y + random(-r_half, r_half),
+                                    static_cast<float>(local_hit_location.x) + random(-r_half, r_half),
+                                    static_cast<float>(local_hit_location.y) + random(-r_half, r_half),
                                     random(-r * 0.25f, r * 0.25f)
                                 );
 
@@ -200,13 +200,13 @@ void BeamWeaponSystem::update(float delta)
         if (be.source)
         {
             if (auto st = be.source.getComponent<sp::Transform>())
-                transform.setPosition(st->getPosition() + rotateVec2(glm::vec2(be.source_offset.x, be.source_offset.y), st->getRotation()));
+                transform.setPosition(st->getPosition() + toDVec2(rotateVec2(glm::vec2(be.source_offset.x, be.source_offset.y), st->getRotation())));
         }
 
         if (be.target)
         {
             if (auto tt = be.target.getComponent<sp::Transform>())
-                be.target_location = tt->getPosition() + glm::vec2(be.target_offset.x, be.target_offset.y);
+                be.target_location = tt->getPosition() + toDVec2(glm::vec2(be.target_offset.x, be.target_offset.y));
         }
 
         be.lifetime -= delta * be.fade_speed;
@@ -221,9 +221,11 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
     SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
     SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
     if (!device || !commands || !pass) return;
-    glm::vec3 startPoint(transform.getPosition().x, transform.getPosition().y, be.source_offset.z);
-    glm::vec3 endPoint(be.target_location.x, be.target_location.y, be.target_offset.z);
-    glm::vec3 eyeNormal = glm::normalize(glm::cross(camera_position - startPoint, endPoint - startPoint));
+    glm::vec2 startRel = toVec2(transform.getPosition() - glm::dvec2(camera_position.x, camera_position.y));
+    glm::vec2 endRel = toVec2(be.target_location - glm::dvec2(camera_position.x, camera_position.y));
+    glm::vec3 startPoint(startRel.x, startRel.y, be.source_offset.z);
+    glm::vec3 endPoint(endRel.x, endRel.y, be.target_offset.z);
+    glm::vec3 eyeNormal = glm::normalize(glm::cross(-startPoint, endPoint - startPoint));
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
     auto drawBeamQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,
         const glm::vec4& color, Gpu3D::Blend blend)
@@ -252,7 +254,7 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
     {
         glm::vec3 side = glm::cross(be.hit_normal, glm::vec3(0, 0, 1));
         glm::vec3 up = glm::cross(side, be.hit_normal);
-        glm::vec3 center(be.target_location.x, be.target_location.y, be.target_offset.z);
+        glm::vec3 center = endPoint;
         float ring_size = Tween<float>::easeOutCubic(be.lifetime, 1.0, 0.0, 10.0f, 80.0f);
         const glm::vec3 ring_quad[4] = {
             center + side * ring_size + up * ring_size,
@@ -441,7 +443,7 @@ void BeamWeaponSystem::renderOnRadar(sp::RenderTarget& renderer, sp::ecs::Entity
 
     // Calculate target position.
     if (auto entity_transform = entity.getComponent<sp::Transform>())
-        target_position = screen_position + rotateVec2(beam_effect.target_location - entity_transform->getPosition(), rotation - entity_transform->getRotation()) * scale;
+        target_position = screen_position + toVec2(rotateVec2(beam_effect.target_location - entity_transform->getPosition(), rotation - entity_transform->getRotation())) * scale;
 
     // Draw beam ray as a line that fades over lifetime.
     glm::u8vec4 beam_color = beam_effect.beam_color;

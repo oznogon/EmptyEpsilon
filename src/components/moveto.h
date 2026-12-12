@@ -10,6 +10,6 @@ class MoveTo
 {
 public:
     float speed = 1000.0;
-    glm::vec2 target{0, 0};
+    glm::dvec2 target{0, 0};
     sp::script::Callback on_arrival;
 };

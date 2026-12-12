@@ -7,6 +7,7 @@
 #include "components/beamWeaponTarget.h"
 #include "components/missileWeaponTarget.h"
 #include "main.h"
+#include "vectorUtils.h"
 
 GuiViewportMainScreen::GuiViewportMainScreen(GuiContainer* owner, string id)
 : GuiViewport3D(owner, id)
@@ -33,8 +34,8 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
             if (auto physics = override_entity.getComponent<sp::Physics>())
                 radius = physics->getSize().x;
             float target_camera_yaw = transform->getRotation();
-            auto cameraPosition2D = transform->getPosition() + vec2FromAngle(target_camera_yaw) * radius;
-            camera_position = glm::vec3(cameraPosition2D.x, cameraPosition2D.y, radius * 0.1f);
+            auto cameraPosition2D = transform->getPosition() + toDVec2(vec2FromAngle(target_camera_yaw) * radius);
+            camera_position = glm::dvec3(cameraPosition2D.x, cameraPosition2D.y, static_cast<double>(radius * 0.1f));
             camera_yaw = target_camera_yaw;
             camera_pitch = 0.0f;
         }
@@ -79,9 +80,9 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
                 }
                 else linger_timer -= delta;
 
-                target_camera_yaw = vec2ToAngle(transform->getPosition() - tot_coordinates) + 180.0f;
+                target_camera_yaw = static_cast<float>(vec2ToAngle(transform->getPosition() - tot_coordinates)) + 180.0f;
             }
-            else tot_coordinates = {0.0f, 0.0f};
+            else tot_coordinates = {0.0, 0.0};
             break;
         default: break;
         }
@@ -99,8 +100,8 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
             camera_ship_height = physics->getSmallestDimension() * 0.1f;
             camera_pitch = 0;
         }
-        auto cameraPosition2D = transform->getPosition() + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
-        glm::vec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, camera_ship_height);
+        auto cameraPosition2D = transform->getPosition() + toDVec2(vec2FromAngle(target_camera_yaw) * -camera_ship_distance);
+        glm::dvec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, static_cast<double>(camera_ship_height));
         if (first_person)
         {
             camera_position = targetCameraPosition;
@@ -108,7 +109,7 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
         }
         else
         {
-            camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
+            camera_position = camera_position * 0.9 + targetCameraPosition * 0.1;
             camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
         }
     }

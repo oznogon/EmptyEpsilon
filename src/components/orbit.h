@@ -7,7 +7,7 @@ class Orbit
 {
 public:
     sp::ecs::Entity target;
-    glm::vec2 center;
+    glm::dvec2 center;
     float distance = 1000.0f;
     float time = 60.0f;
 };

@@ -25,11 +25,11 @@ GuiBriefingMap::~GuiBriefingMap()
 {
 }
 
-glm::vec2 GuiBriefingMap::worldToScreen(glm::vec2 world_position)
+glm::vec2 GuiBriefingMap::worldToScreen(glm::dvec2 world_position)
 {
     glm::vec2 map_center = rect.center();
     float scale = std::min(rect.size.x, rect.size.y) / 2.0f / zoom;
-    return (world_position - camera_position) * scale + map_center;
+    return toVec2(world_position - camera_position) * scale + map_center;
 }
 
 void GuiBriefingMap::setMapData(const BriefingMapPage* data)
@@ -47,7 +47,7 @@ void GuiBriefingMap::setMapData(const BriefingMapPage* data)
     }
     else
     {
-        camera_position = {0.0f, 0.0f};
+        camera_position = {0.0, 0.0};
         zoom = 5000.0f;
         active_entities.clear();
     }
@@ -104,7 +104,7 @@ void GuiBriefingMap::tweenToTime(float time)
     const float time_b = kfs[idx_b].timestamp;
 
     // Camera tween
-    camera_position = Tween<glm::vec2>::easeInOutSine(clamped_time, time_a, time_b,
+    camera_position = Tween<glm::dvec2>::easeInOutSine(clamped_time, time_a, time_b,
         kfs[idx_a].camera_position, kfs[idx_b].camera_position);
     zoom = Tween<float>::easeInOutSine(clamped_time, time_a, time_b,
         kfs[idx_a].zoom, kfs[idx_b].zoom);
@@ -123,7 +123,7 @@ void GuiBriefingMap::tweenToTime(float time)
         {
             if (eb.id == ea.id)
             {
-                active.position = Tween<glm::vec2>::easeInOutSine(
+                active.position = Tween<glm::dvec2>::easeInOutSine(
                     clamped_time,
                     time_a, time_b,
                     ea.position, eb.position
@@ -253,11 +253,11 @@ void GuiBriefingMap::onDraw(sp::RenderTarget& renderer)
             for (int sector_y = sector_y_min - 1; sector_y <= sector_y_max; sector_y++)
             {
                 float y = sector_y * sector_size;
-                auto pos = worldToScreen(glm::vec2(x + (10.0f / scale), y + (10.0f / scale)));
+                auto pos = worldToScreen(glm::dvec2(static_cast<double>(x) + (10.0 / scale), static_cast<double>(y) + (10.0 / scale)));
 
                 renderer.drawText(
                     sp::Rect(pos.x, pos.y, 0, 0),
-                    getSectorName(glm::vec2(sector_x * sector_size + sub_sector_size, sector_y * sector_size + sub_sector_size)),
+                    getSectorName(glm::dvec2(static_cast<double>(sector_x) * sector_size + sub_sector_size, static_cast<double>(sector_y) * sector_size + sub_sector_size)),
                     sp::Alignment::TopLeft,
                     grid_font_size,
                     font,
@@ -272,8 +272,8 @@ void GuiBriefingMap::onDraw(sp::RenderTarget& renderer)
     {
         const float x = sector_x * sector_size;
         renderer.drawLine(
-            worldToScreen(glm::vec2(x, (sector_y_min - 1) * sector_size)),
-            worldToScreen(glm::vec2(x, (sector_y_max + 1) * sector_size)),
+            worldToScreen(glm::dvec2(x, static_cast<double>(sector_y_min - 1) * sector_size)),
+            worldToScreen(glm::dvec2(x, static_cast<double>(sector_y_max + 1) * sector_size)),
             1.0f,
             grid_color
         );
@@ -282,8 +282,8 @@ void GuiBriefingMap::onDraw(sp::RenderTarget& renderer)
     {
         const float y = sector_y * sector_size;
         renderer.drawLine(
-            worldToScreen(glm::vec2((sector_x_min - 1) * sector_size, y)),
-            worldToScreen(glm::vec2((sector_x_max + 1) * sector_size, y)),
+            worldToScreen(glm::dvec2(static_cast<double>(sector_x_min - 1) * sector_size, y)),
+            worldToScreen(glm::dvec2(static_cast<double>(sector_x_max + 1) * sector_size, y)),
             1.0f, grid_color
         );
     }
@@ -300,7 +300,7 @@ void GuiBriefingMap::onDraw(sp::RenderTarget& renderer)
         for (int sector_y = sub_sector_y_min; sector_y <= sub_sector_y_max; sector_y++)
         {
             renderer.drawPoint(
-                worldToScreen(glm::vec2(x, sector_y * sub_sector_size)),
+                worldToScreen(glm::dvec2(x, static_cast<double>(sector_y) * sub_sector_size)),
                 grid_color
             );
         }

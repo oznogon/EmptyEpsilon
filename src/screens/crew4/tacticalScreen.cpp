@@ -90,7 +90,7 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
             // Button down: Select combined weapons targets within 0.25U of the
             // click, or command rotation to the clicked bearing if nothing's
             // nearby.
-            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            [this](sp::io::Pointer::Button button, glm::dvec2 position)
             {
                 auto last_target = targets.get();
                 targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
@@ -102,21 +102,21 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
                 }
                 else if (auto transform = my_spaceship.getComponent<sp::Transform>())
                 {
-                    my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
+                    my_player_info->commandTargetRotation(static_cast<float>(vec2ToAngle(position - transform->getPosition())));
                     drag_rotate = true;
                 }
             },
             // Button dragged: Continue rotating if tapping and dragging.
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             {
                 if (drag_rotate)
                 {
                     if (auto transform = my_spaceship.getComponent<sp::Transform>())
-                        my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
+                        my_player_info->commandTargetRotation(static_cast<float>(vec2ToAngle(position - transform->getPosition())));
                 }
             },
             // Button up: Reset drag state.
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             {
                 drag_rotate = false;
             },

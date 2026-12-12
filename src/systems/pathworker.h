@@ -14,8 +14,8 @@ struct Obstacle;
 struct PathJob {
     uint32_t entity_id;
     float my_radius;
-    glm::vec2 start;
-    glm::vec2 end;
+    glm::dvec2 start;
+    glm::dvec2 end;
     uint32_t exclude_entity_id;
     std::vector<uint32_t> exclude_entity_ids;
     std::vector<Obstacle> obstacles;
@@ -24,7 +24,7 @@ struct PathJob {
 
 struct PathResult {
     uint32_t entity_id;
-    std::vector<glm::vec2> route;
+    std::vector<glm::dvec2> route;
 };
 
 

@@ -70,10 +70,10 @@ private:
         DragObjects,
     } click_and_drag_state = ClickAndDragState::None;
 
-    glm::vec2 drag_start_position{};
-    glm::vec2 drag_previous_position{};
-    std::vector<std::pair<sp::ecs::Entity, glm::vec2>> drag_entity_original_positions;
-    glm::vec2 drag_total_offset{0.0f, 0.0f};
+    glm::dvec2 drag_start_position{};
+    glm::dvec2 drag_previous_position{};
+    std::vector<std::pair<sp::ecs::Entity, glm::dvec2>> drag_entity_original_positions;
+    glm::dvec2 drag_total_offset{0.0, 0.0};
 
     enum class GMCursorMode : unsigned
     {
@@ -132,9 +132,9 @@ public:
 
     virtual void update(float delta) override;
 
-    void onMouseDown(sp::io::Pointer::Button button, glm::vec2 position);
-    void onMouseDrag(glm::vec2 position);
-    void onMouseUp(glm::vec2 position);
+    void onMouseDown(sp::io::Pointer::Button button, glm::dvec2 position);
+    void onMouseDrag(glm::dvec2 position);
+    void onMouseUp(glm::dvec2 position);
     void onMouseWheel(float value, glm::vec2 position);
 
     std::vector<sp::ecs::Entity> getSelection();

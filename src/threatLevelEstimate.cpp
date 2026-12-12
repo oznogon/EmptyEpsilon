@@ -67,10 +67,10 @@ float ThreatLevelEstimate::getThreatFor(sp::ecs::Entity ship)
     if (auto transform = ship.getComponent<sp::Transform>())
     {
         auto ship_position = transform->getPosition();
-        for (auto entity : sp::CollisionSystem::queryArea(ship_position - glm::vec2(radius, radius), ship_position + glm::vec2(radius, radius)))
+        for (auto entity : sp::CollisionSystem::queryArea(ship_position - glm::dvec2(radius, radius), ship_position + glm::dvec2(radius, radius)))
         {
             auto et = entity.getComponent<sp::Transform>();
-            if (et && glm::distance2(glm::vec2(et->getPosition()), ship_position) > radius * radius)
+            if (et && glm::length2(et->getPosition() - ship_position) > static_cast<double>(radius) * radius)
                 continue;
 
             if (!entity.hasComponent<BeamWeaponSys>() || entity.hasComponent<MissileTubes>())

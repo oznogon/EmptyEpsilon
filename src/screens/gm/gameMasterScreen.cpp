@@ -83,7 +83,7 @@ namespace
             const float half_height = radar->getDistance() * std::max(1.0f, 1.0f / aspect);
             const float camera_height = std::max(20000.0f, half_height * 0.5f);
 
-            camera_position = glm::vec3(radar->getViewPosition(), camera_height);
+            camera_position = glm::dvec3(radar->getViewPosition(), static_cast<double>(camera_height));
             camera_yaw = -radar->getViewRotation() - 90.0f;
             camera_pitch = 90.0f;
             camera_roll = 0.0f;
@@ -220,9 +220,9 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
         ->enableTargetProjections(nullptr)
         ->setAutoCentering(false)
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position) { this->onMouseDown(button, position); },
-            [this](glm::vec2 position) { this->onMouseDrag(position); },
-            [this](glm::vec2 position) { this->onMouseUp(position); },
+            [this](sp::io::Pointer::Button button, glm::dvec2 position) { this->onMouseDown(button, position); },
+            [this](glm::dvec2 position) { this->onMouseDrag(position); },
+            [this](glm::dvec2 position) { this->onMouseUp(position); },
             [this](float value, glm::vec2 position) { this->onMouseWheel(value, position); }
         )
         ->setOverlayCallback(
@@ -1559,15 +1559,16 @@ void GameMasterScreen::update(float delta)
     }
 }
 
-void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 position)
+void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::dvec2 position)
 {
+    const auto& position_d = position;
     if (click_and_drag_state != ClickAndDragState::None) return;
 
     if (button == sp::io::Pointer::Button::Left && main_radar->getWaypoints())
     {
         // Check if the click is near any player ship waypoint.
         float min_drag_distance = main_radar->getDistance() / 450.0f * 10.0f;
-        glm::vec2 click_screen = main_radar->worldToScreen(position);
+        glm::vec2 click_screen = main_radar->worldToScreen(position_d);
         int max_sets = (gameGlobalInfo && gameGlobalInfo->enable_multiple_waypoint_sets) ? Waypoints::MAX_SETS : 1;
         for (auto [entity, waypoints] : sp::ecs::Query<Waypoints>())
         {
@@ -1585,7 +1586,7 @@ void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 pos
                         return;
                     }
                 }
-                else if (glm::length(wp.position - position) < min_drag_distance)
+                else if (glm::length(wp.position - position_d) < min_drag_distance)
                 {
                     gm_drag_waypoint_id  = wp.id;
                     gm_drag_waypoint_set = wp.set_id;
@@ -1620,7 +1621,7 @@ void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 pos
             {
                 if (auto transform = obj.getComponent<sp::Transform>())
                 {
-                    if (glm::length(transform->getPosition() - position) < min_drag_distance)
+                    if (glm::length(transform->getPosition() - position_d) < min_drag_distance)
                         click_and_drag_state = ClickAndDragState::ClickSelectOrDragObjects;
                 }
             }
@@ -1631,13 +1632,14 @@ void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 pos
     drag_previous_position = position;
 }
 
-void GameMasterScreen::onMouseDrag(glm::vec2 position)
+void GameMasterScreen::onMouseDrag(glm::dvec2 position)
 {
+    const auto& position_d = position;
     // Handle waypoint dragging.
     if (gm_drag_waypoint_id >= 0)
     {
         if (auto wp = gm_drag_waypoint_ship.getComponent<Waypoints>())
-            wp->move(gm_drag_waypoint_id, position, gm_drag_waypoint_set);
+            wp->move(gm_drag_waypoint_id, position_d, gm_drag_waypoint_set);
 
         drag_previous_position = position;
         return;
@@ -1664,8 +1666,8 @@ void GameMasterScreen::onMouseDrag(glm::vec2 position)
     case ClickAndDragState::BoxSelect:
         click_and_drag_state = ClickAndDragState::BoxSelect;
         {
-            auto p0 = main_radar->worldToScreen(drag_start_position);
-            auto p1 = main_radar->worldToScreen(position);
+            auto p0 = main_radar->worldToScreen(toDVec2(drag_start_position));
+            auto p1 = main_radar->worldToScreen(position_d);
             if (p0.x > p1.x) std::swap(p0.x, p1.x);
             if (p0.y > p1.y) std::swap(p0.y, p1.y);
             box_selection_overlay->show();
@@ -1680,13 +1682,14 @@ void GameMasterScreen::onMouseDrag(glm::vec2 position)
     drag_previous_position = position;
 }
 
-void GameMasterScreen::onMouseUp(glm::vec2 position)
+void GameMasterScreen::onMouseUp(glm::dvec2 position)
 {
+    const auto& position_d = position;
     // Finish waypoint drag.
     if (gm_drag_waypoint_id >= 0)
     {
         if (auto wp = gm_drag_waypoint_ship.getComponent<Waypoints>())
-            wp->move(gm_drag_waypoint_id, position, gm_drag_waypoint_set);
+            wp->move(gm_drag_waypoint_id, position_d, gm_drag_waypoint_set);
 
         gm_drag_waypoint_id  = -1;
         gm_drag_waypoint_set = -1;
@@ -1700,7 +1703,7 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
         bool set_full = false;
 
         if (auto wp = gm_waypoint_target_ship.getComponent<Waypoints>())
-            set_full = (wp->addNew(position, gm_waypoint_set) < 0);
+            set_full = (wp->addNew(position_d, gm_waypoint_set) < 0);
 
         if (set_full)
         {
@@ -1723,21 +1726,21 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
         {
             // Right-click, with or without modifier
             sp::ecs::Entity target;
-            glm::vec2 target_position;
+            glm::dvec2 target_position;
 
-            for (auto entity : sp::TransformQuery::queryArea(position, position))
+            for (auto entity : sp::TransformQuery::queryArea(position_d, position_d))
             {
                 auto transform = entity.getComponent<sp::Transform>();
                 if (!transform) continue;
-                if (!target || glm::length(position - transform->getPosition()) < glm::length(position - target_position))
+                if (!target || glm::length(position_d - transform->getPosition()) < glm::length(position_d - target_position))
                 {
                     target = entity;
                     target_position = transform->getPosition();
                 }
             }
 
-            glm::vec2 upper_bound(-std::numeric_limits<float>::max(), -std::numeric_limits<float>::max());
-            glm::vec2 lower_bound(std::numeric_limits<float>::max(), std::numeric_limits<float>::max());
+            glm::dvec2 upper_bound(-std::numeric_limits<double>::max(), -std::numeric_limits<double>::max());
+            glm::dvec2 lower_bound(std::numeric_limits<double>::max(), std::numeric_limits<double>::max());
 
             for (auto entity : targets.getTargets())
             {
@@ -1751,7 +1754,7 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
                 upper_bound.x = std::max(upper_bound.x, transform->getPosition().x);
                 upper_bound.y = std::max(upper_bound.y, transform->getPosition().y);
             }
-            glm::vec2 objects_center = (upper_bound + lower_bound) / 2.0f;
+            glm::dvec2 objects_center = (upper_bound + lower_bound) / 2.0;
 
             for (auto entity : targets.getTargets())
             {
@@ -1784,14 +1787,14 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
                         else ai->orders = AIOrder::FlyTowards;
 
                         if (auto transform = entity.getComponent<sp::Transform>())
-                            ai->order_target_location = position + transform->getPosition() - objects_center;
+                            ai->order_target_location = position_d + transform->getPosition() - objects_center;
                         else
-                            ai->order_target_location = position;
+                            ai->order_target_location = position_d;
                     }
                 }
                 else if (auto teleporter = entity.getComponent<Teleporter>())
                 {
-                    teleporter->target_coordinates = position;
+                    teleporter->target_coordinates = position_d;
                 }
             }
 
@@ -1864,7 +1867,7 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
                 std::vector<std::pair<sp::ecs::Entity, float>> scored;
                 findTargets(0.0f, [&](sp::ecs::Entity entity, sp::Transform& transform)
                     {
-                        scored.emplace_back(entity, glm::length2(transform.getPosition() - position));
+                        scored.emplace_back(entity, static_cast<float>(glm::length2(transform.getPosition() - position_d)));
                     }
                 );
 
@@ -1873,7 +1876,7 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
                     {
                         for (size_t n = 0; n < contained_count; n++)
                             if (scored[n].first == entity) return;
-                        scored.emplace_back(entity, glm::length2(transform.getPosition() - position));
+                        scored.emplace_back(entity, static_cast<float>(glm::length2(transform.getPosition() - position_d)));
                     }
                 );
 
@@ -1990,7 +1993,7 @@ void GameMasterScreen::onMouseWheel(float value, glm::vec2 position)
     );
 
     // Get the world coordinates under the pointer before zooming.
-    const glm::vec2 world_position_before_zoom = main_radar->screenToWorld(position);
+    const glm::dvec2 world_position_before_zoom = main_radar->screenToWorld(position);
 
     // Set the new zoom level.
     main_radar->setDistance(view_distance);

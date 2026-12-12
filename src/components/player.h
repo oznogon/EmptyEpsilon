@@ -63,15 +63,15 @@ public:
     struct Point {
         int id;
         int set_id;
-        glm::vec2 position;
+        glm::dvec2 position;
     };
     std::vector<Point> waypoints;
     std::array<bool, MAX_SETS> is_route{};
 
-    int addNew(glm::vec2 position, int set_id = 1);
-    void move(int id, glm::vec2 position, int set_id = 1);
+    int addNew(glm::dvec2 position, int set_id = 1);
+    void move(int id, glm::dvec2 position, int set_id = 1);
     void remove(int id, int set_id = 1);
-    std::optional<glm::vec2> get(int id, int set_id = 1);
+    std::optional<glm::dvec2> get(int id, int set_id = 1);
     void setRoute(bool value, int set_id = 1);
 };
 

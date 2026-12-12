@@ -25,9 +25,9 @@ void DamageSystem::update(float delta)
     }
 }
 
-void DamageSystem::damageArea(glm::vec2 position, float blast_range, float min_damage, float max_damage, const DamageInfo& info, float min_range)
+void DamageSystem::damageArea(glm::dvec2 position, float blast_range, float min_damage, float max_damage, const DamageInfo& info, float min_range)
 {
-    for(auto entity : sp::CollisionSystem::queryArea(position - glm::vec2(blast_range, blast_range), position + glm::vec2(blast_range, blast_range)))
+    for(auto entity : sp::CollisionSystem::queryArea(position - glm::dvec2(blast_range, blast_range), position + glm::dvec2(blast_range, blast_range)))
     {
         auto transform = entity.getComponent<sp::Transform>();
         if (!transform) continue;
@@ -35,7 +35,7 @@ void DamageSystem::damageArea(glm::vec2 position, float blast_range, float min_d
         auto physics = entity.getComponent<sp::Physics>();
         if (!physics) continue;
 
-        float dist = glm::length(position - transform->getPosition()) - physics->getSize().x - min_range;
+        float dist = static_cast<float>(glm::length(position - transform->getPosition())) - physics->getSize().x - min_range;
         if (dist < 0) dist = 0;
         if (dist < blast_range - min_range)
             applyDamage(entity, max_damage - (max_damage - min_damage) * dist / (blast_range - min_range), info);

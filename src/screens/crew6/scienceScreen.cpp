@@ -8,6 +8,7 @@
 #include "crewPositionRequirements.h"
 #include "random.h"
 #include "ecs/query.h"
+#include "vectorUtils.h"
 
 #include "components/beamweapon.h"
 #include "components/beamWeaponTarget.h"
@@ -121,7 +122,7 @@ ScienceScreen::ScienceScreen(GuiContainer* owner, CrewPosition crew_position)
         ->setStyle(GuiRadarView::Circular)
         ->setFogOfWarStyle(GuiRadarView::NebulaFogOfWar)
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            [this](sp::io::Pointer::Button button, glm::dvec2 position)
             { // down
                 if (auto scanner = my_spaceship.getComponent<ScienceScanner>())
                     if (scanner->delay > 0.0f) return;
@@ -154,7 +155,7 @@ ScienceScreen::ScienceScreen(GuiContainer* owner, CrewPosition crew_position)
         ->setStyle(GuiRadarView::Circular)
         ->setFogOfWarStyle(GuiRadarView::NoFogOfWar)
         ->setCallbacks(
-            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            [this](sp::io::Pointer::Button button, glm::dvec2 position)
             {
                 if (auto scanner = my_spaceship.getComponent<ScienceScanner>())
                     if (scanner->delay > 0.0f) return;
@@ -683,7 +684,7 @@ void ScienceScreen::onDraw(sp::RenderTarget& renderer)
     if (probe_view_button->getValue() && rl && rl->linked_entity)
     {
         auto probe_transform = rl->linked_entity.getComponent<sp::Transform>();
-        glm::vec2 target_position;
+        glm::dvec2 target_position;
         bool has_target_position = false;
 
         if (auto target_transform = targets.get().getComponent<sp::Transform>())
@@ -813,7 +814,8 @@ void ScienceScreen::onDraw(sp::RenderTarget& renderer)
             auto target_physics = target.getComponent<sp::Physics>();
             if (my_physics && target_physics && distance > 0.0f)
             {
-                float rel_velocity = dot(target_physics->getVelocity(), position_diff / distance) - dot(my_physics->getVelocity(), position_diff / distance);
+                const auto unit_diff = toVec2(position_diff / static_cast<double>(distance));
+                float rel_velocity = dot(target_physics->getVelocity(), unit_diff) - dot(my_physics->getVelocity(), unit_diff);
 
                 if (std::abs(rel_velocity) < 0.01f) rel_velocity = 0.0f;
                 info_relspeed->setValue(tr("{relative_velocity} {unit}/min.").format({
@@ -1128,7 +1130,7 @@ void ScienceScreen::onDraw(sp::RenderTarget& renderer)
                     {
                         float rel_velocity = 0.0f;
                         if (auto physics = my_spaceship.getComponent<sp::Physics>())
-                            rel_velocity = -dot(physics->getVelocity(), position_diff / distance);
+                            rel_velocity = -dot(physics->getVelocity(), toVec2(position_diff / static_cast<double>(distance)));
 
                         if (std::abs(rel_velocity) < 0.01f) rel_velocity = 0.0f;
 
@@ -1179,7 +1181,7 @@ void ScienceScreen::onDraw(sp::RenderTarget& renderer)
                 {
                     if (mount.type != MountType::BeamWeapon || mount.range <= 0.0f) continue;
 
-                    auto mount_world = transform.getPosition() + rotateVec2(glm::vec2(mount.position.x, mount.position.y), transform.getRotation());
+                    auto mount_world = transform.getPosition() + rotateVec2(toDVec2(glm::vec2(mount.position.x, mount.position.y)), transform.getRotation());
                     float distance = glm::length(my_transform->getPosition() - mount_world);
 
                     if (auto physics = entity.getComponent<sp::Physics>())
@@ -1349,7 +1351,7 @@ void ScienceScreen::onUpdate()
     if (my_transform)
     {
         bool use_probe_view = false;
-        glm::vec2 scanner_position = my_transform->getPosition();
+        glm::vec2 scanner_position = toVec2(my_transform->getPosition());
         float scanner_range = lrr ? science_radar->getDistance() : PROBE_ZOOM_DISTANCE;
 
         if (auto rl = my_spaceship.getComponent<RadarLink>())
@@ -1358,7 +1360,7 @@ void ScienceScreen::onUpdate()
             {
                 if (auto probe_transform = rl->linked_entity.getComponent<sp::Transform>())
                 {
-                    scanner_position = probe_transform->getPosition();
+                    scanner_position = toVec2(probe_transform->getPosition());
                     scanner_range = PROBE_ZOOM_DISTANCE;
                     use_probe_view = true;
                 }

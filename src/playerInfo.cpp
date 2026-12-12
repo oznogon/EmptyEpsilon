@@ -629,7 +629,7 @@ void PlayerInfo::commandSetShieldFrequency(int32_t frequency)
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandAddWaypoint(glm::vec2 position, int32_t set_id)
+void PlayerInfo::commandAddWaypoint(glm::dvec2 position, int32_t set_id)
 {
     sp::io::DataBuffer packet;
     packet << CMD_ADD_WAYPOINT << position << set_id;
@@ -643,7 +643,7 @@ void PlayerInfo::commandRemoveWaypoint(int32_t index, int32_t set_id)
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandMoveWaypoint(int32_t index, glm::vec2 position, int32_t set_id)
+void PlayerInfo::commandMoveWaypoint(int32_t index, glm::dvec2 position, int32_t set_id)
 {
     sp::io::DataBuffer packet;
     packet << CMD_MOVE_WAYPOINT << index << position << set_id;
@@ -700,7 +700,7 @@ void PlayerInfo::commandCombatManeuverStrafe(float amount)
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandLaunchProbe(glm::vec2 target_position)
+void PlayerInfo::commandLaunchProbe(glm::dvec2 target_position)
 {
     sp::io::DataBuffer packet;
     packet << CMD_LAUNCH_PROBE << target_position;
@@ -1683,7 +1683,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
         break;
     case CMD_ADD_WAYPOINT:
         {
-            glm::vec2 position{};
+            glm::dvec2 position{};
             int32_t set_id = 1;
             packet >> position >> set_id;
 
@@ -1704,7 +1704,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
     case CMD_MOVE_WAYPOINT:
         {
             int32_t id;
-            glm::vec2 position{};
+            glm::dvec2 position{};
             int32_t set_id = 1;
             packet >> id >> position >> set_id;
 
@@ -1765,7 +1765,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
         break;
     case CMD_LAUNCH_PROBE:
         {
-            glm::vec2 target{};
+            glm::dvec2 target{};
             packet >> target;
 
             ProbeSystem::launch(ship, target);

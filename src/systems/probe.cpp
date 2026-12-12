@@ -14,7 +14,7 @@
 
 #include "menus/luaConsole.h"
 
-sp::ecs::Entity ProbeSystem::launch(sp::ecs::Entity ship, glm::vec2 target)
+sp::ecs::Entity ProbeSystem::launch(sp::ecs::Entity ship, glm::dvec2 target)
 {
     // Return an empty entity early if the ship lacks a probe launcher, probes,
     // or a transform.

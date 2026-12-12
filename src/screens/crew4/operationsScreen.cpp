@@ -30,7 +30,7 @@ OperationScreen::OperationScreen(GuiContainer* owner)
     science = new ScienceScreen(this, CrewPosition::operationsOfficer);
     science->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)->setMargins(0, 0, 0, 50);
     science->science_radar->setCallbacks(
-        [this](sp::io::Pointer::Button button, glm::vec2 position) { // Down
+        [this](sp::io::Pointer::Button button, glm::dvec2 position) { // Down
             // If not our ship, or if we're scanning, ignore clicks.
             auto science_scanner = my_spaceship.getComponent<ScienceScanner>();
             if (science_scanner && science_scanner->delay > 0.0f) return;
@@ -56,12 +56,12 @@ OperationScreen::OperationScreen(GuiContainer* owner)
             }
             mouse_down_position = position;
         },
-        [this](glm::vec2 position) { // Drag
+        [this](glm::dvec2 position) { // Drag
             // If we're dragging a waypoint, move it.
             if (mode == MoveWaypoint && my_spaceship)
                 my_player_info->commandMoveWaypoint(drag_waypoint_index, position, drag_waypoint_set);
         },
-        [this](glm::vec2 position) { // Up
+        [this](glm::dvec2 position) { // Up
             switch(mode)
             {
             case TargetSelection:

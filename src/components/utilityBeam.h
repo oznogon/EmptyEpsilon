@@ -25,7 +25,7 @@ public:
 
     bool was_active = false;
 
-    glm::vec2 utility_target_coordinates{0.0f, 0.0f};
+    glm::dvec2 utility_target_coordinates{0.0, 0.0};
 };
 
 class UtilityBeamEffect
@@ -38,7 +38,7 @@ public:
     sp::ecs::Entity target;
     glm::vec3 source_offset{};
     glm::vec3 target_offset{};
-    glm::vec2 target_location{};
+    glm::dvec2 target_location{};
     glm::vec3 hit_normal{};
 
     bool fire_ring = true;

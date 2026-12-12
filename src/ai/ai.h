@@ -95,10 +95,10 @@ protected:
     virtual void updateTarget();
     virtual void runOrders();
     virtual void runAttack(sp::ecs::Entity target);
-    virtual void flyTowards(glm::vec2 target, float keep_distance = 0.0f);
-    virtual void flyFormation(sp::ecs::Entity target, glm::vec2 offset);
+    virtual void flyTowards(glm::dvec2 target, float keep_distance = 0.0f);
+    virtual void flyFormation(sp::ecs::Entity target, glm::dvec2 offset);
 
-    sp::ecs::Entity findBestTarget(glm::vec2 position, float radius);
+    sp::ecs::Entity findBestTarget(glm::dvec2 position, float radius);
     float targetScore(sp::ecs::Entity target);
 
     /**!
@@ -110,12 +110,12 @@ protected:
     bool betterTarget(sp::ecs::Entity new_target, sp::ecs::Entity current_target);
 
     // World-space position of a mount on this entity.
-    glm::vec2 getMountWorldPosition(const Mount& mount) const;
+    glm::dvec2 getMountWorldPosition(const Mount& mount) const;
 
     // Used for missiles, which require some planning to fire.
     float calculateFiringSolution(sp::ecs::Entity target, const Mount& mount);
     bool canFireMissile(const Mount& mount, const Mounts& mounts) const;
-    sp::ecs::Entity findBestMissileRestockTarget(glm::vec2 position, float radius);
+    sp::ecs::Entity findBestMissileRestockTarget(glm::dvec2 position, float radius);
 
     // Return scoring estimates for missile types.
     static float getMissileWeaponStrength(int type_index)

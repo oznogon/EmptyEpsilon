@@ -59,14 +59,14 @@ void ShipAI::drawOnGMRadar(sp::RenderTarget& renderer, glm::vec2 draw_position, 
         if (auto t = target->entity.getComponent<sp::Transform>())
         {
             auto v = t->getPosition() - world_position;
-            renderer.drawLine(draw_position, draw_position + v * scale, 1.0f, glm::u8vec4(255, 128, 128, 64));
+            renderer.drawLine(draw_position, draw_position + toVec2(v * static_cast<double>(scale)), 1.0f, glm::u8vec4(255, 128, 128, 64));
         }
     }
 
     auto p0 = draw_position;
     for (unsigned int n = 0; n < pathPlanner.route.size(); n++)
     {
-        auto p1 = draw_position + (pathPlanner.route[n] - world_position) * scale;
+        auto p1 = draw_position + toVec2((pathPlanner.route[n] - world_position) * static_cast<double>(scale));
         renderer.drawLine(p0, p1, 1.0f, glm::u8vec4(255, 255, 255, 64));
         p0 = p1;
     }
@@ -606,7 +606,7 @@ void ShipAI::runOrders()
             {
                 // If our current target coords are 0,0, reinitalize them to
                 // our current position.
-                if (ai->order_target_location == glm::vec2(0.0f, 0.0f))
+                if (ai->order_target_location == glm::dvec2(0.0, 0.0))
                     ai->order_target_location = ot->getPosition();
 
                 // If we're within 1U of an existing destination, find new
@@ -616,7 +616,7 @@ void ShipAI::runOrders()
                 if (glm::length2(diff) < 1000000.00f /* 1000.0f * 1000.0f */)
                 {
                     ai->orders = AIOrder::Roaming;
-                    ai->order_target_location = ot->getPosition() + glm::vec2(random(-long_range, long_range), random(-long_range, long_range));
+                    ai->order_target_location = ot->getPosition() + toDVec2(glm::vec2(random(-long_range, long_range), random(-long_range, long_range)));
                 }
 
                 flyTowards(ai->order_target_location);
@@ -652,7 +652,7 @@ void ShipAI::runOrders()
                         if (glm::length2(diff) < 1000000.00f /* 1000.0f * 1000.0f */)
                         {
                             ai->orders = AIOrder::Roaming;
-                            ai->order_target_location = ot->getPosition() + glm::vec2(random(-long_range, long_range), random(-long_range, long_range));
+                            ai->order_target_location = ot->getPosition() + toDVec2(glm::vec2(random(-long_range, long_range), random(-long_range, long_range)));
                         }
                         flyTowards(ai->order_target_location);
                     }
@@ -684,8 +684,8 @@ void ShipAI::runOrders()
     case AIOrder::DefendLocation:
         if (auto ot = owner.getComponent<sp::Transform>())
         {
-            glm::vec2 target_position = ai->order_target_location;
-            target_position += vec2FromAngle(vec2ToAngle(target_position - ot->getPosition()) + 170.0f) * 1500.0f;
+            glm::dvec2 target_position = ai->order_target_location;
+            target_position += toDVec2(vec2FromAngle(vec2ToAngle(target_position - ot->getPosition()) + 170.0f) * 1500.0f);
             flyTowards(target_position);
         }
         break;
@@ -698,7 +698,7 @@ void ShipAI::runOrders()
             {
                 auto target_position = tt->getPosition();
                 const float circle_distance = 3000.0f + getEntityRadius(ai->order_target);
-                target_position += vec2FromAngle(vec2ToAngle(target_position - ot->getPosition()) + 170.0f) * circle_distance;
+                target_position += toDVec2(vec2FromAngle(vec2ToAngle(target_position - ot->getPosition()) + 170.0f) * circle_distance);
                 flyTowards(target_position);
             }
         }
@@ -819,7 +819,7 @@ void ShipAI::runAttack(sp::ecs::Entity target)
         // Measure beam range from the mounts.
         float effective_beam_range = beam_weapon_range;
         if (center_distance > 0.0f)
-            effective_beam_range += glm::dot(rotateVec2(beam_mount_offset, ot->getRotation()), position_diff / center_distance);
+            effective_beam_range += static_cast<float>(glm::dot(toDVec2(rotateVec2(beam_mount_offset, ot->getRotation())), position_diff / static_cast<double>(center_distance)));
         attack_distance = std::max(0.0f, effective_beam_range) * 0.7f;
     }
     else if (has_missiles && MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f)
@@ -939,7 +939,7 @@ void ShipAI::runAttack(sp::ecs::Entity target)
             else angle -= 160.0f;
 
             // Add the target's radius back to orbit around the target's center.
-            target_position += vec2FromAngle(angle) * (attack_distance + target_radius);
+            target_position += toDVec2(vec2FromAngle(angle) * (attack_distance + target_radius));
             flyTowards(target_position, 0);
         }
         // If we're not in range, get into attack_distance range. The keep
@@ -949,7 +949,7 @@ void ShipAI::runAttack(sp::ecs::Entity target)
     }
 }
 
-void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
+void ShipAI::flyTowards(glm::dvec2 target, float keep_distance)
 {
     auto docking_port = owner.getComponent<DockingPort>();
     auto ot = owner.getComponent<sp::Transform>();
@@ -1063,7 +1063,7 @@ void ShipAI::flyTowards(glm::vec2 target, float keep_distance)
     }
 }
 
-void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
+void ShipAI::flyFormation(sp::ecs::Entity target, glm::dvec2 offset)
 {
     // If we're not AI contorlled, we can't do this.
     auto ai = owner.getComponent<AIController>();
@@ -1169,14 +1169,14 @@ void ShipAI::flyFormation(sp::ecs::Entity target, glm::vec2 offset)
     else flyTowards(target_position);
 }
 
-sp::ecs::Entity ShipAI::findBestTarget(glm::vec2 position, float radius)
+sp::ecs::Entity ShipAI::findBestTarget(glm::dvec2 position, float radius)
 {
     float target_score = 0.0f;
     sp::ecs::Entity target;
     auto ot = owner.getComponent<sp::Transform>();
     auto owner_position = ot->getPosition();
 
-    for (auto entity : sp::CollisionSystem::queryArea(position - glm::vec2(radius, radius), position + glm::vec2(radius, radius)))
+    for (auto entity : sp::CollisionSystem::queryArea(position - glm::dvec2(static_cast<double>(radius), static_cast<double>(radius)), position + glm::dvec2(static_cast<double>(radius), static_cast<double>(radius))))
     {
         if (!entity.hasComponent<Hull>()
             || Faction::getRelation(owner, entity) != FactionRelation::Enemy
@@ -1289,10 +1289,10 @@ bool ShipAI::canFireMissile(const Mount& mount, const Mounts& mounts) const
     return true;
 }
 
-glm::vec2 ShipAI::getMountWorldPosition(const Mount& mount) const
+glm::dvec2 ShipAI::getMountWorldPosition(const Mount& mount) const
 {
     if (auto ot = owner.getComponent<sp::Transform>())
-        return ot->getPosition() + rotateVec2(mount.getMountPositionVec2(), ot->getRotation());
+        return ot->getPosition() + toDVec2(rotateVec2(mount.getMountPositionVec2(), ot->getRotation()));
     return {};
 }
 
@@ -1324,7 +1324,7 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
     const float search_angle = 5.0f;
 
     // Attempt to confirm that the missle won't hit a friendly.
-    for (auto entity : sp::CollisionSystem::queryArea(ot->getPosition() - glm::vec2(search_distance, search_distance), ot->getPosition() + glm::vec2(search_distance, search_distance)))
+    for (auto entity : sp::CollisionSystem::queryArea(ot->getPosition() - glm::dvec2(static_cast<double>(search_distance), static_cast<double>(search_distance)), ot->getPosition() + glm::dvec2(static_cast<double>(search_distance), static_cast<double>(search_distance))))
     {
         if (Faction::getRelation(owner, entity) != FactionRelation::Enemy
             && entity.hasComponent<Hull>()
@@ -1360,7 +1360,7 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
         // TODO: Fix this, because it doesn't actually work.
         float fly_time = target_distance / data_speed;
         if (auto physics = target.getComponent<sp::Physics>())
-            target_position += physics->getVelocity() * fly_time;
+            target_position += toDVec2(physics->getVelocity() * fly_time);
 
         // If our error range is less then double the target's radius, fire.
         // TODO: This is problematic with AI that turns while firing at
@@ -1384,7 +1384,7 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
             return std::numeric_limits<float>::infinity();
 
         // TODO: This is mostly duplicated code.
-        for (auto entity : sp::CollisionSystem::queryArea(tt->getPosition() - glm::vec2(safety_radius, safety_radius), tt->getPosition() + glm::vec2(safety_radius, safety_radius)))
+        for (auto entity : sp::CollisionSystem::queryArea(tt->getPosition() - glm::dvec2(static_cast<double>(safety_radius), static_cast<double>(safety_radius)), tt->getPosition() + glm::dvec2(static_cast<double>(safety_radius), static_cast<double>(safety_radius))))
         {
             if (Faction::getRelation(owner, entity) != FactionRelation::Enemy
                 && entity.hasComponent<Hull>()
@@ -1402,7 +1402,7 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
     return MissileSystem::calculateFiringSolution(owner, mount, target);
 }
 
-sp::ecs::Entity ShipAI::findBestMissileRestockTarget(glm::vec2 position, float radius)
+sp::ecs::Entity ShipAI::findBestMissileRestockTarget(glm::dvec2 position, float radius)
 {
     // If we don't exist, exit early.
     auto owner_transform = owner.getComponent<sp::Transform>();

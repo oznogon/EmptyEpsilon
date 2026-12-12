@@ -27,7 +27,7 @@ string alertLevelToLocaleString(AlertLevel level)
     }
 }
 
-int Waypoints::addNew(glm::vec2 position, int set_id)
+int Waypoints::addNew(glm::dvec2 position, int set_id)
 {
     if (set_id < 1 || set_id > MAX_SETS) return -1;
     int count = 0;
@@ -50,7 +50,7 @@ int Waypoints::addNew(glm::vec2 position, int set_id)
     return -1;
 }
 
-void Waypoints::move(int id, glm::vec2 position, int set_id)
+void Waypoints::move(int id, glm::dvec2 position, int set_id)
 {
     for (auto& p : waypoints)
     {
@@ -69,7 +69,7 @@ void Waypoints::remove(int id, int set_id)
     dirty = true;
 }
 
-std::optional<glm::vec2> Waypoints::get(int id, int set_id)
+std::optional<glm::dvec2> Waypoints::get(int id, int set_id)
 {
     for (auto& p : waypoints)
         if (p.id == id && p.set_id == set_id) return p.position;

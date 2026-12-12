@@ -142,7 +142,7 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
         )
         ->setCallbacks(
             // Down
-            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            [this](sp::io::Pointer::Button button, glm::dvec2 position)
             {
                 auto drone = connectedDrone();
                 bool connected = drone && isDroneConnected();
@@ -167,9 +167,9 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
                     }
                     else if (auto transform = drone.getComponent<sp::Transform>())
                     {
-                        float angle = vec2ToAngle(position - transform->getPosition());
+                        float angle = static_cast<float>(vec2ToAngle(position - transform->getPosition()));
                         auto r = radar->getRect();
-                        glm::vec2 pos_from_center = position - transform->getPosition();
+                        glm::vec2 pos_from_center = toVec2(position - transform->getPosition());
                         glm::vec2 draw_position = rect.center() + pos_from_center / radar->getDistance() * std::min(r.size.x, r.size.y) * 0.5f;
                         heading_hint
                             ->setText(string(fmodf(angle + 90.0f + 360.0f, 360.0f), 1))
@@ -181,7 +181,7 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
                 }
             },
             // Drag
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             {
                 auto drone = connectedDrone();
                 bool connected = drone && isDroneConnected();
@@ -190,9 +190,9 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
                 {
                     if (auto transform = drone.getComponent<sp::Transform>())
                     {
-                        float angle = vec2ToAngle(position - transform->getPosition());
+                        float angle = static_cast<float>(vec2ToAngle(position - transform->getPosition()));
                         auto r = radar->getRect();
-                        glm::vec2 pos_from_center = position - transform->getPosition();
+                        glm::vec2 pos_from_center = toVec2(position - transform->getPosition());
                         glm::vec2 draw_position = rect.center() + pos_from_center / radar->getDistance() * std::min(r.size.x, r.size.y) * 0.5f;
                         heading_hint
                             ->setText(string(fmodf(angle + 90.0f + 360.0f, 360.0f), 1))
@@ -203,7 +203,7 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
                 }
             },
             // Up
-            [this](glm::vec2 position)
+            [this](glm::dvec2 position)
             {
                 drag_rotate = false;
                 heading_hint->hide();
@@ -231,7 +231,7 @@ DroneOperationsScreen::DroneOperationsScreen(GuiContainer* owner)
                     max_range
                 );
 
-                const glm::vec2 world_position_before_zoom = radar->screenToWorld(position);
+                const glm::dvec2 world_position_before_zoom = radar->screenToWorld(position);
                 zoom_slider->setValue(view_distance);
                 radar
                     ->setDistance(view_distance)

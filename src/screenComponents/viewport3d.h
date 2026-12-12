@@ -35,7 +35,7 @@ protected:
     static constexpr size_t spacedust_particle_count = 2048;
     SDL_GPUBuffer* gpu_spacedust_buffer = nullptr;
     SDL_GPUBuffer* gpu_spacedust_signs = nullptr;
-    glm::vec3 spacedust_last_camera_position{0.0f};
+    glm::dvec3 spacedust_last_camera_position{0.0};
     float spacedust_last_camera_time = 0.0f;
     glm::mat4 spacedust_last_rotation{1.0f};
     bool spacedust_camera_history_valid = false;
@@ -70,7 +70,7 @@ public:
     void setIgnoreNebulaOcclusion(bool ignore) { ignore_nebula_occlusion = ignore; }
     void setBackgroundColor(glm::u8vec4 color) { background_color = color; clear_background = true; }
 private:
-    glm::vec3 worldToScreen(sp::RenderTarget& window, glm::vec3 world);
+    glm::vec3 worldToScreen(sp::RenderTarget& window, glm::dvec3 world);
 
     ProjectionType projection_type = ProjectionType::Perspective;
     float orthographic_view_height = 0.0f;

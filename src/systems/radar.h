@@ -39,7 +39,7 @@ public:
                             if (has_collider != (pass == 1)) continue;
                         }
 
-                        auto radar_position = rotateVec2((transform.getPosition() - view_position) * current_scale, current_rotation_offset);
+                        auto radar_position = rotateVec2(toVec2((transform.getPosition() - view_position) * static_cast<double>(current_scale)), current_rotation_offset);
                         radar_position += radar_screen_center;
                         rr->renderOnRadar(renderer, entity, radar_position, current_scale, transform.getRotation() + current_rotation_offset, component);
                     }
@@ -51,7 +51,7 @@ public:
         });
     }
 
-    static void render(sp::RenderTarget& renderer, glm::vec2 _radar_screen_center, float scale, glm::vec2 _view_position, float view_rotation, int flags, sp::Bitset _visible_objects, float opacity = 1.0f) {
+    static void render(sp::RenderTarget& renderer, glm::vec2 _radar_screen_center, float scale, glm::dvec2 _view_position, float view_rotation, int flags, sp::Bitset _visible_objects, float opacity = 1.0f) {
         radar_screen_center = _radar_screen_center;
         current_scale = scale;
         current_rotation_offset = -view_rotation;
@@ -80,7 +80,7 @@ private:
     static float current_scale;
     static float current_rotation_offset;
     static glm::vec2 radar_screen_center;
-    static glm::vec2 view_position;
+    static glm::dvec2 view_position;
     static sp::Bitset visible_objects;
     struct Handler {
         int priority;

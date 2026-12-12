@@ -20,7 +20,7 @@ public:
     constexpr static uint8_t flag_spacedust = 0x01;
 
 private:
-    glm::vec2 tot_coordinates{0.0f, 0.0f};
+    glm::dvec2 tot_coordinates{0.0, 0.0};
     const float linger_period = 3.0f;
     float linger_timer = 0.0f;
     float previous_draw = 0.0f;

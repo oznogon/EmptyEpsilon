@@ -50,7 +50,7 @@
 #include <graphics/gpuContext.h>
 
 // Global 3D camera properties.
-glm::vec3 camera_position;
+glm::dvec3 camera_position;
 float camera_yaw;
 float camera_pitch;
 float camera_roll = 0.0f;

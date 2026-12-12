@@ -38,7 +38,7 @@ private:
     GuiCommsOverlay* comms_overlay;
     ShipsLog* ships_log;
 
-    glm::vec2 mouse_down_position{0, 0};
+    glm::dvec2 mouse_down_position{0, 0};
 public:
     OperationScreen(GuiContainer* owner);
 

@@ -27,7 +27,7 @@ public:
     sp::ecs::Entity target;
     glm::vec3 source_offset{};
     glm::vec3 target_offset{};
-    glm::vec2 target_location{};
+    glm::dvec2 target_location{};
     glm::vec3 hit_normal{};
 
     bool fire_ring = true;

@@ -333,7 +333,8 @@ void TargetAnalysisScreen::onDraw(sp::RenderTarget& renderer)
             auto target_physics = target.getComponent<sp::Physics>();
             if (my_physics && target_physics && distance > 0.0f)
             {
-                float rel_velocity = glm::dot(target_physics->getVelocity(), diff / distance) - glm::dot(my_physics->getVelocity(), diff / distance);
+                const auto unit_diff = toVec2(diff / static_cast<double>(distance));
+                float rel_velocity = glm::dot(target_physics->getVelocity(), unit_diff) - glm::dot(my_physics->getVelocity(), unit_diff);
                 if (std::abs(rel_velocity) < 0.01f)
                     rel_velocity = 0.0f;
                 info_relspeed->setValue(string(rel_velocity / 1000.0f * 60.0f, 1) + DISTANCE_UNIT_1K + "/min");
