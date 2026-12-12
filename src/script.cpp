@@ -2716,7 +2716,7 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// x, y = sectorToXY("50-50") -- x = 0, y = 0
     /// x, y = sectorToXY("00-00") -- x = -1000000, y = -1000000
     /// x, y = sectorToXY("50-63") -- x = 260000, y = 0
-    /// x, y, valid = sectorToXY("50N00") -- x = 2800000, y = 0, valid = true
+    /// x, y, valid = sectorToXY("50N00") -- x = 1000000, y = 0, valid = true
     /// x, y, valid = sectorToXY("A00-00") -- x = -1000000, y = -3000000, valid = true
     /// x, y, valid = sectorToXY("FOOBAR9000") -- x = 0, y = 0, valid = false
     env.setGlobal("sectorToXY", &luaSectorToXY);
