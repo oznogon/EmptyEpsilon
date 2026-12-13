@@ -549,8 +549,8 @@ void EngineeringScreen::onDraw(sp::RenderTarget& renderer)
                 if (coolant)
                 {
                     coolant_label->setText(tr("slider", "Coolant: {current_level}% / {requested}%").format({
-                        {"current_level", toNearbyIntString(system->coolant_level / coolant->max_coolant_per_system * 100.0f)},
-                        {"requested", toNearbyIntString(std::min(system->coolant_request, coolant->max) / coolant->max_coolant_per_system * 100.0f)}
+                        {"current_level", toNearbyIntString(system->coolant_level * 100.0f / Coolant::max_per_system)},
+                        {"requested", toNearbyIntString(std::min(system->coolant_request, coolant->max) * 100.0f / Coolant::max_per_system)}
                     }));
                     if (!coolant_slider->isDragging())
                         coolant_slider->setValue(std::min(system->coolant_request, coolant->max));
@@ -749,7 +749,7 @@ void EngineeringScreen::onUpdate()
 
         if (coolant)
         {
-            set_value = keys.engineering_set_coolant_for_system[n].getAxis0Value() * coolant->max_coolant_per_system;
+            set_value = keys.engineering_set_coolant_for_system[n].getAxis0Value() * Coolant::max_per_system;
             if (sys && set_value != sys->coolant_request && (set_value != 0.0f || set_coolant_active[n]))
             {
                 my_player_info->commandSetSystemCoolantRequest(static_cast<ShipSystem::Type>(n), set_value);
@@ -869,7 +869,7 @@ void EngineeringScreen::onUpdate()
 
         if (coolant && sys)
         {
-            set_value = keys.engineering_set_coolant.getAxis0Value() * coolant->max_coolant_per_system;
+            set_value = keys.engineering_set_coolant.getAxis0Value() * Coolant::max_per_system;
             if (set_value != sys->coolant_request && (set_value != 0.0f || set_coolant_active[static_cast<int>(selected_system)]))
             {
                 my_player_info->commandSetSystemCoolantRequest(selected_system, set_value);
@@ -878,7 +878,7 @@ void EngineeringScreen::onUpdate()
             float axis1_coolant_value = keys.engineering_set_coolant.getAxis1Value();
             if (axis1_coolant_value != 0.0f || set_coolant_axis1_active)
             {
-                const float axis1_coolant_set = (axis1_coolant_value + 1.0f) / 2.0f * coolant->max_coolant_per_system;
+                const float axis1_coolant_set = (axis1_coolant_value + 1.0f) / 2.0f * Coolant::max_per_system;
                 if (axis1_coolant_set != sys->coolant_request)
                     my_player_info->commandSetSystemCoolantRequest(selected_system, axis1_coolant_set);
                 set_coolant_axis1_active = axis1_coolant_value != 0.0f;

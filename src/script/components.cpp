@@ -828,7 +828,6 @@ void initComponentScriptBindings()
 
     sp::script::ComponentHandler<Coolant>::name("coolant");
     BIND_MEMBER(Coolant, max);
-    BIND_MEMBER(Coolant, max_coolant_per_system);
     BIND_MEMBER(Coolant, auto_levels);
 
     sp::script::ComponentHandler<SelfDestruct>::name("self_destruct");

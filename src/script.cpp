@@ -1930,7 +1930,7 @@ void luaCommandSetSystemCoolantRequest(sp::ecs::Entity ship, ShipSystem::Type sy
     if (auto coolant = ship.getComponent<Coolant>())
     {
         if (auto sys = ShipSystem::get(ship, system))
-            sys->coolant_request = std::clamp(coolant_level, 0.0f, std::min(coolant->max_coolant_per_system, coolant->max));
+            sys->coolant_request = std::clamp(coolant_level, 0.0f, std::min(Coolant::max_per_system, coolant->max));
     }
 }
 
@@ -3024,7 +3024,7 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     env.setGlobal("commandSetSystemPowerRequest", &luaCommandSetSystemPowerRequest);
     /// void commandSetSystemCoolantRequest(entity ship, string system, number coolant_level)
     /// Sets the requested coolant level for the given system on the given ship.
-    /// coolant_level is clamped to 0.0 and the ship's maximum coolant per system (typically 10.0). See ESystem for valid system values.
+    /// coolant_level is clamped to 0.0 and the maximum coolant per system (10.0). See ESystem for valid system values.
     /// Example:
     /// commandSetSystemCoolantRequest(getPlayerShip(-1), "reactor", 10.0) -- direct max coolant to reactor
     env.setGlobal("commandSetSystemCoolantRequest", &luaCommandSetSystemCoolantRequest);

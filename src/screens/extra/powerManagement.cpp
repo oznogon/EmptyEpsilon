@@ -482,11 +482,11 @@ void PowerManagementScreen::onDraw(sp::RenderTarget& renderer)
     {
         coolant_display->setValue(tr("{unused}/{capacity}").format(
             {
-                {"unused", string(static_cast<int>(nearbyint(unused_coolant * 100.0f / coolant->max_coolant_per_system)))},
-                {"capacity", string(static_cast<int>(nearbyint(coolant->max * 100.0f / coolant->max_coolant_per_system)))}
+                {"unused", string(static_cast<int>(nearbyint(unused_coolant * 100.0f / Coolant::max_per_system)))},
+                {"capacity", string(static_cast<int>(nearbyint(coolant->max * 100.0f / Coolant::max_per_system)))}
             }
         ));
-        coolant_distribution_gauge->setValue(unused_coolant / coolant->max);
+        coolant_distribution_gauge->setValue(coolant->max > 0.0f ? unused_coolant / coolant->max : 0.0f);
     }
 }
 
@@ -511,9 +511,9 @@ void PowerManagementScreen::onUpdate()
         }
 
         // Handle hotkeys for setting coolant values.
-        if (auto coolant = my_spaceship.getComponent<Coolant>())
+        if (my_spaceship.hasComponent<Coolant>())
         {
-            set_value = keys.engineering_set_coolant_for_system[n].getValue() * coolant->max_coolant_per_system;
+            set_value = keys.engineering_set_coolant_for_system[n].getValue() * Coolant::max_per_system;
 
             if (sys && set_value != sys->coolant_request && (set_value != 0.0f || set_coolant_active[n]))
             {

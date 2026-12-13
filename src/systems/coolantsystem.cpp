@@ -40,19 +40,19 @@ void CoolantSystem::update(float delta)
                     float excess_coolant = 0.0f;
                     float available_heat = 0.0f;
 
-                    // Find systems requesting more than max_coolant_per_system
-                    // and calculate excess.
+                    // Find systems requesting more than the fixed per-system
+                    // maximum and calculate excess.
                     for (int n = 0; n < ShipSystem::COUNT; n++)
                     {
                         auto sys = ShipSystem::get(entity, ShipSystem::Type(n));
                         if (!sys) continue;
 
-                        if (sys->coolant_request > coolant.max_coolant_per_system)
+                        if (sys->coolant_request > Coolant::max_per_system)
                         {
-                            excess_coolant += sys->coolant_request - coolant.max_coolant_per_system;
-                            sys->coolant_request = coolant.max_coolant_per_system;
+                            excess_coolant += sys->coolant_request - Coolant::max_per_system;
+                            sys->coolant_request = Coolant::max_per_system;
                         }
-                        else if (sys->coolant_request < coolant.max_coolant_per_system && sys->heat_level > 0.0f)
+                        else if (sys->coolant_request < Coolant::max_per_system && sys->heat_level > 0.0f)
                             available_heat += sys->heat_level;
                     }
 
@@ -65,7 +65,7 @@ void CoolantSystem::update(float delta)
                             auto sys = ShipSystem::get(entity, ShipSystem::Type(n));
                             if (!sys) continue;
 
-                            if (sys->coolant_request < coolant.max_coolant_per_system && sys->heat_level > 0.0f)
+                            if (sys->coolant_request < Coolant::max_per_system && sys->heat_level > 0.0f)
                             {
                                 sys->coolant_request += excess_coolant * sys->heat_level / available_heat;
                                 excess_redistributed = true;
