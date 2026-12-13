@@ -1465,7 +1465,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             if (auto coolant = ship.getComponent<Coolant>())
             {
                 if (auto sys = ShipSystem::get(ship, system))
-                    sys->coolant_request = std::clamp(request, 0.0f, std::min(coolant->max_coolant_per_system, coolant->max));
+                    sys->coolant_request = std::clamp(request, 0.0f, std::min(Coolant::max_per_system, coolant->max));
             }
         }
         break;

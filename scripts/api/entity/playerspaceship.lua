@@ -391,8 +391,8 @@ function Entity:setEnergyWarpPerSecond(amount)
 end
 
 --- Sets the maximum amount of coolant available to engineering on this player ship.
---- Defaults to 10, which by default allows engineering to set 100% coolant on one system.
---- Valid values are 0 or any positive number.
+--- This is the total amount shared by all of the ship's systems, not a percentage. A single system at 100% coolant uses 10, so the default of 10 allows engineering to set 100% coolant on one system, 20 allows two systems at 100% (displayed as 200% on Engineering), and 5 allows half of one system at 100%. The per-system maximum is fixed at 10 and cannot be changed.
+--- Valid values are 0 or any positive number. Normal values are around 10; values in the hundreds or thousands are rarely useful.
 --- If the new limit is less than the coolant already distributed, this automatically reduces distribution percentages.
 --- Coolant values are relevant only if the ship also has the Coolant component.
 --- Example:

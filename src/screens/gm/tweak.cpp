@@ -2835,7 +2835,7 @@ private:
         }); \
         ui->update_func = [this, ui]() -> float { \
             auto coolant = entity.getComponent<Coolant>(); \
-            float max_value = coolant ? coolant->max_coolant_per_system : 0.0f; \
+            float max_value = coolant ? Coolant::max_per_system : 0.0f; \
             if (ui->slider->getRangeMax() != max_value) \
                 ui->setRange(0.0f, max_value); \
             if (auto v = entity.getComponent<COMPONENT>()) \
@@ -4349,9 +4349,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(identity_group);
 
     ADD_PAGE(tr("tweak-tab", "Coolant"), Coolant);
-    new_page->description = tr("tweak-coolant", "Adds heat accumulation to ship systems possessed by this entity, and a coolant resource to manage it. If this component is absent, this entity's ship systems don't generate heat.");
+    new_page->description = tr("tweak-coolant", "Adds heat accumulation to ship systems possessed by this entity, and a coolant resource to manage it. If this component is absent, this entity's ship systems don't generate heat.\n\nCapacity is the total coolant shared by all systems, on the same scale as a single system's allocation, where 10 is 100% for one system. The default capacity of 10 therefore provides enough coolant for one system at 100%; 20 provides enough for two systems at 100%, and 5 provides half of one system at 100%. Engineering displays capacity in these terms, as a percentage of one system, so a capacity of 20 displays as 200%. Normal values are around 10. The maximum per system is fixed at 10 and cannot be changed; increase capacity to supply more systems at once.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Capacity:"), Coolant, max);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Maximum per system:"), Coolant, max_coolant_per_system);
     ADD_BOOL_TWEAK(tr("tweak-text", "Automatic coolant distribution"), Coolant, auto_levels);
     addPageToGroup(ship_systems_group);
 

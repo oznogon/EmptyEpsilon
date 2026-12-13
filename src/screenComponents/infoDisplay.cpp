@@ -164,5 +164,5 @@ void CoolantInfoDisplay::onUpdate()
     auto coolant = my_spaceship.getComponent<Coolant>();
     setVisible(coolant);
     if (coolant)
-        setValue(toNearbyIntString(coolant->max * 100.0f / coolant->max_coolant_per_system) + "%");
+        setValue(toNearbyIntString(coolant->max * 100.0f / Coolant::max_per_system) + "%");
 }
