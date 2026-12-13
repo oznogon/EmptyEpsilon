@@ -91,7 +91,7 @@ enum class BasicReplicationRequest {
         template<BasicReplicationRequest> void field_impl(sp::ecs::Entity entity, sp::io::DataBuffer& packet, COMPONENT& c, COMPONENT* backup, sp::io::DataBuffer& tmp, uint64_t& flags); \
     };
 #define BASIC_REPLICATION_CLASS(CLASS, COMPONENT) \
-    BASIC_REPLICATION_CLASS_RATE(CLASS, COMPONENT, 60.0f);
+    BASIC_REPLICATION_CLASS_RATE(CLASS, COMPONENT, 20.0f);
 
 #define BASIC_REPLICATION_IMPL(CLASS, COMPONENT) \
     void CLASS::onEntityDestroyed(uint32_t index) { info.remove(index); } \
