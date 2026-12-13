@@ -450,9 +450,16 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
                     if (!active_series->has_tick || active_series->last_tick != tick)
                     {
                         float multiplier = packet_total_egress ? static_cast<float>(game_server->getClientCount()) : 1.0f;
+                        // Back-fill a series first seen mid-window with zeros so
+                        // all deques stay the same length and index-aligned by tick.
+                        size_t max_existing = 0;
+                        for (auto& [existing_key, existing_data] : active_series->points)
+                            max_existing = std::max(max_existing, existing_data.size());
                         for (auto& [key, value] : game_server->getPacketSizes())
                         {
                             auto& data = active_series->points[key];
+                            if (data.empty() && max_existing > 0)
+                                data.assign(max_existing, 0.0f);
                             data.push_back(value * multiplier);
                             updated_keys.insert(key);
                             while (data.size() > (size_t)time_window) data.pop_front();
@@ -465,9 +472,14 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
             }
             else
             {
+                size_t max_existing = 0;
+                for (auto& [existing_key, existing_data] : active_series->points)
+                    max_existing = std::max(max_existing, existing_data.size());
                 for (auto [key, value] : engine->getEngineTiming())
                 {
                     auto& data = active_series->points[key];
+                    if (data.empty() && max_existing > 0)
+                        data.assign(max_existing, 0.0f);
                     data.push_back(value);
                     updated_keys.insert(key);
                     while (data.size() > (size_t)time_window) data.pop_front();
@@ -579,13 +591,13 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
 
             // size_t overflow = active_series->key_order.size() - display_count;
 
+            // Percentages are shares of the total across all series (including
+            // legend-disabled ones), so rows sum to 100% and none exceeds it.
             float legend_total = 0.0f;
             if (packet_mode)
             {
                 for (const auto& legend_key : active_series->key_order)
                 {
-                    auto legend_entry = active_series->enabled.find(legend_key);
-                    if (legend_entry != active_series->enabled.end() && !legend_entry->second) continue;
                     auto& legend_data = active_series->points[legend_key];
                     if (!legend_data.empty()) legend_total += legend_data.back();
                 }
@@ -615,7 +627,7 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
                 float last_value = active_series->points[key].empty() ? 0.0f : active_series->points[key].back();
                 string legend_text = key + ": " + format_graph_value(last_value);
                 if (packet_mode && legend_total > 0.0f)
-                    legend_text += " (" + string(last_value * 1000.0f / legend_total, 1) + "%)";
+                    legend_text += " (" + string(last_value * 100.0f / legend_total, 1) + "%)";
                 renderer.drawText(
                     sp::Rect(
                         contents_rect.position.x + checkbox_width,
@@ -891,8 +903,6 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
                         {
                             for (const auto& total_key : active_series->key_order)
                             {
-                                auto total_entry = active_series->enabled.find(total_key);
-                                if (total_entry != active_series->enabled.end() && !total_entry->second) continue;
                                 auto& total_data = active_series->points[total_key];
                                 if (data_idx >= 0 && data_idx < static_cast<int>(total_data.size()))
                                     tooltip_total += total_data[data_idx];
@@ -947,7 +957,7 @@ void DebugRenderer::onDraw(sp::RenderTarget& renderer)
                             {
                                 string tooltip_text = key + ": " + format_graph_value(val);
                                 if (packet_mode && tooltip_total > 0.0f)
-                                    tooltip_text += " (" + string(val * 1000.0f / tooltip_total, 1) + "%)";
+                                    tooltip_text += " (" + string(val * 100.0f / tooltip_total, 1) + "%)";
                                 renderer.drawText(
                                     sp::Rect(tt_x + 6.0f, ty, tt_w - 12.0f, tt_line_h),
                                     tooltip_text,
