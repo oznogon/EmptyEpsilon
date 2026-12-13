@@ -114,7 +114,24 @@ BASIC_REPLICATION_IMPL(UtilityBeamEffectReplication, UtilityBeamEffect)
     BASIC_REPLICATION_FIELD(target);
     BASIC_REPLICATION_FIELD(source_offset);
     BASIC_REPLICATION_FIELD(target_offset);
-    BASIC_REPLICATION_FIELD(target_location);
+    {
+        // Deadband replication of the absolute hit location: sending it
+        // every tick (60 Hz) while the target moves costs 16 B/beam/tick.
+        // The endpoint lags the true hit point by at most the deadband
+        // (25 units, sub-visual for beam length ~1000s of units), and a
+        // stationary target sends nothing after spawn. Absolute values
+        // are kept (no client-side derivation from the target entity).
+        switch(BRR) {
+        case BasicReplicationRequest::SendAll: flags |= flag; tmp << target.target_location; break;
+        case BasicReplicationRequest::Update: {
+            glm::dvec2 d = target.target_location - backup->target_location;
+            if (d.x * d.x + d.y * d.y > 625.0) { flags |= flag; tmp << target.target_location; backup->target_location = target.target_location; }
+            break;
+        }
+        case BasicReplicationRequest::Receive: if (flags & flag) packet >> target.target_location; break;
+        }
+        flag <<= 1;
+    }
     BASIC_REPLICATION_FIELD(hit_normal);
 
     BASIC_REPLICATION_FIELD(fire_ring);
