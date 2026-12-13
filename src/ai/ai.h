@@ -41,6 +41,10 @@ protected:
     EWeaponDirection weapon_direction = EWeaponDirection::Front;
     int best_missile_type = 0;
 
+    // Desired ship rotation for broadside unguided-missile hold,
+    // bearing to the target plus this offset (+/-90 deg).
+    float unguided_side_offset = 0.0f;
+
     // Stagger delays to avoid thundering-herd issues.
     float update_target_delay = random(0.0f, 0.5f);
     float pathfind_cooldown = random(0.0f, 1.0f);
