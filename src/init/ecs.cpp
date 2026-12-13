@@ -71,6 +71,7 @@
 #include "systems/gm.h"
 #include "systems/gravity.h"
 #include "systems/impulse.h"
+#include "systems/interpolation.h"
 #include "systems/internalcrew.h"
 #include "systems/jumpsystem.h"
 #include "systems/lifetimesystem.h"
@@ -197,6 +198,7 @@ void initSystemsAndComponents()
     engine->registerSystem<SelfDestructSystem>();
     engine->registerSystem<SfxSystem>();
     engine->registerSystem<BasicMovementSystem>();
+    engine->registerSystem<InterpolationSystem>(); // must be after BasicMovementSystem
     engine->registerSystem<GravitySystem>();
     engine->registerSystem<TeleporterSystem>();
     engine->registerSystem<InternalCrewSystem>();

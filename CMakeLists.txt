@@ -568,6 +568,8 @@ set(MAIN_SOURCES
     src/systems/collisionDamage.cpp
     src/systems/basicmovement.h
     src/systems/basicmovement.cpp
+    src/systems/interpolation.h
+    src/systems/interpolation.cpp
     src/systems/gravity.h
     src/systems/gravity.cpp
     src/systems/teleporter.h
