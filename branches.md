@@ -254,3 +254,4 @@ fix-init-order-warnings XXXXXXXX -- unnecessary
 2962-wormhole-right-click XXXXXXXX -- previously fixed in tweak refactor and Teleporter component
 
 3001-validate-turret-direction 20261209 -- adapt to Mounts
+aBlueShadow:patch-11 -- implemented differently in GM tweaks refactor

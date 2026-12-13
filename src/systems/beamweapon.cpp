@@ -59,7 +59,11 @@ void BeamWeaponSystem::update(float delta)
             if (mount.type != MountType::BeamWeapon) continue;
 
             if (mount.cooldown > 0.0f)
+            {
                 mount.cooldown -= delta * beamsys.getSystemEffectiveness();
+                // Replicate the mount so clients see the cooldown counting down.
+                mounts.mounts_dirty = true;
+            }
             if (!target_entity) continue;
             if (!beamsys.is_firing_enabled) continue;
 

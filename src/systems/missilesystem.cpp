@@ -406,7 +406,11 @@ sp::ecs::Entity MissileSystem::spawnProjectile(sp::ecs::Entity source, Mount& tu
 
     auto& t = missile.addComponent<sp::Transform>();
     t.setPosition(fire_location);
-    t.setRotation(source_transform->getRotation() + tube.direction);
+    // Unguided missiles can't turn after launch, so launch along
+    // target_angle.
+    if (homing_range > 0.0f)
+        t.setRotation(source_transform->getRotation() + tube.direction);
+    else t.setRotation(target_angle);
     auto& cpe = missile.addComponent<ConstantParticleEmitter>();
 
     if (circle_collision)

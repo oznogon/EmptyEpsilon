@@ -120,9 +120,11 @@ void ShipAI::runLight(float delta)
         pathfind_cooldown = random(0.0f, 1.0f);
     had_target_last_frame = has_target;
 
-    // Execute movement from the existing cached route. Defer heavy work to
-    // runHeavy().
-    if (pathPlanner.route.size() > 0)
+    if (!has_target) unguided_side_offset = 0.0f;
+
+    // Execute movement from the existing cached route. Skipped while holding
+    // broadside unguided aim.
+    if (unguided_side_offset == 0.0f && pathPlanner.route.size() > 0)
     {
         auto docking_port = owner.getComponent<DockingPort>();
         auto ai = owner.getComponent<AIController>();
@@ -213,6 +215,51 @@ void ShipAI::runLight(float delta)
         }
     }
 
+    // Hold broadside unguided aim by re-applying the rotation and standoff
+    // orders set by runAttack. This must run every frame to keep unguided tubes
+    // pointed on target.
+    if (has_target && unguided_side_offset != 0.0f)
+    {
+        if (auto ot = owner.getComponent<sp::Transform>())
+        {
+            if (auto tc = owner.getComponent<Target>())
+            {
+                if (auto tt = tc->entity.getComponent<sp::Transform>())
+                {
+                    const glm::vec2 position_diff = tt->getPosition() - ot->getPosition();
+                    const float target_radius = getEntityRadius(tc->entity);
+                    const float distance = std::max(0.0f, glm::length(position_diff) - target_radius);
+                    // cached_keep_distance was set by runAttack to
+                    // attack_distance + target_radius (center-to-center).
+                    const float attack_distance = cached_keep_distance - target_radius;
+                    const float desired_rotation = vec2ToAngle(position_diff) + unguided_side_offset;
+
+                    if (auto thrusters = owner.getComponent<ManeuveringThrusters>())
+                        thrusters->target = desired_rotation;
+
+                    auto impulse = owner.getComponent<ImpulseEngine>();
+                    if (impulse && impulse->max_speed_forward > 0.0f)
+                    {
+                        if (distance > attack_distance + impulse->max_speed_forward * 5.0f)
+                            impulse->request = 1.0f;
+                        else if (distance > attack_distance)
+                            impulse->request = (distance - attack_distance) / (impulse->max_speed_forward * 5.0f);
+                        else if (distance < attack_distance - impulse->max_speed_forward * 5.0f)
+                            impulse->request = -1.0f;
+                        else
+                            impulse->request = -(attack_distance - distance) / (impulse->max_speed_forward * 5.0f);
+
+                        // Reduce thrust if not facing the correct direction.
+                        const float rotation_diff = fabs(angleDifference(desired_rotation, ot->getRotation()));
+                        if (rotation_diff > 90.0f) impulse->request = -impulse->request;
+                        else if (rotation_diff > 45.0f)
+                            impulse->request *= (1.0f - (rotation_diff - 45.0f) / 45.0f);
+                    }
+                }
+            }
+        }
+    }
+
     // Fire ready missiles at the current target every frame.
     if (has_target && has_missiles)
     {
@@ -286,8 +333,10 @@ void ShipAI::runHeavy(float delta)
 
     // On a heavy frame, ensure the route gets re-planned if needed.
     m_allow_path_planning = true;
-    bool has_target = owner.hasComponent<Target>();
-    if (has_target && (has_missiles || has_beams))
+    // runAttack re-sets this if the broadside unguided hold still applies.
+    // Reset here to stop runLight from holding a stale aim.
+    unguided_side_offset = 0.0f;
+    if (owner.hasComponent<Target>() && (has_missiles || has_beams))
         runAttack(owner.getComponent<Target>()->entity);
     else runOrders();
 }
@@ -322,10 +371,9 @@ void ShipAI::updateWeaponState(float delta)
     auto& registry = MissileWeaponDataRegistry::instance();
     if (tubes && mounts)
     {
-        for(auto& mount : mounts->mounts)
+        for (auto& mount : mounts->mounts)
         {
-            if (mount.type != MountType::MissileWeapon)
-                continue;
+            if (mount.type != MountType::MissileWeapon) continue;
             if (mount.state == MountState::Empty)
             {
                 int best_idx = MW_None;
@@ -396,9 +444,9 @@ void ShipAI::updateWeaponState(float delta)
         // Figure out our beam weapon range, along with the average position of
         // the mounts providing it, so range checks can be made from the mounts
         // instead of the ship's center.
-        for(auto& mount : mounts->mounts) {
-            if (mount.type != MountType::BeamWeapon)
-                continue;
+        for (auto& mount : mounts->mounts)
+        {
+            if (mount.type != MountType::BeamWeapon) continue;
             if (mount.range > 0.0f)
             {
                 int index = getDirectionIndex(mount.direction, mount.arc);
@@ -419,8 +467,7 @@ void ShipAI::updateWeaponState(float delta)
         float best_strength = 0.0f;
         for (auto& mount : mounts->mounts)
         {
-            if (mount.type != MountType::MissileWeapon)
-                continue;
+            if (mount.type != MountType::MissileWeapon) continue;
             if (mount.state == MountState::Loading
                 || mount.state == MountState::Loaded
                 || mount.state == MountState::Firing)
@@ -869,9 +916,12 @@ void ShipAI::runAttack(sp::ecs::Entity target)
     // Otherwise, pursue.
     else
     {
-        // Unguided missiles require the firing ship to maintain aim by rotating.
-        if (MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f &&
-            (weapon_direction == EWeaponDirection::Side || weapon_direction == EWeaponDirection::Left || weapon_direction == EWeaponDirection::Right))
+        // Unguided missiles require the firing ship to maintain aim by
+        // rotating. Hold only at attack range, and fall through to the
+        // broadside-beam branch outside of attack range.
+        if (MissileWeaponDataRegistry::instance().getTurnrate(best_missile_type) == 0.0f
+            && (weapon_direction == EWeaponDirection::Side || weapon_direction == EWeaponDirection::Left || weapon_direction == EWeaponDirection::Right)
+            && distance <= attack_distance + 250.0f)
         {
             // Cache standoff as a center-to-center distance.
             cached_keep_distance = attack_distance + target_radius;
@@ -881,23 +931,20 @@ void ShipAI::runAttack(sp::ecs::Entity target)
             auto diff = target_position - ot->getPosition();
             float angle_to_target = vec2ToAngle(diff);
 
-            // Determine which side to face toward the target.
-            float desired_rotation = angle_to_target;
-
+            // Determine which side to face toward the target, and remember
+            // it so runLight can re-apply this hold between heavy frames.
             if (weapon_direction == EWeaponDirection::Left)
-                desired_rotation = angle_to_target + 90.0f;
+                unguided_side_offset = 90.0f;
             else if (weapon_direction == EWeaponDirection::Right)
-                desired_rotation = angle_to_target - 90.0f;
+                unguided_side_offset = -90.0f;
+            else if (fabs(angleDifference(ot->getRotation(), angle_to_target + 90.0f)) < fabs(angleDifference(ot->getRotation(), angle_to_target - 90.0f)))
+                unguided_side_offset = 90.0f;
             else
-            {
-                // Choose the side that requires less rotation.
-                const float left_rotation = angle_to_target + 90.0f;
-                const float right_rotation = angle_to_target - 90.0f;
+                unguided_side_offset = -90.0f;
+            const float desired_rotation = angle_to_target + unguided_side_offset;
 
-                if (fabs(angleDifference(ot->getRotation(), left_rotation)) < fabs(angleDifference(ot->getRotation(), right_rotation)))
-                    desired_rotation = left_rotation;
-                else desired_rotation = right_rotation;
-            }
+            // Drop stale routes so that runLight doesn't fight the hold.
+            pathPlanner.clear();
 
             // Override movement orders to maintain unguided missile firing
             // position.
@@ -1274,6 +1321,7 @@ bool ShipAI::betterTarget(sp::ecs::Entity new_target, sp::ecs::Entity current_ta
 bool ShipAI::canFireMissile(const Mount& mount, const Mounts& mounts) const
 {
     auto& registry = MissileWeaponDataRegistry::instance();
+    // TOOD: Key on missile's homing capability, not literal missile type name.
     if (mount.type_loaded < 0 || registry.getNameForIndex(mount.type_loaded) != "HVLI")
         return true;
 
@@ -1349,27 +1397,46 @@ float ShipAI::calculateFiringSolution(sp::ecs::Entity target, const Mount& mount
     {
         const MissileWeaponDataRegistry& mwd_reg = MissileWeaponDataRegistry::instance();
         float data_speed = mwd_reg.getSpeed(type);
+        if (data_speed <= 0.0f)
+            return std::numeric_limits<float>::infinity();
 
-        auto target_position = tt->getPosition();
-        float target_angle = vec2ToAngle(target_position - ot->getPosition());
-
-        // Missiles that don't home or turn use a different targeting mechanism.
-        float angle_diff = angleDifference(target_angle, fire_angle);
-
-        // Target is moving. Estimate where it'll be when the missile hits.
-        // TODO: Fix this, because it doesn't actually work.
-        float fly_time = target_distance / data_speed;
+        // Aim the mount directly at the predicted intercept point.
+        // Must lead the target _before_ computing the aim angle.
+        const glm::vec2 mount_position = getMountWorldPosition(mount);
+        glm::vec2 target_velocity{0.0f, 0.0f};
         if (auto physics = target.getComponent<sp::Physics>())
-            target_position += physics->getVelocity() * fly_time;
+            target_velocity = physics->getVelocity();
 
-        // If our error range is less then double the target's radius, fire.
-        // TODO: This is problematic with AI that turns while firing at
-        // stationary targets.
-        float target_radius = getEntityRadius(target);
+        glm::vec2 aim_position = tt->getPosition();
+        float aim_angle = vec2ToAngle(aim_position - mount_position);
+        for (int iteration = 0; iteration < 2; iteration++)
+        {
+            float fly_time = glm::length(aim_position - mount_position) / data_speed;
+            aim_position = tt->getPosition() + target_velocity * fly_time;
+            aim_angle = vec2ToAngle(aim_position - mount_position);
+        }
+
+        // Fire only when the tube is pointing toward the aim point.
+        // Also Physics::size is the radius for circle colliders but the full
+        // extent of rectangle colliders, so halve the size on rectangles.
+        float target_radius = 100.0f;
+        if (auto physics = target.getComponent<sp::Physics>())
+        {
+            if (physics->getShape() == sp::Physics::Shape::Circle)
+                target_radius = physics->getSize().x;
+            else
+                target_radius = 0.5f * physics->getSmallestDimension();
+        }
         if (target_radius <= 0.0f) target_radius = 100.0f;
-        if (std::abs(angle_diff) < 80.0f && target_distance * tanf(glm::radians(fabs(angle_diff))) < target_radius * 2.0f)
-            return fire_angle;
 
+        // If the aim angle is within the error range, return it.
+        const glm::vec2 fire_direction = vec2FromAngle(fire_angle);
+        const glm::vec2 to_aim = aim_position - mount_position;
+        if (std::abs(angleDifference(aim_angle, fire_angle)) < 80.0f
+            && std::abs(to_aim.x * fire_direction.y - to_aim.y * fire_direction.x) < target_radius)
+            return aim_angle;
+
+        // Otherwise, we got nothin
         return std::numeric_limits<float>::infinity();
     }
 
