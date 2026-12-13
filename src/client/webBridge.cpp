@@ -1204,7 +1204,7 @@ json build_state()
         out["coolant"] = {
             {"present", true},
             {"max", coolant->max},
-            {"max_per_system", coolant->max_coolant_per_system},
+            {"max_per_system", Coolant::max_per_system},
             {"auto_levels", coolant->auto_levels},
         };
     }
