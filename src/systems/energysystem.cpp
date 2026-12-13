@@ -11,6 +11,13 @@
 
 void EnergySystem::update(float delta)
 {
+    // Run on server only. Clients display the replicated energy level;
+    // simulating it locally diverges whenever the server adjusts energy
+    // outside this system (e.g. docking transfers, clamping at max), and
+    // unchanged server values are suppressed by replication change-detection,
+    // so the client would never be corrected.
+    if (!game_server.isAlive()) return;
+
     for(auto[entity, reactor] : sp::ecs::Query<Reactor>()) {
         // Consume power based on subsystem requests and state.
         float net_power = 0.0;
