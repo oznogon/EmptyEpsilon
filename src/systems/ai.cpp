@@ -9,19 +9,21 @@
 void AISystem::update(float delta)
 {
     if (delta <= 0.0f) return;
-    if (!game_server)
-        return;
+    if (!game_server) return;
 
-    for(auto [entity, ai] : sp::ecs::Query<AIController>()) {
-        if (ai.new_name.length() && (!ai.ai || ai.ai->canSwitchAI()))
+    for (auto [entity, ai] : sp::ecs::Query<AIController>())
+    {
+        if (ai.getNewName().length() && (!ai.ai || ai.ai->canSwitchAI()))
         {
-            auto f = ShipAIFactory::getAIFactory(ai.new_name);
-            ai.ai = nullptr;
+            auto f = ShipAIFactory::getAIFactory(ai.getNewName());
             if (f)
+            {
+                ai.ai = nullptr;
                 ai.ai = f(entity);
-            ai.new_name = "";
+            }
+            ai.setNewName("");
         }
-        if (ai.ai)
-            ai.ai->run(delta);
+
+        if (ai.ai) ai.ai->run(delta);
     }
 }

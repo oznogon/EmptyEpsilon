@@ -2,14 +2,14 @@ local Entity = getLuaEntityFunctionTable()
 __default_cpu_ship_faction = "Kraylor"
 
 --- A CpuShip is an AI-controlled ship entity.
---- The AI can be assigned an order (be idle, roam freely, defend location, etc.) and a combat behavior state (attack at close or long range, be evasive).
+--- The AI can be assigned an order (be idle, roam freely, defend location, etc.) and a combat behavior state ("default", "evasion" to attack erratically, "fighter" to make strafing attack runs, "missilevolley" to orbit the target for broadside volleys).
 --- AI behaviors are defined in the AIController component and its related systems.
 --- order... functions also broadcast their orders over friendly comms.
 --- Autonomous combat AI orders use the ship's short- and long-range radar ranges to acquire targets, which can be affected by radar-blocking entities.
 --- They also rank prospective targets by their type, distance, and capabilities.
 --- Example:
 --- -- Place a Fighter-class Human Navy CpuShip, order it to roam, and if it engages in combat it will fight evasively
---- ship = CpuShip():setTemplate("Fighter"):setPosition(10000,3000):setFaction("Human Navy"):orderRoaming():setAI("evasive"):setScanned(true)
+--- ship = CpuShip():setTemplate("Fighter"):setPosition(10000, 3000):setFaction("Human Navy"):orderRoaming():setAI("evasion"):setScanned(true)
 --- @type creation
 function CpuShip()
     local e = createEntity()

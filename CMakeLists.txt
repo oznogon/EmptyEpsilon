@@ -366,6 +366,7 @@ set(MAIN_SOURCES
     src/components/probe.h
     src/components/hacking.h
     src/components/ai.h
+    src/components/ai.cpp
     src/components/radarblock.h
     src/components/gravity.h
     src/components/avoidobject.h
