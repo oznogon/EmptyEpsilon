@@ -188,9 +188,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "A recent reactor failure has put us on auxiliary power, so we cannot "
 "recharge ships."
-msgstr ""
-"A recent reactor failure has put us on auxiliary power, so we cannot "
-"recharge ships."
+msgstr "A recent reactor failure has put us on auxiliary power, so we cannot recharge ships."
 
 #: scripts/comms_scenario_utility.lua:417
 #: scripts/comms_scenario_utility.lua:625
@@ -210,9 +208,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "An asteroid strike damaged our solar cells and we are short on power, so we "
 "can't recharge ships right now."
-msgstr ""
-"An asteroid strike damaged our solar cells and we are short on power, so we "
-"can't recharge ships right now."
+msgstr "An asteroid strike damaged our solar cells and we are short on power, so we can't recharge ships right now."
 
 #: scripts/comms_scenario_utility.lua:452
 #: scripts/comms_scenario_utility.lua:599
@@ -268,9 +264,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "Station management has curtailed scan probe replenishment for cost cutting "
 "reasons."
-msgstr ""
-"Station management has curtailed scan probe replenishment for cost cutting "
-"reasons."
+msgstr "Station management has curtailed scan probe replenishment for cost cutting reasons."
 
 #: scripts/comms_scenario_utility.lua:816
 #: scripts/comms_scenario_utility.lua:828
@@ -519,9 +513,7 @@ msgctxt "scienceDB"
 msgid ""
 "Friendly stations share their short range telemetry with your ship on the "
 "Relay and Strategic Map consoles. These are the known friendly stations."
-msgstr ""
-"Friendly stations share their short range telemetry with your ship on the "
-"Relay and Strategic Map consoles. These are the known friendly stations."
+msgstr "Friendly stations share their short range telemetry with your ship on the Relay and Strategic Map consoles. These are the known friendly stations."
 
 #: scripts/comms_scenario_utility.lua:1173
 msgctxt "scienceDB"
@@ -533,9 +525,7 @@ msgctxt "scienceDB"
 msgid ""
 "Neutral stations don't share their short range telemetry with your ship, but "
 "they do allow for docking. These are the known neutral stations."
-msgstr ""
-"Neutral stations don't share their short range telemetry with your ship, but "
-"they do allow for docking. These are the known neutral stations."
+msgstr "Neutral stations don't share their short range telemetry with your ship, but they do allow for docking. These are the known neutral stations."
 
 #: scripts/comms_scenario_utility.lua:1206
 #, lua-format
@@ -550,10 +540,7 @@ msgid ""
 "%s\n"
 "\n"
 "General Information: %s"
-msgstr ""
-"%s\n"
-"\n"
-"General Information: %s"
+msgstr "%s\n\nGeneral Information: %s"
 
 #: scripts/comms_scenario_utility.lua:1223
 #, lua-format
@@ -568,10 +555,7 @@ msgid ""
 "%s\n"
 "\n"
 "History: %s"
-msgstr ""
-"%s\n"
-"\n"
-"History: %s"
+msgstr "%s\n\nHistory: %s"
 
 #: scripts/comms_scenario_utility.lua:1240
 msgctxt "scienceDB"
@@ -870,9 +854,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Shield:%s%%"
-msgstr ""
-"%s\n"
-"Shield:%s%%"
+msgstr "%s\nShield:%s%%"
 
 #: scripts/comms_scenario_utility.lua:1551
 #, lua-format
@@ -880,9 +862,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Shields:"
-msgstr ""
-"%s\n"
-"Shields:"
+msgstr "%s\nShields:"
 
 #: scripts/comms_scenario_utility.lua:1554
 #, lua-format
@@ -1000,9 +980,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Goods or components available:"
-msgstr ""
-"%s\n"
-"Goods or components available:"
+msgstr "%s\nGoods or components available:"
 
 #: scripts/comms_scenario_utility.lua:1694
 #: scripts/comms_scenario_utility.lua:1721
@@ -1017,9 +995,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Will buy these goods:"
-msgstr ""
-"%s\n"
-"Will buy these goods:"
+msgstr "%s\nWill buy these goods:"
 
 #: scripts/comms_scenario_utility.lua:1735
 msgctxt "situationReport-comms"
@@ -1031,9 +1007,7 @@ msgctxt "dockingServicesStatus-comms"
 msgid ""
 "We can provide the following upgrades:\n"
 "    system: description"
-msgstr ""
-"We can provide the following upgrades:\n"
-"    system: description"
+msgstr "We can provide the following upgrades:\n    system: description"
 
 #: scripts/comms_scenario_utility.lua:1774
 msgctxt "dockingServicesStatus-comms"
@@ -1239,11 +1213,7 @@ msgid ""
 "additional beam mounts, longer range, faster recharge or cycle times, "
 "increased damage, wider beam firing arcs or faster beam turret rotation "
 "speed."
-msgstr ""
-"Beam upgrades refer to the beam weapons systems. They might include "
-"additional beam mounts, longer range, faster recharge or cycle times, "
-"increased damage, wider beam firing arcs or faster beam turret rotation "
-"speed."
+msgstr "Beam upgrades refer to the beam weapons systems. They might include additional beam mounts, longer range, faster recharge or cycle times, increased damage, wider beam firing arcs or faster beam turret rotation speed."
 
 #: scripts/comms_scenario_utility.lua:1837
 #: scripts/comms_scenario_utility.lua:1853
@@ -1267,10 +1237,7 @@ msgid ""
 "Missile upgrades refer to aspects of the missile weapons systems. They might "
 "include additional tubes, faster tube load times, increased tube size, "
 "additional missile types or additional missile storage capacity."
-msgstr ""
-"Missile upgrades refer to aspects of the missile weapons systems. They might "
-"include additional tubes, faster tube load times, increased tube size, "
-"additional missile types or additional missile storage capacity."
+msgstr "Missile upgrades refer to aspects of the missile weapons systems. They might include additional tubes, faster tube load times, increased tube size, additional missile types or additional missile storage capacity."
 
 #: scripts/comms_scenario_utility.lua:1859
 msgctxt "dockingServicesStatus-comms"
@@ -1283,10 +1250,7 @@ msgid ""
 "Shield upgrades refer to the protective energy shields around your ship. "
 "They might include increased charge capacity (overall strength) for the "
 "front, rear or both shield arcs or the addition of a shield arc."
-msgstr ""
-"Shield upgrades refer to the protective energy shields around your ship. "
-"They might include increased charge capacity (overall strength) for the "
-"front, rear or both shield arcs or the addition of a shield arc."
+msgstr "Shield upgrades refer to the protective energy shields around your ship. They might include increased charge capacity (overall strength) for the front, rear or both shield arcs or the addition of a shield arc."
 
 #: scripts/comms_scenario_utility.lua:1875
 msgctxt "dockingServicesStatus-comms"
@@ -1298,9 +1262,7 @@ msgctxt "dockingServicesStatus-comms"
 msgid ""
 "Hull upgrades refer to strengthening the ship hull to withstand more damage "
 "in the form of armor plating or structural bolstering."
-msgstr ""
-"Hull upgrades refer to strengthening the ship hull to withstand more damage "
-"in the form of armour plating or structural bolstering."
+msgstr "Hull upgrades refer to strengthening the ship hull to withstand more damage in the form of armour plating or structural bolstering."
 
 #: scripts/comms_scenario_utility.lua:1891
 msgctxt "dockingServicesStatus-comms"
@@ -1314,11 +1276,7 @@ msgid ""
 "include improving the top speed or acceleration (forward, reverse or both), "
 "maneuvering speed or combat maneuver (boost, which is moving forward, or "
 "strafe, which is sideways motion or both)."
-msgstr ""
-"Impulse upgrades refer to changes related to the impulse engines. They might "
-"include improving the top speed or acceleration (forward, reverse or both), "
-"manoeuvring speed or combat manoeuvre (boost, which is moving forward, or "
-"strafe, which is sideways motion or both)."
+msgstr "Impulse upgrades refer to changes related to the impulse engines. They might include improving the top speed or acceleration (forward, reverse or both), manoeuvring speed or combat manoeuvre (boost, which is moving forward, or strafe, which is sideways motion or both)."
 
 #: scripts/comms_scenario_utility.lua:1907
 msgctxt "dockingServicesStatus-comms"
@@ -1331,10 +1289,7 @@ msgid ""
 "FTL (short for faster than light) upgrades refer to warp drive or jump drive "
 "enhancements. They might include the addition of an ftl drive, a change in "
 "the range of the jump drive or an increase in the top speed of the warp drive"
-msgstr ""
-"FTL (short for faster than light) upgrades refer to warp drive or jump drive "
-"enhancements. They might include the addition of an ftl drive, a change in "
-"the range of the jump drive or an increase in the top speed of the warp drive"
+msgstr "FTL (short for faster than light) upgrades refer to warp drive or jump drive enhancements. They might include the addition of an ftl drive, a change in the range of the jump drive or an increase in the top speed of the warp drive"
 
 #: scripts/comms_scenario_utility.lua:1923
 msgctxt "dockingServicesStatus-comms"
@@ -1348,11 +1303,7 @@ msgid ""
 "might include increased long range sensors, increased short range sensors, "
 "automated proximity scanners for ships or improved range for automated "
 "proximity scanners."
-msgstr ""
-"Sensor upgrades refer to the ship's ability to detect other objects. They "
-"might include increased long range sensors, increased short range sensors, "
-"automated proximity scanners for ships or improved range for automated "
-"proximity scanners."
+msgstr "Sensor upgrades refer to the ship's ability to detect other objects. They might include increased long range sensors, increased short range sensors, automated proximity scanners for ships or improved range for automated proximity scanners."
 
 #: scripts/comms_scenario_utility.lua:1951
 #, lua-format
@@ -1360,9 +1311,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Replenish scan probes: nominal."
-msgstr ""
-"%s\n"
-"Replenish scan probes: nominal."
+msgstr "%s\nReplenish scan probes: nominal."
 
 #: scripts/comms_scenario_utility.lua:1978
 #, lua-format
@@ -1370,9 +1319,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Repair ship hull: nominal."
-msgstr ""
-"%s\n"
-"Repair ship hull: nominal."
+msgstr "%s\nRepair ship hull: nominal."
 
 #: scripts/comms_scenario_utility.lua:2007
 #, lua-format
@@ -1380,9 +1327,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "Recharge ship energy stores: nominal."
-msgstr ""
-"%s\n"
-"Recharge ship energy stores: nominal."
+msgstr "%s\nRecharge ship energy stores: nominal."
 
 #: scripts/comms_scenario_utility.lua:2036
 #: scripts/comms_scenario_utility.lua:2048
@@ -1434,9 +1379,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s\n"
 "No ordnance available."
-msgstr ""
-"%s\n"
-"No ordnance available."
+msgstr "%s\nNo ordnance available."
 
 #: scripts/comms_scenario_utility.lua:2096
 #, lua-format
@@ -1976,8 +1919,7 @@ msgstr "%i reputation is insufficient"
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The brochure has a list of nearby stations and has a list of goods nearby."
-msgstr ""
-"The brochure has a list of nearby stations and has a list of goods nearby."
+msgstr "The brochure has a list of nearby stations and has a list of goods nearby."
 
 #: scripts/comms_scenario_utility.lua:2333
 msgctxt "cartographyOffice-comms"
@@ -2032,9 +1974,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s %s %s"
-msgstr ""
-"%s\n"
-"%s %s %s"
+msgstr "%s\n%s %s %s"
 
 #: scripts/comms_scenario_utility.lua:2406
 #: scripts/comms_scenario_utility.lua:9804
@@ -2096,9 +2036,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "Good, quantity, cost, station:\n"
 "%s, %i, %i, %s"
-msgstr ""
-"Good, quantity, cost, station:\n"
-"%s, %i, %i, %s"
+msgstr "Good, quantity, cost, station:\n%s, %i, %i, %s"
 
 #: scripts/comms_scenario_utility.lua:2527
 #, lua-format
@@ -2106,9 +2044,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s, %i, %i, %s"
-msgstr ""
-"%s\n"
-"%s, %i, %i, %s"
+msgstr "%s\n%s, %i, %i, %s"
 
 #: scripts/comms_scenario_utility.lua:2545
 msgctxt "cartographyOffice-comms"
@@ -2148,9 +2084,7 @@ msgctxt "station-comms"
 msgid ""
 "Station %s to %s, we have a clear communication connection. Proceed with "
 "your message."
-msgstr ""
-"Station %s to %s, we have a clear communication connection. Proceed with "
-"your message."
+msgstr "Station %s to %s, we have a clear communication connection. Proceed with your message."
 
 #: scripts/comms_scenario_utility.lua:2693
 #, lua-format
@@ -2188,9 +2122,7 @@ msgctxt "station-comms"
 msgid ""
 "%s confirms %s's communication connection. Please, don't keep us in suspense "
 "any longer."
-msgstr ""
-"%s confirms %s's communication connection. Please, don't keep us in suspense "
-"any longer."
+msgstr "%s confirms %s's communication connection. Please, don't keep us in suspense any longer."
 
 #: scripts/comms_scenario_utility.lua:2759
 #, lua-format
@@ -2198,9 +2130,7 @@ msgctxt "station-comms"
 msgid ""
 "%s acknowledges %s's communication. Pray, don't keep us in suspense any "
 "longer."
-msgstr ""
-"%s acknowledges %s's communication. Pray, don't keep us in suspense any "
-"longer."
+msgstr "%s acknowledges %s's communication. Pray, don't keep us in suspense any longer."
 
 #: scripts/comms_scenario_utility.lua:2770
 #, lua-format
@@ -2208,9 +2138,7 @@ msgctxt "station-comms"
 msgid ""
 "%s, it is absolutely thrilling to receive your undoubtably important "
 "message. Please enlighten us."
-msgstr ""
-"%s, it is absolutely thrilling to receive your undoubtably important "
-"message. Please enlighten us."
+msgstr "%s, it is absolutely thrilling to receive your undoubtably important message. Please enlighten us."
 
 #: scripts/comms_scenario_utility.lua:2780
 #, lua-format
@@ -2218,9 +2146,7 @@ msgctxt "station-comms"
 msgid ""
 "%s, it is positively thrilling to be the recipient of your undoubtably "
 "important message. Please enlighten us."
-msgstr ""
-"%s, it is positively thrilling to be the recipient of your undoubtably "
-"important message. Please enlighten us."
+msgstr "%s, it is positively thrilling to be the recipient of your undoubtably important message. Please enlighten us."
 
 #: scripts/comms_scenario_utility.lua:2790
 #, lua-format
@@ -2228,9 +2154,7 @@ msgctxt "station-comms"
 msgid ""
 "Communication connection acknowledged, %s. Try not to waste our time any "
 "more than you already have. What do you want?"
-msgstr ""
-"Communication connection acknowledged, %s. Try not to waste our time any "
-"more than you already have. What do you want?"
+msgstr "Communication connection acknowledged, %s. Try not to waste our time any more than you already have. What do you want?"
 
 #: scripts/comms_scenario_utility.lua:2800
 #, lua-format
@@ -2256,9 +2180,7 @@ msgctxt "station-comms"
 msgid ""
 "Station %s reluctantly acknowledges your communication connection. Make it "
 "snappy, %s."
-msgstr ""
-"Station %s reluctantly acknowledges your communication connection. Make it "
-"snappy, %s."
+msgstr "Station %s reluctantly acknowledges your communication connection. Make it snappy, %s."
 
 #: scripts/comms_scenario_utility.lua:2841
 #, lua-format
@@ -2279,9 +2201,7 @@ msgctxt "station-comms"
 msgid ""
 "%s Communications Portal\n"
 "%s"
-msgstr ""
-"%s Communications Portal\n"
-"%s"
+msgstr "%s Communications Portal\n%s"
 
 #: scripts/comms_scenario_utility.lua:2918
 #: scripts/comms_scenario_utility.lua:2940
@@ -2300,9 +2220,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "%s"
-msgstr ""
-"%s\n"
-"%s"
+msgstr "%s\n%s"
 
 #: scripts/comms_scenario_utility.lua:2930
 #: scripts/comms_scenario_utility.lua:9127
@@ -2335,9 +2253,7 @@ msgctxt "station-comms"
 msgid ""
 "Please forgive us if we seem distracted. Our sensors detect enemies within "
 "%i units"
-msgstr ""
-"Please forgive us if we seem distracted. Our sensors detect enemies within "
-"%i units"
+msgstr "Please forgive us if we seem distracted. Our sensors detect enemies within %i units"
 
 #: scripts/comms_scenario_utility.lua:2970
 #: scripts/comms_scenario_utility.lua:9168
@@ -2353,9 +2269,7 @@ msgctxt "station-comms"
 msgid ""
 "A busy day here at %s: Enemies are %s units away and my boss is reviewing "
 "emergency procedures. I'm a bit distracted."
-msgstr ""
-"A busy day here at %s: Enemies are %s units away and my boss is reviewing "
-"emergency procedures. I'm a bit distracted."
+msgstr "A busy day here at %s: Enemies are %s units away and my boss is reviewing emergency procedures. I'm a bit distracted."
 
 #: scripts/comms_scenario_utility.lua:2985
 #: scripts/comms_scenario_utility.lua:9183
@@ -2364,17 +2278,14 @@ msgctxt "station-comms"
 msgid ""
 "If I seem distracted, it's only because of the enemies showing up at %i "
 "units."
-msgstr ""
-"If I seem distracted, it's only because of the enemies showing up at %i "
-"units."
+msgstr "If I seem distracted, it's only because of the enemies showing up at %i units."
 
 #: scripts/comms_scenario_utility.lua:3000
 #: scripts/comms_scenario_utility.lua:9198
 msgctxt "station-comms"
 msgid ""
 "Please forgive us if we seem distracted. Our sensors detect enemies nearby."
-msgstr ""
-"Please forgive us if we seem distracted. Our sensors detect enemies nearby."
+msgstr "Please forgive us if we seem distracted. Our sensors detect enemies nearby."
 
 #: scripts/comms_scenario_utility.lua:3005
 #: scripts/comms_scenario_utility.lua:9203
@@ -2389,9 +2300,7 @@ msgctxt "station-comms"
 msgid ""
 "We're quite busy preparing for enemies: evaluating cross training, checking "
 "emergency procedures, etc. I'm a little distracted."
-msgstr ""
-"We're quite busy preparing for enemies: evaluating cross training, checking "
-"emergency procedures, etc. I'm a little distracted."
+msgstr "We're quite busy preparing for enemies: evaluating cross training, checking emergency procedures, etc. I'm a little distracted."
 
 #: scripts/comms_scenario_utility.lua:3016
 #: scripts/comms_scenario_utility.lua:9214
@@ -2400,9 +2309,7 @@ msgctxt "station-comms"
 msgid ""
 "%s is likely going to be attacked soon. Everyone is running around getting "
 "ready, distracting me."
-msgstr ""
-"%s is likely going to be attacked soon. Everyone is running around getting "
-"ready, distracting me."
+msgstr "%s is likely going to be attacked soon. Everyone is running around getting ready, distracting me."
 
 #: scripts/comms_scenario_utility.lua:3051
 #: scripts/comms_scenario_utility.lua:9257
@@ -2467,10 +2374,7 @@ msgid ""
 "Would you like the service jonque to come to you directly or would you "
 "prefer to set up a rendezvous via a waypoint? Either way, you will need %.1f "
 "reputation."
-msgstr ""
-"Would you like the service jonque to come to you directly or would you "
-"prefer to set up a rendezvous via a waypoint? Either way, you will need %.1f "
-"reputation."
+msgstr "Would you like the service jonque to come to you directly or would you prefer to set up a rendezvous via a waypoint? Either way, you will need %.1f reputation."
 
 #: scripts/comms_scenario_utility.lua:3225
 #, lua-format
@@ -2478,9 +2382,7 @@ msgctxt "stationAssist-comms"
 msgid ""
 "%.1f reputation required. What should we tell the service jonque - meet you "
 "directly or go to a waypoint?"
-msgstr ""
-"%.1f reputation required. What should we tell the service jonque - meet you "
-"directly or go to a waypoint?"
+msgstr "%.1f reputation required. What should we tell the service jonque - meet you directly or go to a waypoint?"
 
 #: scripts/comms_scenario_utility.lua:3232
 #, lua-format
@@ -2488,9 +2390,7 @@ msgctxt "stationAssist-comms"
 msgid ""
 "Should the service jonque travel directly to you or go to a designated "
 "waypoint? The cost is the same: %.1f reputation."
-msgstr ""
-"Should the service jonque travel directly to you or go to a designated "
-"waypoint? The cost is the same: %.1f reputation."
+msgstr "Should the service jonque travel directly to you or go to a designated waypoint? The cost is the same: %.1f reputation."
 
 #: scripts/comms_scenario_utility.lua:3239
 #, lua-format
@@ -2498,9 +2398,7 @@ msgctxt "stationAssist-comms"
 msgid ""
 "Do you want the service jonque to go to you or to a waypoint? In either "
 "case, it will cost %.1f reputation."
-msgstr ""
-"Do you want the service jonque to go to you or to a waypoint? In either "
-"case, it will cost %.1f reputation."
+msgstr "Do you want the service jonque to go to you or to a waypoint? In either case, it will cost %.1f reputation."
 
 #: scripts/comms_scenario_utility.lua:3247
 msgctxt "stationAssist-comms"
@@ -2555,11 +2453,7 @@ msgid ""
 "\n"
 "Note: if you want to use a waypoint, you will have to back out, set one and "
 "return."
-msgstr ""
-"\n"
-"\n"
-"Note: if you want to use a waypoint, you will have to back out, set one and "
-"return."
+msgstr "\n\nNote: if you want to use a waypoint, you will have to back out, set one and return."
 
 #: scripts/comms_scenario_utility.lua:3373
 msgctxt "stationAssist-comms"
@@ -2568,11 +2462,7 @@ msgid ""
 "\n"
 "To use a waypoint, set one, then back out and return to use the rendezvous "
 "at waypoint option."
-msgstr ""
-"\n"
-"\n"
-"To use a waypoint, set one, then back out and return to use the rendezvous "
-"at waypoint option."
+msgstr "\n\nTo use a waypoint, set one, then back out and return to use the rendezvous at waypoint option."
 
 #: scripts/comms_scenario_utility.lua:3377
 msgctxt "stationAssist-comms"
@@ -2581,11 +2471,7 @@ msgid ""
 "\n"
 "You will need to set a waypoint, back out and return if you want the service "
 "jonque to meet you at a waypoint."
-msgstr ""
-"\n"
-"\n"
-"You will need to set a waypoint, back out and return if you want the service "
-"jonque to meet you at a waypoint."
+msgstr "\n\nYou will need to set a waypoint, back out and return if you want the service jonque to meet you at a waypoint."
 
 #: scripts/comms_scenario_utility.lua:3381
 msgctxt "stationAssist-comms"
@@ -2594,11 +2480,7 @@ msgid ""
 "\n"
 "Note: set waypoint, back out and return to send the service jonque to a "
 "waypoint."
-msgstr ""
-"\n"
-"\n"
-"Note: set waypoint, back out and return to send the service jonque to a "
-"waypoint."
+msgstr "\n\nNote: set waypoint, back out and return to send the service jonque to a waypoint."
 
 #: scripts/comms_scenario_utility.lua:3385
 #, lua-format
@@ -3094,36 +2976,28 @@ msgctxt "stationAssist-comms"
 msgid ""
 "Do you want the standard 500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP "
 "supply package or would you like to add something?"
-msgstr ""
-"Do you want the standard 500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP "
-"supply package or would you like to add something?"
+msgstr "Do you want the standard 500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP supply package or would you like to add something?"
 
 #: scripts/comms_scenario_utility.lua:4351
 msgctxt "stationAssist-comms"
 msgid ""
 "Would you like the standard package (500 energy, 1 nuke, 4 homings, 2 mines, "
 "1 EMP) or would you like to add something?"
-msgstr ""
-"Would you like the standard package (500 energy, 1 nuke, 4 homings, 2 mines, "
-"1 EMP) or would you like to add something?"
+msgstr "Would you like the standard package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or would you like to add something?"
 
 #: scripts/comms_scenario_utility.lua:4355
 msgctxt "stationAssist-comms"
 msgid ""
 "Add to standard package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or "
 "not?"
-msgstr ""
-"Add to standard package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or "
-"not?"
+msgstr "Add to standard package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or not?"
 
 #: scripts/comms_scenario_utility.lua:4359
 msgctxt "stationAssist-comms"
 msgid ""
 "Standard supply package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or "
 "more?"
-msgstr ""
-"Standard supply package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or "
-"more?"
+msgstr "Standard supply package (500 energy, 1 nuke, 4 homings, 2 mines, 1 EMP) or more?"
 
 #: scripts/comms_scenario_utility.lua:4367
 #, lua-format
@@ -3171,9 +3045,7 @@ msgctxt "stationAssist-comms"
 msgid ""
 "Supplies have been launched. You can find them %.1f units from waypoint %i "
 "on bearing %.1f"
-msgstr ""
-"Supplies have been launched. You can find them %.1f units from waypoint %i "
-"on bearing %.1f"
+msgstr "Supplies have been launched. You can find them %.1f units from waypoint %i on bearing %.1f"
 
 #: scripts/comms_scenario_utility.lua:4494
 #: scripts/comms_scenario_utility.lua:4691
@@ -3186,9 +3058,7 @@ msgctxt "stationAssist-comms"
 msgid ""
 "Our flinger has launched your supplies at waypoint %i. Look for them at %.1f "
 "units from waypoint, bearing %.1f"
-msgstr ""
-"Our flinger has launched your supplies at waypoint %i. Look for them at %.1f "
-"units from waypoint, bearing %.1f"
+msgstr "Our flinger has launched your supplies at waypoint %i. Look for them at %.1f units from waypoint, bearing %.1f"
 
 #: scripts/comms_scenario_utility.lua:4503
 #: scripts/comms_scenario_utility.lua:4700
@@ -3260,13 +3130,7 @@ msgid ""
 "drive. The flinger launches the supply drop using the station's flinger. The "
 "supply drop arrives quickly, but the flinger's not as accurate as a "
 "freighter."
-msgstr ""
-"A normal supply drop delivery is loaded onto a standard freighter and sent "
-"to the specified destination. Delivered by jump ship means it gets there "
-"quicker if it's farther away because the freighter is equipped with a jump "
-"drive. The flinger launches the supply drop using the station's flinger. The "
-"supply drop arrives quickly, but the flinger's not as accurate as a "
-"freighter."
+msgstr "A normal supply drop delivery is loaded onto a standard freighter and sent to the specified destination. Delivered by jump ship means it gets there quicker if it's farther away because the freighter is equipped with a jump drive. The flinger launches the supply drop using the station's flinger. The supply drop arrives quickly, but the flinger's not as accurate as a freighter."
 
 #: scripts/comms_scenario_utility.lua:5877
 msgctxt "station-comms"
@@ -3294,10 +3158,7 @@ msgid ""
 "We can have workers standing by in the docking bay to rapidly service your "
 "ship when you dock. However, they won't wait around forever. When do you "
 "think you will dock?"
-msgstr ""
-"We can have workers standing by in the docking bay to rapidly service your "
-"ship when you dock. However, they won't wait around forever. When do you "
-"think you will dock?"
+msgstr "We can have workers standing by in the docking bay to rapidly service your ship when you dock. However, they won't wait around forever. When do you think you will dock?"
 
 #: scripts/comms_scenario_utility.lua:5892
 #, lua-format
@@ -3305,9 +3166,7 @@ msgctxt "station-comms"
 msgid ""
 "We can direct dock workers to be ready to service your docked ship. They "
 "won't wait for long. How long before you dock with %s?"
-msgstr ""
-"We can direct dock workers to be ready to service your docked ship. They "
-"won't wait for long. How long before you dock with %s?"
+msgstr "We can direct dock workers to be ready to service your docked ship. They won't wait for long. How long before you dock with %s?"
 
 #: scripts/comms_scenario_utility.lua:5898
 msgctxt "station-comms"
@@ -3315,10 +3174,7 @@ msgid ""
 "To expedite your dock, we can have dock workers ready to load supplies and "
 "service your ship as soon as you dock. The workers won't hang around "
 "forever. When will you dock?"
-msgstr ""
-"To expedite your dock, we can have dock workers ready to load supplies and "
-"service your ship as soon as you dock. The workers won't hang around "
-"forever. When will you dock?"
+msgstr "To expedite your dock, we can have dock workers ready to load supplies and service your ship as soon as you dock. The workers won't hang around forever. When will you dock?"
 
 #: scripts/comms_scenario_utility.lua:5903
 #, lua-format
@@ -3327,10 +3183,7 @@ msgid ""
 "To reduce time spent docked at %s, we can hire dock workers to rapidly load "
 "and service %s as soon as you dock. However, we can only hire them for a "
 "limited period of time. When are you docking?"
-msgstr ""
-"To reduce time spent docked at %s, we can hire dock workers to rapidly load "
-"and service %s as soon as you dock. However, we can only hire them for a "
-"limited period of time. When are you docking?"
+msgstr "To reduce time spent docked at %s, we can hire dock workers to rapidly load and service %s as soon as you dock. However, we can only hire them for a limited period of time. When are you docking?"
 
 #: scripts/comms_scenario_utility.lua:5920
 #, lua-format
@@ -3526,10 +3379,7 @@ msgid ""
 "I represent station %s.\n"
 "I see that you have an expedited docking contract with station %s.\n"
 "Would you like to cancel it?"
-msgstr ""
-"I represent station %s.\n"
-"I see that you have an expedited docking contract with station %s.\n"
-"Would you like to cancel it?"
+msgstr "I represent station %s.\nI see that you have an expedited docking contract with station %s.\nWould you like to cancel it?"
 
 #: scripts/comms_scenario_utility.lua:6250
 #, lua-format
@@ -3537,9 +3387,7 @@ msgctxt "station-comms"
 msgid ""
 "Considering an expedited docking contract with %s, eh? What should be done "
 "about your existing expedited contract with %s? Cancel it?"
-msgstr ""
-"Considering an expedited docking contract with %s, eh? What should be done "
-"about your existing expedited contract with %s? Cancel it?"
+msgstr "Considering an expedited docking contract with %s, eh? What should be done about your existing expedited contract with %s? Cancel it?"
 
 #: scripts/comms_scenario_utility.lua:6258
 #, lua-format
@@ -3547,9 +3395,7 @@ msgctxt "station-comms"
 msgid ""
 "Want a fast dock with %s? What should be done about your current agreement "
 "with %s? Should it be cancelled?"
-msgstr ""
-"Want a fast dock with %s? What should be done about your current agreement "
-"with %s? Should it be cancelled?"
+msgstr "Want a fast dock with %s? What should be done about your current agreement with %s? Should it be cancelled?"
 
 #: scripts/comms_scenario_utility.lua:6266
 #, lua-format
@@ -3557,9 +3403,7 @@ msgctxt "station-comms"
 msgid ""
 "You can't set up a quick dock with %s until your quick dock with %s is done "
 "or cancelled. Shall I cancel it?"
-msgstr ""
-"You can't set up a quick dock with %s until your quick dock with %s is done "
-"or cancelled. Shall I cancel it?"
+msgstr "You can't set up a quick dock with %s until your quick dock with %s is done or cancelled. Shall I cancel it?"
 
 #: scripts/comms_scenario_utility.lua:6279
 #, lua-format
@@ -3620,8 +3464,7 @@ msgstr "No, keep existing expedited docking contract with %s"
 msgctxt "station-comms"
 msgid ""
 "Oops, I forgot about that. I need to keep the fast dock contract with %s"
-msgstr ""
-"Oops, I forgot about that. I need to keep the fast dock contract with %s"
+msgstr "Oops, I forgot about that. I need to keep the fast dock contract with %s"
 
 #: scripts/comms_scenario_utility.lua:6366
 #, lua-format
@@ -3635,9 +3478,7 @@ msgctxt "station-comms"
 msgid ""
 "Keep the fast dock plan with %s. Let's not waste the reputation already "
 "spent there"
-msgstr ""
-"Keep the fast dock plan with %s. Let's not waste the reputation already "
-"spent there"
+msgstr "Keep the fast dock plan with %s. Let's not waste the reputation already spent there"
 
 #: scripts/comms_scenario_utility.lua:6385
 #, lua-format
@@ -3667,33 +3508,27 @@ msgstr "Maintaining the fast dock contract with %s"
 msgctxt "station-comms"
 msgid ""
 "An expedited docking contract with a now defunct station has been cancelled."
-msgstr ""
-"An expedited docking contract with a now defunct station has been cancelled."
+msgstr "An expedited docking contract with a now defunct station has been cancelled."
 
 #: scripts/comms_scenario_utility.lua:6425
 msgctxt "station-comms"
 msgid ""
 "The station you had a fast dock contract with is gone. Contract cancelled."
-msgstr ""
-"The station you had a fast dock contract with is gone. Contract cancelled."
+msgstr "The station you had a fast dock contract with is gone. Contract cancelled."
 
 #: scripts/comms_scenario_utility.lua:6429
 msgctxt "station-comms"
 msgid ""
 "Since the station you were planning to fast dock with no longer exists, the "
 "contract has been cancelled."
-msgstr ""
-"Since the station you were planning to fast dock with no longer exists, the "
-"contract has been cancelled."
+msgstr "Since the station you were planning to fast dock with no longer exists, the contract has been cancelled."
 
 #: scripts/comms_scenario_utility.lua:6433
 msgctxt "station-comms"
 msgid ""
 "Your former fast dock station has ceased to exist. Expedited contract "
 "cancelled."
-msgstr ""
-"Your former fast dock station has ceased to exist. Expedited contract "
-"cancelled."
+msgstr "Your former fast dock station has ceased to exist. Expedited contract cancelled."
 
 #: scripts/comms_scenario_utility.lua:6457
 #, lua-format
@@ -4184,10 +4019,7 @@ msgid ""
 "%s\n"
 "%s.\n"
 "%s"
-msgstr ""
-"%s\n"
-"%s.\n"
-"%s"
+msgstr "%s\n%s.\n%s"
 
 #: scripts/comms_scenario_utility.lua:7933
 msgctxt "station-comms"
@@ -4274,9 +4106,7 @@ msgctxt "station-comms"
 msgid ""
 "List of goods being sold by %s:\n"
 "(good name, quantity, reputation cost)"
-msgstr ""
-"List of goods being sold by %s:\n"
-"(good name, quantity, reputation cost)"
+msgstr "List of goods being sold by %s:\n(good name, quantity, reputation cost)"
 
 #: scripts/comms_scenario_utility.lua:8062
 #, lua-format
@@ -4284,9 +4114,7 @@ msgctxt "station-comms"
 msgid ""
 "%s sells these goods:\n"
 "(good name, quantity, reputation cost)"
-msgstr ""
-"%s sells these goods:\n"
-"(good name, quantity, reputation cost)"
+msgstr "%s sells these goods:\n(good name, quantity, reputation cost)"
 
 #: scripts/comms_scenario_utility.lua:8069
 #, lua-format
@@ -4294,9 +4122,7 @@ msgctxt "station-comms"
 msgid ""
 "You can buy these goods at %s:\n"
 "(good name, quantity, reputation cost)"
-msgstr ""
-"You can buy these goods at %s:\n"
-"(good name, quantity, reputation cost)"
+msgstr "You can buy these goods at %s:\n(good name, quantity, reputation cost)"
 
 #: scripts/comms_scenario_utility.lua:8077
 #, lua-format
@@ -4304,9 +4130,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "%s, %s, %s"
-msgstr ""
-"%s\n"
-"%s, %s, %s"
+msgstr "%s\n%s, %s, %s"
 
 #: scripts/comms_scenario_utility.lua:8088
 #: scripts/comms_scenario_utility.lua:8261
@@ -4363,9 +4187,7 @@ msgctxt "station-comms"
 msgid ""
 "List of goods %s will buy:\n"
 "(good name, reputation)"
-msgstr ""
-"List of goods %s will buy:\n"
-"(good name, reputation)"
+msgstr "List of goods %s will buy:\n(good name, reputation)"
 
 #: scripts/comms_scenario_utility.lua:8174
 #, lua-format
@@ -4373,9 +4195,7 @@ msgctxt "station-comms"
 msgid ""
 "%s will buy these goods:\n"
 "(good name, reputation)"
-msgstr ""
-"%s will buy these goods:\n"
-"(good name, reputation)"
+msgstr "%s will buy these goods:\n(good name, reputation)"
 
 #: scripts/comms_scenario_utility.lua:8181
 #, lua-format
@@ -4389,9 +4209,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "%s, %s"
-msgstr ""
-"%s\n"
-"%s, %s"
+msgstr "%s\n%s, %s"
 
 #: scripts/comms_scenario_utility.lua:8199
 msgctxt "station-comms"
@@ -4422,10 +4240,7 @@ msgid ""
 "%s\n"
 "\n"
 "%s"
-msgstr ""
-"%s\n"
-"\n"
-"%s"
+msgstr "%s\n\n%s"
 
 #: scripts/comms_scenario_utility.lua:8229
 msgctxt "station-comms"
@@ -4457,10 +4272,7 @@ msgid ""
 "%s\n"
 "\n"
 "%s: %s"
-msgstr ""
-"%s\n"
-"\n"
-"%s: %s"
+msgstr "%s\n\n%s: %s"
 
 #: scripts/comms_scenario_utility.lua:8307
 #, lua-format
@@ -4621,9 +4433,7 @@ msgctxt "station-comms"
 msgid ""
 "Here's my summation of what you can find in the way of commerce at other "
 "stations:"
-msgstr ""
-"Here's my summation of what you can find in the way of commerce at other "
-"stations:"
+msgstr "Here's my summation of what you can find in the way of commerce at other stations:"
 
 #: scripts/comms_scenario_utility.lua:8687
 #: scripts/comms_scenario_utility.lua:8697
@@ -4632,9 +4442,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "%s in %s does not buy or sell goods."
-msgstr ""
-"%s\n"
-"%s in %s does not buy or sell goods."
+msgstr "%s\n%s in %s does not buy or sell goods."
 
 #: scripts/comms_scenario_utility.lua:8707
 #: scripts/comms_scenario_utility.lua:8713
@@ -4643,9 +4451,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "%s."
-msgstr ""
-"%s\n"
-"%s."
+msgstr "%s\n%s."
 
 #: scripts/comms_scenario_utility.lua:8725
 #: scripts/comms_scenario_utility.lua:8756
@@ -4679,9 +4485,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello, space traveler! It's a pleasure to see %s docking with us. How can we "
 "make your stay on %s more comfortable?"
-msgstr ""
-"Hello, space traveller! It's a pleasure to see %s docking with us. How can "
-"we make your stay on %s more comfortable?"
+msgstr "Hello, space traveller! It's a pleasure to see %s docking with us. How can we make your stay on %s more comfortable?"
 
 #: scripts/comms_scenario_utility.lua:8816
 #, lua-format
@@ -4689,9 +4493,7 @@ msgctxt "station-comms"
 msgid ""
 "Greetings, cosmic colleague! %s's docking is a cause for celebration here on "
 "%s. Any messages or updates to share?"
-msgstr ""
-"Greetings, cosmic colleague! %s's docking is a cause for celebration here on "
-"%s. Any messages or updates to share?"
+msgstr "Greetings, cosmic colleague! %s's docking is a cause for celebration here on %s. Any messages or updates to share?"
 
 #: scripts/comms_scenario_utility.lua:8827
 #, lua-format
@@ -4699,9 +4501,7 @@ msgctxt "station-comms"
 msgid ""
 "Good day, starfaring friend! Your arrival is like a cosmic reunion for %s. "
 "Any tales from your travels?"
-msgstr ""
-"Good day, starfaring friend! Your arrival is like a cosmic reunion for %s. "
-"Any tales from your travels?"
+msgstr "Good day, starfaring friend! Your arrival is like a cosmic reunion for %s. Any tales from your travels?"
 
 #: scripts/comms_scenario_utility.lua:8837
 #, lua-format
@@ -4709,9 +4509,7 @@ msgctxt "station-comms"
 msgid ""
 "Salutations, fellow communicator! %s has reached %s safe and sound. Anything "
 "exciting to share from your journey?"
-msgstr ""
-"Salutations, fellow communicator! %s has reached %s safe and sound. Anything "
-"exciting to share from your journey?"
+msgstr "Salutations, fellow communicator! %s has reached %s safe and sound. Anything exciting to share from your journey?"
 
 #: scripts/comms_scenario_utility.lua:8848
 #, lua-format
@@ -4725,9 +4523,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello, astral envoy! %s has made a stellar entrance. Any interesting "
 "discoveries on your voyage to %s?"
-msgstr ""
-"Hello, astral envoy! %s has made a stellar entrance. Any interesting "
-"discoveries on your voyage to %s?"
+msgstr "Hello, astral envoy! %s has made a stellar entrance. Any interesting discoveries on your voyage to %s?"
 
 #: scripts/comms_scenario_utility.lua:8869
 #, lua-format
@@ -4735,9 +4531,7 @@ msgctxt "station-comms"
 msgid ""
 "Salutations, space traveler! %s's arrival marks another chapter in %s's "
 "cosmic adventures. How can we assist you today?"
-msgstr ""
-"Salutations, space traveller! %s's arrival marks another chapter in %s's "
-"cosmic adventures. How can we assist you today?"
+msgstr "Salutations, space traveller! %s's arrival marks another chapter in %s's cosmic adventures. How can we assist you today?"
 
 #: scripts/comms_scenario_utility.lua:8880
 #, lua-format
@@ -4745,9 +4539,7 @@ msgctxt "station-comms"
 msgid ""
 "Welcome, %s! It's a pleasure to see you docking with %s. How's the cosmic "
 "voyage treating you?"
-msgstr ""
-"Welcome, %s! It's a pleasure to see you docking with %s. How's the cosmic "
-"voyage treating you?"
+msgstr "Welcome, %s! It's a pleasure to see you docking with %s. How's the cosmic voyage treating you?"
 
 #: scripts/comms_scenario_utility.lua:8891
 #, lua-format
@@ -4755,9 +4547,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello there, %s! Your arrival brings a new energy to %s. How was your "
 "journey?"
-msgstr ""
-"Hello there, %s! Your arrival brings a new energy to %s. How was your "
-"journey?"
+msgstr "Hello there, %s! Your arrival brings a new energy to %s. How was your journey?"
 
 #: scripts/comms_scenario_utility.lua:8902
 #, lua-format
@@ -4765,9 +4555,7 @@ msgctxt "station-comms"
 msgid ""
 "Greetings, %s! Welcome to our space station. It's an honor to have you on "
 "board."
-msgstr ""
-"Greetings, %s! Welcome to our space station. It's an honour to have you on "
-"board."
+msgstr "Greetings, %s! Welcome to our space station. It's an honour to have you on board."
 
 #: scripts/comms_scenario_utility.lua:8912
 #, lua-format
@@ -4775,9 +4563,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello, relay officer. I suppose we should acknowledge the docking of %s, as "
 "unremarkable as it may be."
-msgstr ""
-"Hello, relay officer. I suppose we should acknowledge the docking of %s, as "
-"unremarkable as it may be."
+msgstr "Hello, relay officer. I suppose we should acknowledge the docking of %s, as unremarkable as it may be."
 
 #: scripts/comms_scenario_utility.lua:8922
 #, lua-format
@@ -4785,9 +4571,7 @@ msgctxt "station-comms"
 msgid ""
 "Welcome, spacefaring communicator. %s docks, and the cosmos barely flinches. "
 "How typical."
-msgstr ""
-"Welcome, spacefaring communicator. %s docks, and the cosmos barely flinches. "
-"How typical."
+msgstr "Welcome, spacefaring communicator. %s docks, and the cosmos barely flinches. How typical."
 
 #: scripts/comms_scenario_utility.lua:8932
 #, lua-format
@@ -4795,9 +4579,7 @@ msgctxt "station-comms"
 msgid ""
 "Ah, the celestial messenger has arrived. Do enlighten us with tales of %s's "
 "travels, if you must."
-msgstr ""
-"Ah, the celestial messenger has arrived. Do enlighten us with tales of %s's "
-"travels, if you must."
+msgstr "Ah, the celestial messenger has arrived. Do enlighten us with tales of %s's travels, if you must."
 
 #: scripts/comms_scenario_utility.lua:8942
 #, lua-format
@@ -4805,9 +4587,7 @@ msgctxt "station-comms"
 msgid ""
 "Well, well, if it isn't %s. I trust your journey was at least mildly "
 "tolerable."
-msgstr ""
-"Well, well, if it isn't %s. I trust your journey was at least mildly "
-"tolerable."
+msgstr "Well, well, if it isn't %s. I trust your journey was at least mildly tolerable."
 
 #: scripts/comms_scenario_utility.lua:8952
 #, lua-format
@@ -4815,9 +4595,7 @@ msgctxt "station-comms"
 msgid ""
 "Ah, the starship %s graces us with its presence. How quaint. Welcome to our "
 "humble space station."
-msgstr ""
-"Ah, the starship %s graces us with its presence. How quaint. Welcome to our "
-"humble space station."
+msgstr "Ah, the starship %s graces us with its presence. How quaint. Welcome to our humble space station."
 
 #: scripts/comms_scenario_utility.lua:8962
 #, lua-format
@@ -4825,9 +4603,7 @@ msgctxt "station-comms"
 msgid ""
 "Welcome, spacefaring communicator. I hope %s's visit won't disrupt %s's "
 "delicate equilibrium too much."
-msgstr ""
-"Welcome, spacefaring communicator. I hope %s's visit won't disrupt %s's "
-"delicate equilibrium too much."
+msgstr "Welcome, spacefaring communicator. I hope %s's visit won't disrupt %s's delicate equilibrium too much."
 
 #: scripts/comms_scenario_utility.lua:8973
 #, lua-format
@@ -4835,9 +4611,7 @@ msgctxt "station-comms"
 msgid ""
 "Salutations, celestial correspondent. %s's docking disrupted our routine. "
 "What urgent message do you bring, if any?"
-msgstr ""
-"Salutations, celestial correspondent. %s's docking disrupted our routine. "
-"What urgent message do you bring, if any?"
+msgstr "Salutations, celestial correspondent. %s's docking disrupted our routine. What urgent message do you bring, if any?"
 
 #: scripts/comms_scenario_utility.lua:8983
 #, lua-format
@@ -4845,9 +4619,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello there, %s. Your arrival was as eagerly anticipated as a space debris "
 "collision. What's the news?"
-msgstr ""
-"Hello there, %s. Your arrival was as eagerly anticipated as a space debris "
-"collision. What's the news?"
+msgstr "Hello there, %s. Your arrival was as eagerly anticipated as a space debris collision. What's the news?"
 
 #: scripts/comms_scenario_utility.lua:8993
 #, lua-format
@@ -4855,9 +4627,7 @@ msgctxt "station-comms"
 msgid ""
 "Well, look who decided to drop by. What cosmic inconvenience brings %s to %s "
 "today?"
-msgstr ""
-"Well, look who decided to drop by. What cosmic inconvenience brings %s to %s "
-"today?"
+msgstr "Well, look who decided to drop by. What cosmic inconvenience brings %s to %s today?"
 
 #: scripts/comms_scenario_utility.lua:9004
 #, lua-format
@@ -4865,9 +4635,7 @@ msgctxt "station-comms"
 msgid ""
 "Oh, joy. The starship %s has graced us with their presence. What brings you "
 "here?"
-msgstr ""
-"Oh, joy. The starship %s has graced us with their presence. What brings you "
-"here?"
+msgstr "Oh, joy. The starship %s has graced us with their presence. What brings you here?"
 
 #: scripts/comms_scenario_utility.lua:9014
 #, lua-format
@@ -4875,9 +4643,7 @@ msgctxt "station-comms"
 msgid ""
 "Greetings, stellar correspondent. %s's docking is a source of mild "
 "irritation. What cosmic drama unfolds now?"
-msgstr ""
-"Greetings, stellar correspondent. %s's docking is a source of mild "
-"irritation. What cosmic drama unfolds now?"
+msgstr "Greetings, stellar correspondent. %s's docking is a source of mild irritation. What cosmic drama unfolds now?"
 
 #: scripts/comms_scenario_utility.lua:9024
 #, lua-format
@@ -4885,9 +4651,7 @@ msgctxt "station-comms"
 msgid ""
 "Welcome aboard, cosmic messenger. %s's docking better have a good reason. We "
 "have enough on our plate without your cosmic theatrics."
-msgstr ""
-"Welcome aboard, cosmic messenger. %s's docking better have a good reason. We "
-"have enough on our plate without your cosmic theatrics."
+msgstr "Welcome aboard, cosmic messenger. %s's docking better have a good reason. We have enough on our plate without your cosmic theatrics."
 
 #: scripts/comms_scenario_utility.lua:9034
 #, lua-format
@@ -4895,9 +4659,7 @@ msgctxt "station-comms"
 msgid ""
 "Hello, starbound emissary. %s's presence is less of a pleasure and more of a "
 "cosmic headache. What brings you to %s?"
-msgstr ""
-"Hello, starbound emissary. %s's presence is less of a pleasure and more of a "
-"cosmic headache. What brings you to %s?"
+msgstr "Hello, starbound emissary. %s's presence is less of a pleasure and more of a cosmic headache. What brings you to %s?"
 
 #: scripts/comms_scenario_utility.lua:9045
 #, lua-format
@@ -4905,9 +4667,7 @@ msgctxt "station-comms"
 msgid ""
 "Salutations, interstellar nuisance. %s's docking is the last thing we "
 "needed. What pressing crisis are you here to address?"
-msgstr ""
-"Salutations, interstellar nuisance. %s's docking is the last thing we "
-"needed. What pressing crisis are you here to address?"
+msgstr "Salutations, interstellar nuisance. %s's docking is the last thing we needed. What pressing crisis are you here to address?"
 
 #: scripts/comms_scenario_utility.lua:9293
 msgctxt "station-comms"
@@ -5187,72 +4947,56 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk looks up briefly at you then goes back to filing "
 "her nails."
-msgstr ""
-"The clerk behind the desk looks up briefly at you then goes back to filing "
-"her nails."
+msgstr "The clerk behind the desk looks up briefly at you then goes back to filing her nails."
 
 #: scripts/comms_scenario_utility.lua:9551
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk examines you then returns to grooming her "
 "tentacles."
-msgstr ""
-"The clerk behind the desk examines you then returns to grooming her "
-"tentacles."
+msgstr "The clerk behind the desk examines you then returns to grooming her tentacles."
 
 #: scripts/comms_scenario_utility.lua:9555
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk glances at you then returns to preening her "
 "feathers."
-msgstr ""
-"The clerk behind the desk glances at you then returns to preening her "
-"feathers."
+msgstr "The clerk behind the desk glances at you then returns to preening her feathers."
 
 #: scripts/comms_scenario_utility.lua:9559
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk pauses, points a cluster of antennae at you, then "
 "continues manipulating an elaborate keyboard."
-msgstr ""
-"The clerk behind the desk pauses, points a cluster of antennae at you, then "
-"continues manipulating an elaborate keyboard."
+msgstr "The clerk behind the desk pauses, points a cluster of antennae at you, then continues manipulating an elaborate keyboard."
 
 #: scripts/comms_scenario_utility.lua:9568
 msgctxt "cartographyOffice-comms"
 msgid ""
 "You can examine the virtual brochure on the coffee table, talk to the "
 "apprentice cartographer or talk to the master cartographer"
-msgstr ""
-"You can examine the virtual brochure on the coffee table, talk to the "
-"apprentice cartographer or talk to the master cartographer"
+msgstr "You can examine the virtual brochure on the coffee table, talk to the apprentice cartographer or talk to the master cartographer"
 
 #: scripts/comms_scenario_utility.lua:9572
 msgctxt "cartographyOffice-comms"
 msgid ""
 "You may read the virtual brochure on the coffee table, talk to the "
 "apprentice cartographer or talk to the master cartographer"
-msgstr ""
-"You may read the virtual brochure on the coffee table, talk to the "
-"apprentice cartographer or talk to the master cartographer"
+msgstr "You may read the virtual brochure on the coffee table, talk to the apprentice cartographer or talk to the master cartographer"
 
 #: scripts/comms_scenario_utility.lua:9576
 msgctxt "cartographyOffice-comms"
 msgid ""
 "You can look at the virtual brochure on the coffee table, speak with the "
 "apprentice cartographer or seek an audience with the master cartographer"
-msgstr ""
-"You can look at the virtual brochure on the coffee table, speak with the "
-"apprentice cartographer or seek an audience with the master cartographer"
+msgstr "You can look at the virtual brochure on the coffee table, speak with the apprentice cartographer or seek an audience with the master cartographer"
 
 #: scripts/comms_scenario_utility.lua:9580
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Options: Examine the virtual brochure at the kiosk, talk to the apprentice "
 "cartographer, or talk to the master cartographer"
-msgstr ""
-"Options: Examine the virtual brochure at the kiosk, talk to the apprentice "
-"cartographer, or talk to the master cartographer"
+msgstr "Options: Examine the virtual brochure at the kiosk, talk to the apprentice cartographer, or talk to the master cartographer"
 
 #: scripts/comms_scenario_utility.lua:9593
 msgctxt "cartographyOffice-comms"
@@ -5280,10 +5024,7 @@ msgid ""
 "The clerk responds in a bored voice, 'The apprentice knows the local area "
 "and is learning the broader area. The master knows the local and the broader "
 "area but can't be bothered with the local area.'"
-msgstr ""
-"The clerk responds in a bored voice, 'The apprentice knows the local area "
-"and is learning the broader area. The master knows the local and the broader "
-"area but can't be bothered with the local area.'"
+msgstr "The clerk responds in a bored voice, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but can't be bothered with the local area.'"
 
 #: scripts/comms_scenario_utility.lua:9618
 msgctxt "cartographyOffice-comms"
@@ -5292,11 +5033,7 @@ msgid ""
 "and is learning the broader area. The master knows the local and the broader "
 "area but feels as if the local area is beneath notice. You pay more to gain "
 "knowledge of the broader area.'"
-msgstr ""
-"The clerk pipes up enthusiastically, 'The apprentice knows the local area "
-"and is learning the broader area. The master knows the local and the broader "
-"area but feels as if the local area is beneath notice. You pay more to gain "
-"knowledge of the broader area.'"
+msgstr "The clerk pipes up enthusiastically, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but feels as if the local area is beneath notice. You pay more to gain knowledge of the broader area.'"
 
 #: scripts/comms_scenario_utility.lua:9622
 msgctxt "cartographyOffice-comms"
@@ -5305,11 +5042,7 @@ msgid ""
 "local area and is learning the broader area. The master knows the local and "
 "the broader area but defers inquiries about the local area to the "
 "apprentice.'"
-msgstr ""
-"The clerk points to a sign on the wall that reads, 'The apprentice knows the "
-"local area and is learning the broader area. The master knows the local and "
-"the broader area but defers inquiries about the local area to the "
-"apprentice.'"
+msgstr "The clerk points to a sign on the wall that reads, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but defers inquiries about the local area to the apprentice.'"
 
 #: scripts/comms_scenario_utility.lua:9626
 msgctxt "cartographyOffice-comms"
@@ -5318,11 +5051,7 @@ msgid ""
 "and is learning the broader area. The master knows the local and the broader "
 "area but can't be bothered with the local area. I trust you feel much more "
 "enlightened now.'"
-msgstr ""
-"The clerk responds in a neutral voice, 'The apprentice knows the local area "
-"and is learning the broader area. The master knows the local and the broader "
-"area but can't be bothered with the local area. I trust you feel much more "
-"enlightened now.'"
+msgstr "The clerk responds in a neutral voice, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but can't be bothered with the local area. I trust you feel much more enlightened now.'"
 
 #: scripts/comms_scenario_utility.lua:9639
 #, lua-format
@@ -5443,9 +5172,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Station sells: (good, quantity, cost)"
-msgstr ""
-"%s\n"
-"Station sells: (good, quantity, cost)"
+msgstr "%s\nStation sells: (good, quantity, cost)"
 
 #: scripts/comms_scenario_utility.lua:9831
 #: scripts/comms_scenario_utility.lua:10067
@@ -5456,9 +5183,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "   %s, %i, %i"
-msgstr ""
-"%s\n"
-"   %s, %i, %i"
+msgstr "%s\n   %s, %i, %i"
 
 #: scripts/comms_scenario_utility.lua:9848
 #: scripts/comms_scenario_utility.lua:10083
@@ -5469,9 +5194,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Station buys: (good, price)"
-msgstr ""
-"%s\n"
-"Station buys: (good, price)"
+msgstr "%s\nStation buys: (good, price)"
 
 #: scripts/comms_scenario_utility.lua:9861
 #: scripts/comms_scenario_utility.lua:10096
@@ -5482,9 +5205,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "   %s, %i"
-msgstr ""
-"%s\n"
-"   %s, %i"
+msgstr "%s\n   %s, %i"
 
 #: scripts/comms_scenario_utility.lua:9879
 #: scripts/comms_scenario_utility.lua:10114
@@ -5496,10 +5217,7 @@ msgid ""
 "%s\n"
 "General Information:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"General Information:\n"
-"   %s"
+msgstr "%s\nGeneral Information:\n   %s"
 
 #: scripts/comms_scenario_utility.lua:9893
 #: scripts/comms_scenario_utility.lua:10128
@@ -5511,10 +5229,7 @@ msgid ""
 "%s\n"
 "History:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"History:\n"
-"   %s"
+msgstr "%s\nHistory:\n   %s"
 
 #: scripts/comms_scenario_utility.lua:9907
 #: scripts/comms_scenario_utility.lua:10141
@@ -5526,10 +5241,7 @@ msgid ""
 "%s\n"
 "Gossip:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"Gossip:\n"
-"   %s"
+msgstr "%s\nGossip:\n   %s"
 
 #: scripts/comms_scenario_utility.lua:9929
 #: scripts/comms_scenario_utility.lua:10163
@@ -5631,14 +5343,7 @@ msgid ""
 "your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk clears her throat:\n"
-"\n"
-"My indicators show you have zero available waypoints. To get the most from "
-"the master cartographer, you should delete one or more so that he can update "
-"your systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk clears her throat:\n\nMy indicators show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
 #: scripts/comms_scenario_utility.lua:10271
 msgctxt "cartographyOffice-comms"
@@ -5650,14 +5355,7 @@ msgid ""
 "your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk subtly gets your attention:\n"
-"\n"
-"My indicators show you have zero available waypoints. To get the most from "
-"the master cartographer, you should delete one or more so that he can update "
-"your systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk subtly gets your attention:\n\nMy indicators show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
 #: scripts/comms_scenario_utility.lua:10276
 #, lua-format
@@ -5670,14 +5368,7 @@ msgid ""
 "update your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk clears her throat:\n"
-"\n"
-"My information on %s show you have zero available waypoints. To get the most "
-"from the master cartographer, you should delete one or more so that he can "
-"update your systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk clears her throat:\n\nMy information on %s show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
 #: scripts/comms_scenario_utility.lua:10283
 #, lua-format
@@ -5690,14 +5381,7 @@ msgid ""
 "systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk clears her throat:\n"
-"\n"
-"%s has zero available waypoints. To get the most from the master "
-"cartographer, you should delete one or more so that he can update your "
-"systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk clears her throat:\n\n%s has zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
 #: scripts/comms_scenario_utility.lua:10294
 msgctxt "cartographyOffice-comms"
@@ -5724,36 +5408,28 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "May I help you find a station or goods?"
-msgstr ""
-"Greetings,\n"
-"May I help you find a station or goods?"
+msgstr "Greetings,\nMay I help you find a station or goods?"
 
 #: scripts/comms_scenario_utility.lua:10333
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Hello,\n"
 "Would you like me to locate a station or some goods for you?"
-msgstr ""
-"Hello,\n"
-"Would you like me to locate a station or some goods for you?"
+msgstr "Hello,\nWould you like me to locate a station or some goods for you?"
 
 #: scripts/comms_scenario_utility.lua:10337
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Salutations,\n"
 "Are you more interested in stations or goods?"
-msgstr ""
-"Salutations,\n"
-"Are you more interested in stations or goods?"
+msgstr "Salutations,\nAre you more interested in stations or goods?"
 
 #: scripts/comms_scenario_utility.lua:10341
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "Would you prefer for me to locate a station or some goods for you?"
-msgstr ""
-"Greetings,\n"
-"Would you prefer for me to locate a station or some goods for you?"
+msgstr "Greetings,\nWould you prefer for me to locate a station or some goods for you?"
 
 #: scripts/comms_scenario_utility.lua:10346
 msgctxt "cartographyOffice-comms"
@@ -5799,9 +5475,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Added waypoint %i to your navigation system for %s"
-msgstr ""
-"%s\n"
-"Added waypoint %i to your navigation system for %s"
+msgstr "%s\nAdded waypoint %i to your navigation system for %s"
 
 #: scripts/comms_scenario_utility.lua:10472
 #: scripts/comms_scenario_utility.lua:10643
@@ -5810,9 +5484,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Note: this waypoint will be out of date shortly since %s is in motion"
-msgstr ""
-"%s\n"
-"Note: this waypoint will be out of date shortly since %s is in motion"
+msgstr "%s\nNote: this waypoint will be out of date shortly since %s is in motion"
 
 #: scripts/comms_scenario_utility.lua:10489
 msgctxt "cartographyOffice-comms"
@@ -6074,8 +5746,7 @@ msgstr "You need to stay docked for %s to disembark."
 msgctxt "station-comms"
 msgid ""
 "You must stay docked long enough for %s to get off of %s on to station %s."
-msgstr ""
-"You must stay docked long enough for %s to get off of %s on to station %s."
+msgstr "You must stay docked long enough for %s to get off of %s on to station %s."
 
 #: scripts/comms_scenario_utility.lua:10949
 #, lua-format
@@ -6101,17 +5772,14 @@ msgctxt "station-comms"
 msgid ""
 "%s thanks you as they walk away from %s down the short connecting tunnel to "
 "%s."
-msgstr ""
-"%s thanks you as they walk away from %s down the short connecting tunnel to "
-"%s."
+msgstr "%s thanks you as they walk away from %s down the short connecting tunnel to %s."
 
 #: scripts/comms_scenario_utility.lua:10989
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s disembarks at %s. You hear, 'I'll miss %s,' as footsteps echo back to %s."
-msgstr ""
-"%s disembarks at %s. You hear, 'I'll miss %s,' as footsteps echo back to %s."
+msgstr "%s disembarks at %s. You hear, 'I'll miss %s,' as footsteps echo back to %s."
 
 #: scripts/comms_scenario_utility.lua:11020
 #, lua-format
@@ -6119,9 +5787,7 @@ msgctxt "shipLog"
 msgid ""
 "%s disembarks at %s because %s has been destroyed. You receive %s reputation "
 "for your efforts."
-msgstr ""
-"%s disembarks at %s because %s has been destroyed. You receive %s reputation "
-"for your efforts."
+msgstr "%s disembarks at %s because %s has been destroyed. You receive %s reputation for your efforts."
 
 #: scripts/comms_scenario_utility.lua:11030
 #, lua-format
@@ -6129,9 +5795,7 @@ msgctxt "shipLog"
 msgid ""
 "%s leaves %s here at %s due to the destruction of %s. You still get %s "
 "reputation."
-msgstr ""
-"%s leaves %s here at %s due to the destruction of %s. You still get %s "
-"reputation."
+msgstr "%s leaves %s here at %s due to the destruction of %s. You still get %s reputation."
 
 #: scripts/comms_scenario_utility.lua:11041
 #, lua-format
@@ -6139,9 +5803,7 @@ msgctxt "shipLog"
 msgid ""
 "%s, %s's original destination, has been destroyed. %s disembarks here. You "
 "get %s reputation for trying."
-msgstr ""
-"%s, %s's original destination, has been destroyed. %s disembarks here. You "
-"get %s reputation for trying."
+msgstr "%s, %s's original destination, has been destroyed. %s disembarks here. You get %s reputation for trying."
 
 #: scripts/comms_scenario_utility.lua:11051
 #, lua-format
@@ -6149,9 +5811,7 @@ msgctxt "shipLog"
 msgid ""
 "Since %s has been destroyed, %s gets off here at %s. Your reputation goes up "
 "by %s."
-msgstr ""
-"Since %s has been destroyed, %s gets off here at %s. Your reputation goes up "
-"by %s."
+msgstr "Since %s has been destroyed, %s gets off here at %s. Your reputation goes up by %s."
 
 #: scripts/comms_scenario_utility.lua:11293
 msgctxt "station-comms"
@@ -6288,9 +5948,7 @@ msgctxt "station-comms"
 msgid ""
 "%s boards %s. 'Allow me to show you the guest quarters where you will stay "
 "for our journey to %s'"
-msgstr ""
-"%s boards %s. 'Allow me to show you the guest quarters where you will stay "
-"for our journey to %s'"
+msgstr "%s boards %s. 'Allow me to show you the guest quarters where you will stay for our journey to %s'"
 
 #: scripts/comms_scenario_utility.lua:11508
 #, lua-format
@@ -6323,8 +5981,7 @@ msgstr "Decline transportation mission"
 msgctxt "station-comms"
 msgid ""
 "You tell %s that you cannot take on any transportation missions at this time."
-msgstr ""
-"You tell %s that you cannot take on any transportation missions at this time."
+msgstr "You tell %s that you cannot take on any transportation missions at this time."
 
 #: scripts/comms_scenario_utility.lua:11544
 #, lua-format
@@ -6366,8 +6023,7 @@ msgstr "%s removes %s transport mission offer from the message board."
 msgctxt "station-comms"
 msgid ""
 "%s gestures and %s transport mission offer disappears from the message board."
-msgstr ""
-"%s gestures and %s transport mission offer disappears from the message board."
+msgstr "%s gestures and %s transport mission offer disappears from the message board."
 
 #: scripts/comms_scenario_utility.lua:11628
 #, lua-format
@@ -6444,12 +6100,7 @@ msgid ""
 "the cargo and requested the station authorities handle it for the family of "
 "%s. You received %s reputation for your efforts. The mission has been "
 "removed from your mission log."
-msgstr ""
-"Automated systems on %s have informed you of the destruction of station %s. "
-"Your mission to deliver cargo for %s to %s is no longer valid. You unloaded "
-"the cargo and requested the station authorities handle it for the family of "
-"%s. You received %s reputation for your efforts. The mission has been "
-"removed from your mission log."
+msgstr "Automated systems on %s have informed you of the destruction of station %s. Your mission to deliver cargo for %s to %s is no longer valid. You unloaded the cargo and requested the station authorities handle it for the family of %s. You received %s reputation for your efforts. The mission has been removed from your mission log."
 
 #: scripts/comms_scenario_utility.lua:11754
 #, lua-format
@@ -6459,11 +6110,7 @@ msgid ""
 "mission for %s is no longer valid. You unload %s's cargo for %s authorities "
 "to handle it for %s family. You receive %s reputation for your efforts. The "
 "cargo mission has been removed from your mission log."
-msgstr ""
-"Records on %s inform you that %s has been destroyed. Thus, your cargo "
-"mission for %s is no longer valid. You unload %s's cargo for %s authorities "
-"to handle it for %s family. You receive %s reputation for your efforts. The "
-"cargo mission has been removed from your mission log."
+msgstr "Records on %s inform you that %s has been destroyed. Thus, your cargo mission for %s is no longer valid. You unload %s's cargo for %s authorities to handle it for %s family. You receive %s reputation for your efforts. The cargo mission has been removed from your mission log."
 
 #: scripts/comms_scenario_utility.lua:11767
 #, lua-format
@@ -6473,11 +6120,7 @@ msgid ""
 "%s's cargo. You unload it, asking %s's personnel to take care of it for the "
 "%s family. You still get %s reputation. You remove the mission from your "
 "task list."
-msgstr ""
-"You see on %s's status board that %s was destroyed. So, you can't deliver "
-"%s's cargo. You unload it, asking %s's personnel to take care of it for the "
-"%s family. You still get %s reputation. You remove the mission from your "
-"task list."
+msgstr "You see on %s's status board that %s was destroyed. So, you can't deliver %s's cargo. You unload it, asking %s's personnel to take care of it for the %s family. You still get %s reputation. You remove the mission from your task list."
 
 #: scripts/comms_scenario_utility.lua:11779
 #, lua-format
@@ -6486,10 +6129,7 @@ msgid ""
 "%s requests %s's cargo on behalf of their family. %s has been destroyed. You "
 "unload the cargo and post a message of condolences for %s family. You "
 "receive %s reputation and delete the mission from your task list."
-msgstr ""
-"%s requests %s's cargo on behalf of their family. %s has been destroyed. You "
-"unload the cargo and post a message of condolences for %s family. You "
-"receive %s reputation and delete the mission from your task list."
+msgstr "%s requests %s's cargo on behalf of their family. %s has been destroyed. You unload the cargo and post a message of condolences for %s family. You receive %s reputation and delete the mission from your task list."
 
 #: scripts/comms_scenario_utility.lua:11807
 #, lua-format
@@ -6564,10 +6204,7 @@ msgid ""
 "Automated systems on %s have informed you of the destruction of station %s. "
 "Your mission to retrieve cargo for %s from %s is no longer valid and has "
 "been removed from your mission log."
-msgstr ""
-"Automated systems on %s have informed you of the destruction of station %s. "
-"Your mission to retrieve cargo for %s from %s is no longer valid and has "
-"been removed from your mission log."
+msgstr "Automated systems on %s have informed you of the destruction of station %s. Your mission to retrieve cargo for %s from %s is no longer valid and has been removed from your mission log."
 
 #: scripts/comms_scenario_utility.lua:11920
 #, lua-format
@@ -6576,10 +6213,7 @@ msgid ""
 "Records on %s inform you that %s has been destroyed. Thus, your cargo "
 "retrieval mission for %s is no longer valid. It's been removed from your "
 "mission task list."
-msgstr ""
-"Records on %s inform you that %s has been destroyed. Thus, your cargo "
-"retrieval mission for %s is no longer valid. It's been removed from your "
-"mission task list."
+msgstr "Records on %s inform you that %s has been destroyed. Thus, your cargo retrieval mission for %s is no longer valid. It's been removed from your mission task list."
 
 #: scripts/comms_scenario_utility.lua:11929
 #, lua-format
@@ -6587,9 +6221,7 @@ msgctxt "shipLog"
 msgid ""
 "You see on %s's status board that %s was destroyed. So, you can't pick up "
 "%s's cargo. You remove the mission from your task list."
-msgstr ""
-"You see on %s's status board that %s was destroyed. So, you can't pick up "
-"%s's cargo. You remove the mission from your task list."
+msgstr "You see on %s's status board that %s was destroyed. So, you can't pick up %s's cargo. You remove the mission from your task list."
 
 #: scripts/comms_scenario_utility.lua:11938
 #, lua-format
@@ -6598,10 +6230,7 @@ msgid ""
 "%s informs you that %s was destroyed. This invalidates your mission to get "
 "%s's cargo from %s. You delete the mission from your task list and send an "
 "explanatory message to %s"
-msgstr ""
-"%s informs you that %s was destroyed. This invalidates your mission to get "
-"%s's cargo from %s. You delete the mission from your task list and send an "
-"explanatory message to %s"
+msgstr "%s informs you that %s was destroyed. This invalidates your mission to get %s's cargo from %s. You delete the mission from your task list and send an explanatory message to %s"
 
 #: scripts/comms_scenario_utility.lua:12141
 msgctxt "station-comms"
@@ -6632,9 +6261,7 @@ msgctxt "station-comms"
 msgid ""
 "%s wishes you to pick up %s cargo from %s station %s in sector %s and "
 "deliver it here."
-msgstr ""
-"%s wishes you to pick up %s cargo from %s station %s in sector %s and "
-"deliver it here."
+msgstr "%s wishes you to pick up %s cargo from %s station %s in sector %s and deliver it here."
 
 #: scripts/comms_scenario_utility.lua:12172
 #, lua-format
@@ -6642,9 +6269,7 @@ msgctxt "station-comms"
 msgid ""
 "%s wants to hire you to get cargo from %s station %s in %s and deliver it "
 "here (%s)."
-msgstr ""
-"%s wants to hire you to get cargo from %s station %s in %s and deliver it "
-"here (%s)."
+msgstr "%s wants to hire you to get cargo from %s station %s in %s and deliver it here (%s)."
 
 #: scripts/comms_scenario_utility.lua:12183
 #, lua-format
@@ -6652,9 +6277,7 @@ msgctxt "station-comms"
 msgid ""
 "Mission: Get cargo from %s station %s in sector %s for %s and bring it back "
 "here."
-msgstr ""
-"Mission: Get cargo from %s station %s in sector %s for %s and bring it back "
-"here."
+msgstr "Mission: Get cargo from %s station %s in sector %s for %s and bring it back here."
 
 #: scripts/comms_scenario_utility.lua:12193
 #, lua-format
@@ -6662,17 +6285,14 @@ msgctxt "station-comms"
 msgid ""
 "Task: Get cargo for %s from %s and deliver it here. %s is a %s station in "
 "sector %s."
-msgstr ""
-"Task: Get cargo for %s from %s and deliver it here. %s is a %s station in "
-"sector %s."
+msgstr "Task: Get cargo for %s from %s and deliver it here. %s is a %s station in sector %s."
 
 #: scripts/comms_scenario_utility.lua:12206
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "Retrieving and delivering %s cargo would increase your reputation by %s."
-msgstr ""
-"Retrieving and delivering %s cargo would increase your reputation by %s."
+msgstr "Retrieving and delivering %s cargo would increase your reputation by %s."
 
 #: scripts/comms_scenario_utility.lua:12214
 #, lua-format
@@ -6685,8 +6305,7 @@ msgstr "Getting %s cargo from %s would boost your reputation by %s."
 msgctxt "station-comms"
 msgid ""
 "Your reputation would go up by %s if you completed this cargo mission for %s."
-msgstr ""
-"Your reputation would go up by %s if you completed this cargo mission for %s."
+msgstr "Your reputation would go up by %s if you completed this cargo mission for %s."
 
 #: scripts/comms_scenario_utility.lua:12231
 #, lua-format
@@ -6742,17 +6361,14 @@ msgctxt "station-comms"
 msgid ""
 "%s thanks you and contacts station %s to let them know that %s will be "
 "picking up %s cargo."
-msgstr ""
-"%s thanks you and contacts station %s to let them know that %s will be "
-"picking up %s cargo."
+msgstr "%s thanks you and contacts station %s to let them know that %s will be picking up %s cargo."
 
 #: scripts/comms_scenario_utility.lua:12326
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s contacts station %s to let them know that %s will be retrieving %s cargo."
-msgstr ""
-"%s contacts station %s to let them know that %s will be retrieving %s cargo."
+msgstr "%s contacts station %s to let them know that %s will be retrieving %s cargo."
 
 #: scripts/comms_scenario_utility.lua:12336
 #, lua-format
@@ -6796,8 +6412,7 @@ msgstr "You tell %s that you cannot take on any cargo missions at this time."
 #, lua-format
 msgctxt "station-comms"
 msgid "You inform %s that you are unable to get any cargo for %s at this time."
-msgstr ""
-"You inform %s that you are unable to get any cargo for %s at this time."
+msgstr "You inform %s that you are unable to get any cargo for %s at this time."
 
 #: scripts/comms_scenario_utility.lua:12389
 #, lua-format
@@ -6810,8 +6425,7 @@ msgstr "'Sorry, %s. We can't retrieve your cargo at this time.'"
 msgctxt "station-comms"
 msgid ""
 "'%s can't get cargo for you you right now, %s. Sorry about that. Good luck.'"
-msgstr ""
-"'%s can't get cargo for you you right now, %s. Sorry about that. Good luck.'"
+msgstr "'%s can't get cargo for you you right now, %s. Sorry about that. Good luck.'"
 
 #: scripts/comms_scenario_utility.lua:12409
 msgctxt "station-comms"
@@ -6829,8 +6443,7 @@ msgstr "%s removes %s cargo retrieval mission offer from the message board."
 msgctxt "station-comms"
 msgid ""
 "%s gestures and %s cargo mission offer disappears from the message board."
-msgstr ""
-"%s gestures and %s cargo mission offer disappears from the message board."
+msgstr "%s gestures and %s cargo mission offer disappears from the message board."
 
 #: scripts/comms_scenario_utility.lua:12707
 msgctxt "situationReport-comms"
@@ -6857,9 +6470,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "Certain station services could use improvement. Which one are you interested "
 "in?"
-msgstr ""
-"Certain station services could use improvement. Which one are you interested "
-"in?"
+msgstr "Certain station services could use improvement. Which one are you interested in?"
 
 #: scripts/comms_scenario_utility.lua:12729
 #, lua-format
@@ -7039,9 +6650,7 @@ msgctxt "situationReport-comms"
 msgid ""
 "%s could be improved with %s. You may be able to get %s from stations or "
 "transports."
-msgstr ""
-"%s could be improved with %s. You may be able to get %s from stations or "
-"transports."
+msgstr "%s could be improved with %s. You may be able to get %s from stations or transports."
 
 #: scripts/comms_scenario_utility.lua:13064
 #, lua-format
@@ -7059,72 +6668,56 @@ msgctxt "situationReport-comms"
 msgid ""
 "We can recharge again! Come back any time to have your batteries instantly "
 "recharged."
-msgstr ""
-"We can recharge again! Come back any time to have your batteries instantly "
-"recharged."
+msgstr "We can recharge again! Come back any time to have your batteries instantly recharged."
 
 #: scripts/comms_scenario_utility.lua:13136
 msgctxt "situationReport-comms"
 msgid ""
 "We can repair hulls again! Come back any time to have your hull instantly "
 "repaired."
-msgstr ""
-"We can repair hulls again! Come back any time to have your hull instantly "
-"repaired."
+msgstr "We can repair hulls again! Come back any time to have your hull instantly repaired."
 
 #: scripts/comms_scenario_utility.lua:13167
 msgctxt "situationReport-comms"
 msgid ""
 "We can restock scan probes again! Come back any time to have your scan "
 "probes instantly restocked."
-msgstr ""
-"We can restock scan probes again! Come back any time to have your scan "
-"probes instantly restocked."
+msgstr "We can restock scan probes again! Come back any time to have your scan probes instantly restocked."
 
 #: scripts/comms_scenario_utility.lua:13200
 msgctxt "situationReport-comms"
 msgid ""
 "We can replenish nukes again! Come back any time to have your supply of "
 "nukes replenished."
-msgstr ""
-"We can replenish nukes again! Come back any time to have your supply of "
-"nukes replenished."
+msgstr "We can replenish nukes again! Come back any time to have your supply of nukes replenished."
 
 #: scripts/comms_scenario_utility.lua:13233
 msgctxt "situationReport-comms"
 msgid ""
 "We can replenish EMPs again! Come back any time to have your supply of EMPs "
 "replenished."
-msgstr ""
-"We can replenish EMPs again! Come back any time to have your supply of EMPs "
-"replenished."
+msgstr "We can replenish EMPs again! Come back any time to have your supply of EMPs replenished."
 
 #: scripts/comms_scenario_utility.lua:13264
 msgctxt "situationReport-comms"
 msgid ""
 "We can replenish homing missiles again! Come back any time to have your "
 "supply of homing missiles replenished."
-msgstr ""
-"We can replenish homing missiles again! Come back any time to have your "
-"supply of homing missiles replenished."
+msgstr "We can replenish homing missiles again! Come back any time to have your supply of homing missiles replenished."
 
 #: scripts/comms_scenario_utility.lua:13297
 msgctxt "situationReport-comms"
 msgid ""
 "We can replenish mines again! Come back any time to have your supply of "
 "mines replenished."
-msgstr ""
-"We can replenish mines again! Come back any time to have your supply of "
-"mines replenished."
+msgstr "We can replenish mines again! Come back any time to have your supply of mines replenished."
 
 #: scripts/comms_scenario_utility.lua:13328
 msgctxt "situationReport-comms"
 msgid ""
 "We can replenish HVLIs again! Come back any time to have your supply of high "
 "velocity lead impactors replenished."
-msgstr ""
-"We can replenish HVLIs again! Come back any time to have your supply of high "
-"velocity lead impactors replenished."
+msgstr "We can replenish HVLIs again! Come back any time to have your supply of high velocity lead impactors replenished."
 
 #: scripts/comms_scenario_utility.lua:13348
 msgctxt "situationReport-comms"
@@ -7374,18 +6967,14 @@ msgctxt "ammo-comms"
 msgid ""
 "We double checked and all of your nukes are primed, charged and ready to "
 "destroy their targets."
-msgstr ""
-"We double checked and all of your nukes are primed, charged and ready to "
-"destroy their targets."
+msgstr "We double checked and all of your nukes are primed, charged and ready to destroy their targets."
 
 #: scripts/comms_scenario_utility.lua:13602
 msgctxt "ammo-comms"
 msgid ""
 "Every one of your nukes are already fully prepared for launch. Happy "
 "explosions to you!"
-msgstr ""
-"Every one of your nukes are already fully prepared for launch. Happy "
-"explosions to you!"
+msgstr "Every one of your nukes are already fully prepared for launch. Happy explosions to you!"
 
 #: scripts/comms_scenario_utility.lua:13610
 msgctxt "ammo-comms"
@@ -7507,8 +7096,7 @@ msgstr "Get %i (%i x %i = %i reputation)"
 #: scripts/comms_scenario_utility.lua:13781
 msgctxt "ammo-comms"
 msgid "We loaded the ordnance you requested so you're ready to explode things."
-msgstr ""
-"We loaded the ordnance you requested so you're ready to explode things."
+msgstr "We loaded the ordnance you requested so you're ready to explode things."
 
 #: scripts/comms_scenario_utility.lua:13786
 #, lua-format
@@ -7516,9 +7104,7 @@ msgctxt "ammo-comms"
 msgid ""
 "We provided the ordnance requested (amount: %i) You are ready to make things "
 "explode."
-msgstr ""
-"We provided the ordnance requested (amount: %i) You are ready to make things "
-"explode."
+msgstr "We provided the ordnance requested (amount: %i) You are ready to make things explode."
 
 #: scripts/comms_scenario_utility.lua:13793
 #, lua-format
@@ -7551,8 +7137,7 @@ msgstr "You got one weapon charge of the type you asked for."
 msgctxt "ammo-comms"
 msgid ""
 "We were able to provide you with one of the ordnance type you requested."
-msgstr ""
-"We were able to provide you with one of the ordnance type you requested."
+msgstr "We were able to provide you with one of the ordnance type you requested."
 
 #: scripts/comms_scenario_utility.lua:13836
 msgctxt "ammo-comms"
@@ -7596,8 +7181,7 @@ msgstr "You got %i of the weapon charges you asked for."
 #, lua-format
 msgctxt "ammo-comms"
 msgid "We were able to provide you with %i of the ordnance type you requested."
-msgstr ""
-"We were able to provide you with %i of the ordnance type you requested."
+msgstr "We were able to provide you with %i of the ordnance type you requested."
 
 #: scripts/comms_scenario_utility.lua:14011
 msgctxt "trade-comms"
@@ -7691,9 +7275,7 @@ msgctxt "trade-comms"
 msgid ""
 "You undocked before the repair crew you wanted to hire could come aboard "
 "from %s"
-msgstr ""
-"You undocked before the repair crew you wanted to hire could come aboard "
-"from %s"
+msgstr "You undocked before the repair crew you wanted to hire could come aboard from %s"
 
 #: scripts/comms_scenario_utility.lua:14176
 msgctxt "trade-comms"
@@ -7722,18 +7304,14 @@ msgctxt "trade-comms"
 msgid ""
 "A possible repair recruit is awaiting final certification. They should be "
 "available in "
-msgstr ""
-"A possible repair recruit is awaiting final certification. They should be "
-"available in "
+msgstr "A possible repair recruit is awaiting final certification. They should be available in "
 
 #: scripts/comms_scenario_utility.lua:14215
 msgctxt "trade-comms"
 msgid ""
 "There's one repair crew candidate completing their license application. They "
 "should be available in "
-msgstr ""
-"There's one repair crew candidate completing their license application. They "
-"should be available in "
+msgstr "There's one repair crew candidate completing their license application. They should be available in "
 
 #: scripts/comms_scenario_utility.lua:14219
 msgctxt "trade-comms"
@@ -7824,8 +7402,7 @@ msgstr "You need to stay docked to get coolant."
 #, lua-format
 msgctxt "trade-comms"
 msgid "You must stay docked long enough for your coolant to be loaded on to %s"
-msgstr ""
-"You must stay docked long enough for your coolant to be loaded on to %s"
+msgstr "You must stay docked long enough for your coolant to be loaded on to %s"
 
 #: scripts/comms_scenario_utility.lua:14384
 #, lua-format
@@ -7859,8 +7436,7 @@ msgstr "%s has provided you with some additional coolant"
 msgctxt "trade-comms"
 msgid ""
 "We are in the process of making more coolant. It should be available in "
-msgstr ""
-"We are in the process of making more coolant. It should be available in "
+msgstr "We are in the process of making more coolant. It should be available in "
 
 #: scripts/comms_scenario_utility.lua:14471
 msgctxt "trade-comms"
@@ -7993,8 +7569,7 @@ msgstr "You need to stay docked to trade for the repair."
 msgctxt "trade-comms"
 msgid ""
 "You must stay docked long enough for the repair by %s to %s to be completed."
-msgstr ""
-"You must stay docked long enough for the repair by %s to %s to be completed."
+msgstr "You must stay docked long enough for the repair by %s to %s to be completed."
 
 #: scripts/comms_scenario_utility.lua:14661
 #, lua-format
@@ -8045,9 +7620,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "What primary ship system can %s work on to bring %s back into good working "
 "order?"
-msgstr ""
-"What primary ship system can %s work on to bring %s back into good working "
-"order?"
+msgstr "What primary ship system can %s work on to bring %s back into good working order?"
 
 #: scripts/comms_scenario_utility.lua:14827
 #, lua-format
@@ -8067,9 +7640,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "We will put %s repair technicians to work on your %s maximum health "
 "immediately."
-msgstr ""
-"We will put %s repair technicians to work on your %s maximum health "
-"immediately."
+msgstr "We will put %s repair technicians to work on your %s maximum health immediately."
 
 #: scripts/comms_scenario_utility.lua:14872
 #, lua-format
@@ -8083,9 +7654,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "We put our most qualified repair technicians to work on your %s maximum "
 "health."
-msgstr ""
-"We put our most qualified repair technicians to work on your %s maximum "
-"health."
+msgstr "We put our most qualified repair technicians to work on your %s maximum health."
 
 #: scripts/comms_scenario_utility.lua:14929
 #: scripts/comms_scenario_utility.lua:14930
@@ -8279,8 +7848,7 @@ msgstr "The %s coolant pump has been tuned to original specifications."
 msgctxt "stationServices-comms"
 msgid ""
 "We've returned the %s coolant pump to its manufacturer's specifications."
-msgstr ""
-"We've returned the %s coolant pump to its manufacturer's specifications."
+msgstr "We've returned the %s coolant pump to its manufacturer's specifications."
 
 #: scripts/comms_scenario_utility.lua:15291
 #, lua-format
@@ -8334,8 +7902,7 @@ msgstr "%s can tune the power transfer rate for these systems:"
 msgctxt "stationServices-comms"
 msgid ""
 "The power transfer rate for %s has been tuned to original specifications."
-msgstr ""
-"The power transfer rate for %s has been tuned to original specifications."
+msgstr "The power transfer rate for %s has been tuned to original specifications."
 
 #: scripts/comms_scenario_utility.lua:15448
 #, lua-format
@@ -8349,9 +7916,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "We've returned the %s power transfer rate to its manufacturer's "
 "specifications."
-msgstr ""
-"We've returned the %s power transfer rate to its manufacturer's "
-"specifications."
+msgstr "We've returned the %s power transfer rate to its manufacturer's specifications."
 
 #: scripts/comms_scenario_utility.lua:15462
 #, lua-format
@@ -8359,9 +7924,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "%s technicians have tuned the %s power transfer rate to its original "
 "specifications."
-msgstr ""
-"%s technicians have tuned the %s power transfer rate to its original "
-"specifications."
+msgstr "%s technicians have tuned the %s power transfer rate to its original specifications."
 
 #: scripts/comms_scenario_utility.lua:15535
 msgctxt "stationServices-comms"
@@ -8421,8 +7984,7 @@ msgstr "The %s heat sensitivity has been tuned to original specifications."
 msgctxt "stationServices-comms"
 msgid ""
 "We've returned the %s heat sensitivity to its manufacturer's specifications."
-msgstr ""
-"We've returned the %s heat sensitivity to its manufacturer's specifications."
+msgstr "We've returned the %s heat sensitivity to its manufacturer's specifications."
 
 #: scripts/comms_scenario_utility.lua:15633
 #, lua-format
@@ -8430,9 +7992,7 @@ msgctxt "stationServices-comms"
 msgid ""
 "%s technicians have tuned the %s heat sensitivity to its original "
 "specifications."
-msgstr ""
-"%s technicians have tuned the %s heat sensitivity to its original "
-"specifications."
+msgstr "%s technicians have tuned the %s heat sensitivity to its original specifications."
 
 #: scripts/comms_scenario_utility.lua:15711
 msgctxt "stationServices-comms"
@@ -8514,9 +8074,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "Premium Trade Good: certified and supervised technician performs the upgrade "
 "in exchange for cargo on your ship."
-msgstr ""
-"Premium Trade Good: certified and supervised technician performs the upgrade "
-"in exchange for cargo on your ship."
+msgstr "Premium Trade Good: certified and supervised technician performs the upgrade in exchange for cargo on your ship."
 
 #: scripts/comms_scenario_utility.lua:15939
 #, lua-format
@@ -8540,9 +8098,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "Trade Off: freelance technician performs the upgrade, but another system "
 "will be modified."
-msgstr ""
-"Trade Off: freelance technician performs the upgrade, but another system "
-"will be modified."
+msgstr "Trade Off: freelance technician performs the upgrade, but another system will be modified."
 
 #: scripts/comms_scenario_utility.lua:15974
 #, lua-format
@@ -8567,9 +8123,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "We've got %i ways to provide the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"We've got %i ways to provide the %s upgrade (%s):\n"
-"%s"
+msgstr "We've got %i ways to provide the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16117
 #, lua-format
@@ -8577,9 +8131,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "There are %i ways for you to get the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"There are %i ways for you to get the %s upgrade (%s):\n"
-"%s"
+msgstr "There are %i ways for you to get the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16127
 #, lua-format
@@ -8587,9 +8139,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "%s has %i ways to provide the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"%s has %i ways to provide the %s upgrade (%s):\n"
-"%s"
+msgstr "%s has %i ways to provide the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16138
 #, lua-format
@@ -8597,9 +8147,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "%s can provide the %s upgrade (%s) in %i different ways:\n"
 "%s"
-msgstr ""
-"%s can provide the %s upgrade (%s) in %i different ways:\n"
-"%s"
+msgstr "%s can provide the %s upgrade (%s) in %i different ways:\n%s"
 
 #: scripts/comms_scenario_utility.lua:16155
 #, lua-format
@@ -8607,9 +8155,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "We've got one way to provide the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"We've got one way to provide the %s upgrade (%s):\n"
-"%s"
+msgstr "We've got one way to provide the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16164
 #, lua-format
@@ -8617,9 +8163,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "There is one way for you to get the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"There is one way for you to get the %s upgrade (%s):\n"
-"%s"
+msgstr "There is one way for you to get the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16173
 #, lua-format
@@ -8627,9 +8171,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "%s has one way to provide the %s upgrade (%s):\n"
 "%s"
-msgstr ""
-"%s has one way to provide the %s upgrade (%s):\n"
-"%s"
+msgstr "%s has one way to provide the %s upgrade (%s):\n%s"
 
 #: scripts/comms_scenario_utility.lua:16183
 #, lua-format
@@ -8637,9 +8179,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "%s can provide the %s upgrade (%s) in one way:\n"
 "%s"
-msgstr ""
-"%s can provide the %s upgrade (%s) in one way:\n"
-"%s"
+msgstr "%s can provide the %s upgrade (%s) in one way:\n%s"
 
 #: scripts/comms_scenario_utility.lua:16206
 #, lua-format
@@ -8658,17 +8198,14 @@ msgctxt "trade-comms"
 msgid ""
 "You must stay docked long enough for a trade for upgrade between %s and %s "
 "to be completed."
-msgstr ""
-"You must stay docked long enough for a trade for upgrade between %s and %s "
-"to be completed."
+msgstr "You must stay docked long enough for a trade for upgrade between %s and %s to be completed."
 
 #: scripts/comms_scenario_utility.lua:16237
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "You undocked before %s could complete the trade for upgrade you requested."
-msgstr ""
-"You undocked before %s could complete the trade for upgrade you requested."
+msgstr "You undocked before %s could complete the trade for upgrade you requested."
 
 #: scripts/comms_scenario_utility.lua:16269
 #: scripts/comms_scenario_utility.lua:16390
@@ -8771,37 +8308,28 @@ msgid ""
 "What kind of upgrade are you interested in? We can provide the following "
 "upgrades\n"
 "system: description"
-msgstr ""
-"What kind of upgrade are you interested in? We can provide the following "
-"upgrades\n"
-"system: description"
+msgstr "What kind of upgrade are you interested in? We can provide the following upgrades\nsystem: description"
 
 #: scripts/comms_scenario_utility.lua:16734
 msgctxt "upgrade-comms"
 msgid ""
 "Which of these upgrades are you interested in?\n"
 "system: description"
-msgstr ""
-"Which of these upgrades are you interested in?\n"
-"system: description"
+msgstr "Which of these upgrades are you interested in?\nsystem: description"
 
 #: scripts/comms_scenario_utility.lua:16738
 msgctxt "upgrade-comms"
 msgid ""
 "Are you interested in any of these upgrades?\n"
 "system: description"
-msgstr ""
-"Are you interested in any of these upgrades?\n"
-"system: description"
+msgstr "Are you interested in any of these upgrades?\nsystem: description"
 
 #: scripts/comms_scenario_utility.lua:16742
 msgctxt "upgrade-comms"
 msgid ""
 "These are the upgrades available here. Which of them interest you?\n"
 "system: description"
-msgstr ""
-"These are the upgrades available here. Which of them interest you?\n"
-"system: description"
+msgstr "These are the upgrades available here. Which of them interest you?\nsystem: description"
 
 #: scripts/comms_scenario_utility.lua:16750
 msgctxt "upgrade-comms"
@@ -8866,9 +8394,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "Here are some minor upgrades available here on %s. Let me know if any of "
 "these seem interesting."
-msgstr ""
-"Here are some minor upgrades available here on %s. Let me know if any of "
-"these seem interesting."
+msgstr "Here are some minor upgrades available here on %s. Let me know if any of these seem interesting."
 
 #: scripts/comms_scenario_utility.lua:17678
 msgctxt "upgrade-comms"
@@ -8897,11 +8423,7 @@ msgid ""
 "use these to get raw data on shield status. Why? well, sometimes they prefer "
 "the raw numbers over the normal percentages that appear. Would you like to "
 "get this for your engineer?"
-msgstr ""
-"We've got a spare portable shield diagnostic if you're interested. Engineers "
-"use these to get raw data on shield status. Why? well, sometimes they prefer "
-"the raw numbers over the normal percentages that appear. Would you like to "
-"get this for your engineer?"
+msgstr "We've got a spare portable shield diagnostic if you're interested. Engineers use these to get raw data on shield status. Why? well, sometimes they prefer the raw numbers over the normal percentages that appear. Would you like to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17693
 msgctxt "upgrade-comms"
@@ -8909,10 +8431,7 @@ msgid ""
 "We have a shield diagnostic unit without a home. Engineers that prefer raw "
 "numbers over the standard percentage values like this tool. Would you like "
 "to get this for your engineer?"
-msgstr ""
-"We have a shield diagnostic unit without a home. Engineers that prefer raw "
-"numbers over the standard percentage values like this tool. Would you like "
-"to get this for your engineer?"
+msgstr "We have a shield diagnostic unit without a home. Engineers that prefer raw numbers over the standard percentage values like this tool. Would you like to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17698
 #, lua-format
@@ -8921,10 +8440,7 @@ msgid ""
 "There's a shield diagnostic unit here that could be installed on %s. Some "
 "engineers like the raw numbers it provides better than the standard "
 "percentage values. Do you want it installed for your engineer?"
-msgstr ""
-"There's a shield diagnostic unit here that could be installed on %s. Some "
-"engineers like the raw numbers it provides better than the standard "
-"percentage values. Do you want it installed for your engineer?"
+msgstr "There's a shield diagnostic unit here that could be installed on %s. Some engineers like the raw numbers it provides better than the standard percentage values. Do you want it installed for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17704
 msgctxt "upgrade-comms"
@@ -8934,12 +8450,7 @@ msgid ""
 "state of the shields rather than the typical percentage value. Some "
 "engineers prefer the raw numbers. Do you think your engineer might want this "
 "tool?"
-msgstr ""
-"We've got a shield diagnostic unit without a designated ship installation "
-"slot. What does it do? Well, it provides a readout in raw numbers for the "
-"state of the shields rather than the typical percentage value. Some "
-"engineers prefer the raw numbers. Do you think your engineer might want this "
-"tool?"
+msgstr "We've got a shield diagnostic unit without a designated ship installation slot. What does it do? Well, it provides a readout in raw numbers for the state of the shields rather than the typical percentage value. Some engineers prefer the raw numbers. Do you think your engineer might want this tool?"
 
 #: scripts/comms_scenario_utility.lua:17714
 #: scripts/comms_scenario_utility.lua:17928
@@ -9040,10 +8551,7 @@ msgid ""
 "Shield diagnostic unit uninstalled from %s. The technicians at %s say, "
 "'Thanks %s. There are a number of other ships that have been asking for "
 "this.'"
-msgstr ""
-"Shield diagnostic unit uninstalled from %s. The technicians at %s say, "
-"'Thanks %s. There are a number of other ships that have been asking for "
-"this.'"
+msgstr "Shield diagnostic unit uninstalled from %s. The technicians at %s say, 'Thanks %s. There are a number of other ships that have been asking for this.'"
 
 #: scripts/comms_scenario_utility.lua:17862
 #, lua-format
@@ -9057,9 +8565,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "The shield diagnostic unit has been transferred from your ship to the parts "
 "inventory on station %s. They express their gratitude for your donation."
-msgstr ""
-"The shield diagnostic unit has been transferred from your ship to the parts "
-"inventory on station %s. They express their gratitude for your donation."
+msgstr "The shield diagnostic unit has been transferred from your ship to the parts inventory on station %s. They express their gratitude for your donation."
 
 #: scripts/comms_scenario_utility.lua:17892
 msgctxt "upgrade-comms"
@@ -9088,11 +8594,7 @@ msgid ""
 "use these to get raw data on hull status. Why? well, sometimes they prefer "
 "the raw numbers over the normal percentages that appear. Would you like to "
 "get this for your engineer?"
-msgstr ""
-"We've got a spare portable hull diagnostic if you're interested. Engineers "
-"use these to get raw data on hull status. Why? well, sometimes they prefer "
-"the raw numbers over the normal percentages that appear. Would you like to "
-"get this for your engineer?"
+msgstr "We've got a spare portable hull diagnostic if you're interested. Engineers use these to get raw data on hull status. Why? well, sometimes they prefer the raw numbers over the normal percentages that appear. Would you like to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17907
 msgctxt "upgrade-comms"
@@ -9100,10 +8602,7 @@ msgid ""
 "We have a hull diagnostic unit without a home. Engineers that prefer raw "
 "hull status numbers over the standard percentage values like this tool. "
 "Would you like to get this for your engineer?"
-msgstr ""
-"We have a hull diagnostic unit without a home. Engineers that prefer raw "
-"hull status numbers over the standard percentage values like this tool. "
-"Would you like to get this for your engineer?"
+msgstr "We have a hull diagnostic unit without a home. Engineers that prefer raw hull status numbers over the standard percentage values like this tool. Would you like to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17912
 #, lua-format
@@ -9112,10 +8611,7 @@ msgid ""
 "There's a hull diagnostic unit here that could be installed on %s. Some "
 "engineers like the raw numbers it provides better than the standard "
 "percentage values. Do you want it installed for your engineer?"
-msgstr ""
-"There's a hull diagnostic unit here that could be installed on %s. Some "
-"engineers like the raw numbers it provides better than the standard "
-"percentage values. Do you want it installed for your engineer?"
+msgstr "There's a hull diagnostic unit here that could be installed on %s. Some engineers like the raw numbers it provides better than the standard percentage values. Do you want it installed for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:17918
 msgctxt "upgrade-comms"
@@ -9124,11 +8620,7 @@ msgid ""
 "slot. What does it do? Well, it provides a readout in raw numbers for the "
 "state of the hull rather than the typical percentage value. Some engineers "
 "prefer the raw numbers. Do you think your engineer might want this tool?"
-msgstr ""
-"We've got a hull diagnostic unit without a designated ship installation "
-"slot. What does it do? Well, it provides a readout in raw numbers for the "
-"state of the hull rather than the typical percentage value. Some engineers "
-"prefer the raw numbers. Do you think your engineer might want this tool?"
+msgstr "We've got a hull diagnostic unit without a designated ship installation slot. What does it do? Well, it provides a readout in raw numbers for the state of the hull rather than the typical percentage value. Some engineers prefer the raw numbers. Do you think your engineer might want this tool?"
 
 #: scripts/comms_scenario_utility.lua:17957
 #, lua-format
@@ -9170,9 +8662,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "Hull diagnostic unit uninstalled from %s. The technicians at %s say, 'Thanks "
 "%s. There are a number of other ships that have been asking for this.'"
-msgstr ""
-"Hull diagnostic unit uninstalled from %s. The technicians at %s say, 'Thanks "
-"%s. There are a number of other ships that have been asking for this.'"
+msgstr "Hull diagnostic unit uninstalled from %s. The technicians at %s say, 'Thanks %s. There are a number of other ships that have been asking for this.'"
 
 #: scripts/comms_scenario_utility.lua:18076
 #, lua-format
@@ -9186,9 +8676,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "The hull diagnostic unit has been transferred from your ship to the parts "
 "inventory on station %s. They express their gratitude for your donation."
-msgstr ""
-"The hull diagnostic unit has been transferred from your ship to the parts "
-"inventory on station %s. They express their gratitude for your donation."
+msgstr "The hull diagnostic unit has been transferred from your ship to the parts inventory on station %s. They express their gratitude for your donation."
 
 #: scripts/comms_scenario_utility.lua:18108
 msgctxt "upgrade-comms"
@@ -9217,11 +8705,7 @@ msgid ""
 "interested. Helm or Tactical officers use this to get hyper accurate "
 "distance calculations for waypoints placed by Relay or Operations. Would you "
 "like to get this for helm/tactical?"
-msgstr ""
-"We've got a spare portable waypoint distance calculator if you're "
-"interested. Helm or Tactical officers use this to get hyper accurate "
-"distance calculations for waypoints placed by Relay or Operations. Would you "
-"like to get this for helm/tactical?"
+msgstr "We've got a spare portable waypoint distance calculator if you're interested. Helm or Tactical officers use this to get hyper accurate distance calculations for waypoints placed by Relay or Operations. Would you like to get this for helm/tactical?"
 
 #: scripts/comms_scenario_utility.lua:18133
 msgctxt "upgrade-comms"
@@ -9230,11 +8714,7 @@ msgid ""
 "officer could use this to get hyper-accurate distance calculations for any "
 "waypoints placed by your relay or operations officer. Would you like this "
 "installed for helm/tactical?"
-msgstr ""
-"We have an unused waypoint distance calculator. Your helm or tactical "
-"officer could use this to get hyper-accurate distance calculations for any "
-"waypoints placed by your relay or operations officer. Would you like this "
-"installed for helm/tactical?"
+msgstr "We have an unused waypoint distance calculator. Your helm or tactical officer could use this to get hyper-accurate distance calculations for any waypoints placed by your relay or operations officer. Would you like this installed for helm/tactical?"
 
 #: scripts/comms_scenario_utility.lua:18137
 msgctxt "upgrade-comms"
@@ -9242,10 +8722,7 @@ msgid ""
 "There's a waypoint distance calculator here that could use a home. It's a "
 "device used by helm or tactical to calculat hyper accurate distances for "
 "waypoints. Interested?"
-msgstr ""
-"There's a waypoint distance calculator here that could use a home. It's a "
-"device used by helm or tactical to calculat hyper accurate distances for "
-"waypoints. Interested?"
+msgstr "There's a waypoint distance calculator here that could use a home. It's a device used by helm or tactical to calculat hyper accurate distances for waypoints. Interested?"
 
 #: scripts/comms_scenario_utility.lua:18142
 #, lua-format
@@ -9254,10 +8731,7 @@ msgid ""
 "We have a waypoint distance calculator begging to be installed on %s. Helm "
 "or Tactical use it for extremely accurate distance calculations on waypoints "
 "placed by Relay or Operations. Would this be useful for you?"
-msgstr ""
-"We have a waypoint distance calculator begging to be installed on %s. Helm "
-"or Tactical use it for extremely accurate distance calculations on waypoints "
-"placed by Relay or Operations. Would this be useful for you?"
+msgstr "We have a waypoint distance calculator begging to be installed on %s. Helm or Tactical use it for extremely accurate distance calculations on waypoints placed by Relay or Operations. Would this be useful for you?"
 
 #: scripts/comms_scenario_utility.lua:18175
 msgctxt "upgrade-comms"
@@ -9314,10 +8788,7 @@ msgid ""
 "Not every ship in the fleet has a portable waypoint distance calculator. If "
 "you were to give us yours, we could install it on another ship if they "
 "wanted it. Would you like to give us your waypoint distance calculator?"
-msgstr ""
-"Not every ship in the fleet has a portable waypoint distance calculator. If "
-"you were to give us yours, we could install it on another ship if they "
-"wanted it. Would you like to give us your waypoint distance calculator?"
+msgstr "Not every ship in the fleet has a portable waypoint distance calculator. If you were to give us yours, we could install it on another ship if they wanted it. Would you like to give us your waypoint distance calculator?"
 
 #: scripts/comms_scenario_utility.lua:18318
 msgctxt "upgrade-comms"
@@ -9325,10 +8796,7 @@ msgid ""
 "If you were to donate your waypoint distance calculator, we could install it "
 "on another ship in the fleet. Not every ship has one, you know. Do you want "
 "to give us yours?"
-msgstr ""
-"If you were to donate your waypoint distance calculator, we could install it "
-"on another ship in the fleet. Not every ship has one, you know. Do you want "
-"to give us yours?"
+msgstr "If you were to donate your waypoint distance calculator, we could install it on another ship in the fleet. Not every ship has one, you know. Do you want to give us yours?"
 
 #: scripts/comms_scenario_utility.lua:18322
 msgctxt "upgrade-comms"
@@ -9336,10 +8804,7 @@ msgid ""
 "The waypoint distance calculator is not standard equipment on every ship in "
 "the fleet. Giving us yours allows us to install it on another ship. Would "
 "you like to donate yours? It's for a worthy cause."
-msgstr ""
-"The waypoint distance calculator is not standard equipment on every ship in "
-"the fleet. Giving us yours allows us to install it on another ship. Would "
-"you like to donate yours? It's for a worthy cause."
+msgstr "The waypoint distance calculator is not standard equipment on every ship in the fleet. Giving us yours allows us to install it on another ship. Would you like to donate yours? It's for a worthy cause."
 
 #: scripts/comms_scenario_utility.lua:18326
 msgctxt "upgrade-comms"
@@ -9347,10 +8812,7 @@ msgid ""
 "Consider that not every ship has a waypoint distance calculator. We could "
 "give another ship in the fleet one if you were to give us yours. What about "
 "it?"
-msgstr ""
-"Consider that not every ship has a waypoint distance calculator. We could "
-"give another ship in the fleet one if you were to give us yours. What about "
-"it?"
+msgstr "Consider that not every ship has a waypoint distance calculator. We could give another ship in the fleet one if you were to give us yours. What about it?"
 
 #: scripts/comms_scenario_utility.lua:18337
 msgctxt "upgrade-comms"
@@ -9382,9 +8844,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "You have done the fleet an appreciated service. We'll be sure the waypoint "
 "distance calculator gets put to good use."
-msgstr ""
-"You have done the fleet an appreciated service. We'll be sure the waypoint "
-"distance calculator gets put to good use."
+msgstr "You have done the fleet an appreciated service. We'll be sure the waypoint distance calculator gets put to good use."
 
 #: scripts/comms_scenario_utility.lua:18394
 #, lua-format
@@ -9392,18 +8852,14 @@ msgctxt "upgrade-comms"
 msgid ""
 "The %s will go down in our records as a generous ship. We'll make sure "
 "another fleet member gets good use from your waypoint distance calculator"
-msgstr ""
-"The %s will go down in our records as a generous ship. We'll make sure "
-"another fleet member gets good use from your waypoint distance calculator"
+msgstr "The %s will go down in our records as a generous ship. We'll make sure another fleet member gets good use from your waypoint distance calculator"
 
 #: scripts/comms_scenario_utility.lua:18400
 msgctxt "upgrade-comms"
 msgid ""
 "Your contribution is greatly appreciated. This waypoint distance calculator "
 "will make some helm officer very happy"
-msgstr ""
-"Your contribution is greatly appreciated. This waypoint distance calculator "
-"will make some helm officer very happy"
+msgstr "Your contribution is greatly appreciated. This waypoint distance calculator will make some helm officer very happy"
 
 #: scripts/comms_scenario_utility.lua:18419
 msgctxt "upgrade-comms"
@@ -9432,10 +8888,7 @@ msgid ""
 "We've got this portable automatic proximity scanner here. They are very "
 "popular. It automatically performs a simple scan on ships in range (%sU). "
 "Would you like to have this installed?"
-msgstr ""
-"We've got this portable automatic proximity scanner here. They are very "
-"popular. It automatically performs a simple scan on ships in range (%sU). "
-"Would you like to have this installed?"
+msgstr "We've got this portable automatic proximity scanner here. They are very popular. It automatically performs a simple scan on ships in range (%sU). Would you like to have this installed?"
 
 #: scripts/comms_scenario_utility.lua:18454
 #, lua-format
@@ -9445,11 +8898,7 @@ msgid ""
 "are pretty popular right now. When a ship gets in range (%sU), it "
 "automatically and instantly performs a simple scan on the ship. Would you "
 "like for us to install it on %s?"
-msgstr ""
-"We have an automatic proximity scanner that we are not using. These things "
-"are pretty popular right now. When a ship gets in range (%sU), it "
-"automatically and instantly performs a simple scan on the ship. Would you "
-"like for us to install it on %s?"
+msgstr "We have an automatic proximity scanner that we are not using. These things are pretty popular right now. When a ship gets in range (%sU), it automatically and instantly performs a simple scan on the ship. Would you like for us to install it on %s?"
 
 #: scripts/comms_scenario_utility.lua:18462
 #, lua-format
@@ -9458,10 +8907,7 @@ msgid ""
 "Available for a limited time, we have the ever popular automatic proximity "
 "scanner. Install this baby and ships are instantly and automatically simple "
 "scanned when they get in range (%sU). Do you want it installed?"
-msgstr ""
-"Available for a limited time, we have the ever popular automatic proximity "
-"scanner. Install this baby and ships are instantly and automatically simple "
-"scanned when they get in range (%sU). Do you want it installed?"
+msgstr "Available for a limited time, we have the ever popular automatic proximity scanner. Install this baby and ships are instantly and automatically simple scanned when they get in range (%sU). Do you want it installed?"
 
 #: scripts/comms_scenario_utility.lua:18469
 #, lua-format
@@ -9471,11 +8917,7 @@ msgid ""
 "scanner without a ship designated for installation. These automated "
 "proximity scanners are very popular. They instantly and automatically scan "
 "ships that are in range (%sU). Would you like it installed on %s?"
-msgstr ""
-"The %s quartermaster tells me that there's a spare automatic proximity "
-"scanner without a ship designated for installation. These automated "
-"proximity scanners are very popular. They instantly and automatically scan "
-"ships that are in range (%sU). Would you like it installed on %s?"
+msgstr "The %s quartermaster tells me that there's a spare automatic proximity scanner without a ship designated for installation. These automated proximity scanners are very popular. They instantly and automatically scan ships that are in range (%sU). Would you like it installed on %s?"
 
 #: scripts/comms_scenario_utility.lua:18483
 #, lua-format
@@ -9539,10 +8981,7 @@ msgid ""
 "There's a portable max health diagnostic here that we are not using. "
 "Engineers use these to keep close watch on severely damaged systems. Would "
 "you like to get this for your engineer?"
-msgstr ""
-"There's a portable max health diagnostic here that we are not using. "
-"Engineers use these to keep close watch on severely damaged systems. Would "
-"you like to get this for your engineer?"
+msgstr "There's a portable max health diagnostic here that we are not using. Engineers use these to keep close watch on severely damaged systems. Would you like to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:18635
 msgctxt "upgrade-comms"
@@ -9550,28 +8989,21 @@ msgid ""
 "We've got a max health diagnostic unit here that we are not using. Engineers "
 "use these things to keep a close eye on systems that have been severely "
 "damaged. Do you think your engineer might want this?"
-msgstr ""
-"We've got a max health diagnostic unit here that we are not using. Engineers "
-"use these things to keep a close eye on systems that have been severely "
-"damaged. Do you think your engineer might want this?"
+msgstr "We've got a max health diagnostic unit here that we are not using. Engineers use these things to keep a close eye on systems that have been severely damaged. Do you think your engineer might want this?"
 
 #: scripts/comms_scenario_utility.lua:18639
 msgctxt "upgrade-comms"
 msgid ""
 "We've got an unused max health diagnostic. It's used by engineers to monitor "
 "severely damaged systems. Do you want to get this for your engineer?"
-msgstr ""
-"We've got an unused max health diagnostic. It's used by engineers to monitor "
-"severely damaged systems. Do you want to get this for your engineer?"
+msgstr "We've got an unused max health diagnostic. It's used by engineers to monitor severely damaged systems. Do you want to get this for your engineer?"
 
 #: scripts/comms_scenario_utility.lua:18643
 msgctxt "upgrade-comms"
 msgid ""
 "We have a spare max health diagnostic unit. Your engineer can use it to "
 "monitor severely damaged systems. Interested?"
-msgstr ""
-"We have a spare max health diagnostic unit. Your engineer can use it to "
-"monitor severely damaged systems. Interested?"
+msgstr "We have a spare max health diagnostic unit. Your engineer can use it to monitor severely damaged systems. Interested?"
 
 #: scripts/comms_scenario_utility.lua:18652
 msgctxt "upgrade-comms"
@@ -9619,10 +9051,7 @@ msgid ""
 "Max health diagnostic unit uninstalled from %s. The technicians at %s say, "
 "'Thanks %s. There are a number of other ships that have been asking for "
 "this.'"
-msgstr ""
-"Max health diagnostic unit uninstalled from %s. The technicians at %s say, "
-"'Thanks %s. There are a number of other ships that have been asking for "
-"this.'"
+msgstr "Max health diagnostic unit uninstalled from %s. The technicians at %s say, 'Thanks %s. There are a number of other ships that have been asking for this.'"
 
 #: scripts/comms_scenario_utility.lua:18806
 #, lua-format
@@ -9637,10 +9066,7 @@ msgid ""
 "The max health diagnostic unit has been transferred from your ship to the "
 "parts inventory on station %s. They express their gratitude for your "
 "donation."
-msgstr ""
-"The max health diagnostic unit has been transferred from your ship to the "
-"parts inventory on station %s. They express their gratitude for your "
-"donation."
+msgstr "The max health diagnostic unit has been transferred from your ship to the parts inventory on station %s. They express their gratitude for your donation."
 
 #: scripts/comms_scenario_utility.lua:18829
 msgctxt "upgrade-comms"
@@ -9673,15 +9099,7 @@ msgid ""
 "levels to add to current sensor range: level 1 = interval, level 2 = "
 "interval X 2, level 3 = interval X 3. The higher the level the more power "
 "used. Would you like this device installed?"
-msgstr ""
-"We've got a device that can draw power from your batteries into the sensors "
-"in order to increase sensor range. It's a way for Science and Engineering to "
-"work together to temporarily give Science better situational awareness. The "
-"device draws a significant amount of power when it's enabled, but it can be "
-"enabled and disabled according to the situation. The device has three boost "
-"levels to add to current sensor range: level 1 = interval, level 2 = "
-"interval X 2, level 3 = interval X 3. The higher the level the more power "
-"used. Would you like this device installed?"
+msgstr "We've got a device that can draw power from your batteries into the sensors in order to increase sensor range. It's a way for Science and Engineering to work together to temporarily give Science better situational awareness. The device draws a significant amount of power when it's enabled, but it can be enabled and disabled according to the situation. The device has three boost levels to add to current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The higher the level the more power used. Would you like this device installed?"
 
 #: scripts/comms_scenario_utility.lua:18847
 msgctxt "upgrade-comms"
@@ -9693,14 +9111,7 @@ msgid ""
 "carefully. The device has three boost levels to add to current sensor range: "
 "level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The "
 "higher the level the more power used. Interested in installing it?"
-msgstr ""
-"There is a sensor boosting device here that draws power from the batteries "
-"to increase sensor range. Engineering controls whether it is on or off and "
-"how strong it is. Science gets a better sensor range while it is enabled. It "
-"draws lots of power while enabled, so Engineering should monitor energy use "
-"carefully. The device has three boost levels to add to current sensor range: "
-"level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The "
-"higher the level the more power used. Interested in installing it?"
+msgstr "There is a sensor boosting device here that draws power from the batteries to increase sensor range. Engineering controls whether it is on or off and how strong it is. Science gets a better sensor range while it is enabled. It draws lots of power while enabled, so Engineering should monitor energy use carefully. The device has three boost levels to add to current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The higher the level the more power used. Interested in installing it?"
 
 #: scripts/comms_scenario_utility.lua:18851
 msgctxt "upgrade-comms"
@@ -9711,13 +9122,7 @@ msgid ""
 "uses a large amount of power. The device has three boost levels to add to "
 "current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = "
 "interval X 3. The higher the level the more power used. Interested?"
-msgstr ""
-"We can install a device that uses ship batteries to increase sensor range. "
-"Engineering activates the device, sets a level and then Science takes "
-"advantage of the increased range. If you install it, be careful since it "
-"uses a large amount of power. The device has three boost levels to add to "
-"current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = "
-"interval X 3. The higher the level the more power used. Interested?"
+msgstr "We can install a device that uses ship batteries to increase sensor range. Engineering activates the device, sets a level and then Science takes advantage of the increased range. If you install it, be careful since it uses a large amount of power. The device has three boost levels to add to current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The higher the level the more power used. Interested?"
 
 #: scripts/comms_scenario_utility.lua:18855
 msgctxt "upgrade-comms"
@@ -9729,14 +9134,7 @@ msgid ""
 "three boost levels to add to current sensor range: level 1 = interval, level "
 "2 = interval X 2, level 3 = interval X 3. The higher the level the more "
 "power used. Is this something you are interested in having installed?"
-msgstr ""
-"We've got a sensor range booster available. It siphons a large amount of "
-"power out of the batteries into the sensors to increase sensor range. "
-"Engineering activates it, sets the level and deactivates it so that Science "
-"can take advantage of the longer sensor range. The sensor range booster has "
-"three boost levels to add to current sensor range: level 1 = interval, level "
-"2 = interval X 2, level 3 = interval X 3. The higher the level the more "
-"power used. Is this something you are interested in having installed?"
+msgstr "We've got a sensor range booster available. It siphons a large amount of power out of the batteries into the sensors to increase sensor range. Engineering activates it, sets the level and deactivates it so that Science can take advantage of the longer sensor range. The sensor range booster has three boost levels to add to current sensor range: level 1 = interval, level 2 = interval X 2, level 3 = interval X 3. The higher the level the more power used. Is this something you are interested in having installed?"
 
 #: scripts/comms_scenario_utility.lua:18870
 #, lua-format
@@ -9782,10 +9180,7 @@ msgid ""
 "We've got some beam weapons we could add to your ship. They reach further "
 "and shoot faster but do less damage and they only impact your target's "
 "shields. Interested?"
-msgstr ""
-"We've got some beam weapons we could add to your ship. They reach further "
-"and shoot faster but do less damage and they only impact your target's "
-"shields. Interested?"
+msgstr "We've got some beam weapons we could add to your ship. They reach further and shoot faster but do less damage and they only impact your target's shields. Interested?"
 
 #: scripts/comms_scenario_utility.lua:18991
 msgctxt "upgrade-comms"
@@ -9793,10 +9188,7 @@ msgid ""
 "Are you interested in the beam upgrade available here? The beams reach "
 "further, cycle faster, do less damage than typical beams and only impact "
 "your target's shields."
-msgstr ""
-"Are you interested in the beam upgrade available here? The beams reach "
-"further, cycle faster, do less damage than typical beams and only impact "
-"your target's shields."
+msgstr "Are you interested in the beam upgrade available here? The beams reach further, cycle faster, do less damage than typical beams and only impact your target's shields."
 
 #: scripts/comms_scenario_utility.lua:18996
 #, lua-format
@@ -9805,10 +9197,7 @@ msgid ""
 "%s has ionic beams available. They cycle faster and reach further than "
 "normal beams, but do less damage and that only against the target's shields. "
 "Want some?"
-msgstr ""
-"%s has ionic beams available. They cycle faster and reach further than "
-"normal beams, but do less damage and that only against the target's shields. "
-"Want some?"
+msgstr "%s has ionic beams available. They cycle faster and reach further than normal beams, but do less damage and that only against the target's shields. Want some?"
 
 #: scripts/comms_scenario_utility.lua:19003
 #, lua-format
@@ -9817,10 +9206,7 @@ msgid ""
 "We've got ionic beams we could install on %s. They cycle faster and reach "
 "further than normal beams, but do less damage and that only against the "
 "target's shields. Interested?"
-msgstr ""
-"We've got ionic beams we could install on %s. They cycle faster and reach "
-"further than normal beams, but do less damage and that only against the "
-"target's shields. Interested?"
+msgstr "We've got ionic beams we could install on %s. They cycle faster and reach further than normal beams, but do less damage and that only against the target's shields. Interested?"
 
 #: scripts/comms_scenario_utility.lua:19019
 #, lua-format
@@ -9909,9 +9295,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "%s buys %s."
-msgstr ""
-"%s\n"
-"%s buys %s."
+msgstr "%s\n%s buys %s."
 
 #: scripts/comms_scenario_utility.lua:19303
 msgctxt "trade-comms"
@@ -9947,9 +9331,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "%s trades %s for %s."
-msgstr ""
-"%s\n"
-"%s trades %s for %s."
+msgstr "%s\n%s trades %s for %s."
 
 #: scripts/comms_scenario_utility.lua:19352
 msgctxt "trade-comms"
@@ -9984,9 +9366,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "%s has %s aboard."
-msgstr ""
-"%s\n"
-"%s has %s aboard."
+msgstr "%s\n%s has %s aboard."
 
 #: scripts/comms_scenario_utility.lua:19382
 #: scripts/comms_scenario_utility.lua:21609
@@ -10043,9 +9423,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "Which of these actions related to goods do you wish to take?"
-msgstr ""
-"%s\n"
-"Which of these actions related to goods do you wish to take?"
+msgstr "%s\nWhich of these actions related to goods do you wish to take?"
 
 #: scripts/comms_scenario_utility.lua:19419
 #, lua-format
@@ -10053,9 +9431,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "Which of these goods related actions do you want to take?"
-msgstr ""
-"%s\n"
-"Which of these goods related actions do you want to take?"
+msgstr "%s\nWhich of these goods related actions do you want to take?"
 
 #: scripts/comms_scenario_utility.lua:19424
 #, lua-format
@@ -10063,9 +9439,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "Select a goods related action"
-msgstr ""
-"%s\n"
-"Select a goods related action"
+msgstr "%s\nSelect a goods related action"
 
 #: scripts/comms_scenario_utility.lua:19430
 #, lua-format
@@ -10073,9 +9447,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s\n"
 "In terms of goods, what would you like to do?"
-msgstr ""
-"%s\n"
-"In terms of goods, what would you like to do?"
+msgstr "%s\nIn terms of goods, what would you like to do?"
 
 #: scripts/comms_scenario_utility.lua:19438
 msgctxt "trade-comms"
@@ -10191,9 +9563,7 @@ msgctxt "trade-comms"
 msgid ""
 "You must stay docked long enough for a sale between %s and %s to be "
 "completed."
-msgstr ""
-"You must stay docked long enough for a sale between %s and %s to be "
-"completed."
+msgstr "You must stay docked long enough for a sale between %s and %s to be completed."
 
 #: scripts/comms_scenario_utility.lua:19514
 #: scripts/comms_scenario_utility.lua:19831
@@ -10449,9 +9819,7 @@ msgctxt "trade-comms"
 msgid ""
 "%s, %s\n"
 "%s"
-msgstr ""
-"%s, %s\n"
-"%s"
+msgstr "%s, %s\n%s"
 
 #: scripts/comms_scenario_utility.lua:19899
 msgctxt "trade-comms"
@@ -10511,10 +9879,7 @@ msgid ""
 "[%s purchasing agent]\n"
 "'Sorry, %s. You have nothing that interests us.'\n"
 "You hear the sound of a ledger book closing just before the mic cuts off."
-msgstr ""
-"[%s purchasing agent]\n"
-"'Sorry, %s. You have nothing that interests us.'\n"
-"You hear the sound of a ledger book closing just before the mic cuts off."
+msgstr "[%s purchasing agent]\n'Sorry, %s. You have nothing that interests us.'\nYou hear the sound of a ledger book closing just before the mic cuts off."
 
 #: scripts/comms_scenario_utility.lua:19969
 msgctxt "trade-comms"
@@ -10571,9 +9936,7 @@ msgctxt "trade-comms"
 msgid ""
 "You must stay docked long enough for a trade between %s and %s to be "
 "completed."
-msgstr ""
-"You must stay docked long enough for a trade between %s and %s to be "
-"completed."
+msgstr "You must stay docked long enough for a trade between %s and %s to be completed."
 
 #: scripts/comms_scenario_utility.lua:20040
 #, lua-format
@@ -10733,9 +10096,7 @@ msgctxt "upgrade-comms"
 msgid ""
 "Some ship systems are designed to handle more than the standard amount of "
 "power."
-msgstr ""
-"Some ship systems are designed to handle more than the standard amount of "
-"power."
+msgstr "Some ship systems are designed to handle more than the standard amount of power."
 
 #: scripts/comms_scenario_utility.lua:20404
 msgctxt "upgrade-comms"
@@ -10759,36 +10120,28 @@ msgctxt "upgrade-comms"
 msgid ""
 "Overcharging your jump drive means you don't have to wait for the ship "
 "battery to recharge the jump drive for the next jump."
-msgstr ""
-"Overcharging your jump drive means you don't have to wait for the ship "
-"battery to recharge the jump drive for the next jump."
+msgstr "Overcharging your jump drive means you don't have to wait for the ship battery to recharge the jump drive for the next jump."
 
 #: scripts/comms_scenario_utility.lua:20431
 msgctxt "upgrade-comms"
 msgid ""
 "Putting extra power in your jump drive means you don't have to wait for the "
 "ship battery to recharge the jump drive for the next jump."
-msgstr ""
-"Putting extra power in your jump drive means you don't have to wait for the "
-"ship battery to recharge the jump drive for the next jump."
+msgstr "Putting extra power in your jump drive means you don't have to wait for the ship battery to recharge the jump drive for the next jump."
 
 #: scripts/comms_scenario_utility.lua:20435
 msgctxt "upgrade-comms"
 msgid ""
 "Adding power your jump drive means you don't have to wait for the ship "
 "battery to recharge the jump drive for the next jump."
-msgstr ""
-"Adding power your jump drive means you don't have to wait for the ship "
-"battery to recharge the jump drive for the next jump."
+msgstr "Adding power your jump drive means you don't have to wait for the ship battery to recharge the jump drive for the next jump."
 
 #: scripts/comms_scenario_utility.lua:20439
 msgctxt "upgrade-comms"
 msgid ""
 "If you add power your jump drive, you won't have to wait for the ship "
 "battery to recharge the jump drive for the next jump."
-msgstr ""
-"If you add power your jump drive, you won't have to wait for the ship "
-"battery to recharge the jump drive for the next jump."
+msgstr "If you add power your jump drive, you won't have to wait for the ship battery to recharge the jump drive for the next jump."
 
 #: scripts/comms_scenario_utility.lua:20453
 #, lua-format
@@ -10876,8 +10229,7 @@ msgstr "What kind of an overcharge would you like on your front shields?"
 msgctxt "upgrade-comms"
 msgid ""
 "How much of an overcharge would you like to apply to your front shields?"
-msgstr ""
-"How much of an overcharge would you like to apply to your front shields?"
+msgstr "How much of an overcharge would you like to apply to your front shields?"
 
 #: scripts/comms_scenario_utility.lua:20642
 #, lua-format
@@ -10979,8 +10331,7 @@ msgstr "What kind of an overcharge would you like on your rear shields?"
 #: scripts/comms_scenario_utility.lua:20967
 msgctxt "upgrade-comms"
 msgid "How much of an overcharge would you like to apply to your rear shields?"
-msgstr ""
-"How much of an overcharge would you like to apply to your rear shields?"
+msgstr "How much of an overcharge would you like to apply to your rear shields?"
 
 #: scripts/comms_scenario_utility.lua:20972
 #, lua-format
@@ -11448,9 +10799,7 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What should be jettisoned?"
-msgstr ""
-"Available space: %i\n"
-"What should be jettisoned?"
+msgstr "Available space: %i\nWhat should be jettisoned?"
 
 #: scripts/comms_scenario_utility.lua:21628
 #: scripts/comms_scenario_utility.lua:23397
@@ -11459,9 +10808,7 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "You pick it and out the airlock it will go."
-msgstr ""
-"Available space: %i\n"
-"You pick it and out the airlock it will go."
+msgstr "Available space: %i\nYou pick it and out the airlock it will go."
 
 #: scripts/comms_scenario_utility.lua:21635
 #: scripts/comms_scenario_utility.lua:23404
@@ -11470,9 +10817,7 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What do you want to chunk out the airlock?"
-msgstr ""
-"Available space: %i\n"
-"What do you want to chunk out the airlock?"
+msgstr "Available space: %i\nWhat do you want to chunk out the airlock?"
 
 #: scripts/comms_scenario_utility.lua:21642
 #: scripts/comms_scenario_utility.lua:23411
@@ -11481,9 +10826,7 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What shall we toss out the airlock?"
-msgstr ""
-"Available space: %i\n"
-"What shall we toss out the airlock?"
+msgstr "Available space: %i\nWhat shall we toss out the airlock?"
 
 #: scripts/comms_scenario_utility.lua:21719
 #, lua-format
@@ -11672,9 +11015,7 @@ msgctxt "shipEnemy-comms"
 msgid ""
 "Ktzzzsss.\n"
 "You will DIEEee weaklingsss!"
-msgstr ""
-"Ktzzzsss.\n"
-"You will DIEEee weaklingsss!"
+msgstr "Ktzzzsss.\nYou will DIEEee weaklingsss!"
 
 #: scripts/comms_scenario_utility.lua:22774
 msgctxt "shipEnemy-comms"
@@ -11726,9 +11067,7 @@ msgctxt "shipEnemy-comms"
 msgid ""
 "We wish you no harm, but will harm you if we must.\n"
 "End of transmission."
-msgstr ""
-"We wish you no harm, but will harm you if we must.\n"
-"End of transmission."
+msgstr "We wish you no harm, but will harm you if we must.\nEnd of transmission."
 
 #: scripts/comms_scenario_utility.lua:22825
 msgctxt "shipEnemy-comms"
@@ -11744,8 +11083,7 @@ msgstr "Stay out of our way, or your death will amuse us extremely!"
 msgctxt "shipEnemy-comms"
 msgid ""
 "Are you our comic relief? Good. Start dying, our drinks are getting stale."
-msgstr ""
-"Are you our comic relief? Good. Start dying, our drinks are getting stale."
+msgstr "Are you our comic relief? Good. Start dying, our drinks are getting stale."
 
 #: scripts/comms_scenario_utility.lua:22881
 msgctxt "shipEnemy-comms"
@@ -11756,13 +11094,7 @@ msgid ""
 "Generating appropriate response for target from human language archives.\n"
 ":Do not cross us:\n"
 "Communication halted."
-msgstr ""
-"One zero one.\n"
-"No binary communication detected.\n"
-"Switching to universal speech.\n"
-"Generating appropriate response for target from human language archives.\n"
-":Do not cross us:\n"
-"Communication halted."
+msgstr "One zero one.\nNo binary communication detected.\nSwitching to universal speech.\nGenerating appropriate response for target from human language archives.\n:Do not cross us:\nCommunication halted."
 
 #: scripts/comms_scenario_utility.lua:22885
 msgctxt "shipEnemy-comms"
@@ -11771,11 +11103,7 @@ msgid ""
 "No response. Switching to universal translator\n"
 "Go away\n"
 "End Of Line"
-msgstr ""
-"1101 1011 0010 1100\n"
-"No response. Switching to universal translator\n"
-"Go away\n"
-"End Of Line"
+msgstr "1101 1011 0010 1100\nNo response. Switching to universal translator\nGo away\nEnd Of Line"
 
 #: scripts/comms_scenario_utility.lua:22890
 msgctxt "shipEnemy-comms"
@@ -11813,19 +11141,14 @@ msgid ""
 "The hive suffers no threats. Opposition to any of us is opposition to us "
 "all.\n"
 "Stand down or prepare to donate your corpses toward our nutrition."
-msgstr ""
-"The hive suffers no threats. Opposition to any of us is opposition to us "
-"all.\n"
-"Stand down or prepare to donate your corpses toward our nutrition."
+msgstr "The hive suffers no threats. Opposition to any of us is opposition to us all.\nStand down or prepare to donate your corpses toward our nutrition."
 
 #: scripts/comms_scenario_utility.lua:22926
 msgctxt "shipEnemy-comms"
 msgid ""
 "You oppose one of us, you oppose all of us.\n"
 "Leave or prepare to donate your corpses toward our nutrition."
-msgstr ""
-"You oppose one of us, you oppose all of us.\n"
-"Leave or prepare to donate your corpses toward our nutrition."
+msgstr "You oppose one of us, you oppose all of us.\nLeave or prepare to donate your corpses toward our nutrition."
 
 #: scripts/comms_scenario_utility.lua:22933
 msgctxt "shipEnemy-comms"
@@ -11847,9 +11170,7 @@ msgctxt "shipEnemy-comms"
 msgid ""
 "You remind me of the spider next to little Miss Muffet: Ugly. Mean enough to "
 "frighten a little girl. No redeeming virtue."
-msgstr ""
-"You remind me of the spider next to little Miss Muffet: Ugly. Mean enough to "
-"frighten a little girl. No redeeming virtue."
+msgstr "You remind me of the spider next to little Miss Muffet: Ugly. Mean enough to frighten a little girl. No redeeming virtue."
 
 #: scripts/comms_scenario_utility.lua:22951
 msgctxt "shipEnemy-comms"
@@ -11991,72 +11312,56 @@ msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
-msgstr ""
-"Sorry, we have no time to chat with you.\n"
-"We are on an important mission."
+msgstr "Sorry, we have no time to chat with you.\nWe are on an important mission."
 
 #: scripts/comms_scenario_utility.lua:24563
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we are too busy to chat.\n"
 "We have important business to attend to."
-msgstr ""
-"Sorry, we are too busy to chat.\n"
-"We have important business to attend to."
+msgstr "Sorry, we are too busy to chat.\nWe have important business to attend to."
 
 #: scripts/comms_scenario_utility.lua:24567
 msgctxt "ship-comms"
 msgid ""
 "We'd love to chat, but we're in too much of a hurry right now.\n"
 "We are on an important mission."
-msgstr ""
-"We'd love to chat, but we're in too much of a hurry right now.\n"
-"We are on an important mission."
+msgstr "We'd love to chat, but we're in too much of a hurry right now.\nWe are on an important mission."
 
 #: scripts/comms_scenario_utility.lua:24571
 msgctxt "ship-comms"
 msgid ""
 "No time to chat right now.\n"
 "Our mission takes priority."
-msgstr ""
-"No time to chat right now.\n"
-"Our mission takes priority."
+msgstr "No time to chat right now.\nOur mission takes priority."
 
 #: scripts/comms_scenario_utility.lua:24577
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
-msgstr ""
-"We have nothing for you.\n"
-"Good day."
+msgstr "We have nothing for you.\nGood day."
 
 #: scripts/comms_scenario_utility.lua:24580
 msgctxt "ship-comms"
 msgid ""
 "We have nothing to say to you.\n"
 "Good bye."
-msgstr ""
-"We have nothing to say to you.\n"
-"Good bye."
+msgstr "We have nothing to say to you.\nGood bye."
 
 #: scripts/comms_scenario_utility.lua:24582
 msgctxt "ship-comms"
 msgid ""
 "No communication for you.\n"
 "Good day."
-msgstr ""
-"No communication for you.\n"
-"Good day."
+msgstr "No communication for you.\nGood day."
 
 #: scripts/comms_scenario_utility.lua:24583
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Fare well."
-msgstr ""
-"We have nothing for you.\n"
-"Fare well."
+msgstr "We have nothing for you.\nFare well."
 
 #: scripts/comms_scenario_utility.lua:24701
 #: scripts/comms_scenario_utility.lua:24970
@@ -12687,9 +11992,7 @@ msgctxt "needRep-comms"
 msgid ""
 "You don't have enough reputation to fully replenish your %s type ordnance. "
 "You need %i and you only have %i. How would you like to proceed?"
-msgstr ""
-"You don't have enough reputation to fully replenish your %s type ordnance. "
-"You need %i and you only have %i. How would you like to proceed?"
+msgstr "You don't have enough reputation to fully replenish your %s type ordnance. You need %i and you only have %i. How would you like to proceed?"
 
 #: scripts/comms_scenario_utility.lua:26234
 #, lua-format
@@ -12697,9 +12000,7 @@ msgctxt "needRep-comms"
 msgid ""
 "You need more reputation in order to fully restock your %s type ordnance. "
 "You need %i but you only have %i. What do you want to do?"
-msgstr ""
-"You need more reputation in order to fully restock your %s type ordnance. "
-"You need %i but you only have %i. What do you want to do?"
+msgstr "You need more reputation in order to fully restock your %s type ordnance. You need %i but you only have %i. What do you want to do?"
 
 #: scripts/comms_scenario_utility.lua:26248
 #, lua-format
@@ -12707,9 +12008,7 @@ msgctxt "needRep-comms"
 msgid ""
 "To fully resupply your %s type ordnance, you need more reputation. You need "
 "%i but only have %i. What would you like to do?"
-msgstr ""
-"To fully resupply your %s type ordnance, you need more reputation. You need "
-"%i but only have %i. What would you like to do?"
+msgstr "To fully resupply your %s type ordnance, you need more reputation. You need %i but only have %i. What would you like to do?"
 
 #: scripts/comms_scenario_utility.lua:26262
 #, lua-format
@@ -12718,10 +12017,7 @@ msgid ""
 "I can't fully restock your %s type ordnance because you don't have the "
 "reputation. You need %i but you only have %i. What can we do to resolve this "
 "situation?"
-msgstr ""
-"I can't fully restock your %s type ordnance because you don't have the "
-"reputation. You need %i but you only have %i. What can we do to resolve this "
-"situation?"
+msgstr "I can't fully restock your %s type ordnance because you don't have the reputation. You need %i but you only have %i. What can we do to resolve this situation?"
 
 #: scripts/comms_scenario_utility.lua:26284
 #: scripts/comms_scenario_utility.lua:26964
@@ -12797,8 +12093,7 @@ msgstr "One %s provided to %s."
 msgctxt "ship-comms"
 msgid ""
 "You need to stay close if you want me to replenish your ship's ordnance."
-msgstr ""
-"You need to stay close if you want me to replenish your ship's ordnance."
+msgstr "You need to stay close if you want me to replenish your ship's ordnance."
 
 #: scripts/comms_scenario_utility.lua:26439
 #: scripts/comms_scenario_utility.lua:26650
@@ -12898,9 +12193,7 @@ msgctxt "ship-comms"
 msgid ""
 "I don't have enough %s type ordnance to fully restock you. How would you "
 "like to proceed?"
-msgstr ""
-"I don't have enough %s type ordnance to fully restock you. How would you "
-"like to proceed?"
+msgstr "I don't have enough %s type ordnance to fully restock you. How would you like to proceed?"
 
 #: scripts/comms_scenario_utility.lua:26739
 #, lua-format
@@ -12908,9 +12201,7 @@ msgctxt "ship-comms"
 msgid ""
 "We're almost out of %s type ordnance, so we don't have enough to fully "
 "restock you. What do you want to do?"
-msgstr ""
-"We're almost out of %s type ordnance, so we don't have enough to fully "
-"restock you. What do you want to do?"
+msgstr "We're almost out of %s type ordnance, so we don't have enough to fully restock you. What do you want to do?"
 
 #: scripts/comms_scenario_utility.lua:26746
 #, lua-format
@@ -12918,9 +12209,7 @@ msgctxt "ship-comms"
 msgid ""
 "There's not enough %s type ordnance to fully resupply you. What would you "
 "like to do?"
-msgstr ""
-"There's not enough %s type ordnance to fully resupply you. What would you "
-"like to do?"
+msgstr "There's not enough %s type ordnance to fully resupply you. What would you like to do?"
 
 #: scripts/comms_scenario_utility.lua:26753
 #, lua-format
@@ -12928,9 +12217,7 @@ msgctxt "ship-comms"
 msgid ""
 "We don't have enough %s type ordnance to fully replenish you. What should we "
 "do?"
-msgstr ""
-"We don't have enough %s type ordnance to fully replenish you. What should we "
-"do?"
+msgstr "We don't have enough %s type ordnance to fully replenish you. What should we do?"
 
 #: scripts/comms_scenario_utility.lua:26766
 msgctxt "ship-comms"
@@ -12977,9 +12264,7 @@ msgctxt "needRep-comms"
 msgid ""
 "You don't have enough reputation to get all of our %s type ordnance. You "
 "need %i and you only have %i. How would you like to proceed?"
-msgstr ""
-"You don't have enough reputation to get all of our %s type ordnance. You "
-"need %i and you only have %i. How would you like to proceed?"
+msgstr "You don't have enough reputation to get all of our %s type ordnance. You need %i and you only have %i. How would you like to proceed?"
 
 #: scripts/comms_scenario_utility.lua:26914
 #, lua-format
@@ -12987,9 +12272,7 @@ msgctxt "needRep-comms"
 msgid ""
 "You need more reputation in order to get all of our %s type ordnance. You "
 "need %i but you only have %i. What do you want to do?"
-msgstr ""
-"You need more reputation in order to get all of our %s type ordnance. You "
-"need %i but you only have %i. What do you want to do?"
+msgstr "You need more reputation in order to get all of our %s type ordnance. You need %i but you only have %i. What do you want to do?"
 
 #: scripts/comms_scenario_utility.lua:26928
 #, lua-format
@@ -12997,9 +12280,7 @@ msgctxt "needRep-comms"
 msgid ""
 "To get all of our %s type ordnance, you need more reputation. You need %i "
 "but only have %i. What would you like to do?"
-msgstr ""
-"To get all of our %s type ordnance, you need more reputation. You need %i "
-"but only have %i. What would you like to do?"
+msgstr "To get all of our %s type ordnance, you need more reputation. You need %i but only have %i. What would you like to do?"
 
 #: scripts/comms_scenario_utility.lua:26942
 #, lua-format
@@ -13008,10 +12289,7 @@ msgid ""
 "I can't give tou all of our %s type ordnance because you don't have the "
 "reputation. You need %i but you only have %i. What can we do to resolve this "
 "situation?"
-msgstr ""
-"I can't give tou all of our %s type ordnance because you don't have the "
-"reputation. You need %i but you only have %i. What can we do to resolve this "
-"situation?"
+msgstr "I can't give tou all of our %s type ordnance because you don't have the reputation. You need %i but you only have %i. What can we do to resolve this situation?"
 
 #: scripts/comms_scenario_utility.lua:27595
 msgctxt "ship-comms"
@@ -13189,9 +12467,7 @@ msgctxt "msgRelay"
 msgid ""
 "%s\n"
 "     Empty"
-msgstr ""
-"%s\n"
-"     Empty"
+msgstr "%s\n     Empty"
 
 #: scripts/comms_scenario_utility.lua:28173
 #, lua-format
@@ -13199,9 +12475,7 @@ msgctxt "msgRelay"
 msgid ""
 "%s\n"
 "Available space: %i"
-msgstr ""
-"%s\n"
-"Available space: %i"
+msgstr "%s\nAvailable space: %i"
 
 #: scripts/comms_scenario_utility.lua:28179
 #, lua-format
@@ -13247,9 +12521,7 @@ msgctxt "msgHelms"
 msgid ""
 "%s\n"
 "    From current to waypoint %i: %.1f Units"
-msgstr ""
-"%s\n"
-"    From current to waypoint %i: %.1f Units"
+msgstr "%s\n    From current to waypoint %i: %.1f Units"
 
 #: scripts/comms_scenario_utility.lua:28312
 #, lua-format
@@ -13257,9 +12529,7 @@ msgctxt "msgHelms"
 msgid ""
 "%s\n"
 "    From waypoint %i to waypoint %i: %.1f Units"
-msgstr ""
-"%s\n"
-"    From waypoint %i to waypoint %i: %.1f Units"
+msgstr "%s\n    From waypoint %i to waypoint %i: %.1f Units"
 
 #: scripts/comms_scenario_utility.lua:28323
 #, lua-format
@@ -13267,9 +12537,7 @@ msgctxt "msgHelms"
 msgid ""
 "%s\n"
 "    To waypoint %i: %.1f Units (Bearing: %.1f)"
-msgstr ""
-"%s\n"
-"    To waypoint %i: %.1f Units (Bearing: %.1f)"
+msgstr "%s\n    To waypoint %i: %.1f Units (Bearing: %.1f)"
 
 #: scripts/comms_scenario_utility.lua:28422
 msgctxt "buttonEngineer"

@@ -2,19 +2,19 @@
 #: scripts/comms_ship_support.lua:614
 msgctxt "shipEnemy-comms"
 msgid "We will see to your destruction!"
-msgstr ""
+msgstr "We will see to your destruction!"
 
 #: scripts/comms_ship_support.lua:51 scripts/comms_ship_support.lua:539
 #: scripts/comms_ship_support.lua:616
 msgctxt "shipEnemy-comms"
 msgid "Your bloodline will end here!"
-msgstr ""
+msgstr "Your bloodline will end here!"
 
 #: scripts/comms_ship_support.lua:53 scripts/comms_ship_support.lua:541
 #: scripts/comms_ship_support.lua:618
 msgctxt "shipEnemy-comms"
 msgid "Your feeble threats are meaningless."
-msgstr ""
+msgstr "Your feeble threats are meaningless."
 
 #: scripts/comms_ship_support.lua:60 scripts/comms_ship_support.lua:544
 #: scripts/comms_ship_support.lua:621
@@ -22,47 +22,47 @@ msgctxt "shipEnemy-comms"
 msgid ""
 "Ktzzzsss.\n"
 "You will DIEEee weaklingsss!"
-msgstr ""
+msgstr "Ktzzzsss.\nYou will DIEEee weaklingsss!"
 
 #: scripts/comms_ship_support.lua:64
 msgctxt "shipEnemy-comms"
 msgid "We will destroy you"
-msgstr ""
+msgstr "We will destroy you"
 
 #: scripts/comms_ship_support.lua:67
 msgctxt "shipEnemy-comms"
 msgid "We think not. It is you who will experience destruction!"
-msgstr ""
+msgstr "We think not. It is you who will experience destruction!"
 
 #: scripts/comms_ship_support.lua:70
 msgctxt "shipEnemy-comms"
 msgid "You have no honor"
-msgstr ""
+msgstr "You have no honour"
 
 #: scripts/comms_ship_support.lua:73
 msgctxt "shipEnemy-comms"
 msgid "Your insult has brought our wrath upon you. Prepare to die."
-msgstr ""
+msgstr "Your insult has brought our wrath upon you. Prepare to die."
 
 #: scripts/comms_ship_support.lua:77
 msgctxt "shipEnemy-comms"
 msgid "Your comments about honor have no meaning to us"
-msgstr ""
+msgstr "Your comments about honour have no meaning to us"
 
 #: scripts/comms_ship_support.lua:81
 msgctxt "shipEnemy-comms"
 msgid "We pity your pathetic race"
-msgstr ""
+msgstr "We pity your pathetic race"
 
 #: scripts/comms_ship_support.lua:84
 msgctxt "shipEnemy-comms"
 msgid "Pathetic? You will regret your disparagement!"
-msgstr ""
+msgstr "Pathetic? You will regret your disparagement!"
 
 #: scripts/comms_ship_support.lua:87
 msgctxt "shipEnemy-comms"
 msgid "We don't care what you think of us"
-msgstr ""
+msgstr "We don't care what you think of us"
 
 #: scripts/comms_ship_support.lua:95 scripts/comms_ship_support.lua:550
 #: scripts/comms_ship_support.lua:627
@@ -70,13 +70,13 @@ msgctxt "shipEnemy-comms"
 msgid ""
 "We wish you no harm, but will harm you if we must.\n"
 "End of transmission."
-msgstr ""
+msgstr "We wish you no harm, but will harm you if we must.\nEnd of transmission."
 
 #: scripts/comms_ship_support.lua:104 scripts/comms_ship_support.lua:557
 #: scripts/comms_ship_support.lua:634
 msgctxt "shipEnemy-comms"
 msgid "Stay out of our way, or your death will amuse us extremely!"
-msgstr ""
+msgstr "Stay out of our way, or your death will amuse us extremely!"
 
 #: scripts/comms_ship_support.lua:113 scripts/comms_ship_support.lua:564
 #: scripts/comms_ship_support.lua:641
@@ -88,25 +88,25 @@ msgid ""
 "Generating appropriate response for target from human language archives.\n"
 ":Do not cross us:\n"
 "Communication halted."
-msgstr ""
+msgstr "One zero one.\nNo binary communication detected.\nSwitching to universal speech.\nGenerating appropriate response for target from human language archives.\n:Do not cross us:\nCommunication halted."
 
 #: scripts/comms_ship_support.lua:116 scripts/comms_ship_support.lua:567
 #: scripts/comms_ship_support.lua:644
 msgctxt "shipEnemy-comms"
 msgid "EXECUTE: SELFDESTRUCT"
-msgstr ""
+msgstr "EXECUTE: SELFDESTRUCT"
 
 #: scripts/comms_ship_support.lua:119 scripts/comms_ship_support.lua:570
 #: scripts/comms_ship_support.lua:647
 msgctxt "shipEnemy-comms"
 msgid "Rogue command received. Targeting source."
-msgstr ""
+msgstr "Rogue command received. Targeting source."
 
 #: scripts/comms_ship_support.lua:122 scripts/comms_ship_support.lua:573
 #: scripts/comms_ship_support.lua:650
 msgctxt "shipEnemy-comms"
 msgid "External command ignored."
-msgstr ""
+msgstr "External command ignored."
 
 #: scripts/comms_ship_support.lua:127 scripts/comms_ship_support.lua:578
 #: scripts/comms_ship_support.lua:655
@@ -115,95 +115,95 @@ msgid ""
 "The hive suffers no threats. Opposition to any of us is opposition to us "
 "all.\n"
 "Stand down or prepare to donate your corpses toward our nutrition."
-msgstr ""
+msgstr "The hive suffers no threats. Opposition to any of us is opposition to us all.\nStand down or prepare to donate your corpses toward our nutrition."
 
 #: scripts/comms_ship_support.lua:132 scripts/comms_ship_support.lua:583
 #: scripts/comms_ship_support.lua:660
 msgctxt "shipEnemy-comms"
 msgid "<Transmit 'The Itsy-Bitsy Spider' on all wavelengths>"
-msgstr ""
+msgstr "<Transmit 'The Itsy-Bitsy Spider' on all wavelengths>"
 
 #: scripts/comms_ship_support.lua:136 scripts/comms_ship_support.lua:587
 #: scripts/comms_ship_support.lua:664
 msgctxt "shipEnemy-comms"
 msgid "We do not need permission to pluck apart such an insignificant threat."
-msgstr ""
+msgstr "We do not need permission to pluck apart such an insignificant threat."
 
 #: scripts/comms_ship_support.lua:140 scripts/comms_ship_support.lua:591
 #: scripts/comms_ship_support.lua:668
 msgctxt "shipEnemy-comms"
 msgid "The hive has greater priorities than exterminating pests."
-msgstr ""
+msgstr "The hive has greater priorities than exterminating pests."
 
 #: scripts/comms_ship_support.lua:145
 msgctxt "shipEnemy-comms"
 msgid "State your business"
-msgstr ""
+msgstr "State your business"
 
 #: scripts/comms_ship_support.lua:150
 msgctxt "shipEnemy-comms"
 msgid "What do you want? (not that we care)"
-msgstr ""
+msgstr "What do you want? (not that we care)"
 
 #: scripts/comms_ship_support.lua:155
 msgctxt "shipEnemy-comms"
 msgid "Don't waste our time"
-msgstr ""
+msgstr "Don't waste our time"
 
 #: scripts/comms_ship_support.lua:157 scripts/comms_ship_support.lua:594
 #: scripts/comms_ship_support.lua:671
 msgctxt "shipEnemy-comms"
 msgid "Mind your own business!"
-msgstr ""
+msgstr "Mind your own business!"
 
 #: scripts/comms_ship_support.lua:214
 msgctxt "shipEnemy-comms"
 msgid "Subspace and time continuum disruption authorized"
-msgstr ""
+msgstr "Subspace and time continuum disruption authorised"
 
 #: scripts/comms_ship_support.lua:243
 msgctxt "shipEnemy-comms"
 msgid "Stop your actions"
-msgstr ""
+msgstr "Stop your actions"
 
 #: scripts/comms_ship_support.lua:283
 msgctxt "shipEnemy-comms"
 msgid "Just this once, we'll take your advice"
-msgstr ""
+msgstr "Just this once, we'll take your advice"
 
 #: scripts/comms_ship_support.lua:287
 msgctxt "shipEnemy-comms"
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #: scripts/comms_ship_support.lua:711
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_ship_support.lua:806
 msgctxt "trade-comms"
 msgid "Do you have cargo you might sell?"
-msgstr ""
+msgstr "Do you have cargo you might sell?"
 
 #: scripts/comms_ship_support.lua:809
 msgctxt "trade-comms"
 msgid "We've got "
-msgstr ""
+msgstr "We've got "
 
 #: scripts/comms_ship_support.lua:815
 msgctxt "trade-comms"
 msgid ", "
-msgstr ""
+msgstr ", "
 
 #: scripts/comms_ship_support.lua:822
 msgctxt "trade-comms"
 msgid "nothing"
-msgstr ""
+msgstr "nothing"
 
 #: scripts/comms_ship_support.lua:838
 msgctxt "trade-comms"
 msgid "Jettison cargo"
-msgstr ""
+msgstr "Jettison cargo"
 
 #: scripts/comms_ship_support.lua:843
 #, lua-format
@@ -211,98 +211,98 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What would you like to jettison?"
-msgstr ""
+msgstr "Available space: %i\nWhat would you like to jettison?"
 
 #: scripts/comms_ship_support.lua:862
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
-msgstr ""
+msgstr "One %s jettisoned"
 
 #: scripts/comms_ship_support.lua:885
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
-msgstr ""
+msgstr "Trade luxury for %s"
 
 #: scripts/comms_ship_support.lua:900
 msgctxt "trade-comms"
 msgid "Insufficient inventory on freighter for trade"
-msgstr ""
+msgstr "Insufficient inventory on freighter for trade"
 
 #: scripts/comms_ship_support.lua:932
 #, lua-format
 msgctxt "trade-comms"
 msgid "Traded luxury for %s"
-msgstr ""
+msgstr "Traded luxury for %s"
 
 #: scripts/comms_ship_support.lua:958
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
-msgstr ""
+msgstr "Buy one %s for %i reputation"
 
 #: scripts/comms_ship_support.lua:968
 msgctxt "trade-comms"
 msgid "Insufficient cargo space for purchase"
-msgstr ""
+msgstr "Insufficient cargo space for purchase"
 
 #: scripts/comms_ship_support.lua:982
 msgctxt "trade-comms"
 msgid "Insufficient inventory on freighter"
-msgstr ""
+msgstr "Insufficient inventory on freighter"
 
 #: scripts/comms_ship_support.lua:986
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
-msgstr ""
+msgstr "Insufficient reputation for purchase"
 
 #: scripts/comms_ship_support.lua:1009
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchased %s from %s"
-msgstr ""
+msgstr "Purchased %s from %s"
 
 #: scripts/comms_ship_support.lua:1146
 msgctxt "shipAssist-comms"
 msgid "Report status"
-msgstr ""
+msgstr "Report status"
 
 #: scripts/comms_ship_support.lua:1148
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
-msgstr ""
+msgstr "Hull: %d%%\n"
 
 #: scripts/comms_ship_support.lua:1155
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield: %d%%\n"
-msgstr ""
+msgstr "Shield: %d%%\n"
 
 #: scripts/comms_ship_support.lua:1165
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front Shield: %d%%\n"
-msgstr ""
+msgstr "Front Shield: %d%%\n"
 
 #: scripts/comms_ship_support.lua:1174
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Rear Shield: %d%%\n"
-msgstr ""
+msgstr "Rear Shield: %d%%\n"
 
 #: scripts/comms_ship_support.lua:1185
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield %s: %d%%\n"
-msgstr ""
+msgstr "Shield %s: %d%%\n"
 
 #: scripts/comms_ship_support.lua:1199
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s Missiles: %d/%d\n"
-msgstr ""
+msgstr "%s Missiles: %d/%d\n"
 
 #: scripts/comms_ship_support.lua:1212 scripts/comms_ship_support.lua:1331
 #, lua-format
@@ -310,7 +310,7 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "Docked with %s"
-msgstr ""
+msgstr "%s\nDocked with %s"
 
 #: scripts/comms_ship_support.lua:1222
 #, lua-format
@@ -318,46 +318,46 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "Heading for %s station %s in %s"
-msgstr ""
+msgstr "%s\nHeading for %s station %s in %s"
 
 #: scripts/comms_ship_support.lua:1234
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sJump drive charge: %s"
-msgstr ""
+msgstr "%sJump drive charge: %s"
 
 #: scripts/comms_ship_support.lua:1256
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
-msgstr ""
+msgstr "Dock at %s"
 
 #: scripts/comms_ship_support.lua:1262
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
-msgstr ""
+msgstr "Docking at %s."
 
 #: scripts/comms_ship_support.lua:1277 scripts/comms_ship_support.lua:1391
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
-msgstr ""
+msgstr "What do you want?"
 
 #: scripts/comms_ship_support.lua:1279
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
-msgstr ""
+msgstr "Sir, how can we assist?"
 
 #: scripts/comms_ship_support.lua:1323
 msgctxt "shipAssist-comms"
 msgid "Where are you going?"
-msgstr ""
+msgstr "Where are you going?"
 
 #: scripts/comms_ship_support.lua:1326
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hi %s,"
-msgstr ""
+msgstr "Hi %s,"
 
 #: scripts/comms_ship_support.lua:1341
 #, lua-format
@@ -365,44 +365,44 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "Heading for %s station %s in sector %s"
-msgstr ""
+msgstr "%s\nHeading for %s station %s in sector %s"
 
 #: scripts/comms_ship_support.lua:1358
 msgctxt "trade-comms"
 msgid "Where are you headed?"
-msgstr ""
+msgstr "Where are you headed?"
 
 #: scripts/comms_ship_support.lua:1369
 #, lua-format
 msgctxt "trade-comms"
 msgid "Where are you headed? (cost: %.1f reputation)"
-msgstr ""
+msgstr "Where are you headed? (cost: %.1f reputation)"
 
 #: scripts/comms_ship_support.lua:1376
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
-msgstr ""
+msgstr "Insufficient reputation"
 
 #: scripts/comms_ship_support.lua:1389 scripts/comms_ship_support.lua:1419
 msgctxt "trade-comms"
 msgid "Yes?"
-msgstr ""
+msgstr "Yes?"
 
 #: scripts/comms_ship_support.lua:1393
 msgctxt "trade-comms"
 msgid "Why are you bothering me?"
-msgstr ""
+msgstr "Why are you bothering me?"
 
 #: scripts/comms_ship_support.lua:1406
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
-msgstr ""
+msgstr "Sorry, we have no time to chat with you.\nWe are on an important mission."
 
 #: scripts/comms_ship_support.lua:1411
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
-msgstr ""
+msgstr "We have nothing for you.\nGood day."

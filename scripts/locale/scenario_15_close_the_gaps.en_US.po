@@ -184,222 +184,222 @@ msgctxt "Timed"
 msgid "Scenario ends in 90 minutes"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:688
+#: scripts/scenario_15_close_the_gaps.lua:689
 msgctxt "trade-comms"
 msgid "food"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:689
+#: scripts/scenario_15_close_the_gaps.lua:690
 msgctxt "trade-comms"
 msgid "medicine"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:690
+#: scripts/scenario_15_close_the_gaps.lua:691
 msgctxt "trade-comms"
 msgid "luxury"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:691
+#: scripts/scenario_15_close_the_gaps.lua:692
 msgctxt "trade-comms"
 msgid "cobalt"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:692
+#: scripts/scenario_15_close_the_gaps.lua:693
 msgctxt "trade-comms"
 msgid "dilithium"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:693
+#: scripts/scenario_15_close_the_gaps.lua:694
 msgctxt "trade-comms"
 msgid "gold"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:694
+#: scripts/scenario_15_close_the_gaps.lua:695
 msgctxt "trade-comms"
 msgid "nickel"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:695
+#: scripts/scenario_15_close_the_gaps.lua:696
 msgctxt "trade-comms"
 msgid "platinum"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:696
+#: scripts/scenario_15_close_the_gaps.lua:697
 msgctxt "trade-comms"
 msgid "tritanium"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:697
+#: scripts/scenario_15_close_the_gaps.lua:698
 msgctxt "trade-comms"
 msgid "autodoc"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:698
+#: scripts/scenario_15_close_the_gaps.lua:699
 msgctxt "trade-comms"
 msgid "android"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:699
+#: scripts/scenario_15_close_the_gaps.lua:700
 msgctxt "trade-comms"
 msgid "battery"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:700
+#: scripts/scenario_15_close_the_gaps.lua:701
 msgctxt "trade-comms"
 msgid "beam"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:701
+#: scripts/scenario_15_close_the_gaps.lua:702
 msgctxt "trade-comms"
 msgid "circuit"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:702
+#: scripts/scenario_15_close_the_gaps.lua:703
 msgctxt "trade-comms"
 msgid "communication"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:703
+#: scripts/scenario_15_close_the_gaps.lua:704
 msgctxt "trade-comms"
 msgid "filament"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:704
+#: scripts/scenario_15_close_the_gaps.lua:705
 msgctxt "trade-comms"
 msgid "impulse"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:705
+#: scripts/scenario_15_close_the_gaps.lua:706
 msgctxt "trade-comms"
 msgid "lifter"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:706
+#: scripts/scenario_15_close_the_gaps.lua:707
 msgctxt "trade-comms"
 msgid "nanites"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:707
+#: scripts/scenario_15_close_the_gaps.lua:708
 msgctxt "trade-comms"
 msgid "optic"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:708
+#: scripts/scenario_15_close_the_gaps.lua:709
 msgctxt "trade-comms"
 msgid "repulsor"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:709
+#: scripts/scenario_15_close_the_gaps.lua:710
 msgctxt "trade-comms"
 msgid "robotic"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:710
+#: scripts/scenario_15_close_the_gaps.lua:711
 msgctxt "trade-comms"
 msgid "sensor"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:711
+#: scripts/scenario_15_close_the_gaps.lua:712
 msgctxt "trade-comms"
 msgid "shield"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:712
+#: scripts/scenario_15_close_the_gaps.lua:713
 msgctxt "trade-comms"
 msgid "software"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:713
+#: scripts/scenario_15_close_the_gaps.lua:714
 msgctxt "trade-comms"
 msgid "tractor"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:714
+#: scripts/scenario_15_close_the_gaps.lua:715
 msgctxt "trade-comms"
 msgid "transporter"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:715
+#: scripts/scenario_15_close_the_gaps.lua:716
 msgctxt "trade-comms"
 msgid "warp"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:716
+#: scripts/scenario_15_close_the_gaps.lua:717
 msgctxt "trade-comms"
 msgid "gold pressed latinum"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:717
+#: scripts/scenario_15_close_the_gaps.lua:718
 msgctxt "trade-comms"
 msgid "unobtanium"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:718
+#: scripts/scenario_15_close_the_gaps.lua:719
 msgctxt "trade-comms"
 msgid "eludium"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:719
+#: scripts/scenario_15_close_the_gaps.lua:720
 msgctxt "trade-comms"
 msgid "impossibrium"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:758
-#: scripts/scenario_15_close_the_gaps.lua:1013
-#: scripts/scenario_15_close_the_gaps.lua:1014
-#: scripts/scenario_15_close_the_gaps.lua:1018
+#: scripts/scenario_15_close_the_gaps.lua:759
+#: scripts/scenario_15_close_the_gaps.lua:862
+#: scripts/scenario_15_close_the_gaps.lua:863
+#: scripts/scenario_15_close_the_gaps.lua:867
 msgctxt "buttonGM"
 msgid "Normal"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:978
+#: scripts/scenario_15_close_the_gaps.lua:827
 msgctxt "diagnosticState"
 msgid "true"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:980
+#: scripts/scenario_15_close_the_gaps.lua:829
 msgctxt "diagnosticState"
 msgid "false"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:983
+#: scripts/scenario_15_close_the_gaps.lua:832
 #, lua-format
 msgctxt "buttonGM"
 msgid "Diagnostic %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:995
+#: scripts/scenario_15_close_the_gaps.lua:844
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Delay %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1001
+#: scripts/scenario_15_close_the_gaps.lua:850
 msgctxt "buttonGM"
 msgid "-Main from delay"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1003
-#: scripts/scenario_15_close_the_gaps.lua:1004
-#: scripts/scenario_15_close_the_gaps.lua:1008
+#: scripts/scenario_15_close_the_gaps.lua:852
+#: scripts/scenario_15_close_the_gaps.lua:853
+#: scripts/scenario_15_close_the_gaps.lua:857
 msgctxt "buttonGM"
 msgid "Slow"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1023
-#: scripts/scenario_15_close_the_gaps.lua:1024
-#: scripts/scenario_15_close_the_gaps.lua:1028
+#: scripts/scenario_15_close_the_gaps.lua:872
+#: scripts/scenario_15_close_the_gaps.lua:873
+#: scripts/scenario_15_close_the_gaps.lua:877
 msgctxt "buttonGM"
 msgid "Fast"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1286
-#: scripts/scenario_15_close_the_gaps.lua:1383
+#: scripts/scenario_15_close_the_gaps.lua:1136
+#: scripts/scenario_15_close_the_gaps.lua:1233
 msgctxt "minefield-comms"
 msgid "What is a minefield?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1290
+#: scripts/scenario_15_close_the_gaps.lua:1140
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -407,7 +407,7 @@ msgid ""
 "across a gap, it must meet the following criteria:"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1297
+#: scripts/scenario_15_close_the_gaps.lua:1147
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -415,7 +415,7 @@ msgid ""
 "   1. Must contain at least 12 mines: Nautilus class standard load"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1304
+#: scripts/scenario_15_close_the_gaps.lua:1154
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -423,7 +423,7 @@ msgid ""
 "   2. Must be within a 1.5U radius of sector corner in gap"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1312
+#: scripts/scenario_15_close_the_gaps.lua:1162
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -431,7 +431,7 @@ msgid ""
 "   3. Must be centered: 6 on one side and 6 on the other"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1321
+#: scripts/scenario_15_close_the_gaps.lua:1171
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -439,50 +439,50 @@ msgid ""
 "   4. Must be along 20U distance from station line connecting asteroids"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1331
+#: scripts/scenario_15_close_the_gaps.lua:1181
 msgctxt "minefield-comms"
 msgid "What do the sensors show for the north gap?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1340
+#: scripts/scenario_15_close_the_gaps.lua:1190
 msgctxt "minefield-comms"
 msgid "What do the sensors show for the south gap?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1349
+#: scripts/scenario_15_close_the_gaps.lua:1199
 msgctxt "minefield-comms"
 msgid "What do the sensors show for the east gap?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1358
+#: scripts/scenario_15_close_the_gaps.lua:1208
 msgctxt "minefield-comms"
 msgid "What do the sensors show for the west gap?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1363
-#: scripts/scenario_15_close_the_gaps.lua:1419
-#: scripts/scenario_15_close_the_gaps.lua:1595
+#: scripts/scenario_15_close_the_gaps.lua:1213
+#: scripts/scenario_15_close_the_gaps.lua:1269
+#: scripts/scenario_15_close_the_gaps.lua:1445
+#: scripts/scenario_15_close_the_gaps.lua:1515
+#: scripts/scenario_15_close_the_gaps.lua:1590
 #: scripts/scenario_15_close_the_gaps.lua:1665
-#: scripts/scenario_15_close_the_gaps.lua:1740
-#: scripts/scenario_15_close_the_gaps.lua:1815
-#: scripts/scenario_15_close_the_gaps.lua:1850
-#: scripts/scenario_15_close_the_gaps.lua:1874
-#: scripts/scenario_15_close_the_gaps.lua:1886
-#: scripts/scenario_15_close_the_gaps.lua:1951
-#: scripts/scenario_15_close_the_gaps.lua:1970
-#: scripts/scenario_15_close_the_gaps.lua:1985
-#: scripts/scenario_15_close_the_gaps.lua:2023
-#: scripts/scenario_15_close_the_gaps.lua:2027
-#: scripts/scenario_15_close_the_gaps.lua:2088
-#: scripts/scenario_15_close_the_gaps.lua:2160
-#: scripts/scenario_15_close_the_gaps.lua:2188
-#: scripts/scenario_15_close_the_gaps.lua:2261
-#: scripts/scenario_15_close_the_gaps.lua:2335
-#: scripts/scenario_15_close_the_gaps.lua:2417
+#: scripts/scenario_15_close_the_gaps.lua:1700
+#: scripts/scenario_15_close_the_gaps.lua:1724
+#: scripts/scenario_15_close_the_gaps.lua:1736
+#: scripts/scenario_15_close_the_gaps.lua:1801
+#: scripts/scenario_15_close_the_gaps.lua:1820
+#: scripts/scenario_15_close_the_gaps.lua:1835
+#: scripts/scenario_15_close_the_gaps.lua:1873
+#: scripts/scenario_15_close_the_gaps.lua:1877
+#: scripts/scenario_15_close_the_gaps.lua:1938
+#: scripts/scenario_15_close_the_gaps.lua:2010
+#: scripts/scenario_15_close_the_gaps.lua:2038
+#: scripts/scenario_15_close_the_gaps.lua:2111
+#: scripts/scenario_15_close_the_gaps.lua:2185
+#: scripts/scenario_15_close_the_gaps.lua:2267
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1377
+#: scripts/scenario_15_close_the_gaps.lua:1227
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
@@ -490,46 +490,46 @@ msgid ""
 "   %i Minutes remain in game"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1475
+#: scripts/scenario_15_close_the_gaps.lua:1325
 msgctxt "ammo-comms"
 msgid "We could use some mines. ("
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1476
+#: scripts/scenario_15_close_the_gaps.lua:1326
 msgctxt "ammo-comms"
 msgid "How about mines? ("
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1477
+#: scripts/scenario_15_close_the_gaps.lua:1327
 msgctxt "ammo-comms"
 msgid "More mines ("
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1478
+#: scripts/scenario_15_close_the_gaps.lua:1328
 msgctxt "ammo-comms"
 msgid "All the mines we can take. ("
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1479
+#: scripts/scenario_15_close_the_gaps.lua:1329
 msgctxt "ammo-comms"
 msgid "Mines! What else? ("
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1503
+#: scripts/scenario_15_close_the_gaps.lua:1353
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1530
+#: scripts/scenario_15_close_the_gaps.lua:1380
 #, lua-format
 msgctxt "minefield-comms"
 msgid "Count within 1.5U radius: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1534
-#: scripts/scenario_15_close_the_gaps.lua:1604
-#: scripts/scenario_15_close_the_gaps.lua:1674
-#: scripts/scenario_15_close_the_gaps.lua:1749
+#: scripts/scenario_15_close_the_gaps.lua:1384
+#: scripts/scenario_15_close_the_gaps.lua:1454
+#: scripts/scenario_15_close_the_gaps.lua:1524
+#: scripts/scenario_15_close_the_gaps.lua:1599
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -537,7 +537,7 @@ msgid ""
 "You need twelve."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1541
+#: scripts/scenario_15_close_the_gaps.lua:1391
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -545,7 +545,7 @@ msgid ""
 "Count near middle on the right: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1546
+#: scripts/scenario_15_close_the_gaps.lua:1396
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -553,7 +553,7 @@ msgid ""
 "Count near middle on the left: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1551
+#: scripts/scenario_15_close_the_gaps.lua:1401
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -561,7 +561,7 @@ msgid ""
 "Count near asteroids on the left: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1556
+#: scripts/scenario_15_close_the_gaps.lua:1406
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -569,7 +569,7 @@ msgid ""
 "Count near asteroids on the right: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1563
+#: scripts/scenario_15_close_the_gaps.lua:1413
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -578,7 +578,7 @@ msgid ""
 "You need three in each sensor scan area."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1569
+#: scripts/scenario_15_close_the_gaps.lua:1419
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -586,7 +586,7 @@ msgid ""
 "Count on the right: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1574
+#: scripts/scenario_15_close_the_gaps.lua:1424
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -594,7 +594,7 @@ msgid ""
 "Count on the left: %i."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1579
+#: scripts/scenario_15_close_the_gaps.lua:1429
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -603,7 +603,7 @@ msgid ""
 "You need six in each sensor scan area."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1584
+#: scripts/scenario_15_close_the_gaps.lua:1434
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -611,10 +611,10 @@ msgid ""
 "Sensors refresh every %i seconds."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1589
+#: scripts/scenario_15_close_the_gaps.lua:1439
+#: scripts/scenario_15_close_the_gaps.lua:1509
+#: scripts/scenario_15_close_the_gaps.lua:1584
 #: scripts/scenario_15_close_the_gaps.lua:1659
-#: scripts/scenario_15_close_the_gaps.lua:1734
-#: scripts/scenario_15_close_the_gaps.lua:1809
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -622,13 +622,13 @@ msgid ""
 "Next refresh in approximately %i seconds."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1600
+#: scripts/scenario_15_close_the_gaps.lua:1450
 #, lua-format
 msgctxt "minefield-comms"
 msgid "Count within 1.5U radius: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1611
+#: scripts/scenario_15_close_the_gaps.lua:1461
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -636,7 +636,7 @@ msgid ""
 "Count near middle on the right: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1616
+#: scripts/scenario_15_close_the_gaps.lua:1466
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -644,7 +644,7 @@ msgid ""
 "Count near middle on the left: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1621
+#: scripts/scenario_15_close_the_gaps.lua:1471
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -652,7 +652,7 @@ msgid ""
 "Count near asteroids on the left: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1626
+#: scripts/scenario_15_close_the_gaps.lua:1476
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -660,9 +660,9 @@ msgid ""
 "Count near asteroids on the right: %i"
 msgstr ""
 
+#: scripts/scenario_15_close_the_gaps.lua:1483
+#: scripts/scenario_15_close_the_gaps.lua:1558
 #: scripts/scenario_15_close_the_gaps.lua:1633
-#: scripts/scenario_15_close_the_gaps.lua:1708
-#: scripts/scenario_15_close_the_gaps.lua:1783
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -671,7 +671,7 @@ msgid ""
 "You need three in each sensor scan area"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1639
+#: scripts/scenario_15_close_the_gaps.lua:1489
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -679,7 +679,7 @@ msgid ""
 "Count on the right: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1644
+#: scripts/scenario_15_close_the_gaps.lua:1494
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -687,9 +687,9 @@ msgid ""
 "Count on the left: %i"
 msgstr ""
 
+#: scripts/scenario_15_close_the_gaps.lua:1499
+#: scripts/scenario_15_close_the_gaps.lua:1574
 #: scripts/scenario_15_close_the_gaps.lua:1649
-#: scripts/scenario_15_close_the_gaps.lua:1724
-#: scripts/scenario_15_close_the_gaps.lua:1799
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -698,9 +698,9 @@ msgid ""
 "You need six in each sensor scan area"
 msgstr ""
 
+#: scripts/scenario_15_close_the_gaps.lua:1504
+#: scripts/scenario_15_close_the_gaps.lua:1579
 #: scripts/scenario_15_close_the_gaps.lua:1654
-#: scripts/scenario_15_close_the_gaps.lua:1729
-#: scripts/scenario_15_close_the_gaps.lua:1804
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -708,15 +708,15 @@ msgid ""
 "Sensors refresh every %i seconds"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1670
-#: scripts/scenario_15_close_the_gaps.lua:1745
+#: scripts/scenario_15_close_the_gaps.lua:1520
+#: scripts/scenario_15_close_the_gaps.lua:1595
 #, lua-format
 msgctxt "minefield-comms"
 msgid "Count within radius: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1686
-#: scripts/scenario_15_close_the_gaps.lua:1761
+#: scripts/scenario_15_close_the_gaps.lua:1536
+#: scripts/scenario_15_close_the_gaps.lua:1611
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -724,8 +724,8 @@ msgid ""
 "Count near middle below: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1691
-#: scripts/scenario_15_close_the_gaps.lua:1766
+#: scripts/scenario_15_close_the_gaps.lua:1541
+#: scripts/scenario_15_close_the_gaps.lua:1616
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -733,8 +733,8 @@ msgid ""
 "Count near middle above: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1696
-#: scripts/scenario_15_close_the_gaps.lua:1771
+#: scripts/scenario_15_close_the_gaps.lua:1546
+#: scripts/scenario_15_close_the_gaps.lua:1621
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -742,8 +742,8 @@ msgid ""
 "Count near asteroids above: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1701
-#: scripts/scenario_15_close_the_gaps.lua:1776
+#: scripts/scenario_15_close_the_gaps.lua:1551
+#: scripts/scenario_15_close_the_gaps.lua:1626
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -751,8 +751,8 @@ msgid ""
 "Count near asteroids below: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1714
-#: scripts/scenario_15_close_the_gaps.lua:1789
+#: scripts/scenario_15_close_the_gaps.lua:1564
+#: scripts/scenario_15_close_the_gaps.lua:1639
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -760,8 +760,8 @@ msgid ""
 "Count below: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1719
-#: scripts/scenario_15_close_the_gaps.lua:1794
+#: scripts/scenario_15_close_the_gaps.lua:1569
+#: scripts/scenario_15_close_the_gaps.lua:1644
 #, lua-format
 msgctxt "minefield-comms"
 msgid ""
@@ -769,123 +769,123 @@ msgid ""
 "Count above: %i"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1838
-#: scripts/scenario_15_close_the_gaps.lua:2169
+#: scripts/scenario_15_close_the_gaps.lua:1688
+#: scripts/scenario_15_close_the_gaps.lua:2019
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1840
+#: scripts/scenario_15_close_the_gaps.lua:1690
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1842
+#: scripts/scenario_15_close_the_gaps.lua:1692
 msgctxt "shipAssist-comms"
 msgid "Defend a waypoint"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1847
+#: scripts/scenario_15_close_the_gaps.lua:1697
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1853
+#: scripts/scenario_15_close_the_gaps.lua:1703
 msgctxt "shipAssist-comms"
 msgid "Which waypoint should we defend?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1858
+#: scripts/scenario_15_close_the_gaps.lua:1708
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP %d"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1869
+#: scripts/scenario_15_close_the_gaps.lua:1719
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at WP %d."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1881
+#: scripts/scenario_15_close_the_gaps.lua:1731
 msgctxt "shipAssist-comms"
 msgid "Assist me"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1883
+#: scripts/scenario_15_close_the_gaps.lua:1733
 msgctxt "shipAssist-comms"
 msgid "Heading toward you to assist."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1889
+#: scripts/scenario_15_close_the_gaps.lua:1739
 msgctxt "shipAssist-comms"
 msgid "Report status"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1891
+#: scripts/scenario_15_close_the_gaps.lua:1741
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1897
+#: scripts/scenario_15_close_the_gaps.lua:1747
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sShield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1907
+#: scripts/scenario_15_close_the_gaps.lua:1757
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sFront Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1916
+#: scripts/scenario_15_close_the_gaps.lua:1766
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sRear Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1927
+#: scripts/scenario_15_close_the_gaps.lua:1777
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sShield %s: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1942
+#: scripts/scenario_15_close_the_gaps.lua:1792
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s%s Missiles: %d/%d\n"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1959
+#: scripts/scenario_15_close_the_gaps.lua:1809
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1965
+#: scripts/scenario_15_close_the_gaps.lua:1815
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1981
+#: scripts/scenario_15_close_the_gaps.lua:1831
 msgctxt "trade-comms"
 msgid "Yes?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1983
+#: scripts/scenario_15_close_the_gaps.lua:1833
 msgctxt "trade-comms"
 msgid "Where are you headed?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:1998
+#: scripts/scenario_15_close_the_gaps.lua:1848
 msgctxt "trade-comms"
 msgid "Jettison cargo"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2003
+#: scripts/scenario_15_close_the_gaps.lua:1853
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
@@ -893,96 +893,96 @@ msgid ""
 "What would you like to jettison?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2018
+#: scripts/scenario_15_close_the_gaps.lua:1868
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2055
+#: scripts/scenario_15_close_the_gaps.lua:1905
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2065
+#: scripts/scenario_15_close_the_gaps.lua:1915
 msgctxt "trade-comms"
 msgid "Insufficient inventory on freighter for trade."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2074
+#: scripts/scenario_15_close_the_gaps.lua:1924
 msgctxt "trade-comms"
 msgid "Insufficient inventory on your ship for trade."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2085
+#: scripts/scenario_15_close_the_gaps.lua:1935
 msgctxt "trade-comms"
 msgid "Traded"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2112
-#: scripts/scenario_15_close_the_gaps.lua:2213
-#: scripts/scenario_15_close_the_gaps.lua:2285
-#: scripts/scenario_15_close_the_gaps.lua:2367
+#: scripts/scenario_15_close_the_gaps.lua:1962
+#: scripts/scenario_15_close_the_gaps.lua:2063
+#: scripts/scenario_15_close_the_gaps.lua:2135
+#: scripts/scenario_15_close_the_gaps.lua:2217
 msgctxt "trade-comms"
 msgid "Insufficient cargo space for purchase"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2119
-#: scripts/scenario_15_close_the_gaps.lua:2220
-#: scripts/scenario_15_close_the_gaps.lua:2292
-#: scripts/scenario_15_close_the_gaps.lua:2374
+#: scripts/scenario_15_close_the_gaps.lua:1969
+#: scripts/scenario_15_close_the_gaps.lua:2070
+#: scripts/scenario_15_close_the_gaps.lua:2142
+#: scripts/scenario_15_close_the_gaps.lua:2224
 msgctxt "trade-comms"
 msgid "Insufficient inventory on freighter"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2146
-#: scripts/scenario_15_close_the_gaps.lua:2247
-#: scripts/scenario_15_close_the_gaps.lua:2321
-#: scripts/scenario_15_close_the_gaps.lua:2403
+#: scripts/scenario_15_close_the_gaps.lua:1996
+#: scripts/scenario_15_close_the_gaps.lua:2097
+#: scripts/scenario_15_close_the_gaps.lua:2171
+#: scripts/scenario_15_close_the_gaps.lua:2253
 msgctxt "trade-comms"
 msgid "Purchased"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2155
-#: scripts/scenario_15_close_the_gaps.lua:2256
-#: scripts/scenario_15_close_the_gaps.lua:2330
-#: scripts/scenario_15_close_the_gaps.lua:2412
+#: scripts/scenario_15_close_the_gaps.lua:2005
+#: scripts/scenario_15_close_the_gaps.lua:2106
+#: scripts/scenario_15_close_the_gaps.lua:2180
+#: scripts/scenario_15_close_the_gaps.lua:2262
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2176
+#: scripts/scenario_15_close_the_gaps.lua:2026
 #, lua-format
 msgctxt "trade-comms"
 msgid "Where are you headed? (cost: %i reputation)"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2183
+#: scripts/scenario_15_close_the_gaps.lua:2033
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2344
+#: scripts/scenario_15_close_the_gaps.lua:2194
 msgctxt "trade-comms"
 msgid "Why are you bothering me?"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2431
+#: scripts/scenario_15_close_the_gaps.lua:2281
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2436
+#: scripts/scenario_15_close_the_gaps.lua:2286
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2610
+#: scripts/scenario_15_close_the_gaps.lua:2438
 #, lua-format
 msgctxt "goal-shiplog"
 msgid ""
@@ -990,56 +990,56 @@ msgid ""
 "a minefield across each gap in the surrounding asteroids"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2618
+#: scripts/scenario_15_close_the_gaps.lua:2446
 msgctxt "goal-comms"
 msgid "Lay minefield across each gap in surrounding asteroids."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2640
+#: scripts/scenario_15_close_the_gaps.lua:2468
 #, lua-format
 msgctxt "minefieldOrder-shiplog"
 msgid "Congratulations, You've closed the gap at heading 180 from %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2647
+#: scripts/scenario_15_close_the_gaps.lua:2475
 msgctxt "minefieldOrders-comms"
 msgid " South gap closed."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2661
+#: scripts/scenario_15_close_the_gaps.lua:2489
 #, lua-format
 msgctxt "minefieldOrders-shiplog"
 msgid "Congratulations, You've closed the gap at heading 0 from %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2668
+#: scripts/scenario_15_close_the_gaps.lua:2496
 msgctxt "minefieldOrders-comms"
 msgid " North gap closed."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2682
+#: scripts/scenario_15_close_the_gaps.lua:2510
 #, lua-format
 msgctxt "minefieldOrders-shiplog"
 msgid "Congratulations, You've closed the gap at heading 270 from %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2689
+#: scripts/scenario_15_close_the_gaps.lua:2517
 msgctxt "minefieldOrders-comms"
 msgid " West gap closed."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2703
+#: scripts/scenario_15_close_the_gaps.lua:2531
 #, lua-format
 msgctxt "minefieldOrders-shiplog"
 msgid "Congratulations, You've closed the gap at heading 90 from %s"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2710
+#: scripts/scenario_15_close_the_gaps.lua:2538
 msgctxt "minefieldOrders-comms"
 msgid " East gap closed."
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2724
+#: scripts/scenario_15_close_the_gaps.lua:2552
 #, lua-format
 msgctxt "minefieldOrders-shiplog"
 msgid ""
@@ -1048,7 +1048,7 @@ msgid ""
 "from the gaps"
 msgstr ""
 
-#: scripts/scenario_15_close_the_gaps.lua:2733
+#: scripts/scenario_15_close_the_gaps.lua:2561
 #, lua-format
 msgctxt "minefieldOrders-comms"
 msgid "Protect %s. Destroy enemy bases straight out from gaps"

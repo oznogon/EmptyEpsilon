@@ -1,231 +1,231 @@
 #: scripts/defaults_scenario_utility.lua:137
 msgctxt "trade-comms"
 msgid "food"
-msgstr ""
+msgstr "food"
 
 #: scripts/defaults_scenario_utility.lua:138
 msgctxt "trade-comms"
 msgid "medicine"
-msgstr ""
+msgstr "medicine"
 
 #: scripts/defaults_scenario_utility.lua:139
 msgctxt "trade-comms"
 msgid "luxury"
-msgstr ""
+msgstr "luxury"
 
 #: scripts/defaults_scenario_utility.lua:140
 msgctxt "trade-comms"
 msgid "cobalt"
-msgstr ""
+msgstr "cobalt"
 
 #: scripts/defaults_scenario_utility.lua:141
 msgctxt "trade-comms"
 msgid "dilithium"
-msgstr ""
+msgstr "dilithium"
 
 #: scripts/defaults_scenario_utility.lua:142
 msgctxt "trade-comms"
 msgid "gold"
-msgstr ""
+msgstr "gold"
 
 #: scripts/defaults_scenario_utility.lua:143
 msgctxt "trade-comms"
 msgid "nickel"
-msgstr ""
+msgstr "nickel"
 
 #: scripts/defaults_scenario_utility.lua:144
 msgctxt "trade-comms"
 msgid "platinum"
-msgstr ""
+msgstr "platinum"
 
 #: scripts/defaults_scenario_utility.lua:145
 msgctxt "trade-comms"
 msgid "tritanium"
-msgstr ""
+msgstr "tritanium"
 
 #: scripts/defaults_scenario_utility.lua:146
 msgctxt "trade-comms"
 msgid "autodoc"
-msgstr ""
+msgstr "autodoc"
 
 #: scripts/defaults_scenario_utility.lua:147
 msgctxt "trade-comms"
 msgid "android"
-msgstr ""
+msgstr "android"
 
 #: scripts/defaults_scenario_utility.lua:148
 msgctxt "trade-comms"
 msgid "battery"
-msgstr ""
+msgstr "battery"
 
 #: scripts/defaults_scenario_utility.lua:149
 msgctxt "trade-comms"
 msgid "beam"
-msgstr ""
+msgstr "beam"
 
 #: scripts/defaults_scenario_utility.lua:150
 msgctxt "trade-comms"
 msgid "circuit"
-msgstr ""
+msgstr "circuit"
 
 #: scripts/defaults_scenario_utility.lua:151
 msgctxt "trade-comms"
 msgid "communication"
-msgstr ""
+msgstr "communication"
 
 #: scripts/defaults_scenario_utility.lua:152
 msgctxt "trade-comms"
 msgid "filament"
-msgstr ""
+msgstr "filament"
 
 #: scripts/defaults_scenario_utility.lua:153
 msgctxt "trade-comms"
 msgid "impulse"
-msgstr ""
+msgstr "impulse"
 
 #: scripts/defaults_scenario_utility.lua:154
 msgctxt "trade-comms"
 msgid "lifter"
-msgstr ""
+msgstr "lifter"
 
 #: scripts/defaults_scenario_utility.lua:155
 msgctxt "trade-comms"
 msgid "nanites"
-msgstr ""
+msgstr "nanites"
 
 #: scripts/defaults_scenario_utility.lua:156
 msgctxt "trade-comms"
 msgid "optic"
-msgstr ""
+msgstr "optic"
 
 #: scripts/defaults_scenario_utility.lua:157
 msgctxt "trade-comms"
 msgid "repulsor"
-msgstr ""
+msgstr "repulsor"
 
 #: scripts/defaults_scenario_utility.lua:158
 msgctxt "trade-comms"
 msgid "robotic"
-msgstr ""
+msgstr "robotic"
 
 #: scripts/defaults_scenario_utility.lua:159
 msgctxt "trade-comms"
 msgid "sensor"
-msgstr ""
+msgstr "sensor"
 
 #: scripts/defaults_scenario_utility.lua:160
 msgctxt "trade-comms"
 msgid "shield"
-msgstr ""
+msgstr "shield"
 
 #: scripts/defaults_scenario_utility.lua:161
 msgctxt "trade-comms"
 msgid "software"
-msgstr ""
+msgstr "software"
 
 #: scripts/defaults_scenario_utility.lua:162
 msgctxt "trade-comms"
 msgid "tractor"
-msgstr ""
+msgstr "tractor"
 
 #: scripts/defaults_scenario_utility.lua:163
 msgctxt "trade-comms"
 msgid "transporter"
-msgstr ""
+msgstr "transporter"
 
 #: scripts/defaults_scenario_utility.lua:164
 msgctxt "trade-comms"
 msgid "warp"
-msgstr ""
+msgstr "warp"
 
 #: scripts/defaults_scenario_utility.lua:171
 #: scripts/defaults_scenario_utility.lua:182
 msgctxt "stationServices-comms"
 msgid "reactor"
-msgstr ""
+msgstr "reactor"
 
 #: scripts/defaults_scenario_utility.lua:172
 msgctxt "stationServices-comms"
 msgid "beam weapons"
-msgstr ""
+msgstr "beam weapons"
 
 #: scripts/defaults_scenario_utility.lua:173
 msgctxt "stationServices-comms"
 msgid "missile system"
-msgstr ""
+msgstr "missile system"
 
 #: scripts/defaults_scenario_utility.lua:174
 #: scripts/defaults_scenario_utility.lua:185
 msgctxt "stationServices-comms"
 msgid "maneuver"
-msgstr ""
+msgstr "manoeuvre"
 
 #: scripts/defaults_scenario_utility.lua:175
 msgctxt "stationServices-comms"
 msgid "impulse engines"
-msgstr ""
+msgstr "impulse engines"
 
 #: scripts/defaults_scenario_utility.lua:176
 msgctxt "stationServices-comms"
 msgid "warp drive"
-msgstr ""
+msgstr "warp drive"
 
 #: scripts/defaults_scenario_utility.lua:177
 msgctxt "stationServices-comms"
 msgid "jump drive"
-msgstr ""
+msgstr "jump drive"
 
 #: scripts/defaults_scenario_utility.lua:178
 #: scripts/defaults_scenario_utility.lua:189
 msgctxt "stationServices-comms"
 msgid "front shield"
-msgstr ""
+msgstr "front shield"
 
 #: scripts/defaults_scenario_utility.lua:179
 #: scripts/defaults_scenario_utility.lua:190
 msgctxt "stationServices-comms"
 msgid "rear shield"
-msgstr ""
+msgstr "rear shield"
 
 #: scripts/defaults_scenario_utility.lua:183
 msgctxt "stationServices-comms"
 msgid "beams"
-msgstr ""
+msgstr "beams"
 
 #: scripts/defaults_scenario_utility.lua:184
 msgctxt "stationServices-comms"
 msgid "missiles"
-msgstr ""
+msgstr "missiles"
 
 #: scripts/defaults_scenario_utility.lua:186
 msgctxt "stationServices-comms"
 msgid "impulse"
-msgstr ""
+msgstr "impulse"
 
 #: scripts/defaults_scenario_utility.lua:187
 msgctxt "stationServices-comms"
 msgid "warp"
-msgstr ""
+msgstr "warp"
 
 #: scripts/defaults_scenario_utility.lua:188
 msgctxt "stationServices-comms"
 msgid "jump"
-msgstr ""
+msgstr "jump"
 
 #: scripts/defaults_scenario_utility.lua:193
 #: scripts/defaults_scenario_utility.lua:197
 msgctxt "stationServices-comms"
 msgid "utility beam"
-msgstr ""
+msgstr "utility beam"
 
 #: scripts/defaults_scenario_utility.lua:194
 #: scripts/defaults_scenario_utility.lua:198
 msgctxt "stationServices-comms"
 msgid "sensors"
-msgstr ""
+msgstr "sensors"
 
 #: scripts/defaults_scenario_utility.lua:195
 #: scripts/defaults_scenario_utility.lua:200
 msgctxt "stationServices-comms"
 msgid "docking bay"
-msgstr ""
+msgstr "docking bay"

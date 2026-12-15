@@ -325,12 +325,7 @@ msgid ""
 "In favor of\n"
 "   %s\n"
 "GM click mode."
-msgstr ""
-"Cancelled current GM Click mode\n"
-"   %s\n"
-"In favour of\n"
-"   %s\n"
-"GM click mode."
+msgstr "Cancelled current GM Click mode\n   %s\nIn favour of\n   %s\nGM click mode."
 
 #: scripts/spawn_ships_scenario_utility.lua:5397
 #: scripts/spawn_ships_scenario_utility.lua:6563
@@ -547,9 +542,7 @@ msgctxt "msgGM"
 msgid ""
 "The ship template table does not have a dist entry for %s. Defaulting to 400 "
 "distance"
-msgstr ""
-"The ship template table does not have a dist entry for %s. Defaulting to 400 "
-"distance"
+msgstr "The ship template table does not have a dist entry for %s. Defaulting to 400 distance"
 
 #: scripts/spawn_ships_scenario_utility.lua:6706
 #, lua-format
@@ -561,5 +554,4 @@ msgstr "No template for %s. Defaulting to 400 distance"
 msgctxt "msgGM"
 msgid ""
 "Selected carrier object is no longer valid. Select another. No action taken"
-msgstr ""
-"Selected carrier object is no longer valid. Select another. No action taken"
+msgstr "Selected carrier object is no longer valid. Select another. No action taken"

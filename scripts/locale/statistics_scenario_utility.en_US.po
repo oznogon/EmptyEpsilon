@@ -1,4 +1,4 @@
-#: scripts/statistics_scenario_utility.lua:8
+#: scripts/statistics_scenario_utility.lua:9
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -6,7 +6,7 @@ msgid ""
 "Deployed %s player ships."
 msgstr ""
 
-#: scripts/statistics_scenario_utility.lua:14
+#: scripts/statistics_scenario_utility.lua:15
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -14,8 +14,8 @@ msgid ""
 "Deployed one player ship."
 msgstr ""
 
-#: scripts/statistics_scenario_utility.lua:21
-#: scripts/statistics_scenario_utility.lua:33
+#: scripts/statistics_scenario_utility.lua:22
+#: scripts/statistics_scenario_utility.lua:34
 #, lua-format
 msgid "msgMainscreen"
 msgstr ""

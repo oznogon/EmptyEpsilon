@@ -1,207 +1,207 @@
-#: scripts/shoreline_station_placement.lua:44
+#: scripts/shoreline_station_placement.lua:43
 msgctxt "scienceDescription-station"
 msgid "Ship building and maintenance facility"
-msgstr ""
+msgstr "Ship building and maintenance facility"
 
-#: scripts/shoreline_station_placement.lua:77
+#: scripts/shoreline_station_placement.lua:76
 msgctxt "stationGeneralInfo-comms"
 msgid "Human Navy headquarters. Loss of this station would be devastating"
-msgstr ""
+msgstr "Human Navy headquarters. Loss of this station would be devastating"
 
-#: scripts/shoreline_station_placement.lua:93
+#: scripts/shoreline_station_placement.lua:92
 msgctxt "scienceDescription-station"
 msgid "Warp engine components"
-msgstr ""
+msgstr "Warp engine components"
 
-#: scripts/shoreline_station_placement.lua:129
+#: scripts/shoreline_station_placement.lua:128
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We specialize in the esoteric components necessary to make warp drives "
 "function properly"
-msgstr ""
+msgstr "We specialise in the esoteric components necessary to make warp drives function properly"
 
-#: scripts/shoreline_station_placement.lua:133
+#: scripts/shoreline_station_placement.lua:132
 msgctxt "stationStory-comms"
 msgid ""
 "Zefram Cochrane constructed the first warp drive in human history. We named "
 "our station after him because of the specialized warp systems work we do"
-msgstr ""
+msgstr "Zefram Cochrane constructed the first warp drive in human history. We named our station after him because of the specialised warp systems work we do"
 
-#: scripts/shoreline_station_placement.lua:162
+#: scripts/shoreline_station_placement.lua:161
 msgctxt "scienceDescription-station"
 msgid "Energy Beam Components"
-msgstr ""
+msgstr "Energy Beam Components"
 
-#: scripts/shoreline_station_placement.lua:191
+#: scripts/shoreline_station_placement.lua:190
 msgctxt "stationGeneralInfo-comms"
 msgid "We manufacture energy beam components"
-msgstr ""
+msgstr "We manufacture energy beam components"
 
-#: scripts/shoreline_station_placement.lua:195
+#: scripts/shoreline_station_placement.lua:194
 msgctxt "stationStory-comms"
 msgid ""
 "Station named after Guglielmo Marconi an Italian inventor from early 20th "
 "century Earth who, along with Nicolo Tesla, claimed to have invented a death "
 "ray or particle beam weapon"
-msgstr ""
+msgstr "Station named after Guglielmo Marconi an Italian inventor from early 20th century Earth who, along with Nicolo Tesla, claimed to have invented a death ray or particle beam weapon"
 
-#: scripts/shoreline_station_placement.lua:223
+#: scripts/shoreline_station_placement.lua:222
 msgctxt "scienceDescription-station"
 msgid "Trading station"
-msgstr ""
+msgstr "Trading station"
 
-#: scripts/shoreline_station_placement.lua:251
+#: scripts/shoreline_station_placement.lua:250
 msgctxt "stationGeneralInfo-comms"
 msgid "Come to Muddvile for all your trade and commerce needs and desires"
-msgstr ""
+msgstr "Come to Muddvile for all your trade and commerce needs and desires"
 
-#: scripts/shoreline_station_placement.lua:255
+#: scripts/shoreline_station_placement.lua:254
 msgctxt "stationStory-comms"
 msgid ""
 "Upon retirement, Harry Mudd started this commercial venture using his "
 "leftover inventory and extensive connections obtained while he traveled the "
 "stars as a salesman"
-msgstr ""
+msgstr "Upon retirement, Harry Mudd started this commercial venture using his leftover inventory and extensive connections obtained while he travelled the stars as a salesman"
 
-#: scripts/shoreline_station_placement.lua:279
+#: scripts/shoreline_station_placement.lua:278
 msgctxt "scienceDescription-station"
 msgid "Optical Components"
-msgstr ""
+msgstr "Optical Components"
 
-#: scripts/shoreline_station_placement.lua:309
+#: scripts/shoreline_station_placement.lua:308
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We make and supply optic components for various station and ship systems"
-msgstr ""
+msgstr "We make and supply optic components for various station and ship systems"
 
-#: scripts/shoreline_station_placement.lua:313
+#: scripts/shoreline_station_placement.lua:312
 msgctxt "stationStory-comms"
 msgid ""
 "This station continues the businesses from Earth based on the merging of "
 "several companies including Leica from Switzerland, the lens manufacturer "
 "and the Japanese advanced low carbon (ALCA) electronic and optic research "
 "and development company"
-msgstr ""
+msgstr "This station continues the businesses from Earth based on the merging of several companies including Leica from Switzerland, the lens manufacturer and the Japanese advanced low carbon (ALCA) electronic and optic research and development company"
 
-#: scripts/shoreline_station_placement.lua:341
-#: scripts/shoreline_station_placement.lua:2062
-#: scripts/shoreline_station_placement.lua:2163
-#: scripts/shoreline_station_placement.lua:2264
-#: scripts/shoreline_station_placement.lua:2382
+#: scripts/shoreline_station_placement.lua:340
+#: scripts/shoreline_station_placement.lua:2061
+#: scripts/shoreline_station_placement.lua:2162
+#: scripts/shoreline_station_placement.lua:2263
+#: scripts/shoreline_station_placement.lua:2381
 msgctxt "scienceDescription-station"
 msgid "Mining station"
-msgstr ""
+msgstr "Mining station"
 
-#: scripts/shoreline_station_placement.lua:391
+#: scripts/shoreline_station_placement.lua:390
 msgctxt "scienceDescription-station"
 msgid "Mining and trade"
-msgstr ""
+msgstr "Mining and trade"
 
-#: scripts/shoreline_station_placement.lua:459
+#: scripts/shoreline_station_placement.lua:458
 msgctxt "scienceDescription-station"
 msgid "Mining and gambling"
-msgstr ""
+msgstr "Mining and gambling"
 
-#: scripts/shoreline_station_placement.lua:528
-#: scripts/shoreline_station_placement.lua:1724
-#: scripts/shoreline_station_placement.lua:1975
+#: scripts/shoreline_station_placement.lua:527
+#: scripts/shoreline_station_placement.lua:1723
+#: scripts/shoreline_station_placement.lua:1974
 msgctxt "scienceDescription-station"
 msgid "Resupply"
-msgstr ""
+msgstr "Resupply"
 
-#: scripts/shoreline_station_placement.lua:569
+#: scripts/shoreline_station_placement.lua:568
 msgctxt "scienceDescription-station"
 msgid "Shielded Circuitry Fabrication"
-msgstr ""
+msgstr "Shielded Circuitry Fabrication"
 
-#: scripts/shoreline_station_placement.lua:599
+#: scripts/shoreline_station_placement.lua:598
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We specialize in circuitry shielded from external hacking suitable for ship "
 "systems"
-msgstr ""
+msgstr "We specialise in circuitry shielded from external hacking suitable for ship systems"
 
-#: scripts/shoreline_station_placement.lua:603
+#: scripts/shoreline_station_placement.lua:602
 msgctxt "stationStory-comms"
 msgid ""
 "We started as an expansion from the lunar based chip manufacturer of Earth "
 "legacy Intel electronic chips"
-msgstr ""
+msgstr "We started as an expansion from the lunar based chip manufacturer of Earth legacy Intel electronic chips"
 
-#: scripts/shoreline_station_placement.lua:628
+#: scripts/shoreline_station_placement.lua:627
 msgctxt "scienceDescription-station"
 msgid "Shield and Armor Research"
-msgstr ""
+msgstr "Shield and Armour Research"
 
-#: scripts/shoreline_station_placement.lua:658
+#: scripts/shoreline_station_placement.lua:657
 msgctxt "stationGeneralInfo-comms"
 msgid "The finest shield and armor manufacturer in the quadrant"
-msgstr ""
+msgstr "The finest shield and armour manufacturer in the quadrant"
 
-#: scripts/shoreline_station_placement.lua:662
+#: scripts/shoreline_station_placement.lua:661
 msgctxt "stationStory-comms"
 msgid ""
 "We named this station for the pioneering spirit of the 22nd century "
 "Starfleet explorer, Captain Jonathan Archer"
-msgstr ""
+msgstr "We named this station for the pioneering spirit of the 22nd century Starfleet explorer, Captain Jonathan Archer"
 
-#: scripts/shoreline_station_placement.lua:689
+#: scripts/shoreline_station_placement.lua:688
 msgctxt "scienceDescription-station"
 msgid "Repulsor and Tractor Beam Components"
-msgstr ""
+msgstr "Repulsor and Tractor Beam Components"
 
-#: scripts/shoreline_station_placement.lua:723
+#: scripts/shoreline_station_placement.lua:722
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We can meet all your pushing and pulling needs with specialized equipment "
 "custom made"
-msgstr ""
+msgstr "We can meet all your pushing and pulling needs with specialised equipment custom made"
 
-#: scripts/shoreline_station_placement.lua:727
+#: scripts/shoreline_station_placement.lua:726
 msgctxt "stationStory-comms"
 msgid ""
 "The station name comes from a short story by the 20th century author "
 "Clifford D. Simak as well as from the 19th century developer John Deere who "
 "inspired a company that makes the Earth bound equivalents of our products"
-msgstr ""
+msgstr "The station name comes from a short story by the 20th century author Clifford D. Simak as well as from the 19th century developer John Deere who inspired a company that makes the Earth bound equivalents of our products"
 
-#: scripts/shoreline_station_placement.lua:754
+#: scripts/shoreline_station_placement.lua:753
 msgctxt "scienceDescription-station"
 msgid "Advanced Material components"
-msgstr ""
+msgstr "Advanced Material components"
 
-#: scripts/shoreline_station_placement.lua:783
+#: scripts/shoreline_station_placement.lua:782
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We fabricate several different kinds of materials critical to various space "
 "industries like ship building, station construction and mineral extraction"
-msgstr ""
+msgstr "We fabricate several different kinds of materials critical to various space industries like ship building, station construction and mineral extraction"
 
-#: scripts/shoreline_station_placement.lua:787
+#: scripts/shoreline_station_placement.lua:786
 msgctxt "stationStory-comms"
 msgid ""
 "We named our station after Dr. Cavor, the physicist that invented a barrier "
 "material for gravity waves - Cavorite"
-msgstr ""
+msgstr "We named our station after Dr. Cavor, the physicist that invented a barrier material for gravity waves - Cavorite"
 
-#: scripts/shoreline_station_placement.lua:824
+#: scripts/shoreline_station_placement.lua:823
 msgctxt "scienceDescription-station"
 msgid "Transporter components"
-msgstr ""
+msgstr "Transporter components"
 
-#: scripts/shoreline_station_placement.lua:885
+#: scripts/shoreline_station_placement.lua:884
 msgctxt "scienceDescription-station"
 msgid "Sensor components"
-msgstr ""
+msgstr "Sensor components"
 
-#: scripts/shoreline_station_placement.lua:914
+#: scripts/shoreline_station_placement.lua:913
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and construct components for the most powerful and accurate "
 "sensors used aboard ships along with the software to make them easy to use"
-msgstr ""
+msgstr "We research and construct components for the most powerful and accurate sensors used aboard ships along with the software to make them easy to use"
 
-#: scripts/shoreline_station_placement.lua:918
+#: scripts/shoreline_station_placement.lua:917
 msgctxt "stationStory-comms"
 msgid ""
 "The Veloquan company has its roots in the manufacturing of LIDAR sensors in "
@@ -210,338 +210,338 @@ msgid ""
 "include various sensors for space vehicles. Veloquan was the result of "
 "numerous mergers and acquisitions of several companies including Velodyne "
 "and Quanergy"
-msgstr ""
+msgstr "The Veloquan company has its roots in the manufacturing of LIDAR sensors in the early 21st century on Earth in the United States for autonomous ground-based vehicles. They expanded research and manufacturing operations to include various sensors for space vehicles. Veloquan was the result of numerous mergers and acquisitions of several companies including Velodyne and Quanergy"
 
-#: scripts/shoreline_station_placement.lua:947
+#: scripts/shoreline_station_placement.lua:946
 msgctxt "scienceDescription-station"
 msgid "Communication components"
-msgstr ""
+msgstr "Communication components"
 
-#: scripts/shoreline_station_placement.lua:977
+#: scripts/shoreline_station_placement.lua:976
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide a range of communication equipment and software for use aboard "
 "ships"
-msgstr ""
+msgstr "We provide a range of communication equipment and software for use aboard ships"
 
-#: scripts/shoreline_station_placement.lua:981
+#: scripts/shoreline_station_placement.lua:980
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Reginald Barclay who established the first "
 "transgalactic com link through the creative application of a quantum "
 "singularity. Station personnel often refer to the station as the Broccoli "
 "station"
-msgstr ""
+msgstr "The station is named after Reginald Barclay who established the first transgalactic com link through the creative application of a quantum singularity. Station personnel often refer to the station as the Broccoli station"
 
-#: scripts/shoreline_station_placement.lua:1009
+#: scripts/shoreline_station_placement.lua:1008
 msgctxt "scienceDescription-station"
 msgid "Autodoc components"
-msgstr ""
+msgstr "Autodoc components"
 
-#: scripts/shoreline_station_placement.lua:1038
+#: scripts/shoreline_station_placement.lua:1037
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We build and repair and provide components and upgrades for automated "
 "facilities designed for ships where a doctor cannot be a crew member "
 "(commonly called autodocs)"
-msgstr ""
+msgstr "We build and repair and provide components and upgrades for automated facilities designed for ships where a doctor cannot be a crew member (commonly called autodocs)"
 
-#: scripts/shoreline_station_placement.lua:1042
+#: scripts/shoreline_station_placement.lua:1041
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Dr. Lipkin who pioneered some of the research and "
 "application around robot assisted surgery in the area of partial nephrectomy "
 "for renal tumors in the early 21st century on Earth"
-msgstr ""
+msgstr "The station is named after Dr. Lipkin who pioneered some of the research and application around robot assisted surgery in the area of partial nephrectomy for renal tumors in the early 21st century on Earth"
 
-#: scripts/shoreline_station_placement.lua:1068
+#: scripts/shoreline_station_placement.lua:1067
 msgctxt "scienceDescription-station"
 msgid "Load lifters and components"
-msgstr ""
+msgstr "Load lifters and components"
 
-#: scripts/shoreline_station_placement.lua:1101
+#: scripts/shoreline_station_placement.lua:1100
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide load lifters and components"
-msgstr ""
+msgstr "We provide load lifters and components"
 
-#: scripts/shoreline_station_placement.lua:1105
+#: scripts/shoreline_station_placement.lua:1104
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Ellen Ripley who made creative and effective use "
 "of one of our load lifters when defending her ship"
-msgstr ""
+msgstr "The station is named after Ellen Ripley who made creative and effective use of one of our load lifters when defending her ship"
 
-#: scripts/shoreline_station_placement.lua:1134
+#: scripts/shoreline_station_placement.lua:1133
 msgctxt "scienceDescription-station"
 msgid "Android components"
-msgstr ""
+msgstr "Android components"
 
-#: scripts/shoreline_station_placement.lua:1163
+#: scripts/shoreline_station_placement.lua:1162
 msgctxt "stationGeneralInfo-comms"
 msgid "Supplier of android components, programming and service"
-msgstr ""
+msgstr "Supplier of android components, programming and service"
 
-#: scripts/shoreline_station_placement.lua:1167
+#: scripts/shoreline_station_placement.lua:1166
 msgctxt "stationStory-comms"
 msgid ""
 "Named for Richard Deckard who inspired many of the sophisticated safety "
 "security algorithms now required for all androids"
-msgstr ""
+msgstr "Named for Richard Deckard who inspired many of the sophisticated safety security algorithms now required for all androids"
 
-#: scripts/shoreline_station_placement.lua:1194
+#: scripts/shoreline_station_placement.lua:1193
 msgctxt "scienceDescription-station"
 msgid "Automated weapons systems"
-msgstr ""
+msgstr "Automated weapons systems"
 
-#: scripts/shoreline_station_placement.lua:1230
+#: scripts/shoreline_station_placement.lua:1229
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and create automated weapons systems to improve ship combat "
 "capability"
-msgstr ""
+msgstr "We research and create automated weapons systems to improve ship combat capability"
 
-#: scripts/shoreline_station_placement.lua:1260
+#: scripts/shoreline_station_placement.lua:1259
 msgctxt "scienceDescription-station"
 msgid "Battery and software engineering"
-msgstr ""
+msgstr "Battery and software engineering"
 
-#: scripts/shoreline_station_placement.lua:1293
+#: scripts/shoreline_station_placement.lua:1292
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide high quality high capacity batteries and specialized software for "
 "all shipboard systems"
-msgstr ""
+msgstr "We provide high quality high capacity batteries and specialised software for all shipboard systems"
 
-#: scripts/shoreline_station_placement.lua:1297
+#: scripts/shoreline_station_placement.lua:1296
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after a fictional software engineer in a late 20th "
 "century movie depicting humanity unknowingly conquered by aliens and kept "
 "docile by software generated illusion"
-msgstr ""
+msgstr "The station is named after a fictional software engineer in a late 20th century movie depicting humanity unknowingly conquered by aliens and kept docile by software generated illusion"
 
-#: scripts/shoreline_station_placement.lua:1321
+#: scripts/shoreline_station_placement.lua:1320
 msgctxt "scienceDescription-station"
 msgid "Nanotechnology research"
-msgstr ""
+msgstr "Nanotechnology research"
 
-#: scripts/shoreline_station_placement.lua:1353
+#: scripts/shoreline_station_placement.lua:1352
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide nanites and software for a variety of ship-board systems"
-msgstr ""
+msgstr "We provide nanites and software for a variety of ship-board systems"
 
-#: scripts/shoreline_station_placement.lua:1357
+#: scripts/shoreline_station_placement.lua:1356
 msgctxt "stationStory-comms"
 msgid ""
 "This station's name recognizes one of the first scientific researchers into "
 "nanotechnology, physicist Richard Feynman"
-msgstr ""
+msgstr "This station's name recognises one of the first scientific researchers into nanotechnology, physicist Richard Feynman"
 
-#: scripts/shoreline_station_placement.lua:1383
+#: scripts/shoreline_station_placement.lua:1382
 msgctxt "scienceDescription-station"
 msgid "Medical Research"
-msgstr ""
+msgstr "Medical Research"
 
-#: scripts/shoreline_station_placement.lua:1415
+#: scripts/shoreline_station_placement.lua:1414
 msgctxt "stationGeneralInfo-comms"
 msgid "We research exotic diseases and other human medical conditions"
-msgstr ""
+msgstr "We research exotic diseases and other human medical conditions"
 
-#: scripts/shoreline_station_placement.lua:1419
+#: scripts/shoreline_station_placement.lua:1418
 msgctxt "stationStory-comms"
 msgid ""
 "We continue the medical work started by William Worrall Mayo in the late "
 "19th century on Earth"
-msgstr ""
+msgstr "We continue the medical work started by William Worrall Mayo in the late 19th century on Earth"
 
-#: scripts/shoreline_station_placement.lua:1435
+#: scripts/shoreline_station_placement.lua:1434
 msgctxt "scienceDescription-station"
 msgid "Commerce and recreation"
-msgstr ""
+msgstr "Commerce and recreation"
 
-#: scripts/shoreline_station_placement.lua:1474
+#: scripts/shoreline_station_placement.lua:1473
 msgctxt "scienceDescription-station"
 msgid "Biotech research"
-msgstr ""
+msgstr "Biotech research"
 
-#: scripts/shoreline_station_placement.lua:1523
+#: scripts/shoreline_station_placement.lua:1522
 msgctxt "scienceDescription-station"
 msgid "Trading post"
-msgstr ""
+msgstr "Trading post"
 
-#: scripts/shoreline_station_placement.lua:1570
+#: scripts/shoreline_station_placement.lua:1569
 msgctxt "scienceDescription-station"
 msgid "Logistics coordination"
-msgstr ""
+msgstr "Logistics coordination"
 
-#: scripts/shoreline_station_placement.lua:1599
+#: scripts/shoreline_station_placement.lua:1598
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We support the stations and ships in the area with planning and "
 "communication services"
-msgstr ""
+msgstr "We support the stations and ships in the area with planning and communication services"
 
-#: scripts/shoreline_station_placement.lua:1603
+#: scripts/shoreline_station_placement.lua:1602
 msgctxt "stationStory-comms"
 msgid ""
 "We recognize the influence of Starfleet Captain James Tiberius Kirk in the "
 "23rd century in our station name"
-msgstr ""
+msgstr "We recognise the influence of Starfleet Captain James Tiberius Kirk in the 23rd century in our station name"
 
-#: scripts/shoreline_station_placement.lua:1619
+#: scripts/shoreline_station_placement.lua:1618
 msgctxt "scienceDescription-station"
 msgid "Stress Psychology Research"
-msgstr ""
+msgstr "Stress Psychology Research"
 
-#: scripts/shoreline_station_placement.lua:1672
+#: scripts/shoreline_station_placement.lua:1671
 msgctxt "scienceDescription-station"
 msgid "Zero gravity sports and entertainment"
-msgstr ""
+msgstr "Zero gravity sports and entertainment"
 
-#: scripts/shoreline_station_placement.lua:1764
+#: scripts/shoreline_station_placement.lua:1763
 msgctxt "scienceDescription-station"
 msgid "Casino and Gambling"
-msgstr ""
+msgstr "Casino and Gambling"
 
-#: scripts/shoreline_station_placement.lua:1812
+#: scripts/shoreline_station_placement.lua:1811
 msgctxt "scienceDescription-station"
 msgid "Xenopsychology training"
-msgstr ""
+msgstr "Xenopsychology training"
 
-#: scripts/shoreline_station_placement.lua:1841
+#: scripts/shoreline_station_placement.lua:1840
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide classes and simulation to help train diverse species in how to "
 "relate to each other"
-msgstr ""
+msgstr "We provide classes and simulation to help train diverse species in how to relate to each other"
 
-#: scripts/shoreline_station_placement.lua:1845
+#: scripts/shoreline_station_placement.lua:1844
 msgctxt "stationStory-comms"
 msgid ""
 "A continuation of the research initially conducted by Dr. Gennady Komov in "
 "the early 22nd century on Venus, supported by the application of these "
 "principles"
-msgstr ""
+msgstr "A continuation of the research initially conducted by Dr. Gennady Komov in the early 22nd century on Venus, supported by the application of these principles"
 
-#: scripts/shoreline_station_placement.lua:1874
+#: scripts/shoreline_station_placement.lua:1873
 msgctxt "scienceDescription-station"
 msgid "Research Lab and Observatory"
-msgstr ""
+msgstr "Research Lab and Observatory"
 
-#: scripts/shoreline_station_placement.lua:1925
+#: scripts/shoreline_station_placement.lua:1924
 msgctxt "scienceDescription-station"
 msgid "Textiles and fashion"
-msgstr ""
+msgstr "Textiles and fashion"
 
-#: scripts/shoreline_station_placement.lua:2014
+#: scripts/shoreline_station_placement.lua:2013
 msgctxt "scienceDescription-station"
 msgid "Diplomatic training"
-msgstr ""
+msgstr "Diplomatic training"
 
-#: scripts/shoreline_station_placement.lua:2043
+#: scripts/shoreline_station_placement.lua:2042
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "The premeire academy for leadership and diplomacy training in the region"
-msgstr ""
+msgstr "The premeire academy for leadership and diplomacy training in the region"
 
-#: scripts/shoreline_station_placement.lua:2047
+#: scripts/shoreline_station_placement.lua:2046
 msgctxt "stationStory-comms"
 msgid ""
 "Established by the royal family so critical during the political upheaval era"
-msgstr ""
+msgstr "Established by the royal family so critical during the political upheaval era"
 
-#: scripts/shoreline_station_placement.lua:2547
+#: scripts/shoreline_station_placement.lua:2546
 msgctxt "scienceDescription-station"
 msgid "Observatory"
-msgstr ""
+msgstr "Observatory"
 
-#: scripts/shoreline_station_placement.lua:2583
+#: scripts/shoreline_station_placement.lua:2582
 msgctxt "scienceDescription-station"
 msgid "Impulse engine components"
-msgstr ""
+msgstr "Impulse engine components"
 
-#: scripts/shoreline_station_placement.lua:2616
+#: scripts/shoreline_station_placement.lua:2615
 msgctxt "stationGeneralInfo-comms"
 msgid "We supply high quality impulse engines and parts for use aboard ships"
-msgstr ""
+msgstr "We supply high quality impulse engines and parts for use aboard ships"
 
-#: scripts/shoreline_station_placement.lua:2620
+#: scripts/shoreline_station_placement.lua:2619
 msgctxt "stationStory-comms"
 msgid ""
 "This station was named after the fictional engineer, Cyrus Smith created by "
 "19th century author Jules Verne"
-msgstr ""
+msgstr "This station was named after the fictional engineer, Cyrus Smith created by 19th century author Jules Verne"
 
-#: scripts/shoreline_station_placement.lua:2648
+#: scripts/shoreline_station_placement.lua:2647
 msgctxt "scienceDescription-station"
 msgid "Robotic research"
-msgstr ""
+msgstr "Robotic research"
 
-#: scripts/shoreline_station_placement.lua:2677
+#: scripts/shoreline_station_placement.lua:2676
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and provide robotic systems and components"
-msgstr ""
+msgstr "We research and provide robotic systems and components"
 
-#: scripts/shoreline_station_placement.lua:2681
+#: scripts/shoreline_station_placement.lua:2680
 msgctxt "stationStory-comms"
 msgid ""
 "This station is named after Dr. Susan Calvin who pioneered robotic "
 "behavioral research and programming"
-msgstr ""
+msgstr "This station is named after Dr. Susan Calvin who pioneered robotic behavioural research and programming"
 
-#: scripts/shoreline_station_placement.lua:3538
-#: scripts/shoreline_station_placement.lua:3545
-#: scripts/shoreline_station_placement.lua:3552
-#: scripts/shoreline_station_placement.lua:3563
-#: scripts/shoreline_station_placement.lua:3570
-#: scripts/shoreline_station_placement.lua:3577
-#: scripts/shoreline_station_placement.lua:3588
-#: scripts/shoreline_station_placement.lua:3595
-#: scripts/shoreline_station_placement.lua:3602
-#: scripts/shoreline_station_placement.lua:3613
-#: scripts/shoreline_station_placement.lua:3620
-#: scripts/shoreline_station_placement.lua:3627
-#: scripts/shoreline_station_placement.lua:3638
-#: scripts/shoreline_station_placement.lua:3645
-#: scripts/shoreline_station_placement.lua:3652
-#: scripts/shoreline_station_placement.lua:3663
-#: scripts/shoreline_station_placement.lua:3670
-#: scripts/shoreline_station_placement.lua:3677
+#: scripts/shoreline_station_placement.lua:3537
+#: scripts/shoreline_station_placement.lua:3544
+#: scripts/shoreline_station_placement.lua:3551
+#: scripts/shoreline_station_placement.lua:3562
+#: scripts/shoreline_station_placement.lua:3569
+#: scripts/shoreline_station_placement.lua:3576
+#: scripts/shoreline_station_placement.lua:3587
+#: scripts/shoreline_station_placement.lua:3594
+#: scripts/shoreline_station_placement.lua:3601
+#: scripts/shoreline_station_placement.lua:3612
+#: scripts/shoreline_station_placement.lua:3619
+#: scripts/shoreline_station_placement.lua:3626
+#: scripts/shoreline_station_placement.lua:3637
+#: scripts/shoreline_station_placement.lua:3644
+#: scripts/shoreline_station_placement.lua:3651
+#: scripts/shoreline_station_placement.lua:3662
+#: scripts/shoreline_station_placement.lua:3669
+#: scripts/shoreline_station_placement.lua:3676
 msgctxt "scienceDescription-artifact"
 msgid "Unusual object"
-msgstr ""
+msgstr "Unusual object"
 
-#: scripts/shoreline_station_placement.lua:3541
-#: scripts/shoreline_station_placement.lua:3566
-#: scripts/shoreline_station_placement.lua:3591
-#: scripts/shoreline_station_placement.lua:3616
-#: scripts/shoreline_station_placement.lua:3641
-#: scripts/shoreline_station_placement.lua:3666
+#: scripts/shoreline_station_placement.lua:3540
+#: scripts/shoreline_station_placement.lua:3565
+#: scripts/shoreline_station_placement.lua:3590
+#: scripts/shoreline_station_placement.lua:3615
+#: scripts/shoreline_station_placement.lua:3640
+#: scripts/shoreline_station_placement.lua:3665
 msgctxt "scienceDescription-artifact"
 msgid "Artifact with quantum biometric characteristics"
-msgstr ""
+msgstr "Artifact with quantum biometric characteristics"
 
-#: scripts/shoreline_station_placement.lua:3548
-#: scripts/shoreline_station_placement.lua:3573
-#: scripts/shoreline_station_placement.lua:3598
-#: scripts/shoreline_station_placement.lua:3623
-#: scripts/shoreline_station_placement.lua:3648
-#: scripts/shoreline_station_placement.lua:3673
+#: scripts/shoreline_station_placement.lua:3547
+#: scripts/shoreline_station_placement.lua:3572
+#: scripts/shoreline_station_placement.lua:3597
+#: scripts/shoreline_station_placement.lua:3622
+#: scripts/shoreline_station_placement.lua:3647
+#: scripts/shoreline_station_placement.lua:3672
 msgctxt "scienceDescription-artifact"
 msgid "Artifact with embedded chroniton particles"
-msgstr ""
+msgstr "Artifact with embedded chroniton particles"
 
-#: scripts/shoreline_station_placement.lua:3555
-#: scripts/shoreline_station_placement.lua:3580
-#: scripts/shoreline_station_placement.lua:3605
-#: scripts/shoreline_station_placement.lua:3630
-#: scripts/shoreline_station_placement.lua:3655
-#: scripts/shoreline_station_placement.lua:3680
+#: scripts/shoreline_station_placement.lua:3554
+#: scripts/shoreline_station_placement.lua:3579
+#: scripts/shoreline_station_placement.lua:3604
+#: scripts/shoreline_station_placement.lua:3629
+#: scripts/shoreline_station_placement.lua:3654
+#: scripts/shoreline_station_placement.lua:3679
 msgctxt "scienceDescription-artifact"
 msgid "Artifact bridging two parallel universes"
-msgstr ""
+msgstr "Artifact bridging two parallel universes"
 
-#: scripts/shoreline_station_placement.lua:3782
+#: scripts/shoreline_station_placement.lua:3781
 msgctxt "scienceDescription-planet"
 msgid "Lush planet with only mild seasonal variations"
-msgstr ""
+msgstr "Lush planet with only mild seasonal variations"

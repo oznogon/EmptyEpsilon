@@ -221,21 +221,22 @@ msgstr ""
 msgctxt "defenceStn-incCall"
 msgid ""
 "It looks like you've aggro'd the convoy.\n"
+"\n"
 "Good luck to you! Try to keep them from destroying our stations!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2116
+#: scripts/scenario_30_broken_glass.lua:2118
 msgctxt "warning-shipLog"
 msgid "This station appears immune to our attacks"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2183
+#: scripts/scenario_30_broken_glass.lua:2185
 #, lua-format
 msgctxt "KraylorWarning-shipLog"
 msgid "We have lost %s reputation for breaking the treaty"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2193
+#: scripts/scenario_30_broken_glass.lua:2195
 msgctxt "KraylorWarning-IncCall"
 msgid ""
 "You will regret this!\n"
@@ -244,12 +245,12 @@ msgid ""
 "actions."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2212
+#: scripts/scenario_30_broken_glass.lua:2214
 msgctxt "drone-comms"
 msgid "Do not communicate on this channel."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2221
+#: scripts/scenario_30_broken_glass.lua:2223
 msgctxt "drone-incCall"
 msgid ""
 "DISENGAGE!\n"
@@ -258,7 +259,7 @@ msgid ""
 "explain everything."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2245
+#: scripts/scenario_30_broken_glass.lua:2247
 msgctxt "wormhole-incCall"
 msgid ""
 "RED ALERT!\n"
@@ -267,12 +268,12 @@ msgid ""
 "from the Kraylor. We need your help immediately!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2251
+#: scripts/scenario_30_broken_glass.lua:2253
 msgctxt "wormhole-shipLog"
 msgid "Defend the Wormhole Station"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2302
+#: scripts/scenario_30_broken_glass.lua:2304
 msgctxt "wormhole-comms"
 msgid ""
 "Hello Captain. Have you noticed our cool wormhole?\n"
@@ -281,17 +282,17 @@ msgid ""
 "to black holes are astonishing. Please drop by if you'd like to help out."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2313
+#: scripts/scenario_30_broken_glass.lua:2315
 msgctxt "wormhole-comms"
 msgid "Please bring us the spare parts!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2317
+#: scripts/scenario_30_broken_glass.lua:2319
 msgctxt "wormhole-comms"
 msgid "Thanks so much for your help!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2328
+#: scripts/scenario_30_broken_glass.lua:2330
 msgctxt "wormhole-comms"
 msgid ""
 "Thanks for dropping by, Captain.\n"
@@ -301,22 +302,22 @@ msgid ""
 "the wormhole?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2334
+#: scripts/scenario_30_broken_glass.lua:2336
 msgctxt "wormhole-comms"
 msgid "Okay, we can help with that."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2337
+#: scripts/scenario_30_broken_glass.lua:2339
 msgctxt "wormhole-comms"
 msgid "Do you pay tips?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2339
+#: scripts/scenario_30_broken_glass.lua:2341
 msgctxt "wormhole-comms"
 msgid "Maybe later, then. Goodbye."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2354
+#: scripts/scenario_30_broken_glass.lua:2356
 msgctxt "wormhole-comms"
 msgid ""
 "Thanks for your help, Captain!\n"
@@ -324,53 +325,53 @@ msgid ""
 "These spare parts will really help with the program budget."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2362
+#: scripts/scenario_30_broken_glass.lua:2364
 msgctxt "wormhole-comms"
 msgid "What do we get for being your errand boy?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2368
+#: scripts/scenario_30_broken_glass.lua:2370
 msgctxt "wormhole-comms"
 msgid "You get half of what would have with a smarter attitude! So rude."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2377
+#: scripts/scenario_30_broken_glass.lua:2379
 msgctxt "wormhole-comms"
 msgid "We're so glad we could help"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2380
+#: scripts/scenario_30_broken_glass.lua:2382
 msgctxt "wormhole-comms"
 msgid "We are too. Thanks a bunch."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2390
+#: scripts/scenario_30_broken_glass.lua:2392
 msgctxt "wormhole-comms"
 msgid ""
 "We still need those spare parts from X472 on the other side of the wormhole!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2395
+#: scripts/scenario_30_broken_glass.lua:2397
 msgctxt "wormhole-comms"
 msgid "Thanks that was awesome"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2404
+#: scripts/scenario_30_broken_glass.lua:2406
 msgctxt "wormhole-comms"
 msgid "We're under attack. Help us!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2413
+#: scripts/scenario_30_broken_glass.lua:2415
 msgctxt "wormhole-comms"
 msgid "Come pick up our Hawking Scanner for repairs."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2423
+#: scripts/scenario_30_broken_glass.lua:2425
 msgctxt "wormhole-comms"
 msgid "Please find someone to repair our Hawking Scanner."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2437
+#: scripts/scenario_30_broken_glass.lua:2439
 msgctxt "wormhole-comms"
 msgid ""
 "Thanks again, Captain.\n"
@@ -379,12 +380,12 @@ msgid ""
 "back once it's working again."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2443
+#: scripts/scenario_30_broken_glass.lua:2445
 msgctxt "wormhole-comms"
 msgid "Any idea where we should take it?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2448
+#: scripts/scenario_30_broken_glass.lua:2450
 msgctxt "wormhole-comms"
 msgid ""
 "One of the nebula researchers should be able to point you in the right "
@@ -394,17 +395,17 @@ msgid ""
 "Station"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2458
+#: scripts/scenario_30_broken_glass.lua:2460
 msgctxt "wormhole-comms"
 msgid "Have you considered shoving it where the sun don't shine?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2462
+#: scripts/scenario_30_broken_glass.lua:2464
 msgctxt "wormhole-comms"
 msgid "What is it with you, anyways?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2472
+#: scripts/scenario_30_broken_glass.lua:2474
 msgctxt "wormhole-comms"
 msgid ""
 "You got it fixed?\n"
@@ -415,22 +416,22 @@ msgid ""
 "Glory to you and your kin."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2479
+#: scripts/scenario_30_broken_glass.lua:2481
 msgctxt "wormhole-comms"
 msgid "You're very welcome."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2484
+#: scripts/scenario_30_broken_glass.lua:2486
 msgctxt "wormhole-comms"
 msgid "Goodbye captain. May peace be with you."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2490
+#: scripts/scenario_30_broken_glass.lua:2492
 msgctxt "wormhole-comms"
 msgid "Kiss my feet!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2497
+#: scripts/scenario_30_broken_glass.lua:2499
 msgctxt "wormhole-comms"
 msgid ""
 "I was about to call this in to Admin and have them declare you victorious, "
@@ -439,22 +440,22 @@ msgid ""
 "YOU MAY BE A HERO, BUT YOU'RE ALSO A JERK!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2504
+#: scripts/scenario_30_broken_glass.lua:2506
 msgctxt "wormhole-comms"
 msgid "A real peach, you are."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2514
+#: scripts/scenario_30_broken_glass.lua:2516
 msgctxt "colony-comms"
 msgid "Well, what I can do for you?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2521
+#: scripts/scenario_30_broken_glass.lua:2523
 msgctxt "colony-comms"
 msgid "We're looking for Dr. Hendrix"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2531
+#: scripts/scenario_30_broken_glass.lua:2533
 msgctxt "colony-comms"
 msgid ""
 "I.....zzzZ\n"
@@ -469,7 +470,7 @@ msgid ""
 "...r"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2544
+#: scripts/scenario_30_broken_glass.lua:2546
 msgctxt "colony-comms"
 msgid ""
 "I am Dr. Hendrix.\n"
@@ -480,12 +481,12 @@ msgid ""
 "What can I do for you?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2553
+#: scripts/scenario_30_broken_glass.lua:2555
 msgctxt "colony-comms"
 msgid "Can you fix this Hawking Scanner?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2559
+#: scripts/scenario_30_broken_glass.lua:2561
 msgctxt "colony-comms"
 msgid ""
 "Let me have a look...\n"
@@ -503,56 +504,57 @@ msgid ""
 "go."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2569
+#: scripts/scenario_30_broken_glass.lua:2571
 msgctxt "colony-shipLog"
 msgid "Find a Graviton Lens"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2584
+#: scripts/scenario_30_broken_glass.lua:2586
 msgctxt "colony-comms"
 msgid "Some filler text and whatever. What are we even doing here?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2587
+#: scripts/scenario_30_broken_glass.lua:2589
 msgctxt "colony-comms"
 msgid "Dude, where even ARE we?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2597
+#: scripts/scenario_30_broken_glass.lua:2599
 msgctxt "checkpointsStn-comms"
 msgid "Not much here bud, just doing checkpoint kinda things, ya know?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2606
+#: scripts/scenario_30_broken_glass.lua:2608
 msgctxt "defenceStn-comms"
 msgid "Defend the SW Checkpoint now!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2613
+#: scripts/scenario_30_broken_glass.lua:2615
 #, lua-format
 msgctxt "defenceStn-comms"
 msgid ""
 "You are on 'patrol'.\n"
+"\n"
 "See that you make it to %s next."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2626
+#: scripts/scenario_30_broken_glass.lua:2630
 msgctxt "defenceStn-comms"
-msgid "Your orders are to follow the convoy to see where it goes"
+msgid "Your orders are to follow the convoy to see where it goes."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2634
+#: scripts/scenario_30_broken_glass.lua:2638
 msgctxt "defenceStn-comms"
 msgid "Your orders are to join a convoy and infiltrate the drone nests."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2642
+#: scripts/scenario_30_broken_glass.lua:2646
 msgctxt "defenceStn-comms"
 msgid ""
-"Your orders are to scan those beacons and find the defense grid controller"
+"Your orders are to scan those beacons and find the defense grid controller."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2655
+#: scripts/scenario_30_broken_glass.lua:2659
 msgctxt "defenceStn-comms"
 msgid ""
 "We are keeping the 007, and you can continue to fly it, or switch back to "
@@ -560,27 +562,29 @@ msgid ""
 "you."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2662
+#: scripts/scenario_30_broken_glass.lua:2666
 #, lua-format
 msgctxt "defenceStn-comms"
 msgid ""
 "Great work, Captain!\n"
+"\n"
 "Destroying the central control eliminated all the other drone stations and "
 "stopped the convoys in their tracks! Of course, you are authorized to mop up "
 "any resistance that might remain, but we're calling this a job well done.\n"
+"\n"
 "%s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2675
+#: scripts/scenario_30_broken_glass.lua:2683
 msgctxt "defenceStn-comms"
 msgid ""
 "Good day, soldier.\n"
 "\n"
-"We shouldn't talk over this channel, please dock to the station when you "
+"We shouldn't talk over this channel. Please dock to the station when you "
 "have a chance."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2686
+#: scripts/scenario_30_broken_glass.lua:2694
 msgctxt "defenceStn-comms"
 msgid ""
 "Welcome aboard.\n"
@@ -590,12 +594,12 @@ msgid ""
 "let you know if anything more pressing comes up."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2692
+#: scripts/scenario_30_broken_glass.lua:2700
 msgctxt "defenceStn-comms"
 msgid "Okay. We're ready to start the patrol"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2701
+#: scripts/scenario_30_broken_glass.lua:2709
 msgctxt "defenceStn-comms"
 msgid ""
 "Welcome back, Captain.\n"
@@ -615,17 +619,17 @@ msgid ""
 "- EASY!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2713
+#: scripts/scenario_30_broken_glass.lua:2721
 msgctxt "defenceStn-comms"
 msgid "We're ready to infiltrate the drone nest"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2720
+#: scripts/scenario_30_broken_glass.lua:2728
 msgctxt "defenceStn-comms"
 msgid "(Object) Isn't that a treaty violation!?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2726
+#: scripts/scenario_30_broken_glass.lua:2734
 msgctxt "defenceStn-comms"
 msgid ""
 "(Objecting)\n"
@@ -638,12 +642,12 @@ msgid ""
 "However you want to do it, you need to find that central control. Get on it!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2735
+#: scripts/scenario_30_broken_glass.lua:2743
 msgctxt "defenceStn-comms"
 msgid "Okay, we'll figure it out."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2746
+#: scripts/scenario_30_broken_glass.lua:2754
 msgctxt "defenceStn-comms"
 msgid ""
 "Great job on that drone nest, Captain.\n"
@@ -652,30 +656,33 @@ msgid ""
 "area. See to it that they all get the assistance they need."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2754
+#: scripts/scenario_30_broken_glass.lua:2762
 msgctxt "defenceStn-comms"
 msgid "We'd rather crew the Propitious 1"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2759
-#: scripts/scenario_30_broken_glass.lua:2774
+#: scripts/scenario_30_broken_glass.lua:2767
+#: scripts/scenario_30_broken_glass.lua:2782
 msgctxt "defenceStn-comms"
 msgid "Very well. Good Hunting."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2766
+#: scripts/scenario_30_broken_glass.lua:2774
 msgctxt "defenceStn-comms"
 msgid "We'd rather crew the DD007"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2794
+#: scripts/scenario_30_broken_glass.lua:2802
 #, lua-format
 msgctxt "adminStnEndTips-comms"
 msgid ""
 "VICTORY!\n"
+"\n"
 "Your tour of duty is complete and your accomplishments will be the talk of "
 "legends.\n"
+"\n"
 "CHEEVOS!\n"
+"\n"
 "* Experienced treasure hunter - %s\n"
 "* Clean up the useless space junk - %s\n"
 "* Historical relic preservation - %s\n"
@@ -689,28 +696,26 @@ msgid ""
 "* Grand slam - %s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2810
+#: scripts/scenario_30_broken_glass.lua:2834
 msgctxt "adminStnEndTips-comms"
 msgid "Hints for each CHEEVO"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2815
+#: scripts/scenario_30_broken_glass.lua:2839
 msgctxt "adminStnEndTips-comms"
 msgid "Select the achievement for a hint"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2819
+#: scripts/scenario_30_broken_glass.lua:2843
 msgctxt "adminStnEndTips-comms"
 msgid "Experienced treasure hunter"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2824
+#: scripts/scenario_30_broken_glass.lua:2848
 msgctxt "adminStnEndTips-comms"
 msgid "The locals are known to hunt treasure in the nebula"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2827
-#: scripts/scenario_30_broken_glass.lua:2839
 #: scripts/scenario_30_broken_glass.lua:2851
 #: scripts/scenario_30_broken_glass.lua:2863
 #: scripts/scenario_30_broken_glass.lua:2875
@@ -720,213 +725,215 @@ msgstr ""
 #: scripts/scenario_30_broken_glass.lua:2923
 #: scripts/scenario_30_broken_glass.lua:2935
 #: scripts/scenario_30_broken_glass.lua:2947
-#: scripts/scenario_30_broken_glass.lua:3064
-#: scripts/scenario_30_broken_glass.lua:3079
-#: scripts/scenario_30_broken_glass.lua:3093
-#: scripts/scenario_30_broken_glass.lua:3105
+#: scripts/scenario_30_broken_glass.lua:2959
+#: scripts/scenario_30_broken_glass.lua:2971
+#: scripts/scenario_30_broken_glass.lua:3088
+#: scripts/scenario_30_broken_glass.lua:3103
 #: scripts/scenario_30_broken_glass.lua:3117
-#: scripts/scenario_30_broken_glass.lua:3207
-#: scripts/scenario_30_broken_glass.lua:3213
-#: scripts/scenario_30_broken_glass.lua:3228
-#: scripts/scenario_30_broken_glass.lua:3235
+#: scripts/scenario_30_broken_glass.lua:3129
+#: scripts/scenario_30_broken_glass.lua:3141
+#: scripts/scenario_30_broken_glass.lua:3231
+#: scripts/scenario_30_broken_glass.lua:3237
+#: scripts/scenario_30_broken_glass.lua:3252
+#: scripts/scenario_30_broken_glass.lua:3259
 msgid "<- Back"
-msgstr ""
-
-#: scripts/scenario_30_broken_glass.lua:2831
-msgctxt "adminStnEndTips-comms"
-msgid "Clean up the space junk"
-msgstr ""
-
-#: scripts/scenario_30_broken_glass.lua:2836
-msgctxt "adminStnEndTips-comms"
-msgid "So many long abandoned stations"
-msgstr ""
-
-#: scripts/scenario_30_broken_glass.lua:2843
-msgctxt "adminStnEndTips-comms"
-msgid "Historical relic preservation"
-msgstr ""
-
-#: scripts/scenario_30_broken_glass.lua:2848
-msgctxt "adminStnEndTips-comms"
-msgid "Destroying that old station might spook the Kraylor"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2855
 msgctxt "adminStnEndTips-comms"
-msgid "Social distancing"
+msgid "Clean up the space junk"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2860
 msgctxt "adminStnEndTips-comms"
-msgid "Don't get too proximate"
+msgid "So many long abandoned stations"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2867
 msgctxt "adminStnEndTips-comms"
-msgid "Our ship is all we need"
+msgid "Historical relic preservation"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2872
 msgctxt "adminStnEndTips-comms"
-msgid "We'll stick with the ship we know, thanks"
+msgid "Destroying that old station might spook the Kraylor"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2879
 msgctxt "adminStnEndTips-comms"
-msgid "No DMCA violations"
+msgid "Social distancing"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2884
 msgctxt "adminStnEndTips-comms"
-msgid "Hacking alien defense systems is illegal"
+msgid "Don't get too proximate"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2891
 msgctxt "adminStnEndTips-comms"
-msgid "I ain't afraid of no ghosts"
+msgid "Our ship is all we need"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2896
 msgctxt "adminStnEndTips-comms"
-msgid "No one is afraid if there are NO GHOSTS"
+msgid "We'll stick with the ship we know, thanks"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2903
 msgctxt "adminStnEndTips-comms"
-msgid "Keep an eye on that doctor"
+msgid "No DMCA violations"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2908
 msgctxt "adminStnEndTips-comms"
-msgid "Do we really need to ask for directions?"
+msgid "Hacking alien defense systems is illegal"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2915
 msgctxt "adminStnEndTips-comms"
-msgid "Ban wormhole research"
+msgid "I ain't afraid of no ghosts"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2920
 msgctxt "adminStnEndTips-comms"
-msgid "I just can't stand wormholes, or their researchers!"
+msgid "No one is afraid if there are NO GHOSTS"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2927
 msgctxt "adminStnEndTips-comms"
-msgid "Heros for the ages"
+msgid "Keep an eye on that doctor"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2932
 msgctxt "adminStnEndTips-comms"
-msgid "Their reputation is unmatched"
+msgid "Do we really need to ask for directions?"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2939
 msgctxt "adminStnEndTips-comms"
-msgid "Grand Slam"
+msgid "Ban wormhole research"
 msgstr ""
 
 #: scripts/scenario_30_broken_glass.lua:2944
 msgctxt "adminStnEndTips-comms"
+msgid "I just can't stand wormholes, or their researchers!"
+msgstr ""
+
+#: scripts/scenario_30_broken_glass.lua:2951
+msgctxt "adminStnEndTips-comms"
+msgid "Heros for the ages"
+msgstr ""
+
+#: scripts/scenario_30_broken_glass.lua:2956
+msgctxt "adminStnEndTips-comms"
+msgid "Their reputation is unmatched"
+msgstr ""
+
+#: scripts/scenario_30_broken_glass.lua:2963
+msgctxt "adminStnEndTips-comms"
+msgid "Grand Slam"
+msgstr ""
+
+#: scripts/scenario_30_broken_glass.lua:2968
+msgctxt "adminStnEndTips-comms"
 msgid "You can do it, but can you do it ALL?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2953
+#: scripts/scenario_30_broken_glass.lua:2977
 msgctxt "adminStnEnd-comms"
 msgid "Click here to lance the champagne!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2955
+#: scripts/scenario_30_broken_glass.lua:2979
 msgctxt "adminStnEnd-comms"
 msgid "Booyah!!!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2967
+#: scripts/scenario_30_broken_glass.lua:2991
 msgctxt "adminStn-comms"
 msgid ""
-"We are the station that co-ordinates research activities in the nearby "
+"We are the station that coordinates research activities in the nearby "
 "nebulae.\n"
 "\n"
 "If you're not busy, please drop by to learn more about our projects."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2974
-#: scripts/scenario_30_broken_glass.lua:3024
+#: scripts/scenario_30_broken_glass.lua:2998
+#: scripts/scenario_30_broken_glass.lua:3048
 msgctxt "adminStn-comms"
 msgid "Please bring our researchers home!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2983
+#: scripts/scenario_30_broken_glass.lua:3007
 msgctxt "adminStn-comms"
 msgid ""
 "Thanks so much for finding our researchers! Dock with us if you'd like to "
 "chat."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2993
+#: scripts/scenario_30_broken_glass.lua:3017
 msgctxt "adminStn-comms"
 msgid "We are so glad to have you aboard. What can we help you with?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:2999
-#: scripts/scenario_30_broken_glass.lua:3055
+#: scripts/scenario_30_broken_glass.lua:3023
+#: scripts/scenario_30_broken_glass.lua:3079
 msgctxt "adminStn-comms"
 msgid "How long have you been operating in this system?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3006
-#: scripts/scenario_30_broken_glass.lua:3070
+#: scripts/scenario_30_broken_glass.lua:3030
+#: scripts/scenario_30_broken_glass.lua:3094
 msgctxt "adminStn-comms"
 msgid "Where is the colony where your researchers live?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3011
-#: scripts/scenario_30_broken_glass.lua:3083
+#: scripts/scenario_30_broken_glass.lua:3035
+#: scripts/scenario_30_broken_glass.lua:3107
 msgctxt "adminStn-comms"
 msgid "Tell us about the nearby nebulae."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3015
-#: scripts/scenario_30_broken_glass.lua:3097
+#: scripts/scenario_30_broken_glass.lua:3039
+#: scripts/scenario_30_broken_glass.lua:3121
 msgctxt "adminStn-comms"
 msgid "Are there any Kraylor in the area?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3019
-#: scripts/scenario_30_broken_glass.lua:3109
+#: scripts/scenario_30_broken_glass.lua:3043
+#: scripts/scenario_30_broken_glass.lua:3133
 msgctxt "adminStn-comms"
 msgid "Are there any Exuari in the area?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3033
+#: scripts/scenario_30_broken_glass.lua:3057
 msgctxt "adminStn-comms"
 msgid "Always a pleasure to have you as our honored guests."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3040
+#: scripts/scenario_30_broken_glass.lua:3064
 msgctxt "adminStn-comms"
 msgid "Any idea where we can get a Hawking Scanner fixed?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3046
+#: scripts/scenario_30_broken_glass.lua:3070
 msgctxt "adminStn-comms"
 msgid ""
 "Dr. Hendrix, who you rescued earlier, is the leading expert on those "
 "scanners."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3061
+#: scripts/scenario_30_broken_glass.lua:3085
 msgctxt "adminStn-comms"
 msgid "We have been operating here for about 50 years"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3076
+#: scripts/scenario_30_broken_glass.lua:3100
 msgctxt "adminStn-comms"
 msgid "You'll find it to the east of the nebulae"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3088
+#: scripts/scenario_30_broken_glass.lua:3112
 msgctxt "adminStn-comms"
 msgid ""
 "Well I suppose you already know about the nebulae. They are to the north.\n"
@@ -934,20 +941,20 @@ msgid ""
 "Did you know that it's a popular place to hunt for treasure?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3102
+#: scripts/scenario_30_broken_glass.lua:3126
 msgctxt "adminStn-comms"
 msgid ""
 "We see some from time to time, but with the non-aggression treaty, they "
 "haven't been too much trouble."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3114
+#: scripts/scenario_30_broken_glass.lua:3138
 msgctxt "adminStn-comms"
 msgid ""
 "Old space junk, mostly. We haven't seen any real Exauri activity in decades."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3129
+#: scripts/scenario_30_broken_glass.lua:3153
 msgctxt "found-comms"
 msgid ""
 "Come in? Dr. Hendrix here... Come in?\n"
@@ -960,12 +967,12 @@ msgid ""
 "modifications."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3137
+#: scripts/scenario_30_broken_glass.lua:3161
 msgctxt "found-comms"
 msgid "Sure, you can borrow our conduit driver!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3142
+#: scripts/scenario_30_broken_glass.lua:3166
 msgctxt "found-comms"
 msgid ""
 "Great. Your sensors are upgraded. We'll get this rectifier installed and be "
@@ -975,37 +982,37 @@ msgid ""
 "Scanners, look me up!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3153
+#: scripts/scenario_30_broken_glass.lua:3177
 msgctxt "found-comms"
 msgid "Thanks so much for finding us!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3159
+#: scripts/scenario_30_broken_glass.lua:3183
 msgctxt "investigate-comms"
 msgid "What do you have to say for yourself?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3162
+#: scripts/scenario_30_broken_glass.lua:3186
 msgctxt "investigate-comms"
 msgid "We're just running a salvage mission."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3167
+#: scripts/scenario_30_broken_glass.lua:3191
 msgctxt "investigate-comms"
 msgid "Carry on, then, we're keeping our eye on you."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3173
+#: scripts/scenario_30_broken_glass.lua:3197
 msgctxt "investigate-comms"
 msgid "Back off, this is a special military operation"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3178
+#: scripts/scenario_30_broken_glass.lua:3202
 msgctxt "investigate-comms"
 msgid "You want to back up that escalation with some weapons fire?"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3190
+#: scripts/scenario_30_broken_glass.lua:3214
 msgctxt "drone-comms"
 msgid ""
 "We oversee the B-3 liquidation of the Ghosts assets.\n"
@@ -1013,7 +1020,7 @@ msgid ""
 "Dock with us to check out what we've got."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3198
+#: scripts/scenario_30_broken_glass.lua:3222
 msgctxt "drone-comms"
 msgid ""
 "You need any of this stuff?\n"
@@ -1022,32 +1029,32 @@ msgid ""
 "Station in order to carry anything out.\n"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3203
+#: scripts/scenario_30_broken_glass.lua:3227
 msgctxt "drone-comms"
 msgid "Proximity Sensor"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3205
+#: scripts/scenario_30_broken_glass.lua:3229
 msgctxt "drone-comms"
 msgid "Activates when ships get too close"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3209
+#: scripts/scenario_30_broken_glass.lua:3233
 msgctxt "drone-comms"
 msgid "Intelligence Accelerator"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3211
+#: scripts/scenario_30_broken_glass.lua:3235
 msgctxt "drone-comms"
 msgid "Too expensive to use for video games."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3215
+#: scripts/scenario_30_broken_glass.lua:3239
 msgctxt "drone-comms"
 msgid "Graviton Lens"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3220
+#: scripts/scenario_30_broken_glass.lua:3244
 msgctxt "drone-comms"
 msgid ""
 "Ooooh, a requisition!\n"
@@ -1055,36 +1062,37 @@ msgid ""
 "Alright, enjoy... focusing your gravitons, I guess!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3226
+#: scripts/scenario_30_broken_glass.lua:3250
 msgctxt "drone-comms"
 msgid "For focusing the gravitational field."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3231
+#: scripts/scenario_30_broken_glass.lua:3255
 msgctxt "drone-comms"
 msgid "Holographic Projector"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3233
+#: scripts/scenario_30_broken_glass.lua:3257
 msgctxt "drone-comms"
 msgid "Shows very convincing drone stations"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3250
+#: scripts/scenario_30_broken_glass.lua:3274
 #, lua-format
 msgctxt "attack-incCall"
 msgid ""
 "HELP!\n"
+"\n"
 "We are taking damage from %s and might need assistance."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3263
+#: scripts/scenario_30_broken_glass.lua:3289
 #, lua-format
 msgctxt "attack-shipLog"
 msgid "%s is taking damage!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3296
+#: scripts/scenario_30_broken_glass.lua:3322
 msgctxt "adminStn-comms"
 msgid ""
 "Sorry to interrupt, but we've just recieved an urgent call.\n"
@@ -1095,12 +1103,12 @@ msgid ""
 "our scout vessel, SR7, to the nebula and search for them."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3321
+#: scripts/scenario_30_broken_glass.lua:3347
 msgctxt "adminStn-comms"
 msgid "Meet me at the edge of the nebula"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3359
+#: scripts/scenario_30_broken_glass.lua:3385
 msgctxt "adminStn-incCall"
 msgid ""
 "Ready to head in?\n"
@@ -1112,17 +1120,17 @@ msgid ""
 "I'll follow you. Let's find Dr. Hendrix and bring her crew home."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3367
+#: scripts/scenario_30_broken_glass.lua:3393
 msgctxt "adminStn-shipLog"
 msgid "Fly into the Nebula and find Dr. Hendrix"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3412
+#: scripts/scenario_30_broken_glass.lua:3438
 msgctxt "finishMissionNebulae-shipLog"
 msgid "Sensors have been upgraded."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3462
+#: scripts/scenario_30_broken_glass.lua:3488
 msgctxt "defenceStn-comms"
 msgid ""
 "Great!\n"
@@ -1131,19 +1139,19 @@ msgid ""
 "station before proceeding to the next."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3508
+#: scripts/scenario_30_broken_glass.lua:3534
 #, lua-format
 msgctxt "defenceStn-incCall"
 msgid "Please proceed to %s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3514
+#: scripts/scenario_30_broken_glass.lua:3540
 #, lua-format
 msgctxt "defenceStn-shipLog"
 msgid "Please proceed to %s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3541
+#: scripts/scenario_30_broken_glass.lua:3567
 msgctxt "defenceStn-incCall"
 msgid ""
 "Great work captain!\n"
@@ -1156,58 +1164,63 @@ msgid ""
 "they are going."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3551
+#: scripts/scenario_30_broken_glass.lua:3577
 msgctxt "defenceStn-shipLog"
 msgid "Investigate the convoy, but DO NOT ENGAGE"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3596
+#: scripts/scenario_30_broken_glass.lua:3622
 msgctxt "defenceStn-incCall"
 msgid ""
 "Come in, Captain.\n"
+"\n"
 "We have the info we need about that convoy and strongly discourage any "
 "further engagement.\n"
+"\n"
 "Your assistance is required with a secret mission. Dock with us to receive "
 "further instructions when you're ready."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3602
+#: scripts/scenario_30_broken_glass.lua:3632
 msgctxt "defenceStn-shipLog"
 msgid "Dock with the Defence Station to start another mission"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3651
+#: scripts/scenario_30_broken_glass.lua:3681
 msgctxt "wormhole-comms"
 msgid "and when in doubt - apply missiles."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3655
+#: scripts/scenario_30_broken_glass.lua:3685
 msgctxt "wormhole-comms"
 msgid "and we've given you some extra missiles to help get the job done."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3664
+#: scripts/scenario_30_broken_glass.lua:3694
 msgctxt "wormhole-comms"
 msgid "and go find some extra missiles to help get the job done."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3672
+#: scripts/scenario_30_broken_glass.lua:3702
 #, lua-format
 msgctxt "wormhole-comms"
 msgid ""
 "Great!\n"
+"\n"
 "There is an old Exuari station, callsign X472, to the SE on the other side "
 "of the wormhole. It used to study the planet forming nearby, but it's been "
 "abandoned for over a century now, no one aboard and no weapons, a historical "
 "relic, really. We need you to demolish it and bring us the stabilizers from "
 "its jump drive which we can use to maintain our Hawking Scanners.\n"
+"\n"
 "We have hacked the emergency integrity field so that the station can be "
 "destroyed, but there were strange disturbances when we deactivated it. We're "
 "not sure what it means, but we advise you to exercise caution...\n"
+"\n"
 "%s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3697
+#: scripts/scenario_30_broken_glass.lua:3733
 msgctxt "KraylorWarning-incCall"
 msgid ""
 "Ugh, humans.\n"
@@ -1219,14 +1232,14 @@ msgid ""
 "there will be trouble!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3707
+#: scripts/scenario_30_broken_glass.lua:3743
 msgctxt "KraylorWarning-shipLog"
 msgid ""
 "The Kraylor are investigating our activities and have warned us not to "
 "escalate"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3724
+#: scripts/scenario_30_broken_glass.lua:3760
 msgctxt "wormhole-incCall"
 msgid ""
 "Great, you got the parts!\n"
@@ -1235,17 +1248,17 @@ msgid ""
 "Hopefully your salvage mission didn't attract the wrong sort of attention."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3732
+#: scripts/scenario_30_broken_glass.lua:3768
 msgctxt "wormhole-shipLog"
 msgid "Return the spare parts to the Wormhole Station"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3748
+#: scripts/scenario_30_broken_glass.lua:3784
 msgctxt "wormhole-shipLog"
 msgid "Jump Defence Activated"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3787
+#: scripts/scenario_30_broken_glass.lua:3823
 msgctxt "KraylorWarning-incCall"
 msgid ""
 "Watch your back, Hugh Mon!\n"
@@ -1256,39 +1269,39 @@ msgid ""
 "<The Kraylor Vessel jumps back through the wormhole>"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3797
+#: scripts/scenario_30_broken_glass.lua:3833
 msgctxt "KraylorWarning-shipLog"
 msgid "The Kraylor seem hostile and have warned us to keep our distance"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3831
+#: scripts/scenario_30_broken_glass.lua:3867
 msgctxt "defenceStn-comms"
 msgid "Good luck"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3885
+#: scripts/scenario_30_broken_glass.lua:3921
 msgctxt "defenceStn-incCall"
 msgid "Arrived, scan the security beacons"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3895
+#: scripts/scenario_30_broken_glass.lua:3931
 msgctxt "defenceStn-incCall"
 msgid ""
 "Your cover has been blown and the proximity defense system remains active. "
 "We suggest leaving and trying again to arrive with a future convoy."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3899
+#: scripts/scenario_30_broken_glass.lua:3935
 msgctxt "defenceStn-shipLog"
 msgid "Our cover has been blown"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3907
+#: scripts/scenario_30_broken_glass.lua:3943
 msgctxt "defenceStn-shipLog"
 msgid "We should be good to try again"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3953
+#: scripts/scenario_30_broken_glass.lua:3989
 msgctxt "drone-incCall"
 msgid ""
 "Great work, Captain!\n"
@@ -1297,12 +1310,12 @@ msgid ""
 "from the wreckage."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:3959
+#: scripts/scenario_30_broken_glass.lua:3995
 msgctxt "drone-shipLog"
 msgid "DB-3 has a collection of spare parts"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4051
+#: scripts/scenario_30_broken_glass.lua:4087
 msgctxt "wormhole-incCall"
 msgid ""
 "Thanks so much, captain!\n"
@@ -1314,74 +1327,76 @@ msgid ""
 "Please dock with us to pick up the scanner."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4061
+#: scripts/scenario_30_broken_glass.lua:4097
 msgctxt "wormhole-shipLog"
 msgid "Get the Hawking Scanner from the Wormhole Station"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4129
+#: scripts/scenario_30_broken_glass.lua:4165
 msgctxt "drone-shipLog"
 msgid ""
 "This ship will not activate the drone station proximity defenses as long as "
 "you arrive with a convoy."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4137
+#: scripts/scenario_30_broken_glass.lua:4173
 msgctxt "drone-shipLog"
 msgid "It's nice to be back aboard the Propitious 1"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4179
+#: scripts/scenario_30_broken_glass.lua:4215
 msgctxt "drone-incCall"
 msgid "PROXIMITY DEFENCE SYSTEM ACTIVATED"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4185
+#: scripts/scenario_30_broken_glass.lua:4221
 msgctxt "drone-shipLog"
 msgid "We got too close to a drone station and it launched defenses."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4201
+#: scripts/scenario_30_broken_glass.lua:4237
 msgctxt "scienceDescription-beacons"
 msgid ""
 "The Ghosts drone security beacons. If we scan them all, we should be able to "
 "find the control station. We'll need to get pretty close."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4215
+#: scripts/scenario_30_broken_glass.lua:4251
 msgctxt "scienceDescription-beacons"
 msgid ""
 "The beamforming configuration from this beacon will help the boffins "
 "triangulate the location of the central control."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4232
+#: scripts/scenario_30_broken_glass.lua:4268
 #, lua-format
 msgctxt "defenceStn-incCall"
 msgid ""
 "Great work!\n"
+"\n"
 "Our boffins were able to piece together the data and figure out where the "
 "commands are coming from.\n"
-"You must destroy station %s"
+"\n"
+"You must destroy station %s."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4241
+#: scripts/scenario_30_broken_glass.lua:4281
 #, lua-format
 msgctxt "defenceStn-shipLog"
 msgid "The drone control station is %s"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4336
+#: scripts/scenario_30_broken_glass.lua:4376
 msgctxt "newShip-comms"
 msgid "Too busy to talk today, Captain."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4351
+#: scripts/scenario_30_broken_glass.lua:4391
 msgctxt "hendrixHints-comms"
 msgid "Sorry, I don't know where Dr. Hendrix lives"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4363
+#: scripts/scenario_30_broken_glass.lua:4403
 #, lua-format
 msgctxt "hendrixHints-comms"
 msgid ""
@@ -1389,7 +1404,7 @@ msgid ""
 "darned if I can remember which one."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4371
+#: scripts/scenario_30_broken_glass.lua:4411
 #, lua-format
 msgctxt "hendrixHints-comms"
 msgid ""
@@ -1397,27 +1412,27 @@ msgid ""
 "address definitely has a '%s' in it."
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4384
+#: scripts/scenario_30_broken_glass.lua:4424
 msgctxt "defeat-shipLog"
 msgid "DEFEAT - A Patrol Station has been destroyed"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4397
+#: scripts/scenario_30_broken_glass.lua:4437
 msgctxt "defeat-shipLog"
 msgid "DEFEAT - A Core station (Admin, Defence, Wormhole) has been destroyed"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4408
+#: scripts/scenario_30_broken_glass.lua:4448
 msgctxt "defeat-shipLog"
 msgid "DEFEAT - Station B-3 has been destroyed"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4503
+#: scripts/scenario_30_broken_glass.lua:4543
 msgctxt "adminStn-comms"
 msgid "SUCCESS!!!"
 msgstr ""
 
-#: scripts/scenario_30_broken_glass.lua:4505
+#: scripts/scenario_30_broken_glass.lua:4545
 msgctxt "adminStn-comms"
 msgid "INCOMPLETE"
 msgstr ""

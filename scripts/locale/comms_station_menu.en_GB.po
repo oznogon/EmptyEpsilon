@@ -1,520 +1,520 @@
-#: scripts/comms_station_menu.lua:14
+#: scripts/comms_station_menu.lua:20
 msgctxt "ammo-comms"
 msgid ""
 "\n"
 "   Nuke"
-msgstr ""
+msgstr "\n   Nuke"
 
-#: scripts/comms_station_menu.lua:15
+#: scripts/comms_station_menu.lua:21
 msgctxt "ammo-comms"
 msgid ""
 "\n"
 "   EMP"
-msgstr ""
+msgstr "\n   EMP"
 
-#: scripts/comms_station_menu.lua:16
+#: scripts/comms_station_menu.lua:22
 msgctxt "ammo-comms"
 msgid ""
 "\n"
 "   Homing"
-msgstr ""
+msgstr "\n   Homing"
 
-#: scripts/comms_station_menu.lua:17
+#: scripts/comms_station_menu.lua:23
 msgctxt "ammo-comms"
 msgid ""
 "\n"
 "   Mine"
-msgstr ""
+msgstr "\n   Mine"
 
-#: scripts/comms_station_menu.lua:18
+#: scripts/comms_station_menu.lua:24
 msgctxt "ammo-comms"
 msgid ""
 "\n"
 "   HVLI"
-msgstr ""
+msgstr "\n   HVLI"
 
-#: scripts/comms_station_menu.lua:21
+#: scripts/comms_station_menu.lua:27
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade food for %s"
-msgstr ""
+msgstr "Trade food for %s"
 
-#: scripts/comms_station_menu.lua:22
+#: scripts/comms_station_menu.lua:28
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade medicine for %s"
-msgstr ""
+msgstr "Trade medicine for %s"
 
-#: scripts/comms_station_menu.lua:23
+#: scripts/comms_station_menu.lua:29
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
-msgstr ""
+msgstr "Trade luxury for %s"
 
-#: scripts/comms_station_menu.lua:31
+#: scripts/comms_station_menu.lua:37
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair probe launch system (%s Rep)"
-msgstr ""
+msgstr "Repair probe launch system (%s Rep)"
 
-#: scripts/comms_station_menu.lua:35
+#: scripts/comms_station_menu.lua:41
 msgctxt "stationServices-comms"
 msgid "Your probe launch system has been repaired"
-msgstr ""
+msgstr "Your probe launch system has been repaired"
 
-#: scripts/comms_station_menu.lua:43
+#: scripts/comms_station_menu.lua:49
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair hacking system (%s Rep)"
-msgstr ""
+msgstr "Repair hacking system (%s Rep)"
 
-#: scripts/comms_station_menu.lua:46
+#: scripts/comms_station_menu.lua:52
 msgctxt "stationServices-comms"
 msgid "Your hack system has been repaired"
-msgstr ""
+msgstr "Your hack system has been repaired"
 
-#: scripts/comms_station_menu.lua:54
+#: scripts/comms_station_menu.lua:60
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair scanning system (%s Rep)"
-msgstr ""
+msgstr "Repair scanning system (%s Rep)"
 
-#: scripts/comms_station_menu.lua:57
+#: scripts/comms_station_menu.lua:63
 msgctxt "stationServices-comms"
 msgid "Your scanners have been repaired"
-msgstr ""
+msgstr "Your scanners have been repaired"
 
-#: scripts/comms_station_menu.lua:65
+#: scripts/comms_station_menu.lua:71
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair combat maneuver (%s Rep)"
-msgstr ""
+msgstr "Repair combat manoeuvre (%s Rep)"
 
-#: scripts/comms_station_menu.lua:68
+#: scripts/comms_station_menu.lua:74
 msgctxt "stationServices-comms"
 msgid "Your combat maneuver has been repaired"
-msgstr ""
+msgstr "Your combat manoeuvre has been repaired"
 
-#: scripts/comms_station_menu.lua:79
+#: scripts/comms_station_menu.lua:85
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair self destruct system (%s Rep)"
-msgstr ""
+msgstr "Repair self destruct system (%s Rep)"
 
-#: scripts/comms_station_menu.lua:83
+#: scripts/comms_station_menu.lua:89
 msgctxt "stationServices-comms"
 msgid "Your self destruct system has been repaired"
-msgstr ""
+msgstr "Your self destruct system has been repaired"
 
-#: scripts/comms_station_menu.lua:93
+#: scripts/comms_station_menu.lua:99
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair slow tube loading (%s Rep)"
-msgstr ""
+msgstr "Repair slow tube loading (%s Rep)"
 
-#: scripts/comms_station_menu.lua:97
+#: scripts/comms_station_menu.lua:103
 msgctxt "stationServices-comms"
 msgid "Your tube load times have been returned to normal"
-msgstr ""
+msgstr "Your tube load times have been returned to normal"
 
-#: scripts/comms_station_menu.lua:132
+#: scripts/comms_station_menu.lua:138
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
-#: scripts/comms_station_menu.lua:160
+#: scripts/comms_station_menu.lua:166
 msgctxt "station-comms"
 msgid "You need to stay docked for that action."
-msgstr ""
+msgstr "You need to stay docked for that action."
 
-#: scripts/comms_station_menu.lua:240 scripts/comms_station_menu.lua:250
+#: scripts/comms_station_menu.lua:246 scripts/comms_station_menu.lua:256
 msgctxt "station-comms"
 msgid ""
 "Good day, officer!\n"
 "What can we do for you today?"
-msgstr ""
+msgstr "Good day, officer!\nWhat can we do for you today?"
 
-#: scripts/comms_station_menu.lua:244
+#: scripts/comms_station_menu.lua:250
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "Greetings %s!\n"
 "How may we help you today?"
-msgstr ""
+msgstr "Greetings %s!\nHow may we help you today?"
 
-#: scripts/comms_station_menu.lua:253
+#: scripts/comms_station_menu.lua:259
 msgctxt "station-comms"
 msgid "Hello, may I help you?"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:256
-msgctxt "station-comms"
-msgid "Welcome to our lovely station."
-msgstr ""
+msgstr "Hello, may I help you?"
 
 #: scripts/comms_station_menu.lua:262
+msgctxt "station-comms"
+msgid "Welcome to our lovely station."
+msgstr "Welcome to our lovely station."
+
+#: scripts/comms_station_menu.lua:268
 msgctxt "station-comms"
 msgid ""
 "\n"
 "Forgive us if we seem a little distracted. We are carefully monitoring the "
 "enemies nearby."
-msgstr ""
+msgstr "\nForgive us if we seem a little distracted. We are carefully monitoring the enemies nearby."
 
-#: scripts/comms_station_menu.lua:267
+#: scripts/comms_station_menu.lua:273
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
 "\n"
 "Reputation: %i"
-msgstr ""
+msgstr "%s\n\nReputation: %i"
 
-#: scripts/comms_station_menu.lua:289
+#: scripts/comms_station_menu.lua:295
 msgctxt "station-comms"
 msgid ""
 "Good day, officer.\n"
 "If you need supplies, please dock with us first."
-msgstr ""
+msgstr "Good day, officer.\nIf you need supplies, please dock with us first."
 
-#: scripts/comms_station_menu.lua:294
+#: scripts/comms_station_menu.lua:300
 msgctxt "station-comms"
 msgid ""
 "Greetings.\n"
 "If you want to do business, please dock with us first."
-msgstr ""
+msgstr "Greetings.\nIf you want to do business, please dock with us first."
 
-#: scripts/comms_station_menu.lua:301
+#: scripts/comms_station_menu.lua:307
 msgctxt "station-comms"
 msgid ""
 "\n"
 "Be aware that if enemies in the area get much closer, we will be too busy to "
 "conduct business with you."
-msgstr ""
+msgstr "\nBe aware that if enemies in the area get much closer, we will be too busy to conduct business with you."
 
-#: scripts/comms_station_menu.lua:310
+#: scripts/comms_station_menu.lua:316
 msgctxt "ammo-comms"
 msgid "I need ordnance restocked"
-msgstr ""
+msgstr "I need ordnance restocked"
 
-#: scripts/comms_station_menu.lua:339 scripts/comms_station_menu.lua:351
-#: scripts/comms_station_menu.lua:2087
+#: scripts/comms_station_menu.lua:345 scripts/comms_station_menu.lua:357
+#: scripts/comms_station_menu.lua:2095
 msgctxt "ammo-comms"
 msgid "We have no ordnance available for restock"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:372
-msgctxt "ammo-comms"
-msgid "What type of ordnance?"
-msgstr ""
+msgstr "We have no ordnance available for restock"
 
 #: scripts/comms_station_menu.lua:378
+msgctxt "ammo-comms"
+msgid "What type of ordnance?"
+msgstr "What type of ordnance?"
+
+#: scripts/comms_station_menu.lua:384
 #, lua-format
 msgctxt "ammo-comms"
 msgid ""
 "What type of ordnance?\n"
 "\n"
 "Reputation: %i"
-msgstr ""
+msgstr "What type of ordnance?\n\nReputation: %i"
 
-#: scripts/comms_station_menu.lua:407
+#: scripts/comms_station_menu.lua:413
 msgctxt "ammo-comms"
 msgid "Can you supply us with some nukes? ("
-msgstr ""
-
-#: scripts/comms_station_menu.lua:411
-msgctxt "ammo-comms"
-msgid "We really need some nukes ("
-msgstr ""
+msgstr "Can you supply us with some nukes? ("
 
 #: scripts/comms_station_menu.lua:417
 msgctxt "ammo-comms"
-msgid "Please re-stock our EMP missiles. ("
-msgstr ""
+msgid "We really need some nukes ("
+msgstr "We really need some nukes ("
 
-#: scripts/comms_station_menu.lua:420
+#: scripts/comms_station_menu.lua:423
 msgctxt "ammo-comms"
-msgid "Got any EMPs? ("
-msgstr ""
+msgid "Please re-stock our EMP missiles. ("
+msgstr "Please re-stock our EMP missiles. ("
 
 #: scripts/comms_station_menu.lua:426
 msgctxt "ammo-comms"
-msgid "Do you have spare homing missiles for us? ("
-msgstr ""
+msgid "Got any EMPs? ("
+msgstr "Got any EMPs? ("
 
-#: scripts/comms_station_menu.lua:431
+#: scripts/comms_station_menu.lua:432
 msgctxt "ammo-comms"
-msgid "Do you have extra homing missiles? ("
-msgstr ""
+msgid "Do you have spare homing missiles for us? ("
+msgstr "Do you have spare homing missiles for us? ("
 
 #: scripts/comms_station_menu.lua:437
 msgctxt "ammo-comms"
-msgid "We could use some mines. ("
-msgstr ""
-
-#: scripts/comms_station_menu.lua:439
-msgctxt "ammo-comms"
-msgid "How about mines? ("
-msgstr ""
+msgid "Do you have extra homing missiles? ("
+msgstr "Do you have extra homing missiles? ("
 
 #: scripts/comms_station_menu.lua:443
 msgctxt "ammo-comms"
-msgid "What about HVLI? ("
-msgstr ""
+msgid "We could use some mines. ("
+msgstr "We could use some mines. ("
 
-#: scripts/comms_station_menu.lua:446
+#: scripts/comms_station_menu.lua:445
+msgctxt "ammo-comms"
+msgid "How about mines? ("
+msgstr "How about mines? ("
+
+#: scripts/comms_station_menu.lua:449
+msgctxt "ammo-comms"
+msgid "What about HVLI? ("
+msgstr "What about HVLI? ("
+
+#: scripts/comms_station_menu.lua:452
 msgctxt "ammo-comms"
 msgid "Could you provide HVLI? ("
-msgstr ""
+msgstr "Could you provide HVLI? ("
 
-#: scripts/comms_station_menu.lua:456
+#: scripts/comms_station_menu.lua:462
 #, lua-format
 msgctxt "ammo-comms"
 msgid ", %i avail"
-msgstr ""
+msgstr ", %i avail"
 
-#: scripts/comms_station_menu.lua:469
+#: scripts/comms_station_menu.lua:475
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s (%i rep each%s)"
-msgstr ""
+msgstr "%s (%i rep each%s)"
 
-#: scripts/comms_station_menu.lua:476
+#: scripts/comms_station_menu.lua:482
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s%d rep each)"
-msgstr ""
+msgstr "%s%d rep each)"
 
-#: scripts/comms_station_menu.lua:503
+#: scripts/comms_station_menu.lua:509
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Station %s primary docking services status:"
-msgstr ""
+msgstr "Station %s primary docking services status:"
 
-#: scripts/comms_station_menu.lua:508
+#: scripts/comms_station_menu.lua:514
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Station %s docking repair services status:"
-msgstr ""
+msgstr "Station %s docking repair services status:"
 
-#: scripts/comms_station_menu.lua:512 scripts/comms_station_menu.lua:674
+#: scripts/comms_station_menu.lua:518 scripts/comms_station_menu.lua:680
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Station %s docking services status:"
-msgstr ""
+msgstr "Station %s docking services status:"
 
-#: scripts/comms_station_menu.lua:518 scripts/comms_station_menu.lua:679
+#: scripts/comms_station_menu.lua:524 scripts/comms_station_menu.lua:685
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "Replenish scan probes."
-msgstr ""
+msgstr "%s\nReplenish scan probes."
 
-#: scripts/comms_station_menu.lua:526 scripts/comms_station_menu.lua:687
+#: scripts/comms_station_menu.lua:532 scripts/comms_station_menu.lua:693
 msgctxt "stationServices-comms"
 msgid "Cannot replenish scan probes due to fabrication unit failure."
-msgstr ""
+msgstr "Cannot replenish scan probes due to fabrication unit failure."
 
-#: scripts/comms_station_menu.lua:530 scripts/comms_station_menu.lua:691
+#: scripts/comms_station_menu.lua:536 scripts/comms_station_menu.lua:697
 msgctxt "stationServices-comms"
 msgid "Parts shortage prevents scan probe replenishment."
-msgstr ""
+msgstr "Parts shortage prevents scan probe replenishment."
 
-#: scripts/comms_station_menu.lua:534 scripts/comms_station_menu.lua:695
+#: scripts/comms_station_menu.lua:540 scripts/comms_station_menu.lua:701
 msgctxt "stationServices-comms"
 msgid ""
 "Station management has curtailed scan probe replenishment for cost cutting "
 "reasons."
-msgstr ""
+msgstr "Station management has curtailed scan probe replenishment for cost cutting reasons."
 
-#: scripts/comms_station_menu.lua:545 scripts/comms_station_menu.lua:704
+#: scripts/comms_station_menu.lua:551 scripts/comms_station_menu.lua:710
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "Ship hull repair."
-msgstr ""
+msgstr "%s\nShip hull repair."
 
-#: scripts/comms_station_menu.lua:554 scripts/comms_station_menu.lua:713
+#: scripts/comms_station_menu.lua:560 scripts/comms_station_menu.lua:719
 msgctxt "stationServices-comms"
 msgid "Hull repair automation unavailable whie it is undergoing maintenance."
-msgstr ""
-
-#: scripts/comms_station_menu.lua:559 scripts/comms_station_menu.lua:718
-msgctxt "stationServices-comms"
-msgid "Hull repair automation unavailable while it is undergoing maintenance."
-msgstr ""
+msgstr "Hull repair automation unavailable whie it is undergoing maintenance."
 
 #: scripts/comms_station_menu.lua:565 scripts/comms_station_menu.lua:724
 msgctxt "stationServices-comms"
-msgid "We're out of the necessary materials and supplies for hull repair."
-msgstr ""
+msgid "Hull repair automation unavailable while it is undergoing maintenance."
+msgstr "Hull repair automation unavailable while it is undergoing maintenance."
 
-#: scripts/comms_station_menu.lua:570 scripts/comms_station_menu.lua:729
+#: scripts/comms_station_menu.lua:571 scripts/comms_station_menu.lua:730
+msgctxt "stationServices-comms"
+msgid "We're out of the necessary materials and supplies for hull repair."
+msgstr "We're out of the necessary materials and supplies for hull repair."
+
+#: scripts/comms_station_menu.lua:576 scripts/comms_station_menu.lua:735
 msgctxt "stationServices-comms"
 msgid "All hull repair technicians quarantined to quarters due to illness."
-msgstr ""
+msgstr "All hull repair technicians quarantined to quarters due to illness."
 
-#: scripts/comms_station_menu.lua:581 scripts/comms_station_menu.lua:739
+#: scripts/comms_station_menu.lua:587 scripts/comms_station_menu.lua:745
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "Recharge ship energy stores."
-msgstr ""
+msgstr "%s\nRecharge ship energy stores."
 
-#: scripts/comms_station_menu.lua:589 scripts/comms_station_menu.lua:747
+#: scripts/comms_station_menu.lua:595 scripts/comms_station_menu.lua:753
 msgctxt "stationServices-comms"
 msgid ""
 "A recent reactor failure has put us on auxiliary power, so we cannot "
 "recharge ships."
-msgstr ""
+msgstr "A recent reactor failure has put us on auxiliary power, so we cannot recharge ships."
 
-#: scripts/comms_station_menu.lua:593 scripts/comms_station_menu.lua:751
+#: scripts/comms_station_menu.lua:599 scripts/comms_station_menu.lua:757
 msgctxt "stationServices-comms"
 msgid "A damaged power coupling makes it too dangerous to recharge ships."
-msgstr ""
+msgstr "A damaged power coupling makes it too dangerous to recharge ships."
 
-#: scripts/comms_station_menu.lua:597 scripts/comms_station_menu.lua:755
+#: scripts/comms_station_menu.lua:603 scripts/comms_station_menu.lua:761
 msgctxt "stationServices-comms"
 msgid ""
 "An asteroid strike damaged our solar cells and we are short on power, so we "
 "can't recharge ships right now."
-msgstr ""
+msgstr "An asteroid strike damaged our solar cells and we are short on power, so we can't recharge ships right now."
 
-#: scripts/comms_station_menu.lua:611 scripts/comms_station_menu.lua:765
+#: scripts/comms_station_menu.lua:617 scripts/comms_station_menu.lua:771
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May overcharge jump drive"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:617
-#, lua-format
-msgctxt "stationServices-comms"
-msgid ""
-"%s\n"
-"May repair probe launch system"
-msgstr ""
+msgstr "%s\nMay overcharge jump drive"
 
 #: scripts/comms_station_menu.lua:623
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
-"May repair hacking system"
-msgstr ""
+"May repair probe launch system"
+msgstr "%s\nMay repair probe launch system"
 
 #: scripts/comms_station_menu.lua:629
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
-"May repair scanners"
-msgstr ""
+"May repair hacking system"
+msgstr "%s\nMay repair hacking system"
 
 #: scripts/comms_station_menu.lua:635
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
-"May repair combat maneuver"
-msgstr ""
+"May repair scanners"
+msgstr "%s\nMay repair scanners"
 
-#: scripts/comms_station_menu.lua:643
+#: scripts/comms_station_menu.lua:641
+#, lua-format
+msgctxt "stationServices-comms"
+msgid ""
+"%s\n"
+"May repair combat maneuver"
+msgstr "%s\nMay repair combat manoeuvre"
+
+#: scripts/comms_station_menu.lua:649
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair self destruct system"
-msgstr ""
+msgstr "%s\nMay repair self destruct system"
 
-#: scripts/comms_station_menu.lua:650
+#: scripts/comms_station_menu.lua:656
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair slow loading tubes"
-msgstr ""
+msgstr "%s\nMay repair slow loading tubes"
 
-#: scripts/comms_station_menu.lua:773
+#: scripts/comms_station_menu.lua:779
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair the following primary systems:"
-msgstr ""
+msgstr "%s\nMay repair the following primary systems:"
 
-#: scripts/comms_station_menu.lua:781 scripts/comms_station_menu.lua:805
-#: scripts/comms_station_menu.lua:822 scripts/comms_station_menu.lua:833
-#: scripts/comms_station_menu.lua:844 scripts/comms_station_menu.lua:853
-#: scripts/comms_station_menu.lua:864
+#: scripts/comms_station_menu.lua:787 scripts/comms_station_menu.lua:811
+#: scripts/comms_station_menu.lua:828 scripts/comms_station_menu.lua:839
+#: scripts/comms_station_menu.lua:850 scripts/comms_station_menu.lua:859
+#: scripts/comms_station_menu.lua:870
 msgctxt "stationServices-comms"
 msgid ""
 "\n"
 "    "
-msgstr ""
+msgstr "\n    "
 
-#: scripts/comms_station_menu.lua:792
+#: scripts/comms_station_menu.lua:798
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair the cooling pump for the following primary systems:"
-msgstr ""
+msgstr "%s\nMay repair the cooling pump for the following primary systems:"
 
-#: scripts/comms_station_menu.lua:797
+#: scripts/comms_station_menu.lua:803
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair the coolant pump on the following primary systems:"
-msgstr ""
+msgstr "%s\nMay repair the coolant pump on the following primary systems:"
 
-#: scripts/comms_station_menu.lua:815
+#: scripts/comms_station_menu.lua:821
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "%s\n"
 "May repair the following secondary systems:"
-msgstr ""
+msgstr "%s\nMay repair the following secondary systems:"
 
-#: scripts/comms_station_menu.lua:826
+#: scripts/comms_station_menu.lua:832
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%sprobe launch system   "
-msgstr ""
+msgstr "%sprobe launch system   "
 
-#: scripts/comms_station_menu.lua:837
+#: scripts/comms_station_menu.lua:843
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%shacking system   "
-msgstr ""
+msgstr "%shacking system   "
 
-#: scripts/comms_station_menu.lua:848
+#: scripts/comms_station_menu.lua:854
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%sscanners   "
-msgstr ""
+msgstr "%sscanners   "
 
-#: scripts/comms_station_menu.lua:857
+#: scripts/comms_station_menu.lua:863
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%scombat maneuver   "
-msgstr ""
+msgstr "%scombat manoeuvre   "
 
-#: scripts/comms_station_menu.lua:867
+#: scripts/comms_station_menu.lua:873
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%sself destruct system   "
-msgstr ""
+msgstr "%sself destruct system   "
 
-#: scripts/comms_station_menu.lua:877
+#: scripts/comms_station_menu.lua:883
 msgctxt "stationServices-comms"
 msgid "Docking services status"
-msgstr ""
+msgstr "Docking services status"
 
-#: scripts/comms_station_menu.lua:887
+#: scripts/comms_station_menu.lua:893
 msgctxt "stationServices-comms"
 msgid ""
 "Which docking service category do you want a status for?\n"
@@ -524,9 +524,9 @@ msgid ""
 "        Scanners, hacking, probe launch, combat maneuver, self destruct\n"
 "    Upgrade ship systems:\n"
 "        Beam, missile, shield, hull, impulse, ftl, sensors"
-msgstr ""
+msgstr "Which docking service category do you want a status for?\n    Primary services:\n        Charge battery, repair hull, replenish probes\n    Secondary systems repair:\n        Scanners, hacking, probe launch, combat manoeuvre, self destruct\n    Upgrade ship systems:\n        Beam, missile, shield, hull, impulse, ftl, sensors"
 
-#: scripts/comms_station_menu.lua:892
+#: scripts/comms_station_menu.lua:898
 msgctxt "stationServices-comms"
 msgid ""
 "Which docking service category do you want a status for?\n"
@@ -534,294 +534,294 @@ msgid ""
 "        Charge battery, repair hull, replenish probes\n"
 "    Secondary systems repair:\n"
 "        Scanners, hacking, probe launch, combat maneuver, self destruct"
-msgstr ""
+msgstr "Which docking service category do you want a status for?\n    Primary services:\n        Charge battery, repair hull, replenish probes\n    Secondary systems repair:\n        Scanners, hacking, probe launch, combat manoeuvre, self destruct"
 
-#: scripts/comms_station_menu.lua:897
+#: scripts/comms_station_menu.lua:903
 msgctxt "stationServices-comms"
 msgid "Primary services"
-msgstr ""
+msgstr "Primary services"
 
-#: scripts/comms_station_menu.lua:910
+#: scripts/comms_station_menu.lua:916
 msgctxt "stationServices-comms"
 msgid "Secondary systems repair"
-msgstr ""
+msgstr "Secondary systems repair"
 
-#: scripts/comms_station_menu.lua:924
+#: scripts/comms_station_menu.lua:930
 msgctxt "upgrade-comms"
 msgid "Upgrade ship systems"
-msgstr ""
+msgstr "Upgrade ship systems"
 
-#: scripts/comms_station_menu.lua:931
+#: scripts/comms_station_menu.lua:937
 msgctxt "upgrade-comms"
 msgid "Explain ship upgrade categories"
-msgstr ""
+msgstr "Explain ship upgrade categories"
 
-#: scripts/comms_station_menu.lua:977
+#: scripts/comms_station_menu.lua:983
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Your jump drive has been overcharged to %ik"
-msgstr ""
+msgstr "Your jump drive has been overcharged to %ik"
 
-#: scripts/comms_station_menu.lua:983 scripts/comms_station_menu.lua:1164
-#: scripts/comms_station_menu.lua:1207 scripts/comms_station_menu.lua:1233
-#: scripts/comms_station_menu.lua:1282 scripts/comms_station_menu.lua:2677
-#: scripts/comms_station_menu.lua:3141
+#: scripts/comms_station_menu.lua:989 scripts/comms_station_menu.lua:1171
+#: scripts/comms_station_menu.lua:1214 scripts/comms_station_menu.lua:1241
+#: scripts/comms_station_menu.lua:1290 scripts/comms_station_menu.lua:2685
+#: scripts/comms_station_menu.lua:3149
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
-msgstr ""
+msgstr "Insufficient reputation"
 
-#: scripts/comms_station_menu.lua:988
+#: scripts/comms_station_menu.lua:994
 msgctxt "stationServices-comms"
 msgid "Overcharge Jump Drive (10 Rep)"
-msgstr ""
+msgstr "Overcharge Jump Drive (10 Rep)"
 
-#: scripts/comms_station_menu.lua:1114
+#: scripts/comms_station_menu.lua:1121
 msgctxt "stationServices-comms"
 msgid "Repair ship system"
-msgstr ""
+msgstr "Repair ship system"
 
-#: scripts/comms_station_menu.lua:1119
+#: scripts/comms_station_menu.lua:1126
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
 "What system would you like repaired?\n"
 "\n"
 "Reputation: %i"
-msgstr ""
+msgstr "What system would you like repaired?\n\nReputation: %i"
 
-#: scripts/comms_station_menu.lua:1137
+#: scripts/comms_station_menu.lua:1144
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair %s (current max is %i%%) (%i Rep)"
-msgstr ""
+msgstr "Repair %s (current max is %i%%) (%i Rep)"
 
-#: scripts/comms_station_menu.lua:1155
+#: scripts/comms_station_menu.lua:1162
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%s has been repaired"
-msgstr ""
+msgstr "%s has been repaired"
 
-#: scripts/comms_station_menu.lua:1181
+#: scripts/comms_station_menu.lua:1188
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "Repair %s coolant pump (%i Rep)"
-msgstr ""
+msgstr "Repair %s coolant pump (%i Rep)"
 
-#: scripts/comms_station_menu.lua:1198
+#: scripts/comms_station_menu.lua:1205
 #, lua-format
 msgctxt "stationServices-comms"
 msgid "%s coolant pump has been repaired"
-msgstr ""
+msgstr "%s coolant pump has been repaired"
 
-#: scripts/comms_station_menu.lua:1252
+#: scripts/comms_station_menu.lua:1260
 msgctxt "upgrade-comms"
 msgid "Upgrade ship"
-msgstr ""
+msgstr "Upgrade ship"
 
-#: scripts/comms_station_menu.lua:1266
+#: scripts/comms_station_menu.lua:1274
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "%s: %s (%s)"
-msgstr ""
+msgstr "%s: %s (%s)"
 
-#: scripts/comms_station_menu.lua:1278
+#: scripts/comms_station_menu.lua:1286
 msgctxt "upgrade-comms"
 msgid "Upgrade complete"
-msgstr ""
+msgstr "Upgrade complete"
 
-#: scripts/comms_station_menu.lua:1294
+#: scripts/comms_station_menu.lua:1302
 msgctxt "upgrade-comms"
 msgid ""
 "What kind of upgrade are you interested in? We can provide the following "
 "upgrades\n"
 "system: description (reputation cost)"
-msgstr ""
+msgstr "What kind of upgrade are you interested in? We can provide the following upgrades\nsystem: description (reputation cost)"
 
-#: scripts/comms_station_menu.lua:1301
+#: scripts/comms_station_menu.lua:1309
 msgctxt "upgrade-comms"
 msgid "Alas, we cannot upgrade any of your systems"
-msgstr ""
+msgstr "Alas, we cannot upgrade any of your systems"
 
-#: scripts/comms_station_menu.lua:1311
+#: scripts/comms_station_menu.lua:1319
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Station %s docking upgrade services:"
-msgstr ""
+msgstr "Station %s docking upgrade services:"
 
-#: scripts/comms_station_menu.lua:1320
+#: scripts/comms_station_menu.lua:1328
 msgctxt "upgrade-comms"
 msgid ""
 "We can provide the following upgrades:\n"
 "    system: description (reputation cost)"
-msgstr ""
+msgstr "We can provide the following upgrades:\n    system: description (reputation cost)"
 
-#: scripts/comms_station_menu.lua:1330
+#: scripts/comms_station_menu.lua:1338
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "%s\n"
 "        %s: %s (%s)"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:1346
-msgctxt "upgrade-comms"
-msgid "No more ship upgrades available for your ship"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:1351
-msgctxt "upgrade-comms"
-msgid "No ship upgrades available for your ship"
-msgstr ""
+msgstr "%s\n        %s: %s (%s)"
 
 #: scripts/comms_station_menu.lua:1354
 msgctxt "upgrade-comms"
-msgid "No ship upgrades available"
-msgstr ""
+msgid "No more ship upgrades available for your ship"
+msgstr "No more ship upgrades available for your ship"
 
-#: scripts/comms_station_menu.lua:1372
+#: scripts/comms_station_menu.lua:1359
+msgctxt "upgrade-comms"
+msgid "No ship upgrades available for your ship"
+msgstr "No ship upgrades available for your ship"
+
+#: scripts/comms_station_menu.lua:1362
+msgctxt "upgrade-comms"
+msgid "No ship upgrades available"
+msgstr "No ship upgrades available"
+
+#: scripts/comms_station_menu.lua:1380
 msgctxt "trade-comms"
 msgid "Buy, sell, trade"
-msgstr ""
+msgstr "Buy, sell, trade"
 
-#: scripts/comms_station_menu.lua:1376
+#: scripts/comms_station_menu.lua:1384
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "Station %s:\n"
 "Goods or components available for sale: quantity, cost in reputation\n"
-msgstr ""
+msgstr "Station %s:\nGoods or components available for sale: quantity, cost in reputation\n"
 
-#: scripts/comms_station_menu.lua:1383
+#: scripts/comms_station_menu.lua:1391
 #, lua-format
 msgctxt "trade-comms"
 msgid "     %s: %i, %i\n"
-msgstr ""
+msgstr "     %s: %i, %i\n"
 
-#: scripts/comms_station_menu.lua:1393
+#: scripts/comms_station_menu.lua:1401
 msgctxt "trade-comms"
 msgid "Goods or components station will buy: price in reputation\n"
-msgstr ""
+msgstr "Goods or components station will buy: price in reputation\n"
 
-#: scripts/comms_station_menu.lua:1398 scripts/comms_station_menu.lua:1415
+#: scripts/comms_station_menu.lua:1406 scripts/comms_station_menu.lua:1423
 #, lua-format
 msgctxt "trade-comms"
 msgid "     %s: %i\n"
-msgstr ""
+msgstr "     %s: %i\n"
 
-#: scripts/comms_station_menu.lua:1406
+#: scripts/comms_station_menu.lua:1414
 #, lua-format
 msgctxt "trade-comms"
 msgid "Current cargo aboard %s:\n"
-msgstr ""
+msgstr "Current cargo aboard %s:\n"
 
-#: scripts/comms_station_menu.lua:1422
+#: scripts/comms_station_menu.lua:1430
 msgctxt "trade-comms"
 msgid "     Empty\n"
-msgstr ""
+msgstr "     Empty\n"
 
-#: scripts/comms_station_menu.lua:1428
+#: scripts/comms_station_menu.lua:1436
 #, lua-format
 msgctxt "trade-comms"
 msgid "Available Space: %i, Available Reputation: %i\n"
-msgstr ""
+msgstr "Available Space: %i, Available Reputation: %i\n"
 
-#: scripts/comms_station_menu.lua:1438
+#: scripts/comms_station_menu.lua:1446
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
-msgstr ""
+msgstr "Buy one %s for %i reputation"
 
-#: scripts/comms_station_menu.lua:1447
+#: scripts/comms_station_menu.lua:1455
 #, lua-format
 msgctxt "trade-comms"
 msgid "Type: %s, Quantity: %i, Rep: %i"
-msgstr ""
+msgstr "Type: %s, Quantity: %i, Rep: %i"
 
-#: scripts/comms_station_menu.lua:1456
+#: scripts/comms_station_menu.lua:1464
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Insufficient cargo space for purchase"
-msgstr ""
+msgstr "\nInsufficient cargo space for purchase"
 
-#: scripts/comms_station_menu.lua:1465 scripts/comms_station_menu.lua:1492
+#: scripts/comms_station_menu.lua:1473 scripts/comms_station_menu.lua:1500
 msgctxt "needRep-comms"
 msgid ""
 "\n"
 "Insufficient reputation for purchase"
-msgstr ""
+msgstr "\nInsufficient reputation for purchase"
 
-#: scripts/comms_station_menu.lua:1471 scripts/comms_station_menu.lua:1556
+#: scripts/comms_station_menu.lua:1479 scripts/comms_station_menu.lua:1564
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Insufficient station inventory"
-msgstr ""
+msgstr "\nInsufficient station inventory"
 
-#: scripts/comms_station_menu.lua:1487
+#: scripts/comms_station_menu.lua:1495
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "purchased"
-msgstr ""
+msgstr "\npurchased"
 
-#: scripts/comms_station_menu.lua:1506
+#: scripts/comms_station_menu.lua:1514
 #, lua-format
 msgctxt "trade-comms"
 msgid "Sell one %s for %i reputation"
-msgstr ""
+msgstr "Sell one %s for %i reputation"
 
-#: scripts/comms_station_menu.lua:1517
+#: scripts/comms_station_menu.lua:1525
 #, lua-format
 msgctxt "trade-comms"
 msgid "Type: %s,  Reputation price: %i"
-msgstr ""
+msgstr "Type: %s,  Reputation price: %i"
 
-#: scripts/comms_station_menu.lua:1526
+#: scripts/comms_station_menu.lua:1534
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "One sold"
-msgstr ""
+msgstr "\nOne sold"
 
-#: scripts/comms_station_menu.lua:1548
+#: scripts/comms_station_menu.lua:1556
 #, lua-format
 msgctxt "trade-comms"
 msgid "Type: %s,  Quantity: %i"
-msgstr ""
+msgstr "Type: %s,  Quantity: %i"
 
-#: scripts/comms_station_menu.lua:1570
+#: scripts/comms_station_menu.lua:1578
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Traded"
-msgstr ""
+msgstr "\nTraded"
 
-#: scripts/comms_station_menu.lua:1598 scripts/comms_station_menu.lua:1736
+#: scripts/comms_station_menu.lua:1606 scripts/comms_station_menu.lua:1744
 msgctxt "trade-comms"
 msgid "Jettison cargo"
-msgstr ""
+msgstr "Jettison cargo"
 
-#: scripts/comms_station_menu.lua:1606 scripts/comms_station_menu.lua:1741
+#: scripts/comms_station_menu.lua:1614 scripts/comms_station_menu.lua:1749
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What would you like to jettison?"
-msgstr ""
+msgstr "Available space: %i\nWhat would you like to jettison?"
 
-#: scripts/comms_station_menu.lua:1623 scripts/comms_station_menu.lua:1757
+#: scripts/comms_station_menu.lua:1631 scripts/comms_station_menu.lua:1765
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
-msgstr ""
+msgstr "One %s jettisoned"
 
-#: scripts/comms_station_menu.lua:1641
+#: scripts/comms_station_menu.lua:1649
 msgctxt "explainGoods-comms"
 msgid "No tutorial covered goods or cargo. Explain"
-msgstr ""
+msgstr "No tutorial covered goods or cargo. Explain"
 
-#: scripts/comms_station_menu.lua:1646
+#: scripts/comms_station_menu.lua:1654
 msgctxt "explainGoods-comms"
 msgid ""
 "Different types of cargo or goods may be obtained from stations, freighters "
@@ -830,70 +830,70 @@ msgid ""
 "cargo. Each player ship differs in cargo carrying capacity. Goods may be "
 "obtained by spending reputation points or by trading other types of cargo "
 "(typically food, medicine or luxury)"
-msgstr ""
+msgstr "Different types of cargo or goods may be obtained from stations, freighters or other sources. They go by one word descriptions such as dilithium, optic, warp, etc. Certain mission goals may require a particular type or types of cargo. Each player ship differs in cargo carrying capacity. Goods may be obtained by spending reputation points or by trading other types of cargo (typically food, medicine or luxury)"
 
-#: scripts/comms_station_menu.lua:1657
+#: scripts/comms_station_menu.lua:1665
 msgctxt "helpfullWarning-comms"
 msgid "See any enemies in your area?"
-msgstr ""
+msgstr "See any enemies in your area?"
 
-#: scripts/comms_station_menu.lua:1675
+#: scripts/comms_station_menu.lua:1683
 #, lua-format
 msgctxt "helpfullWarning-comms"
 msgid "Yes, we see %i enemies within 30U"
-msgstr ""
+msgstr "Yes, we see %i enemies within 30U"
 
-#: scripts/comms_station_menu.lua:1684
+#: scripts/comms_station_menu.lua:1692
 msgctxt "helpfullWarning-comms"
 msgid "Yes, we see one enemy within 30U"
-msgstr ""
+msgstr "Yes, we see one enemy within 30U"
 
-#: scripts/comms_station_menu.lua:1689
+#: scripts/comms_station_menu.lua:1697
 msgctxt "helpfullWarning-comms"
 msgid "No enemies within 30U"
-msgstr ""
+msgstr "No enemies within 30U"
 
-#: scripts/comms_station_menu.lua:1702
+#: scripts/comms_station_menu.lua:1710
 msgctxt "helpfullWarning-comms"
 msgid "Not really"
-msgstr ""
+msgstr "Not really"
 
-#: scripts/comms_station_menu.lua:1718
+#: scripts/comms_station_menu.lua:1726
 msgctxt "stationGeneralInfo-comms"
 msgid "General station information"
-msgstr ""
+msgstr "General station information"
 
-#: scripts/comms_station_menu.lua:1780
+#: scripts/comms_station_menu.lua:1788
 msgctxt "station-comms"
 msgid "Which of the following are you interested in?"
-msgstr ""
+msgstr "Which of the following are you interested in?"
 
-#: scripts/comms_station_menu.lua:1818
+#: scripts/comms_station_menu.lua:1826
 msgctxt "station-comms"
 msgid "What station service are you interested in?"
-msgstr ""
+msgstr "What station service are you interested in?"
 
-#: scripts/comms_station_menu.lua:1875
+#: scripts/comms_station_menu.lua:1883
 msgctxt "station-comms"
 msgid "Station services"
-msgstr ""
+msgstr "Station services"
 
-#: scripts/comms_station_menu.lua:1894
+#: scripts/comms_station_menu.lua:1902
 msgctxt "station-comms"
 msgid "Resources (repair crew, coolant, goods)"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:1910
-msgctxt "station-comms"
-msgid "What's with all the warp jammers?"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:1912
-msgctxt "station-comms"
-msgid "What's with the warp jammers?"
-msgstr ""
+msgstr "Resources (repair crew, coolant, goods)"
 
 #: scripts/comms_station_menu.lua:1918
+msgctxt "station-comms"
+msgid "What's with all the warp jammers?"
+msgstr "What's with all the warp jammers?"
+
+#: scripts/comms_station_menu.lua:1920
+msgctxt "station-comms"
+msgid "What's with the warp jammers?"
+msgstr "What's with the warp jammers?"
+
+#: scripts/comms_station_menu.lua:1926
 msgctxt "station-comms"
 msgid ""
 "When factions in various stations in the area started attacking each other, "
@@ -907,24 +907,24 @@ msgid ""
 "to the warp jammer while docked because you're clearly not yet ready to "
 "traverse the controlled area. Destroying a warp jammer may have undesired "
 "indirect consequences, but there's no official rule against it."
-msgstr ""
+msgstr "When factions in various stations in the area started attacking each other, there was a particularly nasty tactic employed where warp or jump ships would ambush a station. Stations could not maintain defensive patrols indefinitely due to the expense. Putting in a warp jammer gives the station a chance to scramble their defence fleet when an enemy approaches. Of course, it slows friendly traffic, commercial or military, too. So, most warp jammers are controlled by nearby factions to allow them to enable or disable them upon request to facilitate the flow of ships. You can't connect to the warp jammer while docked because you're clearly not yet ready to traverse the controlled area. Destroying a warp jammer may have undesired indirect consequences, but there's no official rule against it."
 
-#: scripts/comms_station_menu.lua:1926
+#: scripts/comms_station_menu.lua:1934
 msgctxt "station-comms"
 msgid "Explain sensor jammers"
-msgstr ""
+msgstr "Explain sensor jammers"
 
-#: scripts/comms_station_menu.lua:1930
+#: scripts/comms_station_menu.lua:1938
 msgctxt "station-comms"
 msgid "You mean those things that have a call sign that starts with SJ"
-msgstr ""
+msgstr "You mean those things that have a call sign that starts with SJ"
 
-#: scripts/comms_station_menu.lua:1933
+#: scripts/comms_station_menu.lua:1941
 msgctxt "station-comms"
 msgid "Yes. Why so many?"
-msgstr ""
+msgstr "Yes. Why so many?"
 
-#: scripts/comms_station_menu.lua:1937
+#: scripts/comms_station_menu.lua:1945
 msgctxt "station-comms"
 msgid ""
 "They were made during a big technological arms race. All the factions tried "
@@ -932,445 +932,445 @@ msgid ""
 "ways around them now, but nobody has gone out to clean up the leftovers. The "
 "closest thing to clean up done by the factions is to give them all SJ call "
 "signs to make ships aware of the potential navigation hazard."
-msgstr ""
+msgstr "They were made during a big technological arms race. All the factions tried to make them to hinder their enemies as they approached. Most ships have got ways around them now, but nobody has gone out to clean up the leftovers. The closest thing to clean up done by the factions is to give them all SJ call signs to make ships aware of the potential navigation hazard."
 
-#: scripts/comms_station_menu.lua:1942
+#: scripts/comms_station_menu.lua:1950
 msgctxt "station-comms"
 msgid "Yes. What do they do?"
-msgstr ""
+msgstr "Yes. What do they do?"
 
-#: scripts/comms_station_menu.lua:1946
+#: scripts/comms_station_menu.lua:1954
 msgctxt "station-comms"
 msgid ""
 "The sensor jammers reduce your long range sensor range. The degree and range "
 "of effectiveness varies with each one. They're also designed to be booby "
 "traps. If you don't disable the trap, they'll fry your scanners if you pick "
 "them up to neutralize them."
-msgstr ""
+msgstr "The sensor jammers reduce your long range sensor range. The degree and range of effectiveness varies with each one. They're also designed to be booby traps. If you don't disable the trap, they'll fry your scanners if you pick them up to neutralize them."
 
-#: scripts/comms_station_menu.lua:1952
+#: scripts/comms_station_menu.lua:1960
 msgctxt "station-comms"
 msgid "Yes. How do I get rid of them?"
-msgstr ""
+msgstr "Yes. How do I get rid of them?"
 
-#: scripts/comms_station_menu.lua:1957
+#: scripts/comms_station_menu.lua:1965
 msgctxt "station-comms"
 msgid ""
 "Just pick them up. You'll want to scan them first if you don't want your "
 "scanners fried."
-msgstr ""
+msgstr "Just pick them up. You'll want to scan them first if you don't want your scanners fried."
 
-#: scripts/comms_station_menu.lua:1988
+#: scripts/comms_station_menu.lua:1996
 msgctxt "station-comms"
 msgid "Tell me more about your station"
-msgstr ""
+msgstr "Tell me more about your station"
 
-#: scripts/comms_station_menu.lua:1991
+#: scripts/comms_station_menu.lua:1999
 msgctxt "station-comms"
 msgid "What would you like to know?"
-msgstr ""
+msgstr "What would you like to know?"
 
-#: scripts/comms_station_menu.lua:1995
+#: scripts/comms_station_menu.lua:2003
 msgctxt "stationGeneralInfo-comms"
 msgid "General information"
-msgstr ""
+msgstr "General information"
 
-#: scripts/comms_station_menu.lua:2004
+#: scripts/comms_station_menu.lua:2012
 msgctxt "stationStory-comms"
 msgid "Station history"
-msgstr ""
+msgstr "Station history"
 
-#: scripts/comms_station_menu.lua:2028
+#: scripts/comms_station_menu.lua:2036
 msgctxt "gossip-comms"
 msgid "Gossip"
-msgstr ""
+msgstr "Gossip"
 
-#: scripts/comms_station_menu.lua:2043
+#: scripts/comms_station_menu.lua:2051
 msgctxt "orders-comms"
 msgid "What are my current orders?"
-msgstr ""
+msgstr "What are my current orders?"
 
-#: scripts/comms_station_menu.lua:2052
+#: scripts/comms_station_menu.lua:2060
 msgctxt "station-comms"
 msgid "Where am I?"
-msgstr ""
+msgstr "Where am I?"
 
-#: scripts/comms_station_menu.lua:2061
+#: scripts/comms_station_menu.lua:2069
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "Based on triangulation and signal strength, our communications software says "
 "you're on a bearing of %.1f from us at a distance of %.1f units"
-msgstr ""
+msgstr "Based on triangulation and signal strength, our communications software says you're on a bearing of %.1f from us at a distance of %.1f units"
 
-#: scripts/comms_station_menu.lua:2074
+#: scripts/comms_station_menu.lua:2082
 msgctxt "ammo-comms"
 msgid "What ordnance do you have available for restock?"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:2092
-#, lua-format
-msgctxt "ammo-comms"
-msgid "We have the following type of ordnance available for restock:%s"
-msgstr ""
+msgstr "What ordnance do you have available for restock?"
 
 #: scripts/comms_station_menu.lua:2100
 #, lua-format
 msgctxt "ammo-comms"
-msgid "We have the following types of ordnance available for restock:%s"
-msgstr ""
+msgid "We have the following type of ordnance available for restock:%s"
+msgstr "We have the following type of ordnance available for restock:%s"
 
-#: scripts/comms_station_menu.lua:2123
+#: scripts/comms_station_menu.lua:2108
+#, lua-format
+msgctxt "ammo-comms"
+msgid "We have the following types of ordnance available for restock:%s"
+msgstr "We have the following types of ordnance available for restock:%s"
+
+#: scripts/comms_station_menu.lua:2131
 msgctxt "trade-comms"
 msgid "What goods do you have available for sale or trade?"
-msgstr ""
+msgstr "What goods do you have available for sale or trade?"
 
-#: scripts/comms_station_menu.lua:2128
+#: scripts/comms_station_menu.lua:2136
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "Station %s:\n"
 "Goods or components available: quantity, cost in reputation"
-msgstr ""
+msgstr "Station %s:\nGoods or components available: quantity, cost in reputation"
 
-#: scripts/comms_station_menu.lua:2135
+#: scripts/comms_station_menu.lua:2143
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "   %14s: %2i, %3i"
-msgstr ""
+msgstr "\n   %14s: %2i, %3i"
 
-#: scripts/comms_station_menu.lua:2157
+#: scripts/comms_station_menu.lua:2165
 msgctxt "trade-comms"
 msgid "Where can I find particular goods?"
-msgstr ""
+msgstr "Where can I find particular goods?"
 
-#: scripts/comms_station_menu.lua:2161
+#: scripts/comms_station_menu.lua:2169
 msgctxt "trade-comms"
 msgid ""
 "Friendly stations often have food or medicine or both. Neutral stations may "
 "trade their goods for food, medicine or luxury."
-msgstr ""
+msgstr "Friendly stations often have food or medicine or both. Neutral stations may trade their goods for food, medicine or luxury."
 
-#: scripts/comms_station_menu.lua:2215
+#: scripts/comms_station_menu.lua:2223
 #, lua-format
 msgctxt "trade-comms"
 msgid "Station %s in sector %s has %s for %i reputation"
-msgstr ""
+msgstr "Station %s in sector %s has %s for %i reputation"
 
-#: scripts/comms_station_menu.lua:2230
+#: scripts/comms_station_menu.lua:2238
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "\n"
 "What goods are you interested in?\n"
 "I've heard about these:"
-msgstr ""
+msgstr "\n\nWhat goods are you interested in?\nI've heard about these:"
 
-#: scripts/comms_station_menu.lua:2236
+#: scripts/comms_station_menu.lua:2244
 msgctxt "trade-comms"
 msgid " Beyond that, I have no knowledge of specific stations"
-msgstr ""
+msgstr " Beyond that, I have no knowledge of specific stations"
 
-#: scripts/comms_station_menu.lua:2248
+#: scripts/comms_station_menu.lua:2256
 #, lua-format
 msgctxt "station-comms"
 msgid "Goods information at %s or near %s"
-msgstr ""
+msgstr "Goods information at %s or near %s"
 
-#: scripts/comms_station_menu.lua:2253
+#: scripts/comms_station_menu.lua:2261
 msgctxt "station-comms"
 msgid "Always good to get some goods"
-msgstr ""
+msgstr "Always good to get some goods"
 
-#: scripts/comms_station_menu.lua:2271
+#: scripts/comms_station_menu.lua:2279
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "Tell me about %s"
-msgstr ""
+msgstr "Tell me about %s"
 
-#: scripts/comms_station_menu.lua:2287
+#: scripts/comms_station_menu.lua:2295
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "Never heard of %s"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:2294
-#, lua-format
-msgctxt "characterInfo-comms"
-msgid "%s died last week. The funeral was yesterday"
-msgstr ""
+msgstr "Never heard of %s"
 
 #: scripts/comms_station_menu.lua:2302
 #, lua-format
 msgctxt "characterInfo-comms"
-msgid "%s? Who's %s? There's nobody here named %s"
-msgstr ""
+msgid "%s died last week. The funeral was yesterday"
+msgstr "%s died last week. The funeral was yesterday"
 
-#: scripts/comms_station_menu.lua:2312
+#: scripts/comms_station_menu.lua:2310
 #, lua-format
 msgctxt "characterInfo-comms"
-msgid "We don't talk about %s. They are gone and good riddance"
-msgstr ""
+msgid "%s? Who's %s? There's nobody here named %s"
+msgstr "%s? Who's %s? There's nobody here named %s"
 
 #: scripts/comms_station_menu.lua:2320
 #, lua-format
 msgctxt "characterInfo-comms"
-msgid "I think %s moved away"
-msgstr ""
+msgid "We don't talk about %s. They are gone and good riddance"
+msgstr "We don't talk about %s. They are gone and good riddance"
 
-#: scripts/comms_station_menu.lua:2340
+#: scripts/comms_station_menu.lua:2328
+#, lua-format
+msgctxt "characterInfo-comms"
+msgid "I think %s moved away"
+msgstr "I think %s moved away"
+
+#: scripts/comms_station_menu.lua:2348
 msgctxt "stationAssist-comms"
 msgid "Report status"
-msgstr ""
+msgstr "Report status"
 
-#: scripts/comms_station_menu.lua:2342
+#: scripts/comms_station_menu.lua:2350
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Hull: %d%%\n"
-msgstr ""
+msgstr "Hull: %d%%\n"
 
-#: scripts/comms_station_menu.lua:2349
+#: scripts/comms_station_menu.lua:2357
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Shield: %d%%\n"
-msgstr ""
+msgstr "Shield: %d%%\n"
 
-#: scripts/comms_station_menu.lua:2360
+#: scripts/comms_station_menu.lua:2368
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Shield %s: %d%%\n"
-msgstr ""
+msgstr "Shield %s: %d%%\n"
 
-#: scripts/comms_station_menu.lua:2380
+#: scripts/comms_station_menu.lua:2388
 msgctxt "station-comms"
 msgid "We offer a variety of services when you dock with us."
-msgstr ""
+msgstr "We offer a variety of services when you dock with us."
 
-#: scripts/comms_station_menu.lua:2441
+#: scripts/comms_station_menu.lua:2449
 msgctxt "station-comms"
 msgid "I need information"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:2456
-#, lua-format
-msgctxt "station-comms"
-msgid ""
-"%s\n"
-"    WJ friendly to %s and WJ is friendly to %s = no reputation."
-msgstr ""
-
-#: scripts/comms_station_menu.lua:2460
-#, lua-format
-msgctxt "station-comms"
-msgid ""
-"%s\n"
-"    WJ friendly to %s and WJ is neutral to %s = 5 reputation."
-msgstr ""
+msgstr "I need information"
 
 #: scripts/comms_station_menu.lua:2464
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ friendly to %s and WJ is enemy to %s = 10 reputation."
-msgstr ""
+"    WJ friendly to %s and WJ is friendly to %s = no reputation."
+msgstr "%s\n    WJ friendly to %s and WJ is friendly to %s = no reputation."
 
 #: scripts/comms_station_menu.lua:2468
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ neutral to %s and WJ is friendly to %s = 10 reputation."
-msgstr ""
+"    WJ friendly to %s and WJ is neutral to %s = 5 reputation."
+msgstr "%s\n    WJ friendly to %s and WJ is neutral to %s = 5 reputation."
 
 #: scripts/comms_station_menu.lua:2472
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ enemy to %s and WJ is friendly to %s = 15 reputation."
-msgstr ""
+"    WJ friendly to %s and WJ is enemy to %s = 10 reputation."
+msgstr "%s\n    WJ friendly to %s and WJ is enemy to %s = 10 reputation."
 
 #: scripts/comms_station_menu.lua:2476
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ neutral to %s and WJ is neutral to %s = 20 reputation."
-msgstr ""
+"    WJ neutral to %s and WJ is friendly to %s = 10 reputation."
+msgstr "%s\n    WJ neutral to %s and WJ is friendly to %s = 10 reputation."
 
 #: scripts/comms_station_menu.lua:2480
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ enemy to %s and WJ is neutral to %s = 20 reputation."
-msgstr ""
+"    WJ enemy to %s and WJ is friendly to %s = 15 reputation."
+msgstr "%s\n    WJ enemy to %s and WJ is friendly to %s = 15 reputation."
 
 #: scripts/comms_station_menu.lua:2484
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ neutral to %s and WJ is enemy to %s = 25 reputation."
-msgstr ""
+"    WJ neutral to %s and WJ is neutral to %s = 20 reputation."
+msgstr "%s\n    WJ neutral to %s and WJ is neutral to %s = 20 reputation."
 
 #: scripts/comms_station_menu.lua:2488
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
-"    WJ enemy to %s and WJ is enemy to %s = 100 reputation."
-msgstr ""
+"    WJ enemy to %s and WJ is neutral to %s = 20 reputation."
+msgstr "%s\n    WJ enemy to %s and WJ is neutral to %s = 20 reputation."
 
-#: scripts/comms_station_menu.lua:2512
+#: scripts/comms_station_menu.lua:2492
+#, lua-format
+msgctxt "station-comms"
+msgid ""
+"%s\n"
+"    WJ neutral to %s and WJ is enemy to %s = 25 reputation."
+msgstr "%s\n    WJ neutral to %s and WJ is enemy to %s = 25 reputation."
+
+#: scripts/comms_station_menu.lua:2496
+#, lua-format
+msgctxt "station-comms"
+msgid ""
+"%s\n"
+"    WJ enemy to %s and WJ is enemy to %s = 100 reputation."
+msgstr "%s\n    WJ enemy to %s and WJ is enemy to %s = 100 reputation."
+
+#: scripts/comms_station_menu.lua:2520
 msgctxt "station-comms"
 msgid "Yes, please provide more details"
-msgstr ""
+msgstr "Yes, please provide more details"
 
-#: scripts/comms_station_menu.lua:2516
+#: scripts/comms_station_menu.lua:2524
 msgctxt "station-comms"
 msgid "These are the cases and their reputation costs:"
-msgstr ""
+msgstr "These are the cases and their reputation costs:"
 
-#: scripts/comms_station_menu.lua:2573
+#: scripts/comms_station_menu.lua:2581
 msgctxt "station-comms"
 msgid "Connect to warp jammer"
-msgstr ""
+msgstr "Connect to warp jammer"
 
-#: scripts/comms_station_menu.lua:2575
+#: scripts/comms_station_menu.lua:2583
 msgctxt "station-comms"
 msgid "Which one would you like to connect to?"
-msgstr ""
+msgstr "Which one would you like to connect to?"
 
-#: scripts/comms_station_menu.lua:2609
+#: scripts/comms_station_menu.lua:2617
 #, lua-format
 msgctxt "station-comms"
 msgid "(%i reputation)"
-msgstr ""
+msgstr "(%i reputation)"
 
-#: scripts/comms_station_menu.lua:2619
+#: scripts/comms_station_menu.lua:2627
 #, lua-format
 msgctxt "station-comms"
 msgid "%s Automated warp jammer access menu"
-msgstr ""
+msgstr "%s Automated warp jammer access menu"
 
-#: scripts/comms_station_menu.lua:2627
+#: scripts/comms_station_menu.lua:2635
 msgctxt "station-comms"
 msgid "Reduce range to 1 unit for 1 minute"
-msgstr ""
+msgstr "Reduce range to 1 unit for 1 minute"
 
-#: scripts/comms_station_menu.lua:2635 scripts/comms_station_menu.lua:2652
-#: scripts/comms_station_menu.lua:2669
+#: scripts/comms_station_menu.lua:2643 scripts/comms_station_menu.lua:2660
+#: scripts/comms_station_menu.lua:2677
 msgctxt "station-comms"
 msgid "Acknowledged. Range adjusted. Reset timer engaged."
-msgstr ""
+msgstr "Acknowledged. Range adjusted. Reset timer engaged."
 
-#: scripts/comms_station_menu.lua:2644
+#: scripts/comms_station_menu.lua:2652
 msgctxt "station-comms"
 msgid "Reduce range by 50% for 2 minutes"
-msgstr ""
+msgstr "Reduce range by 50% for 2 minutes"
 
-#: scripts/comms_station_menu.lua:2661
+#: scripts/comms_station_menu.lua:2669
 msgctxt "station-comms"
 msgid "Reduce range by 25% for 3 minutes"
-msgstr ""
+msgstr "Reduce range by 25% for 3 minutes"
 
-#: scripts/comms_station_menu.lua:2725
+#: scripts/comms_station_menu.lua:2733
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Can you send a supply drop? (%d rep)"
-msgstr ""
+msgstr "Can you send a supply drop? (%d rep)"
 
-#: scripts/comms_station_menu.lua:2735
+#: scripts/comms_station_menu.lua:2743
 msgctxt "stationAssist-comms"
 msgid "You need to set a waypoint before you can request backup."
-msgstr ""
+msgstr "You need to set a waypoint before you can request backup."
 
-#: scripts/comms_station_menu.lua:2742
+#: scripts/comms_station_menu.lua:2750
 msgctxt "stationAssist-comms"
 msgid "To which waypoint should we deliver your supplies?"
-msgstr ""
+msgstr "To which waypoint should we deliver your supplies?"
 
-#: scripts/comms_station_menu.lua:2750 scripts/comms_station_menu.lua:2851
+#: scripts/comms_station_menu.lua:2758 scripts/comms_station_menu.lua:2859
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "WP %d"
-msgstr ""
+msgstr "WP %d"
 
-#: scripts/comms_station_menu.lua:2782
+#: scripts/comms_station_menu.lua:2790
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched a supply ship toward WP %d"
-msgstr ""
+msgstr "We have dispatched a supply ship toward WP %d"
 
-#: scripts/comms_station_menu.lua:2792 scripts/comms_station_menu.lua:2930
-#: scripts/comms_station_menu.lua:3026 scripts/comms_station_menu.lua:3081
+#: scripts/comms_station_menu.lua:2800 scripts/comms_station_menu.lua:2938
+#: scripts/comms_station_menu.lua:3034 scripts/comms_station_menu.lua:3089
 msgctxt "needRep-comms"
 msgid "Not enough reputation!"
-msgstr ""
+msgstr "Not enough reputation!"
 
-#: scripts/comms_station_menu.lua:2813 scripts/comms_station_menu.lua:2825
+#: scripts/comms_station_menu.lua:2821 scripts/comms_station_menu.lua:2833
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send reinforcements! (%d rep)"
-msgstr ""
-
-#: scripts/comms_station_menu.lua:2835
-msgctxt "stationAssist-comms"
-msgid "You need to set a waypoint before you can request reinforcements."
-msgstr ""
+msgstr "Please send reinforcements! (%d rep)"
 
 #: scripts/comms_station_menu.lua:2843
 msgctxt "stationAssist-comms"
-msgid "To which waypoint should we dispatch the reinforcements?"
-msgstr ""
+msgid "You need to set a waypoint before you can request reinforcements."
+msgstr "You need to set a waypoint before you can request reinforcements."
 
-#: scripts/comms_station_menu.lua:2919
+#: scripts/comms_station_menu.lua:2851
+msgctxt "stationAssist-comms"
+msgid "To which waypoint should we dispatch the reinforcements?"
+msgstr "To which waypoint should we dispatch the reinforcements?"
+
+#: scripts/comms_station_menu.lua:2927
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to assist at WP %d"
-msgstr ""
+msgstr "We have dispatched %s to assist at WP %d"
 
-#: scripts/comms_station_menu.lua:2992
+#: scripts/comms_station_menu.lua:3000
 msgctxt "stationAssist-comms"
 msgid "Please send a service jonque for repairs"
-msgstr ""
+msgstr "Please send a service jonque for repairs"
 
-#: scripts/comms_station_menu.lua:2997
+#: scripts/comms_station_menu.lua:3005
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid ""
 "Would you like the service jonque to come to you directly or would you "
 "prefer to set up a rendezvous via a waypoint? Either way, you will need %.1f "
 "reputation."
-msgstr ""
+msgstr "Would you like the service jonque to come to you directly or would you prefer to set up a rendezvous via a waypoint? Either way, you will need %.1f reputation."
 
-#: scripts/comms_station_menu.lua:3019
+#: scripts/comms_station_menu.lua:3027
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to come to you to help with repairs"
-msgstr ""
+msgstr "We have dispatched %s to come to you to help with repairs"
 
-#: scripts/comms_station_menu.lua:3034
+#: scripts/comms_station_menu.lua:3042
 msgctxt "stationAssist-comms"
 msgid ""
 "\n"
 "\n"
 "Note: if you want to use a waypoint, you will have to back out and set one "
 "and come back."
-msgstr ""
+msgstr "\n\nNote: if you want to use a waypoint, you will have to back out and set one and come back."
 
-#: scripts/comms_station_menu.lua:3043
+#: scripts/comms_station_menu.lua:3051
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Rendezvous at waypoint %d"
-msgstr ""
+msgstr "Rendezvous at waypoint %d"
 
-#: scripts/comms_station_menu.lua:3073
+#: scripts/comms_station_menu.lua:3081
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to rendezvous at waypoint %d"
-msgstr ""
+msgstr "We have dispatched %s to rendezvous at waypoint %d"

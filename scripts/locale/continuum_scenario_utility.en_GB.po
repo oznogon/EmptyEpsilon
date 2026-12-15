@@ -2,4 +2,4 @@
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "Disruption %i"
-msgstr ""
+msgstr "Disruption %i"

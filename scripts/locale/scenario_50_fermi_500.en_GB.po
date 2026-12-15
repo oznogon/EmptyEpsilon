@@ -20,23 +20,7 @@ msgid ""
 "allies, so beware\n"
 "\n"
 "Version 2.2"
-msgstr ""
-"Race three laps of four waypoints (1 to 2 to 3 to 4 to 1 = 1 lap) in the "
-"shortest time. Play for time by yourself, but have more fun with multiple "
-"player ships.\n"
-"\n"
-"Placement points depend on the number of racers present at the starting "
-"point when the race starts. Precise values are given to Relay at that time. "
-"Each target drone of yours shot earns one point. Shoot an opponent's drone "
-"and they get the point.\n"
-"\n"
-"Before the race starts, scope out the course, visit some stations, maybe "
-"improve your ship for the race. But, watch your time carefully. If you are "
-"not at waypoint 1 at the start of the race, your ship will be destroyed. "
-"Your competitors may also try to destroy you despite being your nominal "
-"allies, so beware\n"
-"\n"
-"Version 2.2"
+msgstr "Race three laps of four waypoints (1 to 2 to 3 to 4 to 1 = 1 lap) in the shortest time. Play for time by yourself, but have more fun with multiple player ships.\n\nPlacement points depend on the number of racers present at the starting point when the race starts. Precise values are given to Relay at that time. Each target drone of yours shot earns one point. Shoot an opponent's drone and they get the point.\n\nBefore the race starts, scope out the course, visit some stations, maybe improve your ship for the race. But, watch your time carefully. If you are not at waypoint 1 at the start of the race, your ship will be destroyed. Your competitors may also try to destroy you despite being your nominal allies, so beware\n\nVersion 2.2"
 
 # Scenario setting
 msgctxt "setting"
@@ -97,9 +81,7 @@ msgctxt "setting"
 msgid ""
 "Configures whether or not hazards will appear at the race point markers to "
 "impede the race"
-msgstr ""
-"Configures whether or not hazards will appear at the race point markers to "
-"impede the race"
+msgstr "Configures whether or not hazards will appear at the race point markers to impede the race"
 
 msgctxt "Hazards"
 msgid "No"
@@ -126,9 +108,7 @@ msgctxt "setting"
 msgid ""
 "Configures whether player ship names and control codes will be predefined or "
 "random. See Game master screen to get control codes"
-msgstr ""
-"Configures whether player ship names and control codes will be predefined or "
-"random. See Game master screen to get control codes"
+msgstr "Configures whether player ship names and control codes will be predefined or random. See Game master screen to get control codes"
 
 msgctxt "Ship Name"
 msgid "Predefined"
@@ -138,9 +118,7 @@ msgctxt "Ship Name"
 msgid ""
 "Player ship names and control codes will be predefined as scripted. See Game "
 "master screen to get control codes"
-msgstr ""
-"Player ship names and control codes will be predefined as scripted. See Game "
-"master screen to get control codes"
+msgstr "Player ship names and control codes will be predefined as scripted. See Game master screen to get control codes"
 
 msgctxt "Ship Name"
 msgid "Random"
@@ -151,10 +129,7 @@ msgid ""
 "Player ship names will be selected at random from a list of names and player "
 "ship control codes will be randomly generated. See Game master screen to get "
 "control codes"
-msgstr ""
-"Player ship names will be selected at random from a list of names and player "
-"ship control codes will be randomly generated. See Game master screen to get "
-"control codes"
+msgstr "Player ship names will be selected at random from a list of names and player ship control codes will be randomly generated. See Game master screen to get control codes"
 
 # Scenario setting
 msgctxt "setting"
@@ -181,245 +156,231 @@ msgctxt "Sound"
 msgid "Start sound will be Pole Position beep"
 msgstr "Start sound will be Pole Position beep"
 
-#: scripts/scenario_50_fermi_500.lua:1080
-#: scripts/scenario_50_fermi_500.lua:1284
+#: scripts/scenario_50_fermi_500.lua:928 scripts/scenario_50_fermi_500.lua:1132
 #, lua-format
 msgctxt "buttonGM"
 msgid "Version %s"
 msgstr "Version %s"
 
-#: scripts/scenario_50_fermi_500.lua:1083
-#: scripts/scenario_50_fermi_500.lua:1287
+#: scripts/scenario_50_fermi_500.lua:931 scripts/scenario_50_fermi_500.lua:1135
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "Scenario version %s\n"
 " LUA version %s"
-msgstr ""
-"Scenario version %s\n"
-" LUA version %s"
+msgstr "Scenario version %s\n LUA version %s"
 
-#: scripts/scenario_50_fermi_500.lua:1091
-#: scripts/scenario_50_fermi_500.lua:1295
+#: scripts/scenario_50_fermi_500.lua:939 scripts/scenario_50_fermi_500.lua:1143
 msgctxt "buttonGM"
 msgid "Show control codes"
 msgstr "Show control codes"
 
-#: scripts/scenario_50_fermi_500.lua:1092
+#: scripts/scenario_50_fermi_500.lua:940
 msgctxt "buttonGM"
 msgid "Reset control codes"
 msgstr "Reset control codes"
 
-#: scripts/scenario_50_fermi_500.lua:1094
+#: scripts/scenario_50_fermi_500.lua:942
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Start Delay: %i"
 msgstr "+Start Delay: %i"
 
-#: scripts/scenario_50_fermi_500.lua:1098
+#: scripts/scenario_50_fermi_500.lua:946
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Patience: %i"
 msgstr "+Patience: %i"
 
-#: scripts/scenario_50_fermi_500.lua:1102
+#: scripts/scenario_50_fermi_500.lua:950
 msgctxt "buttonGM"
 msgid "Random PShip Names"
 msgstr "Random PShip Names"
 
-#: scripts/scenario_50_fermi_500.lua:1106
+#: scripts/scenario_50_fermi_500.lua:954
 msgctxt "msgGM"
 msgid ""
 "Player ship names will be selected at random.\n"
 "Control codes will be randomly generated"
-msgstr ""
-"Player ship names will be selected at random.\n"
-"Control codes will be randomly generated"
+msgstr "Player ship names will be selected at random.\nControl codes will be randomly generated"
 
-#: scripts/scenario_50_fermi_500.lua:1113
+#: scripts/scenario_50_fermi_500.lua:961
 msgctxt "buttonGM"
 msgid "+Shoot Back: "
 msgstr "+Shoot Back: "
 
-#: scripts/scenario_50_fermi_500.lua:1115
-#: scripts/scenario_50_fermi_500.lua:1122
-#: scripts/scenario_50_fermi_500.lua:1129
+#: scripts/scenario_50_fermi_500.lua:963 scripts/scenario_50_fermi_500.lua:970
+#: scripts/scenario_50_fermi_500.lua:977
 msgctxt "buttonGM"
 msgid "Yes"
 msgstr "Yes"
 
-#: scripts/scenario_50_fermi_500.lua:1117
-#: scripts/scenario_50_fermi_500.lua:1124
-#: scripts/scenario_50_fermi_500.lua:1131
+#: scripts/scenario_50_fermi_500.lua:965 scripts/scenario_50_fermi_500.lua:972
+#: scripts/scenario_50_fermi_500.lua:979
 msgctxt "buttonGM"
 msgid "No"
 msgstr "No"
 
-#: scripts/scenario_50_fermi_500.lua:1120
+#: scripts/scenario_50_fermi_500.lua:968
 msgctxt "buttonGM"
 msgid "+Chase: "
 msgstr "+Chase: "
 
-#: scripts/scenario_50_fermi_500.lua:1127
+#: scripts/scenario_50_fermi_500.lua:975
 msgctxt "buttonGM"
 msgid "+Hazards: "
 msgstr "+Hazards: "
 
-#: scripts/scenario_50_fermi_500.lua:1134
+#: scripts/scenario_50_fermi_500.lua:982
 msgctxt "buttonGM"
 msgid "Show Statistics"
 msgstr "Show Statistics"
 
-#: scripts/scenario_50_fermi_500.lua:1136
+#: scripts/scenario_50_fermi_500.lua:984
 msgctxt "msgGM"
 msgid "Not much to show since the game is still paused"
 msgstr "Not much to show since the game is still paused"
 
-#: scripts/scenario_50_fermi_500.lua:1140
+#: scripts/scenario_50_fermi_500.lua:988
 #, lua-format
 msgctxt "msgGM"
 msgid "Total player ships: %i"
 msgstr "Total player ships: %i"
 
-#: scripts/scenario_50_fermi_500.lua:1145
+#: scripts/scenario_50_fermi_500.lua:993
 #, lua-format
 msgctxt "msgGM"
 msgid "%2i Name:%s, Type:%s"
 msgstr "%2i Name:%s, Type:%s"
 
-#: scripts/scenario_50_fermi_500.lua:1158
+#: scripts/scenario_50_fermi_500.lua:1006
 msgctxt "buttonGM"
 msgid "-From Shoot Back"
 msgstr "-From Shoot Back"
 
-#: scripts/scenario_50_fermi_500.lua:1159
+#: scripts/scenario_50_fermi_500.lua:1007
 msgctxt "buttonGM"
 msgid "Shoot Back Yes"
 msgstr "Shoot Back Yes"
 
-#: scripts/scenario_50_fermi_500.lua:1161
-#: scripts/scenario_50_fermi_500.lua:1169
-#: scripts/scenario_50_fermi_500.lua:1181
-#: scripts/scenario_50_fermi_500.lua:1189
-#: scripts/scenario_50_fermi_500.lua:1201
-#: scripts/scenario_50_fermi_500.lua:1209
+#: scripts/scenario_50_fermi_500.lua:1009
+#: scripts/scenario_50_fermi_500.lua:1017
+#: scripts/scenario_50_fermi_500.lua:1029
+#: scripts/scenario_50_fermi_500.lua:1037
+#: scripts/scenario_50_fermi_500.lua:1049
+#: scripts/scenario_50_fermi_500.lua:1057
 msgctxt "buttonGM"
 msgid "*"
 msgstr "*"
 
-#: scripts/scenario_50_fermi_500.lua:1167
+#: scripts/scenario_50_fermi_500.lua:1015
 msgctxt "buttonGM"
 msgid "Shoot Back No"
 msgstr "Shoot Back No"
 
-#: scripts/scenario_50_fermi_500.lua:1178
+#: scripts/scenario_50_fermi_500.lua:1026
 msgctxt "buttonGM"
 msgid "-From Chase"
 msgstr "-From Chase"
 
-#: scripts/scenario_50_fermi_500.lua:1179
+#: scripts/scenario_50_fermi_500.lua:1027
 msgctxt "buttonGM"
 msgid "Chase Yes"
 msgstr "Chase Yes"
 
-#: scripts/scenario_50_fermi_500.lua:1187
+#: scripts/scenario_50_fermi_500.lua:1035
 msgctxt "buttonGM"
 msgid "Chase No"
 msgstr "Chase No"
 
-#: scripts/scenario_50_fermi_500.lua:1198
+#: scripts/scenario_50_fermi_500.lua:1046
 msgctxt "buttonGM"
 msgid "-From Hazards"
 msgstr "-From Hazards"
 
-#: scripts/scenario_50_fermi_500.lua:1199
+#: scripts/scenario_50_fermi_500.lua:1047
 msgctxt "buttonGM"
 msgid "Hazards Yes"
 msgstr "Hazards Yes"
 
-#: scripts/scenario_50_fermi_500.lua:1207
+#: scripts/scenario_50_fermi_500.lua:1055
 msgctxt "buttonGM"
 msgid "Hazards No"
 msgstr "Hazards No"
 
-#: scripts/scenario_50_fermi_500.lua:1218
-#: scripts/scenario_50_fermi_500.lua:1250
+#: scripts/scenario_50_fermi_500.lua:1066
+#: scripts/scenario_50_fermi_500.lua:1098
 msgctxt "buttonGM"
 msgid "-Main"
 msgstr "-Main"
 
-#: scripts/scenario_50_fermi_500.lua:1222
+#: scripts/scenario_50_fermi_500.lua:1070
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Patience + -> %i"
 msgstr "%i Patience + -> %i"
 
-#: scripts/scenario_50_fermi_500.lua:1236
+#: scripts/scenario_50_fermi_500.lua:1084
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Patience - -> %i"
 msgstr "%i Patience - -> %i"
 
-#: scripts/scenario_50_fermi_500.lua:1254
+#: scripts/scenario_50_fermi_500.lua:1102
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Delay + -> %i"
 msgstr "%i Delay + -> %i"
 
-#: scripts/scenario_50_fermi_500.lua:1268
+#: scripts/scenario_50_fermi_500.lua:1116
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Delay - -> %i"
 msgstr "%i Delay - -> %i"
 
-#: scripts/scenario_50_fermi_500.lua:1296
+#: scripts/scenario_50_fermi_500.lua:1144
 msgctxt "buttonGM"
 msgid "Show statistics"
 msgstr "Show statistics"
 
-#: scripts/scenario_50_fermi_500.lua:1300
+#: scripts/scenario_50_fermi_500.lua:1148
 msgctxt "msgGM"
 msgid ""
 "Current Statistics:\n"
 "Ship: state, laps, waypoint goal, drone pts"
-msgstr ""
-"Current Statistics:\n"
-"Ship: state, laps, waypoint goal, drone pts"
+msgstr "Current Statistics:\nShip: state, laps, waypoint goal, drone pts"
 
-#: scripts/scenario_50_fermi_500.lua:1305
+#: scripts/scenario_50_fermi_500.lua:1153
 msgctxt "msgGM"
 msgid "alive, "
 msgstr "alive, "
 
-#: scripts/scenario_50_fermi_500.lua:1307
+#: scripts/scenario_50_fermi_500.lua:1155
 msgctxt "msgGM"
 msgid "dead, "
 msgstr "dead, "
 
-#: scripts/scenario_50_fermi_500.lua:1310
+#: scripts/scenario_50_fermi_500.lua:1158
 msgctxt "msgGM"
 msgid ", "
 msgstr ", "
 
-#: scripts/scenario_50_fermi_500.lua:1318
+#: scripts/scenario_50_fermi_500.lua:1166
 #, lua-format
 msgctxt "msgGM"
 msgid "%s%i, %i, %i"
 msgstr "%s%i, %i, %i"
 
-#: scripts/scenario_50_fermi_500.lua:1330
+#: scripts/scenario_50_fermi_500.lua:1178
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "\n"
 "With %i racers, we have the following points awarded for final race place:"
-msgstr ""
-"%s\n"
-"\n"
-"With %i racers, we have the following points awarded for final race place:"
+msgstr "%s\n\nWith %i racers, we have the following points awarded for final race place:"
 
-#: scripts/scenario_50_fermi_500.lua:1339
+#: scripts/scenario_50_fermi_500.lua:1187
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -427,458 +388,422 @@ msgid ""
 "\n"
 "With %i racers remaining from the original %i registrants, we have the "
 "following points awarded for final race place:"
-msgstr ""
-"%s\n"
-"\n"
-"With %i racers remaining from the original %i registrants, we have the "
-"following points awarded for final race place:"
+msgstr "%s\n\nWith %i racers remaining from the original %i registrants, we have the following points awarded for final race place:"
 
-#: scripts/scenario_50_fermi_500.lua:1347
+#: scripts/scenario_50_fermi_500.lua:1195
 msgctxt "msgGM"
 msgid "First"
 msgstr "First"
 
-#: scripts/scenario_50_fermi_500.lua:1348
+#: scripts/scenario_50_fermi_500.lua:1196
 msgctxt "msgGM"
 msgid "Second"
 msgstr "Second"
 
-#: scripts/scenario_50_fermi_500.lua:1349
+#: scripts/scenario_50_fermi_500.lua:1197
 msgctxt "msgGM"
 msgid "Third"
 msgstr "Third"
 
-#: scripts/scenario_50_fermi_500.lua:1350
+#: scripts/scenario_50_fermi_500.lua:1198
 msgctxt "msgGM"
 msgid "Fourth"
 msgstr "Fourth"
 
-#: scripts/scenario_50_fermi_500.lua:1351
+#: scripts/scenario_50_fermi_500.lua:1199
 msgctxt "msgGM"
 msgid "Fifth"
 msgstr "Fifth"
 
-#: scripts/scenario_50_fermi_500.lua:1352
+#: scripts/scenario_50_fermi_500.lua:1200
 msgctxt "msgGM"
 msgid "Sixth"
 msgstr "Sixth"
 
-#: scripts/scenario_50_fermi_500.lua:1353
+#: scripts/scenario_50_fermi_500.lua:1201
 msgctxt "msgGM"
 msgid "Seventh"
 msgstr "Seventh"
 
-#: scripts/scenario_50_fermi_500.lua:1354
+#: scripts/scenario_50_fermi_500.lua:1202
 msgctxt "msgGM"
 msgid "Eighth"
 msgstr "Eighth"
 
-#: scripts/scenario_50_fermi_500.lua:1355
+#: scripts/scenario_50_fermi_500.lua:1203
 msgctxt "msgGM"
 msgid "Ninth"
 msgstr "Ninth"
 
-#: scripts/scenario_50_fermi_500.lua:1356
+#: scripts/scenario_50_fermi_500.lua:1204
 msgctxt "msgGM"
 msgid "Tenth"
 msgstr "Tenth"
 
-#: scripts/scenario_50_fermi_500.lua:1361
+#: scripts/scenario_50_fermi_500.lua:1209
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "    %s:%s"
-msgstr ""
-"%s\n"
-"    %s:%s"
+msgstr "%s\n    %s:%s"
 
-#: scripts/scenario_50_fermi_500.lua:1373
+#: scripts/scenario_50_fermi_500.lua:1221
 msgctxt "buttonGM"
 msgid "Show final results"
 msgstr "Show final results"
 
-#: scripts/scenario_50_fermi_500.lua:1376
+#: scripts/scenario_50_fermi_500.lua:1224
 msgctxt "msgGM"
 msgid ""
 "Final results:\n"
 "Note: this data appears on the main screen after the race is complete. If "
 "the race is not complete, what you see here may not be accurate."
-msgstr ""
-"Final results:\n"
-"Note: this data appears on the main screen after the race is complete. If "
-"the race is not complete, what you see here may not be accurate."
+msgstr "Final results:\nNote: this data appears on the main screen after the race is complete. If the race is not complete, what you see here may not be accurate."
 
-#: scripts/scenario_50_fermi_500.lua:1398
+#: scripts/scenario_50_fermi_500.lua:1246
 msgctxt "scienceDescription-station"
 msgid "Race Timing Facility"
 msgstr "Race Timing Facility"
 
-#: scripts/scenario_50_fermi_500.lua:1908
-#: scripts/scenario_50_fermi_500.lua:1915
-#: scripts/scenario_50_fermi_500.lua:1922
-#: scripts/scenario_50_fermi_500.lua:1933
-#: scripts/scenario_50_fermi_500.lua:1940
-#: scripts/scenario_50_fermi_500.lua:1947
-#: scripts/scenario_50_fermi_500.lua:1958
-#: scripts/scenario_50_fermi_500.lua:1965
-#: scripts/scenario_50_fermi_500.lua:1972
-#: scripts/scenario_50_fermi_500.lua:1983
-#: scripts/scenario_50_fermi_500.lua:1990
-#: scripts/scenario_50_fermi_500.lua:1997
-#: scripts/scenario_50_fermi_500.lua:2008
-#: scripts/scenario_50_fermi_500.lua:2015
-#: scripts/scenario_50_fermi_500.lua:2022
-#: scripts/scenario_50_fermi_500.lua:2033
-#: scripts/scenario_50_fermi_500.lua:2040
-#: scripts/scenario_50_fermi_500.lua:2047
+#: scripts/scenario_50_fermi_500.lua:1756
+#: scripts/scenario_50_fermi_500.lua:1763
+#: scripts/scenario_50_fermi_500.lua:1770
+#: scripts/scenario_50_fermi_500.lua:1781
+#: scripts/scenario_50_fermi_500.lua:1788
+#: scripts/scenario_50_fermi_500.lua:1795
+#: scripts/scenario_50_fermi_500.lua:1806
+#: scripts/scenario_50_fermi_500.lua:1813
+#: scripts/scenario_50_fermi_500.lua:1820
+#: scripts/scenario_50_fermi_500.lua:1831
+#: scripts/scenario_50_fermi_500.lua:1838
+#: scripts/scenario_50_fermi_500.lua:1845
+#: scripts/scenario_50_fermi_500.lua:1856
+#: scripts/scenario_50_fermi_500.lua:1863
+#: scripts/scenario_50_fermi_500.lua:1870
+#: scripts/scenario_50_fermi_500.lua:1881
+#: scripts/scenario_50_fermi_500.lua:1888
+#: scripts/scenario_50_fermi_500.lua:1895
 msgctxt "scienceDescription-artifact"
 msgid "Unusual object"
 msgstr "Unusual object"
 
-#: scripts/scenario_50_fermi_500.lua:1911
-#: scripts/scenario_50_fermi_500.lua:1936
-#: scripts/scenario_50_fermi_500.lua:1961
-#: scripts/scenario_50_fermi_500.lua:1986
-#: scripts/scenario_50_fermi_500.lua:2011
-#: scripts/scenario_50_fermi_500.lua:2036
+#: scripts/scenario_50_fermi_500.lua:1759
+#: scripts/scenario_50_fermi_500.lua:1784
+#: scripts/scenario_50_fermi_500.lua:1809
+#: scripts/scenario_50_fermi_500.lua:1834
+#: scripts/scenario_50_fermi_500.lua:1859
+#: scripts/scenario_50_fermi_500.lua:1884
 msgctxt "scienceDescription-artifact"
 msgid "Artifact with quantum biometric characteristics"
 msgstr "Artifact with quantum biometric characteristics"
 
-#: scripts/scenario_50_fermi_500.lua:1918
-#: scripts/scenario_50_fermi_500.lua:1943
-#: scripts/scenario_50_fermi_500.lua:1968
-#: scripts/scenario_50_fermi_500.lua:1993
-#: scripts/scenario_50_fermi_500.lua:2018
-#: scripts/scenario_50_fermi_500.lua:2043
+#: scripts/scenario_50_fermi_500.lua:1766
+#: scripts/scenario_50_fermi_500.lua:1791
+#: scripts/scenario_50_fermi_500.lua:1816
+#: scripts/scenario_50_fermi_500.lua:1841
+#: scripts/scenario_50_fermi_500.lua:1866
+#: scripts/scenario_50_fermi_500.lua:1891
 msgctxt "scienceDescription-artifact"
 msgid "Artifact with embedded chroniton particles"
 msgstr "Artifact with embedded chroniton particles"
 
-#: scripts/scenario_50_fermi_500.lua:1925
-#: scripts/scenario_50_fermi_500.lua:1950
-#: scripts/scenario_50_fermi_500.lua:1975
-#: scripts/scenario_50_fermi_500.lua:2000
-#: scripts/scenario_50_fermi_500.lua:2025
-#: scripts/scenario_50_fermi_500.lua:2050
+#: scripts/scenario_50_fermi_500.lua:1773
+#: scripts/scenario_50_fermi_500.lua:1798
+#: scripts/scenario_50_fermi_500.lua:1823
+#: scripts/scenario_50_fermi_500.lua:1848
+#: scripts/scenario_50_fermi_500.lua:1873
+#: scripts/scenario_50_fermi_500.lua:1898
 msgctxt "scienceDescription-artifact"
 msgid "Artifact bridging two parallel universes"
 msgstr "Artifact bridging two parallel universes"
 
-#: scripts/scenario_50_fermi_500.lua:2106
+#: scripts/scenario_50_fermi_500.lua:1954
 msgctxt "scienceDescription-planet"
 msgid "Lush planet with only mild seasonal variations"
 msgstr "Lush planet with only mild seasonal variations"
 
-#: scripts/scenario_50_fermi_500.lua:2244
+#: scripts/scenario_50_fermi_500.lua:2092
 msgctxt "upgrade-comms"
 msgid "jump drive"
 msgstr "jump drive"
 
-#: scripts/scenario_50_fermi_500.lua:2247
+#: scripts/scenario_50_fermi_500.lua:2095
 msgctxt "upgrade-comms"
 msgid ""
 "We can upgrade your jump drive maximum range for nanites or robotic goods"
-msgstr ""
-"We can upgrade your jump drive maximum range for nanites or robotic goods"
+msgstr "We can upgrade your jump drive maximum range for nanites or robotic goods"
 
-#: scripts/scenario_50_fermi_500.lua:2252
+#: scripts/scenario_50_fermi_500.lua:2100
 msgctxt "upgrade-comms"
 msgid "impulse drive"
 msgstr "impulse drive"
 
-#: scripts/scenario_50_fermi_500.lua:2256
+#: scripts/scenario_50_fermi_500.lua:2104
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "We can increase the speed of your impulse engines by %.2f percent for "
 "tritanium or dilithium"
-msgstr ""
-"We can increase the speed of your impulse engines by %.2f percent for "
-"tritanium or dilithium"
+msgstr "We can increase the speed of your impulse engines by %.2f percent for tritanium or dilithium"
 
-#: scripts/scenario_50_fermi_500.lua:2263
+#: scripts/scenario_50_fermi_500.lua:2111
 msgctxt "upgrade-comms"
 msgid "maneuver"
 msgstr "manoeuvre"
 
-#: scripts/scenario_50_fermi_500.lua:2267
+#: scripts/scenario_50_fermi_500.lua:2115
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We can increase the your rotate speed by %.2f percent for %s"
 msgstr "We can increase the your rotate speed by %.2f percent for %s"
 
-#: scripts/scenario_50_fermi_500.lua:2275
+#: scripts/scenario_50_fermi_500.lua:2123
 msgctxt "upgrade-comms"
 msgid "beam range"
 msgstr "beam range"
 
-#: scripts/scenario_50_fermi_500.lua:2279
+#: scripts/scenario_50_fermi_500.lua:2127
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We can increase the range of your beam weapons by %.2f percent for %s"
 msgstr "We can increase the range of your beam weapons by %.2f percent for %s"
 
-#: scripts/scenario_50_fermi_500.lua:2287
+#: scripts/scenario_50_fermi_500.lua:2135
 msgctxt "upgrade-comms"
 msgid "extra missile tube"
 msgstr "extra missile tube"
 
-#: scripts/scenario_50_fermi_500.lua:2291
+#: scripts/scenario_50_fermi_500.lua:2139
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We can add a homing missile tube to your ship for %s"
 msgstr "We can add a homing missile tube to your ship for %s"
 
-#: scripts/scenario_50_fermi_500.lua:2298
+#: scripts/scenario_50_fermi_500.lua:2146
 msgctxt "upgrade-comms"
 msgid "shield"
 msgstr "shield"
 
-#: scripts/scenario_50_fermi_500.lua:2302
+#: scripts/scenario_50_fermi_500.lua:2150
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We can upgrade your shields by %.2f percent for %s"
 msgstr "We can upgrade your shields by %.2f percent for %s"
 
-#: scripts/scenario_50_fermi_500.lua:2310
+#: scripts/scenario_50_fermi_500.lua:2158
 msgctxt "upgrade-comms"
 msgid "energy capacity"
 msgstr "energy capacity"
 
-#: scripts/scenario_50_fermi_500.lua:2314
+#: scripts/scenario_50_fermi_500.lua:2162
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We can upgrade your energy capacity by 25 percent for %s"
 msgstr "We can upgrade your energy capacity by 25 percent for %s"
 
-#: scripts/scenario_50_fermi_500.lua:2628
+#: scripts/scenario_50_fermi_500.lua:2476
 msgctxt "orders-comms"
 msgid "What are my current orders?"
 msgstr "What are my current orders?"
 
-#: scripts/scenario_50_fermi_500.lua:2636
+#: scripts/scenario_50_fermi_500.lua:2484
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "%i seconds remain until start of race"
-msgstr ""
-"\n"
-"%i seconds remain until start of race"
+msgstr "\n%i seconds remain until start of race"
 
-#: scripts/scenario_50_fermi_500.lua:2646
+#: scripts/scenario_50_fermi_500.lua:2494
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Immediate goal: race waypoint %i"
-msgstr ""
-"\n"
-"Immediate goal: race waypoint %i"
+msgstr "\nImmediate goal: race waypoint %i"
 
-#: scripts/scenario_50_fermi_500.lua:2653
-#: scripts/scenario_50_fermi_500.lua:2671
-#: scripts/scenario_50_fermi_500.lua:2791
-#: scripts/scenario_50_fermi_500.lua:3753
-#: scripts/scenario_50_fermi_500.lua:3784
-#: scripts/scenario_50_fermi_500.lua:3842
-#: scripts/scenario_50_fermi_500.lua:3851
-#: scripts/scenario_50_fermi_500.lua:3858
-#: scripts/scenario_50_fermi_500.lua:3865
-#: scripts/scenario_50_fermi_500.lua:3964
+#: scripts/scenario_50_fermi_500.lua:2501
+#: scripts/scenario_50_fermi_500.lua:2519
+#: scripts/scenario_50_fermi_500.lua:2639
+#: scripts/scenario_50_fermi_500.lua:3601
+#: scripts/scenario_50_fermi_500.lua:3632
+#: scripts/scenario_50_fermi_500.lua:3690
+#: scripts/scenario_50_fermi_500.lua:3699
+#: scripts/scenario_50_fermi_500.lua:3706
+#: scripts/scenario_50_fermi_500.lua:3713
+#: scripts/scenario_50_fermi_500.lua:3812
 msgid "Back"
 msgstr "Back"
 
-#: scripts/scenario_50_fermi_500.lua:2660
+#: scripts/scenario_50_fermi_500.lua:2508
 msgctxt "upgrade-comms"
 msgid "Do you upgrade spaceships?"
 msgstr "Do you upgrade spaceships?"
 
-#: scripts/scenario_50_fermi_500.lua:2667
+#: scripts/scenario_50_fermi_500.lua:2515
 msgctxt "upgrade-comms"
 msgid "We don't upgrade spaceships"
 msgstr "We don't upgrade spaceships"
 
-#: scripts/scenario_50_fermi_500.lua:2677
+#: scripts/scenario_50_fermi_500.lua:2525
 msgctxt "cartographyOffice-comms"
 msgid "Visit cartography office"
 msgstr "Visit cartography office"
 
-#: scripts/scenario_50_fermi_500.lua:2684
+#: scripts/scenario_50_fermi_500.lua:2532
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk looks up briefly at you then goes back to filing "
 "her nails."
-msgstr ""
-"The clerk behind the desk looks up briefly at you then goes back to filing "
-"her nails."
+msgstr "The clerk behind the desk looks up briefly at you then goes back to filing her nails."
 
-#: scripts/scenario_50_fermi_500.lua:2689
+#: scripts/scenario_50_fermi_500.lua:2537
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk examines you then returns to grooming her "
 "tentacles."
-msgstr ""
-"The clerk behind the desk examines you then returns to grooming her "
-"tentacles."
+msgstr "The clerk behind the desk examines you then returns to grooming her tentacles."
 
-#: scripts/scenario_50_fermi_500.lua:2694
+#: scripts/scenario_50_fermi_500.lua:2542
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk glances at you then returns to preening her "
 "feathers."
-msgstr ""
-"The clerk behind the desk glances at you then returns to preening her "
-"feathers."
+msgstr "The clerk behind the desk glances at you then returns to preening her feathers."
 
-#: scripts/scenario_50_fermi_500.lua:2700
+#: scripts/scenario_50_fermi_500.lua:2548
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Without looking at you, the clerk tells you that the cartographers are out "
 "of the office for the race. They left this list of stations that provide "
 "upgrades for any racer that dropped by:"
-msgstr ""
-"Without looking at you, the clerk tells you that the cartographers are out "
-"of the office for the race. They left this list of stations that provide "
-"upgrades for any racer that dropped by:"
+msgstr "Without looking at you, the clerk tells you that the cartographers are out of the office for the race. They left this list of stations that provide upgrades for any racer that dropped by:"
 
-#: scripts/scenario_50_fermi_500.lua:2708
+#: scripts/scenario_50_fermi_500.lua:2556
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "%s\n"
 "Sector:%s Station:%s Upgrade:%s"
-msgstr ""
-"%s\n"
-"Sector:%s Station:%s Upgrade:%s"
+msgstr "%s\nSector:%s Station:%s Upgrade:%s"
 
-#: scripts/scenario_50_fermi_500.lua:2720
+#: scripts/scenario_50_fermi_500.lua:2568
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Without looking at you, the clerk tells you that the cartographers are out "
 "of the office for the race. They left this list of neutral station locations "
 "in the area and what goods they might sell for any racer that dropped by:"
-msgstr ""
-"Without looking at you, the clerk tells you that the cartographers are out "
-"of the office for the race. They left this list of neutral station locations "
-"in the area and what goods they might sell for any racer that dropped by:"
+msgstr "Without looking at you, the clerk tells you that the cartographers are out of the office for the race. They left this list of neutral station locations in the area and what goods they might sell for any racer that dropped by:"
 
-#: scripts/scenario_50_fermi_500.lua:2729
+#: scripts/scenario_50_fermi_500.lua:2577
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s %s"
-msgstr ""
-"%s\n"
-"%s %s"
+msgstr "%s\n%s %s"
 
-#: scripts/scenario_50_fermi_500.lua:2736
-#: scripts/scenario_50_fermi_500.lua:2742
-#: scripts/scenario_50_fermi_500.lua:2775
+#: scripts/scenario_50_fermi_500.lua:2584
+#: scripts/scenario_50_fermi_500.lua:2590
+#: scripts/scenario_50_fermi_500.lua:2623
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s: none"
 msgstr "%s: none"
 
-#: scripts/scenario_50_fermi_500.lua:2755
+#: scripts/scenario_50_fermi_500.lua:2603
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: scripts/scenario_50_fermi_500.lua:2764
+#: scripts/scenario_50_fermi_500.lua:2612
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: scripts/scenario_50_fermi_500.lua:2786
+#: scripts/scenario_50_fermi_500.lua:2634
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: scripts/scenario_50_fermi_500.lua:2833
+#: scripts/scenario_50_fermi_500.lua:2681
 #, lua-format
 msgctxt "trade-comms"
 msgid "Accept %s for removing asteroid"
 msgstr "Accept %s for removing asteroid"
 
-#: scripts/scenario_50_fermi_500.lua:2860
-#: scripts/scenario_50_fermi_500.lua:2956
+#: scripts/scenario_50_fermi_500.lua:2708
+#: scripts/scenario_50_fermi_500.lua:2804
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s obtained"
 msgstr "One %s obtained"
 
-#: scripts/scenario_50_fermi_500.lua:2882
+#: scripts/scenario_50_fermi_500.lua:2730
 msgctxt "trade-comms"
 msgid "Where's the asteroid you want us to remove?"
 msgstr "Where's the asteroid you want us to remove?"
 
-#: scripts/scenario_50_fermi_500.lua:2897
+#: scripts/scenario_50_fermi_500.lua:2745
 #, lua-format
 msgctxt "trade-comms"
 msgid "Bearing %.1f, distance %.1fu from %s"
 msgstr "Bearing %.1f, distance %.1fu from %s"
 
-#: scripts/scenario_50_fermi_500.lua:3009
-#: scripts/scenario_50_fermi_500.lua:3099
+#: scripts/scenario_50_fermi_500.lua:2857
+#: scripts/scenario_50_fermi_500.lua:2947
 msgctxt "trade-comms"
 msgid "Can I get goods without spending reputation?"
 msgstr "Can I get goods without spending reputation?"
 
-#: scripts/scenario_50_fermi_500.lua:3013
+#: scripts/scenario_50_fermi_500.lua:2861
 msgctxt "trade-comms"
 msgid "We could give you"
 msgstr "We could give you"
 
-#: scripts/scenario_50_fermi_500.lua:3025
+#: scripts/scenario_50_fermi_500.lua:2873
 #, lua-format
 msgctxt "trade-comms"
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: scripts/scenario_50_fermi_500.lua:3035
+#: scripts/scenario_50_fermi_500.lua:2883
 #, lua-format
 msgctxt "trade-comms"
 msgid "%s one of these (%s)"
 msgstr "%s one of these (%s)"
 
-#: scripts/scenario_50_fermi_500.lua:3042
+#: scripts/scenario_50_fermi_500.lua:2890
 #, lua-format
 msgctxt "trade-comms"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: scripts/scenario_50_fermi_500.lua:3057
+#: scripts/scenario_50_fermi_500.lua:2905
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "%s if you removed the asteroid at bearing %.1f, distance %.1fu for us. It's "
 "been mined out and has become a navigation hazard."
-msgstr ""
-"%s if you removed the asteroid at bearing %.1f, distance %.1fu for us. It's "
-"been mined out and has become a navigation hazard."
+msgstr "%s if you removed the asteroid at bearing %.1f, distance %.1fu for us. It's been mined out and has become a navigation hazard."
 
-#: scripts/scenario_50_fermi_500.lua:3067
+#: scripts/scenario_50_fermi_500.lua:2915
 msgctxt "trade-comms"
 msgid "Agree to remove the asteroid"
 msgstr "Agree to remove the asteroid"
 
-#: scripts/scenario_50_fermi_500.lua:3087
+#: scripts/scenario_50_fermi_500.lua:2935
 msgctxt "trade-comms"
 msgid ""
 "Come back and ask to buy your desired resource after you have removed the "
 "asteroid."
-msgstr ""
-"Come back and ask to buy your desired resource after you have removed the "
-"asteroid."
+msgstr "Come back and ask to buy your desired resource after you have removed the asteroid."
 
-#: scripts/scenario_50_fermi_500.lua:3104
+#: scripts/scenario_50_fermi_500.lua:2952
 msgctxt "trade-comms"
 msgid ""
 "The Human Navy can earn more reputation by destroying enemy stations. These "
@@ -886,691 +811,648 @@ msgid ""
 "in the area, but their stations are still here. Technically, we're supposed "
 "to leave them alone, but if some were 'accidentally' destroyed, that would "
 "facilitate some future business for us. These are the known enemy stations:"
-msgstr ""
-"The Human Navy can earn more reputation by destroying enemy stations. These "
-"enemies agree to remove their ships for the race since it benefits commerce "
-"in the area, but their stations are still here. Technically, we're supposed "
-"to leave them alone, but if some were 'accidentally' destroyed, that would "
-"facilitate some future business for us. These are the known enemy stations:"
+msgstr "The Human Navy can earn more reputation by destroying enemy stations. These enemies agree to remove their ships for the race since it benefits commerce in the area, but their stations are still here. Technically, we're supposed to leave them alone, but if some were 'accidentally' destroyed, that would facilitate some future business for us. These are the known enemy stations:"
 
-#: scripts/scenario_50_fermi_500.lua:3111
+#: scripts/scenario_50_fermi_500.lua:2959
 #, lua-format
 msgctxt "destroyTrade-comms"
 msgid ""
 "%s\n"
 "%s %s"
-msgstr ""
-"%s\n"
-"%s %s"
+msgstr "%s\n%s %s"
 
-#: scripts/scenario_50_fermi_500.lua:3123
+#: scripts/scenario_50_fermi_500.lua:2971
 msgctxt "trade-comms"
 msgid "Would you exchange goods if we destroyed a station?"
 msgstr "Would you exchange goods if we destroyed a station?"
 
-#: scripts/scenario_50_fermi_500.lua:3159
+#: scripts/scenario_50_fermi_500.lua:3007
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "We could make an exchange if %s were destroyed. It's the closest and thus "
 "disrupts our business the most."
-msgstr ""
-"We could make an exchange if %s were destroyed. It's the closest and thus "
-"disrupts our business the most."
+msgstr "We could make an exchange if %s were destroyed. It's the closest and thus disrupts our business the most."
 
-#: scripts/scenario_50_fermi_500.lua:3168
+#: scripts/scenario_50_fermi_500.lua:3016
 #, lua-format
 msgctxt "trade-comms"
 msgid "Agree to destroy station %s"
 msgstr "Agree to destroy station %s"
 
-#: scripts/scenario_50_fermi_500.lua:3191
+#: scripts/scenario_50_fermi_500.lua:3039
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "Come back and ask to buy your desired resource after %s has been removed."
-msgstr ""
-"Come back and ask to buy your desired resource after %s has been removed."
+msgstr "Come back and ask to buy your desired resource after %s has been removed."
 
-#: scripts/scenario_50_fermi_500.lua:3218
+#: scripts/scenario_50_fermi_500.lua:3066
 msgctxt "upgrade-comms"
 msgid "Provide nanites for jump drive upgrade"
 msgstr "Provide nanites for jump drive upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3225
+#: scripts/scenario_50_fermi_500.lua:3073
 msgctxt "upgrade-comms"
 msgid "You already have the upgrade"
 msgstr "You already have the upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3243
-#: scripts/scenario_50_fermi_500.lua:3283
+#: scripts/scenario_50_fermi_500.lua:3091
+#: scripts/scenario_50_fermi_500.lua:3131
 msgctxt "upgrade-comms"
 msgid "Your jump drive has been upgraded"
 msgstr "Your jump drive has been upgraded"
 
-#: scripts/scenario_50_fermi_500.lua:3258
+#: scripts/scenario_50_fermi_500.lua:3106
 msgctxt "upgrade-comms"
 msgid "Provide robotic for jump drive upgrade"
 msgstr "Provide robotic for jump drive upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3265
+#: scripts/scenario_50_fermi_500.lua:3113
 msgctxt "upgrade-comms"
 msgid "You already have the jump drive upgrade"
 msgstr "You already have the jump drive upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3304
+#: scripts/scenario_50_fermi_500.lua:3152
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide dilithium for %f percent impulse engine speed upgrade"
 msgstr "Provide dilithium for %f percent impulse engine speed upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3313
-#: scripts/scenario_50_fermi_500.lua:3352
+#: scripts/scenario_50_fermi_500.lua:3161
+#: scripts/scenario_50_fermi_500.lua:3200
 msgctxt "upgrade-comms"
 msgid "You already have the impulse drive upgrade"
 msgstr "You already have the impulse drive upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3327
-#: scripts/scenario_50_fermi_500.lua:3366
+#: scripts/scenario_50_fermi_500.lua:3175
+#: scripts/scenario_50_fermi_500.lua:3214
 msgctxt "upgrade-comms"
 msgid "Your impulse engine speed has been upgraded"
 msgstr "Your impulse engine speed has been upgraded"
 
-#: scripts/scenario_50_fermi_500.lua:3343
+#: scripts/scenario_50_fermi_500.lua:3191
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide tritanium for %f percent impulse engine speed upgrade"
 msgstr "Provide tritanium for %f percent impulse engine speed upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3383
+#: scripts/scenario_50_fermi_500.lua:3231
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for %.2f percent maneuver speed upgrade"
 msgstr "Provide %s for %.2f percent manoeuvre speed upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3393
+#: scripts/scenario_50_fermi_500.lua:3241
 msgctxt "upgrade-comms"
 msgid "You already have the maneuver speed upgrade"
 msgstr "You already have the manoeuvre speed upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3407
+#: scripts/scenario_50_fermi_500.lua:3255
 msgctxt "upgrade-comms"
 msgid "Your spin speed has been upgraded"
 msgstr "Your spin speed has been upgraded"
 
-#: scripts/scenario_50_fermi_500.lua:3424
+#: scripts/scenario_50_fermi_500.lua:3272
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for %.2f percent beam range upgrade"
 msgstr "Provide %s for %.2f percent beam range upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3434
+#: scripts/scenario_50_fermi_500.lua:3282
 msgctxt "upgrade-comms"
 msgid "You already have the beam range upgrade"
 msgstr "You already have the beam range upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3442
+#: scripts/scenario_50_fermi_500.lua:3290
 msgctxt "upgrade-comms"
 msgid "Your ship does not support a beam weapon upgrade"
 msgstr "Your ship does not support a beam weapon upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3478
+#: scripts/scenario_50_fermi_500.lua:3326
 msgctxt "upgrade-comms"
 msgid "Your beam range has been upgraded"
 msgstr "Your beam range has been upgraded"
 
-#: scripts/scenario_50_fermi_500.lua:3496
+#: scripts/scenario_50_fermi_500.lua:3344
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for additional homing missile tube"
 msgstr "Provide %s for additional homing missile tube"
 
-#: scripts/scenario_50_fermi_500.lua:3505
+#: scripts/scenario_50_fermi_500.lua:3353
 msgctxt "upgrade-comms"
 msgid "You already have the missile tube upgrade"
 msgstr "You already have the missile tube upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3531
+#: scripts/scenario_50_fermi_500.lua:3379
 msgctxt "upgrade-comms"
 msgid "You now have an additional homing missile tube"
 msgstr "You now have an additional homing missile tube"
 
-#: scripts/scenario_50_fermi_500.lua:3548
+#: scripts/scenario_50_fermi_500.lua:3396
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for 25 percent energy capacity upgrade"
 msgstr "Provide %s for 25 percent energy capacity upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3557
+#: scripts/scenario_50_fermi_500.lua:3405
 msgctxt "upgrade-comms"
 msgid "You already have the energy capacity upgrade"
 msgstr "You already have the energy capacity upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3570
+#: scripts/scenario_50_fermi_500.lua:3418
 msgctxt "upgrade-comms"
 msgid "You now have upgraded energy capacity"
 msgstr "You now have upgraded energy capacity"
 
-#: scripts/scenario_50_fermi_500.lua:3589
+#: scripts/scenario_50_fermi_500.lua:3437
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for %.2f percent shield upgrade"
 msgstr "Provide %s for %.2f percent shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3599
+#: scripts/scenario_50_fermi_500.lua:3447
 msgctxt "upgrade-comms"
 msgid "You already have the shield upgrade"
 msgstr "You already have the shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3613
+#: scripts/scenario_50_fermi_500.lua:3461
 msgctxt "upgrade-comms"
 msgid "You now have upgraded shield capacity"
 msgstr "You now have upgraded shield capacity"
 
-#: scripts/scenario_50_fermi_500.lua:3625
+#: scripts/scenario_50_fermi_500.lua:3473
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for %.2f percent front shield upgrade"
 msgstr "Provide %s for %.2f percent front shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3635
+#: scripts/scenario_50_fermi_500.lua:3483
 msgctxt "upgrade-comms"
 msgid "You already have the front shield upgrade"
 msgstr "You already have the front shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3650
+#: scripts/scenario_50_fermi_500.lua:3498
 msgctxt "upgrade-comms"
 msgid "You now have upgraded front shield capacity"
 msgstr "You now have upgraded front shield capacity"
 
-#: scripts/scenario_50_fermi_500.lua:3661
+#: scripts/scenario_50_fermi_500.lua:3509
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Provide %s for %.2f percent rear shield upgrade"
 msgstr "Provide %s for %.2f percent rear shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3671
+#: scripts/scenario_50_fermi_500.lua:3519
 msgctxt "upgrade-comms"
 msgid "You already have the rear shield upgrade"
 msgstr "You already have the rear shield upgrade"
 
-#: scripts/scenario_50_fermi_500.lua:3686
+#: scripts/scenario_50_fermi_500.lua:3534
 msgctxt "upgrade-comms"
 msgid "You now have upgraded rear shield capacity"
 msgstr "You now have upgraded rear shield capacity"
 
-#: scripts/scenario_50_fermi_500.lua:3705
+#: scripts/scenario_50_fermi_500.lua:3553
 msgctxt "station-comms"
 msgid "I need information"
 msgstr "I need information"
 
-#: scripts/scenario_50_fermi_500.lua:3707
+#: scripts/scenario_50_fermi_500.lua:3555
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr "What kind of information do you need?"
 
-#: scripts/scenario_50_fermi_500.lua:3712
+#: scripts/scenario_50_fermi_500.lua:3560
 msgctxt "station-comms"
 msgid "How far am I from the race start point?"
 msgstr "How far am I from the race start point?"
 
-#: scripts/scenario_50_fermi_500.lua:3719
+#: scripts/scenario_50_fermi_500.lua:3567
 msgctxt "station-comms"
 msgid "not close enough to qualify for the start of the race"
 msgstr "not close enough to qualify for the start of the race"
 
-#: scripts/scenario_50_fermi_500.lua:3724
+#: scripts/scenario_50_fermi_500.lua:3572
 msgctxt "station-comms"
 msgid "close enough to qualify for the start of the race"
 msgstr "close enough to qualify for the start of the race"
 
-#: scripts/scenario_50_fermi_500.lua:3733
+#: scripts/scenario_50_fermi_500.lua:3581
 #, lua-format
 msgctxt "station-comms"
 msgid "%s, my messaging terminal says you're %.1f unit away, %s."
 msgstr "%s, my messaging terminal says you're %.1f unit away, %s."
 
-#: scripts/scenario_50_fermi_500.lua:3745
+#: scripts/scenario_50_fermi_500.lua:3593
 #, lua-format
 msgctxt "station-comms"
 msgid "%s, my messaging terminal says you're %.1f units away, %s."
 msgstr "%s, my messaging terminal says you're %.1f units away, %s."
 
-#: scripts/scenario_50_fermi_500.lua:3758
+#: scripts/scenario_50_fermi_500.lua:3606
 msgctxt "station-comms"
 msgid "Station docking service status"
 msgstr "Station docking service status"
 
-#: scripts/scenario_50_fermi_500.lua:3761
+#: scripts/scenario_50_fermi_500.lua:3609
 msgctxt "station-comms"
 msgid "Station docking services report:"
 msgstr "Station docking services report:"
 
-#: scripts/scenario_50_fermi_500.lua:3763
+#: scripts/scenario_50_fermi_500.lua:3611
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
 "Restock scan probes: %s"
-msgstr ""
-"%s\n"
-"Restock scan probes: %s"
+msgstr "%s\nRestock scan probes: %s"
 
-#: scripts/scenario_50_fermi_500.lua:3766
-#: scripts/scenario_50_fermi_500.lua:3773
-#: scripts/scenario_50_fermi_500.lua:3780
+#: scripts/scenario_50_fermi_500.lua:3614
+#: scripts/scenario_50_fermi_500.lua:3621
+#: scripts/scenario_50_fermi_500.lua:3628
 msgctxt "station-comms"
 msgid "Available"
 msgstr "Available"
 
-#: scripts/scenario_50_fermi_500.lua:3766
-#: scripts/scenario_50_fermi_500.lua:3773
-#: scripts/scenario_50_fermi_500.lua:3780
+#: scripts/scenario_50_fermi_500.lua:3614
+#: scripts/scenario_50_fermi_500.lua:3621
+#: scripts/scenario_50_fermi_500.lua:3628
 msgctxt "station-comms"
 msgid "Unavailable"
 msgstr "Unavailable"
 
-#: scripts/scenario_50_fermi_500.lua:3770
+#: scripts/scenario_50_fermi_500.lua:3618
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
 "Recharge energy: %s"
-msgstr ""
-"%s\n"
-"Recharge energy: %s"
+msgstr "%s\nRecharge energy: %s"
 
-#: scripts/scenario_50_fermi_500.lua:3777
+#: scripts/scenario_50_fermi_500.lua:3625
 #, lua-format
 msgctxt "station-comms"
 msgid ""
 "%s\n"
 "Repair hull: %s"
-msgstr ""
-"%s\n"
-"Repair hull: %s"
+msgstr "%s\nRepair hull: %s"
 
-#: scripts/scenario_50_fermi_500.lua:3918
+#: scripts/scenario_50_fermi_500.lua:3766
 msgctxt "ammo-comms"
 msgid "I need ordnance restocked"
 msgstr "I need ordnance restocked"
 
-#: scripts/scenario_50_fermi_500.lua:3922
+#: scripts/scenario_50_fermi_500.lua:3770
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s (%d rep each)"
 msgstr "%s (%d rep each)"
 
-#: scripts/scenario_50_fermi_500.lua:3924
+#: scripts/scenario_50_fermi_500.lua:3772
 msgctxt "ammo-comms"
 msgid "Homing"
-msgstr ""
+msgstr "Homing"
 
-#: scripts/scenario_50_fermi_500.lua:3925
+#: scripts/scenario_50_fermi_500.lua:3773
 msgctxt "ammo-comms"
 msgid "Nuke"
-msgstr ""
+msgstr "Nuke"
 
-#: scripts/scenario_50_fermi_500.lua:3926
+#: scripts/scenario_50_fermi_500.lua:3774
 msgctxt "ammo-comms"
 msgid "Mine"
-msgstr ""
+msgstr "Mine"
 
-#: scripts/scenario_50_fermi_500.lua:3927
+#: scripts/scenario_50_fermi_500.lua:3775
 msgctxt "ammo-comms"
 msgid "EMP"
-msgstr ""
+msgstr "EMP"
 
-#: scripts/scenario_50_fermi_500.lua:3928
+#: scripts/scenario_50_fermi_500.lua:3776
 msgctxt "ammo-comms"
 msgid "HVLI"
-msgstr ""
+msgstr "HVLI"
 
-#: scripts/scenario_50_fermi_500.lua:3960
+#: scripts/scenario_50_fermi_500.lua:3808
 #, lua-format
 msgctxt "shipEnemy-comms"
 msgid "I belong to %s"
 msgstr "I belong to %s"
 
-#: scripts/scenario_50_fermi_500.lua:3994
+#: scripts/scenario_50_fermi_500.lua:3842
 msgctxt "trade-comms"
 msgid "Purchased"
 msgstr "Purchased"
 
-#: scripts/scenario_50_fermi_500.lua:3997
+#: scripts/scenario_50_fermi_500.lua:3845
 msgctxt "trade-comms"
 msgid "Traded"
 msgstr "Traded"
 
-#: scripts/scenario_50_fermi_500.lua:4112
+#: scripts/scenario_50_fermi_500.lua:3960
 msgctxt "msgMainscreen"
 msgid "Admiral"
 msgstr "Admiral"
 
-#: scripts/scenario_50_fermi_500.lua:4114
+#: scripts/scenario_50_fermi_500.lua:3962
 msgctxt "msgMainscreen"
 msgid "Captain"
 msgstr "Captain"
 
-#: scripts/scenario_50_fermi_500.lua:4116
+#: scripts/scenario_50_fermi_500.lua:3964
 msgctxt "msgMainscreen"
 msgid "Commander"
 msgstr "Commander"
 
-#: scripts/scenario_50_fermi_500.lua:4118
+#: scripts/scenario_50_fermi_500.lua:3966
 msgctxt "msgMainscreen"
 msgid "Lieutenant"
 msgstr "Lieutenant"
 
-#: scripts/scenario_50_fermi_500.lua:4120
+#: scripts/scenario_50_fermi_500.lua:3968
 msgctxt "msgMainscreen"
 msgid "Ensign"
 msgstr "Ensign"
 
-#: scripts/scenario_50_fermi_500.lua:4123
+#: scripts/scenario_50_fermi_500.lua:3971
 msgctxt "msgMainscreen"
 msgid "Undefined"
 msgstr "Undefined"
 
-#: scripts/scenario_50_fermi_500.lua:4125
+#: scripts/scenario_50_fermi_500.lua:3973
 msgctxt "msgMainscreen"
 msgid "Cadet"
 msgstr "Cadet"
 
-#: scripts/scenario_50_fermi_500.lua:4134
+#: scripts/scenario_50_fermi_500.lua:3982
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Race completed in %.2f seconds. Time rank: %s"
 msgstr "Race completed in %.2f seconds. Time rank: %s"
 
-#: scripts/scenario_50_fermi_500.lua:4141
-#: scripts/scenario_50_fermi_500.lua:4154
+#: scripts/scenario_50_fermi_500.lua:3989
+#: scripts/scenario_50_fermi_500.lua:4002
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Target drones eliminated: %i"
-msgstr ""
-"\n"
-"Target drones eliminated: %i"
+msgstr "\nTarget drones eliminated: %i"
 
-#: scripts/scenario_50_fermi_500.lua:4149
+#: scripts/scenario_50_fermi_500.lua:3997
 msgctxt "msgMainscreen"
 msgid ""
 "Race administrators got tired of waiting. Race stopped after 2000 seconds. "
 "Time Rank: Cadet"
-msgstr ""
-"Race administrators got tyred of waiting. Race stopped after 2000 seconds. "
-"Time Rank: Cadet"
+msgstr "Race administrators got tyred of waiting. Race stopped after 2000 seconds. Time Rank: Cadet"
 
-#: scripts/scenario_50_fermi_500.lua:4160
+#: scripts/scenario_50_fermi_500.lua:4008
 msgctxt "msgMainscreen"
 msgid "Race Results"
 msgstr "Race Results"
 
-#: scripts/scenario_50_fermi_500.lua:4168
+#: scripts/scenario_50_fermi_500.lua:4016
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "Race administrators got tired of waiting. Race stopped after %.2f seconds."
-msgstr ""
-"Race administrators got tyred of waiting. Race stopped after %.2f seconds."
+msgstr "Race administrators got tyred of waiting. Race stopped after %.2f seconds."
 
-#: scripts/scenario_50_fermi_500.lua:4180
+#: scripts/scenario_50_fermi_500.lua:4028
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Ordered by score. Place, ship name, score, time in seconds, place points, "
 "drone points"
-msgstr ""
-"\n"
-"Ordered by score. Place, ship name, score, time in seconds, place points, "
-"drone points"
+msgstr "\nOrdered by score. Place, ship name, score, time in seconds, place points, drone points"
 
-#: scripts/scenario_50_fermi_500.lua:4200
+#: scripts/scenario_50_fermi_500.lua:4048
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "%i, %s, %i, %.2f, %i, %i"
-msgstr ""
-"\n"
-"%i, %s, %i, %.2f, %i, %i"
+msgstr "\n%i, %s, %i, %.2f, %i, %i"
 
-#: scripts/scenario_50_fermi_500.lua:4210
+#: scripts/scenario_50_fermi_500.lua:4058
 msgctxt "msgMainscreen"
 msgid "Nobody finished the race."
 msgstr "Nobody finished the race."
 
-#: scripts/scenario_50_fermi_500.lua:4229
+#: scripts/scenario_50_fermi_500.lua:4077
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "%s time: %.2f seconds. Time rank: %s. Placement points: %i"
-msgstr ""
-"\n"
-"%s time: %.2f seconds. Time rank: %s. Placement points: %i"
+msgstr "\n%s time: %.2f seconds. Time rank: %s. Placement points: %i"
 
-#: scripts/scenario_50_fermi_500.lua:4237
+#: scripts/scenario_50_fermi_500.lua:4085
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Results indeterminate"
-msgstr ""
-"\n"
-"Results indeterminate"
+msgstr "\nResults indeterminate"
 
-#: scripts/scenario_50_fermi_500.lua:4283
-#: scripts/scenario_50_fermi_500.lua:4302
+#: scripts/scenario_50_fermi_500.lua:4131
+#: scripts/scenario_50_fermi_500.lua:4150
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s Drones shot: %i, Total score: %i. "
 msgstr "%s Drones shot: %i, Total score: %i. "
 
-#: scripts/scenario_50_fermi_500.lua:4658
+#: scripts/scenario_50_fermi_500.lua:4506
 #, lua-format
 msgctxt "raceOrders-comms"
 msgid ""
 "Start race on time at waypoint 1\n"
 "Race length: %.1f units"
-msgstr ""
-"Start race on time at waypoint 1\n"
-"Race length: %.1f units"
+msgstr "Start race on time at waypoint 1\nRace length: %.1f units"
 
-#: scripts/scenario_50_fermi_500.lua:4671
+#: scripts/scenario_50_fermi_500.lua:4519
 #, lua-format
 msgctxt "raceOrders-shipLog"
 msgid "Race starts in %i minutes. Be at waypoint 1 on time or forfeit"
 msgstr "Race starts in %i minutes. Be at waypoint 1 on time or forfeit"
 
-#: scripts/scenario_50_fermi_500.lua:4682
+#: scripts/scenario_50_fermi_500.lua:4530
 #, lua-format
 msgctxt "raceOrders-shipLog"
 msgid "Race starts in %i minute. Be at waypoint 1 on time or forfeit"
 msgstr "Race starts in %i minute. Be at waypoint 1 on time or forfeit"
 
-#: scripts/scenario_50_fermi_500.lua:4693
+#: scripts/scenario_50_fermi_500.lua:4541
 #, lua-format
 msgctxt "raceOrders-shipLog"
 msgid "Today's race length: %.1f units"
 msgstr "Today's race length: %.1f units"
 
-#: scripts/scenario_50_fermi_500.lua:4708
+#: scripts/scenario_50_fermi_500.lua:4556
 #, lua-format
 msgctxt "race-"
 msgid "Race Start Countdown: %.2f"
 msgstr "Race Start Countdown: %.2f"
 
-#: scripts/scenario_50_fermi_500.lua:4727
+#: scripts/scenario_50_fermi_500.lua:4575
 msgctxt "race-shipLog"
 msgid "Ready..."
 msgstr "Ready..."
 
-#: scripts/scenario_50_fermi_500.lua:4731
+#: scripts/scenario_50_fermi_500.lua:4579
 msgctxt "race-shipLog"
 msgid "Set..."
 msgstr "Set..."
 
-#: scripts/scenario_50_fermi_500.lua:4783
+#: scripts/scenario_50_fermi_500.lua:4631
 msgctxt "raceOrders-comms"
 msgid "Complete race. Win if possible."
 msgstr "Complete race. Win if possible."
 
-#: scripts/scenario_50_fermi_500.lua:4796
+#: scripts/scenario_50_fermi_500.lua:4644
 msgctxt "raceOrders-shipLog"
 msgid "Go!"
 msgstr "Go!"
 
-#: scripts/scenario_50_fermi_500.lua:4845
+#: scripts/scenario_50_fermi_500.lua:4693
 #, lua-format
 msgctxt "race-"
 msgid "Race Run Time %.2f"
 msgstr "Race Run Time %.2f"
 
-#: scripts/scenario_50_fermi_500.lua:4870
+#: scripts/scenario_50_fermi_500.lua:4718
 msgctxt "race-shipLog"
 msgid "The race has begun!"
 msgstr "The race has begun!"
 
-#: scripts/scenario_50_fermi_500.lua:4878
+#: scripts/scenario_50_fermi_500.lua:4726
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "With %i racers, we have the following points awarded for final race place:"
-msgstr ""
-"With %i racers, we have the following points awarded for final race place:"
+msgstr "With %i racers, we have the following points awarded for final race place:"
 
-#: scripts/scenario_50_fermi_500.lua:4886
+#: scripts/scenario_50_fermi_500.lua:4734
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "With %i racers remaining from the original %i registrants, we have the "
 "following points awarded for final race place:"
-msgstr ""
-"With %i racers remaining from the original %i registrants, we have the "
-"following points awarded for final race place:"
+msgstr "With %i racers remaining from the original %i registrants, we have the following points awarded for final race place:"
 
-#: scripts/scenario_50_fermi_500.lua:4897
+#: scripts/scenario_50_fermi_500.lua:4745
 msgctxt "race-shipLog"
 msgid "First"
 msgstr "First"
 
-#: scripts/scenario_50_fermi_500.lua:4898
+#: scripts/scenario_50_fermi_500.lua:4746
 msgctxt "race-shipLog"
 msgid "Second"
 msgstr "Second"
 
-#: scripts/scenario_50_fermi_500.lua:4899
+#: scripts/scenario_50_fermi_500.lua:4747
 msgctxt "race-shipLog"
 msgid "Third"
 msgstr "Third"
 
-#: scripts/scenario_50_fermi_500.lua:4900
+#: scripts/scenario_50_fermi_500.lua:4748
 msgctxt "race-shipLog"
 msgid "Fourth"
 msgstr "Fourth"
 
-#: scripts/scenario_50_fermi_500.lua:4901
+#: scripts/scenario_50_fermi_500.lua:4749
 msgctxt "race-shipLog"
 msgid "Fifth"
 msgstr "Fifth"
 
-#: scripts/scenario_50_fermi_500.lua:4902
+#: scripts/scenario_50_fermi_500.lua:4750
 msgctxt "race-shipLog"
 msgid "Sixth"
 msgstr "Sixth"
 
-#: scripts/scenario_50_fermi_500.lua:4903
+#: scripts/scenario_50_fermi_500.lua:4751
 msgctxt "race-shipLog"
 msgid "Seventh"
 msgstr "Seventh"
 
-#: scripts/scenario_50_fermi_500.lua:4904
+#: scripts/scenario_50_fermi_500.lua:4752
 msgctxt "race-shipLog"
 msgid "Eighth"
 msgstr "Eighth"
 
-#: scripts/scenario_50_fermi_500.lua:4905
+#: scripts/scenario_50_fermi_500.lua:4753
 msgctxt "race-shipLog"
 msgid "Ninth"
 msgstr "Ninth"
 
-#: scripts/scenario_50_fermi_500.lua:4906
+#: scripts/scenario_50_fermi_500.lua:4754
 msgctxt "race-shipLog"
 msgid "Tenth"
 msgstr "Tenth"
 
-#: scripts/scenario_50_fermi_500.lua:4913
+#: scripts/scenario_50_fermi_500.lua:4761
 #, lua-format
 msgctxt "race-shipLog"
 msgid "%s, %s:%s"
 msgstr "%s, %s:%s"
 
-#: scripts/scenario_50_fermi_500.lua:4921
+#: scripts/scenario_50_fermi_500.lua:4769
 #, lua-format
 msgctxt "race-shipLog"
 msgid "%s:%s"
 msgstr "%s:%s"
 
-#: scripts/scenario_50_fermi_500.lua:4936
+#: scripts/scenario_50_fermi_500.lua:4784
 msgctxt "race-msgMainscreen"
 msgid "Race aborted. Nobody made it to the starting line"
 msgstr "Race aborted. Nobody made it to the starting line"
 
-#: scripts/scenario_50_fermi_500.lua:5001
+#: scripts/scenario_50_fermi_500.lua:4849
 #, lua-format
 msgctxt "race-tabHelms&Tactical&Singlepilot"
 msgid "%s in %s"
 msgstr "%s in %s"
 
-#: scripts/scenario_50_fermi_500.lua:5041
+#: scripts/scenario_50_fermi_500.lua:4889
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "Waypoint 2 met. Go to waypoint 3. Leg took %f seconds. You have completed %i "
 "%s."
-msgstr ""
-"Waypoint 2 met. Go to waypoint 3. Leg took %f seconds. You have completed %i "
-"%s."
+msgstr "Waypoint 2 met. Go to waypoint 3. Leg took %f seconds. You have completed %i %s."
 
-#: scripts/scenario_50_fermi_500.lua:5063
+#: scripts/scenario_50_fermi_500.lua:4911
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "Waypoint 3 met. Go to waypoint 4. Leg took %f seconds. You have completed %i "
 "%s."
-msgstr ""
-"Waypoint 3 met. Go to waypoint 4. Leg took %f seconds. You have completed %i "
-"%s."
+msgstr "Waypoint 3 met. Go to waypoint 4. Leg took %f seconds. You have completed %i %s."
 
-#: scripts/scenario_50_fermi_500.lua:5085
+#: scripts/scenario_50_fermi_500.lua:4933
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "Waypoint 4 met. Go to waypoint 1. Leg took %f seconds. You have completed %i "
 "%s."
-msgstr ""
-"Waypoint 4 met. Go to waypoint 1. Leg took %f seconds. You have completed %i "
-"%s."
+msgstr "Waypoint 4 met. Go to waypoint 1. Leg took %f seconds. You have completed %i %s."
 
-#: scripts/scenario_50_fermi_500.lua:5104
+#: scripts/scenario_50_fermi_500.lua:4952
 #, lua-format
 msgctxt "race-shipLog"
 msgid "Completed race. Race time in seconds: %f"
 msgstr "Completed race. Race time in seconds: %f"
 
-#: scripts/scenario_50_fermi_500.lua:5121
+#: scripts/scenario_50_fermi_500.lua:4969
 #, lua-format
 msgctxt "race-shipLog"
 msgid ""
 "Waypoint 1 met. Go to waypoint 2. Leg took %f seconds. You have completed %i "
 "%s. Lap took %f seconds."
-msgstr ""
-"Waypoint 1 met. Go to waypoint 2. Leg took %f seconds. You have completed %i "
-"%s. Lap took %f seconds."
+msgstr "Waypoint 1 met. Go to waypoint 2. Leg took %f seconds. You have completed %i %s. Lap took %f seconds."
 
-#: scripts/scenario_50_fermi_500.lua:5172
+#: scripts/scenario_50_fermi_500.lua:5020
 msgctxt "msgMainscreen"
 msgid "Race aborted. Nobody made it to the starting line"
 msgstr "Race aborted. Nobody made it to the starting line"

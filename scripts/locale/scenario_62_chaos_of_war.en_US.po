@@ -416,60 +416,60 @@ msgctxt "Time"
 msgid "Game ends in 100 minutes (one hour and 40 minutes)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2030
+#: scripts/scenario_62_chaos_of_war.lua:1903
 msgctxt "station-comms"
 msgid "hull strength upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2034
+#: scripts/scenario_62_chaos_of_war.lua:1907
 msgctxt "station-comms"
 msgid "shield strength upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2038
+#: scripts/scenario_62_chaos_of_war.lua:1911
 msgctxt "station-comms"
 msgid "missile load speed upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2042
+#: scripts/scenario_62_chaos_of_war.lua:1915
 msgctxt "station-comms"
 msgid "beam damage upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2046
+#: scripts/scenario_62_chaos_of_war.lua:1919
 msgctxt "station-comms"
 msgid "beam range upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2050
+#: scripts/scenario_62_chaos_of_war.lua:1923
 msgctxt "station-comms"
 msgid "battery efficiency upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2054
+#: scripts/scenario_62_chaos_of_war.lua:1927
 msgctxt "station-comms"
 msgid "faster impulse upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2058
+#: scripts/scenario_62_chaos_of_war.lua:1931
 msgctxt "station-comms"
 msgid "longer sensor range upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:2062
+#: scripts/scenario_62_chaos_of_war.lua:1935
 msgctxt "station-comms"
 msgid "faster maneuvering speed upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4371
-#: scripts/scenario_62_chaos_of_war.lua:4496
+#: scripts/scenario_62_chaos_of_war.lua:4244
+#: scripts/scenario_62_chaos_of_war.lua:4369
 #, lua-format
 msgctxt "buttonGM"
 msgid "Version %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4374
-#: scripts/scenario_62_chaos_of_war.lua:4499
+#: scripts/scenario_62_chaos_of_war.lua:4247
+#: scripts/scenario_62_chaos_of_war.lua:4372
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -477,109 +477,109 @@ msgid ""
 " LUA version %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4383
+#: scripts/scenario_62_chaos_of_war.lua:4256
 msgctxt "buttonGM"
 msgid "+Player Config"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4384
+#: scripts/scenario_62_chaos_of_war.lua:4257
 msgctxt "buttonGM"
 msgid "+NPC Ships: 0"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4387
+#: scripts/scenario_62_chaos_of_war.lua:4260
 #, lua-format
 msgctxt "buttonGM"
 msgid "+NPC Ships: %i-%i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4393
+#: scripts/scenario_62_chaos_of_war.lua:4266
 msgctxt "buttonGM"
 msgid "+Terrain"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4395
+#: scripts/scenario_62_chaos_of_war.lua:4268
 #, lua-format
 msgctxt "buttonGM"
 msgid "Respawn: %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4406
-#: scripts/scenario_62_chaos_of_war.lua:4507
+#: scripts/scenario_62_chaos_of_war.lua:4279
+#: scripts/scenario_62_chaos_of_war.lua:4380
 msgctxt "buttonGM"
 msgid "Show control codes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4407
-#: scripts/scenario_62_chaos_of_war.lua:4508
+#: scripts/scenario_62_chaos_of_war.lua:4280
+#: scripts/scenario_62_chaos_of_war.lua:4381
 msgctxt "buttonGM"
 msgid "Show Human codes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4408
-#: scripts/scenario_62_chaos_of_war.lua:4509
+#: scripts/scenario_62_chaos_of_war.lua:4281
+#: scripts/scenario_62_chaos_of_war.lua:4382
 msgctxt "buttonGM"
 msgid "Show Kraylor codes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4410
-#: scripts/scenario_62_chaos_of_war.lua:4511
+#: scripts/scenario_62_chaos_of_war.lua:4283
+#: scripts/scenario_62_chaos_of_war.lua:4384
 msgctxt "buttonGM"
 msgid "Show Exuari codes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4413
-#: scripts/scenario_62_chaos_of_war.lua:4514
+#: scripts/scenario_62_chaos_of_war.lua:4286
+#: scripts/scenario_62_chaos_of_war.lua:4387
 msgctxt "buttonGM"
 msgid "Show Ktlitan codes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4419
+#: scripts/scenario_62_chaos_of_war.lua:4292
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Stn Sensors %iU"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4425
+#: scripts/scenario_62_chaos_of_war.lua:4298
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Game Time %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4428
+#: scripts/scenario_62_chaos_of_war.lua:4301
 msgctxt "buttonGM"
 msgid "No"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4430
+#: scripts/scenario_62_chaos_of_war.lua:4303
 msgctxt "buttonGM"
 msgid "Yes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4433
+#: scripts/scenario_62_chaos_of_war.lua:4306
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Advance Intel %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4436
-#: scripts/scenario_62_chaos_of_war.lua:4482
-#: scripts/scenario_62_chaos_of_war.lua:5375
-#: scripts/scenario_62_chaos_of_war.lua:5496
-#: scripts/scenario_62_chaos_of_war.lua:5596
-#: scripts/scenario_62_chaos_of_war.lua:5659
-#: scripts/scenario_62_chaos_of_war.lua:5684
-#: scripts/scenario_62_chaos_of_war.lua:5735
-#: scripts/scenario_62_chaos_of_war.lua:5800
-#: scripts/scenario_62_chaos_of_war.lua:5879
-#: scripts/scenario_62_chaos_of_war.lua:5933
-#: scripts/scenario_62_chaos_of_war.lua:5970
-#: scripts/scenario_62_chaos_of_war.lua:6052
+#: scripts/scenario_62_chaos_of_war.lua:4309
+#: scripts/scenario_62_chaos_of_war.lua:4355
+#: scripts/scenario_62_chaos_of_war.lua:5248
+#: scripts/scenario_62_chaos_of_war.lua:5369
+#: scripts/scenario_62_chaos_of_war.lua:5469
+#: scripts/scenario_62_chaos_of_war.lua:5532
+#: scripts/scenario_62_chaos_of_war.lua:5557
+#: scripts/scenario_62_chaos_of_war.lua:5608
+#: scripts/scenario_62_chaos_of_war.lua:5673
+#: scripts/scenario_62_chaos_of_war.lua:5752
+#: scripts/scenario_62_chaos_of_war.lua:5806
+#: scripts/scenario_62_chaos_of_war.lua:5843
+#: scripts/scenario_62_chaos_of_war.lua:5925
 msgctxt "buttonGM"
 msgid "Explain"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4441
+#: scripts/scenario_62_chaos_of_war.lua:4314
 msgctxt "msgGM"
 msgid ""
 "The version button just provides scenario version information on the text of "
@@ -591,7 +591,7 @@ msgid ""
 "player ships: all or by team faction."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4448
+#: scripts/scenario_62_chaos_of_war.lua:4321
 msgctxt "msgGM"
 msgid ""
 "The version button just provides scenario version information on the text of "
@@ -605,40 +605,40 @@ msgid ""
 "started in."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4456
+#: scripts/scenario_62_chaos_of_war.lua:4329
 msgctxt "buttonGM"
 msgid "-Main from P. Config"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4459
+#: scripts/scenario_62_chaos_of_war.lua:4332
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Player Teams: %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4464
+#: scripts/scenario_62_chaos_of_war.lua:4337
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Player Ships: %i (%i)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4471
+#: scripts/scenario_62_chaos_of_war.lua:4344
 #, lua-format
 msgctxt "buttonGM"
 msgid "+P.Ship Types: %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4475
+#: scripts/scenario_62_chaos_of_war.lua:4348
 msgctxt "buttonGM"
 msgid "Random PShip Names"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4477
+#: scripts/scenario_62_chaos_of_war.lua:4350
 msgctxt "msgGM"
 msgid "Player ship names will be selected at random"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4486
+#: scripts/scenario_62_chaos_of_war.lua:4359
 msgctxt "msgGM"
 msgid ""
 "Player teams is the number of player teams. Player ships and player ship "
@@ -650,17 +650,17 @@ msgid ""
 "this button unless you restart the server."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4516
+#: scripts/scenario_62_chaos_of_war.lua:4389
 msgctxt "buttonGM"
 msgid "Statistics Summary"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4518
+#: scripts/scenario_62_chaos_of_war.lua:4391
 msgctxt "buttonGM"
 msgid "Current Scores:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4520
+#: scripts/scenario_62_chaos_of_war.lua:4393
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -668,7 +668,7 @@ msgid ""
 "   Human Navy: %.2f (%.1f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4526
+#: scripts/scenario_62_chaos_of_war.lua:4399
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -676,7 +676,7 @@ msgid ""
 "   Kraylor: %.2f (%.1f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4533
+#: scripts/scenario_62_chaos_of_war.lua:4406
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -684,7 +684,7 @@ msgid ""
 "   Exuari: %.2f (%.1f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4541
+#: scripts/scenario_62_chaos_of_war.lua:4414
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -692,7 +692,7 @@ msgid ""
 "   Ktlitans: %.2f (%.1f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4549
+#: scripts/scenario_62_chaos_of_war.lua:4422
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -700,7 +700,7 @@ msgid ""
 "Original scores:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4551
+#: scripts/scenario_62_chaos_of_war.lua:4424
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -708,7 +708,7 @@ msgid ""
 "   Human Navy: %.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4556
+#: scripts/scenario_62_chaos_of_war.lua:4429
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -716,7 +716,7 @@ msgid ""
 "   Kraylor: %.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4562
+#: scripts/scenario_62_chaos_of_war.lua:4435
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -724,7 +724,7 @@ msgid ""
 "   Exuari: %.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4569
+#: scripts/scenario_62_chaos_of_war.lua:4442
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -732,29 +732,29 @@ msgid ""
 "   Ktlitans: %.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4576
+#: scripts/scenario_62_chaos_of_war.lua:4449
 msgctxt "buttonGM"
 msgid "Statistics Details"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4582
+#: scripts/scenario_62_chaos_of_war.lua:4455
 msgctxt "msgGM"
 msgid ""
 "Human Navy:\n"
 "    Stations: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4587
-#: scripts/scenario_62_chaos_of_war.lua:4622
-#: scripts/scenario_62_chaos_of_war.lua:4658
-#: scripts/scenario_62_chaos_of_war.lua:4758
-#: scripts/scenario_62_chaos_of_war.lua:4829
-#: scripts/scenario_62_chaos_of_war.lua:4933
-#: scripts/scenario_62_chaos_of_war.lua:4968
-#: scripts/scenario_62_chaos_of_war.lua:5007
-#: scripts/scenario_62_chaos_of_war.lua:5112
-#: scripts/scenario_62_chaos_of_war.lua:5147
-#: scripts/scenario_62_chaos_of_war.lua:5186
+#: scripts/scenario_62_chaos_of_war.lua:4460
+#: scripts/scenario_62_chaos_of_war.lua:4495
+#: scripts/scenario_62_chaos_of_war.lua:4531
+#: scripts/scenario_62_chaos_of_war.lua:4631
+#: scripts/scenario_62_chaos_of_war.lua:4702
+#: scripts/scenario_62_chaos_of_war.lua:4806
+#: scripts/scenario_62_chaos_of_war.lua:4841
+#: scripts/scenario_62_chaos_of_war.lua:4880
+#: scripts/scenario_62_chaos_of_war.lua:4985
+#: scripts/scenario_62_chaos_of_war.lua:5020
+#: scripts/scenario_62_chaos_of_war.lua:5059
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -762,10 +762,10 @@ msgid ""
 "        %i %s %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4600
-#: scripts/scenario_62_chaos_of_war.lua:4771
-#: scripts/scenario_62_chaos_of_war.lua:4946
-#: scripts/scenario_62_chaos_of_war.lua:5125
+#: scripts/scenario_62_chaos_of_war.lua:4473
+#: scripts/scenario_62_chaos_of_war.lua:4644
+#: scripts/scenario_62_chaos_of_war.lua:4819
+#: scripts/scenario_62_chaos_of_war.lua:4998
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -773,9 +773,9 @@ msgid ""
 "            Station Total:%i Weight:%.1f Weighted total:%.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4616
-#: scripts/scenario_62_chaos_of_war.lua:4787
-#: scripts/scenario_62_chaos_of_war.lua:5141
+#: scripts/scenario_62_chaos_of_war.lua:4489
+#: scripts/scenario_62_chaos_of_war.lua:4660
+#: scripts/scenario_62_chaos_of_war.lua:5014
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -783,10 +783,10 @@ msgid ""
 "    Player Ships: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4635
-#: scripts/scenario_62_chaos_of_war.lua:4806
-#: scripts/scenario_62_chaos_of_war.lua:4981
-#: scripts/scenario_62_chaos_of_war.lua:5160
+#: scripts/scenario_62_chaos_of_war.lua:4508
+#: scripts/scenario_62_chaos_of_war.lua:4679
+#: scripts/scenario_62_chaos_of_war.lua:4854
+#: scripts/scenario_62_chaos_of_war.lua:5033
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -794,10 +794,10 @@ msgid ""
 "            Player Ship Total:%i Weight:%.1f Weighted total:%.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4651
-#: scripts/scenario_62_chaos_of_war.lua:4822
-#: scripts/scenario_62_chaos_of_war.lua:4999
-#: scripts/scenario_62_chaos_of_war.lua:5178
+#: scripts/scenario_62_chaos_of_war.lua:4524
+#: scripts/scenario_62_chaos_of_war.lua:4695
+#: scripts/scenario_62_chaos_of_war.lua:4872
+#: scripts/scenario_62_chaos_of_war.lua:5051
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -805,10 +805,10 @@ msgid ""
 "    NPC Assets: score value, type, name (location)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4667
-#: scripts/scenario_62_chaos_of_war.lua:4838
-#: scripts/scenario_62_chaos_of_war.lua:5016
-#: scripts/scenario_62_chaos_of_war.lua:5195
+#: scripts/scenario_62_chaos_of_war.lua:4540
+#: scripts/scenario_62_chaos_of_war.lua:4711
+#: scripts/scenario_62_chaos_of_war.lua:4889
+#: scripts/scenario_62_chaos_of_war.lua:5068
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -816,10 +816,10 @@ msgid ""
 "        %i %s %s (%s)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4688
-#: scripts/scenario_62_chaos_of_war.lua:4859
-#: scripts/scenario_62_chaos_of_war.lua:5037
-#: scripts/scenario_62_chaos_of_war.lua:5216
+#: scripts/scenario_62_chaos_of_war.lua:4561
+#: scripts/scenario_62_chaos_of_war.lua:4732
+#: scripts/scenario_62_chaos_of_war.lua:4910
+#: scripts/scenario_62_chaos_of_war.lua:5089
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -827,17 +827,17 @@ msgid ""
 "            NPC Asset Total:%i Weight:%.1f Weighted total:%.2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4709
-#: scripts/scenario_62_chaos_of_war.lua:4880
-#: scripts/scenario_62_chaos_of_war.lua:5058
-#: scripts/scenario_62_chaos_of_war.lua:5237
+#: scripts/scenario_62_chaos_of_war.lua:4582
+#: scripts/scenario_62_chaos_of_war.lua:4753
+#: scripts/scenario_62_chaos_of_war.lua:4931
+#: scripts/scenario_62_chaos_of_war.lua:5110
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "            Player ship death penalty:%i Weight:%.1f Weighted Total:%,2f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4728
+#: scripts/scenario_62_chaos_of_war.lua:4601
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -845,13 +845,13 @@ msgid ""
 "----Human weighted total:%.1f Original:%.1f Change:%.2f%%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4745
+#: scripts/scenario_62_chaos_of_war.lua:4618
 #, lua-format
 msgctxt "msgGM"
 msgid "%sHuman tie breaker points:%f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4751
+#: scripts/scenario_62_chaos_of_war.lua:4624
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -860,7 +860,7 @@ msgid ""
 "    Stations: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4793
+#: scripts/scenario_62_chaos_of_war.lua:4666
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -868,7 +868,7 @@ msgid ""
 "        %i %s %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4899
+#: scripts/scenario_62_chaos_of_war.lua:4772
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -876,13 +876,13 @@ msgid ""
 "----Kraylor weighted total:%.1f Original:%.1f Change:%.2f%%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4916
+#: scripts/scenario_62_chaos_of_war.lua:4789
 #, lua-format
 msgctxt "msgGM"
 msgid "%sKraylor tie breaker points:%f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4925
+#: scripts/scenario_62_chaos_of_war.lua:4798
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -891,14 +891,14 @@ msgid ""
 "    Stations: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:4962
+#: scripts/scenario_62_chaos_of_war.lua:4835
 msgctxt "msgGM"
 msgid ""
 "\n"
 "    Player Ships: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5077
+#: scripts/scenario_62_chaos_of_war.lua:4950
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -906,13 +906,13 @@ msgid ""
 "----Exuari weighted total:%.1f Original:%.1f Change:%.2f%%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5094
+#: scripts/scenario_62_chaos_of_war.lua:4967
 #, lua-format
 msgctxt "msgGM"
 msgid "%sExuari tie breaker points:%f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5104
+#: scripts/scenario_62_chaos_of_war.lua:4977
 msgctxt "msgGM"
 msgid ""
 "\n"
@@ -920,7 +920,7 @@ msgid ""
 "    Stations: (score value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5256
+#: scripts/scenario_62_chaos_of_war.lua:5129
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -928,110 +928,110 @@ msgid ""
 "----Ktlitan weighted total:%.1f Original:%.1f Change:%.2f%%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5277
+#: scripts/scenario_62_chaos_of_war.lua:5150
 #, lua-format
 msgctxt "msgGM"
 msgid "%sKtlitan tie breaker points:%f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5289
+#: scripts/scenario_62_chaos_of_war.lua:5162
 msgctxt "buttonGM"
 msgid "-Main from Teams"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5290
+#: scripts/scenario_62_chaos_of_war.lua:5163
 msgctxt "buttonGM"
 msgid "2"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5292
-#: scripts/scenario_62_chaos_of_war.lua:5300
-#: scripts/scenario_62_chaos_of_war.lua:5317
-#: scripts/scenario_62_chaos_of_war.lua:5390
-#: scripts/scenario_62_chaos_of_war.lua:5418
-#: scripts/scenario_62_chaos_of_war.lua:5493
-#: scripts/scenario_62_chaos_of_war.lua:5513
-#: scripts/scenario_62_chaos_of_war.lua:5614
-#: scripts/scenario_62_chaos_of_war.lua:5632
-#: scripts/scenario_62_chaos_of_war.lua:5645
-#: scripts/scenario_62_chaos_of_war.lua:5653
-#: scripts/scenario_62_chaos_of_war.lua:5697
-#: scripts/scenario_62_chaos_of_war.lua:5705
-#: scripts/scenario_62_chaos_of_war.lua:5713
-#: scripts/scenario_62_chaos_of_war.lua:5721
-#: scripts/scenario_62_chaos_of_war.lua:5729
-#: scripts/scenario_62_chaos_of_war.lua:5948
-#: scripts/scenario_62_chaos_of_war.lua:5956
-#: scripts/scenario_62_chaos_of_war.lua:5964
+#: scripts/scenario_62_chaos_of_war.lua:5165
+#: scripts/scenario_62_chaos_of_war.lua:5173
+#: scripts/scenario_62_chaos_of_war.lua:5190
+#: scripts/scenario_62_chaos_of_war.lua:5263
+#: scripts/scenario_62_chaos_of_war.lua:5291
+#: scripts/scenario_62_chaos_of_war.lua:5366
+#: scripts/scenario_62_chaos_of_war.lua:5386
+#: scripts/scenario_62_chaos_of_war.lua:5487
+#: scripts/scenario_62_chaos_of_war.lua:5505
+#: scripts/scenario_62_chaos_of_war.lua:5518
+#: scripts/scenario_62_chaos_of_war.lua:5526
+#: scripts/scenario_62_chaos_of_war.lua:5570
+#: scripts/scenario_62_chaos_of_war.lua:5578
+#: scripts/scenario_62_chaos_of_war.lua:5586
+#: scripts/scenario_62_chaos_of_war.lua:5594
+#: scripts/scenario_62_chaos_of_war.lua:5602
+#: scripts/scenario_62_chaos_of_war.lua:5821
+#: scripts/scenario_62_chaos_of_war.lua:5829
+#: scripts/scenario_62_chaos_of_war.lua:5837
 msgctxt "buttonGM"
 msgid "*"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5298
+#: scripts/scenario_62_chaos_of_war.lua:5171
 msgctxt "buttonGM"
 msgid "3"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5308
-#: scripts/scenario_62_chaos_of_war.lua:5325
-#: scripts/scenario_62_chaos_of_war.lua:5348
-#: scripts/scenario_62_chaos_of_war.lua:5367
+#: scripts/scenario_62_chaos_of_war.lua:5181
+#: scripts/scenario_62_chaos_of_war.lua:5198
+#: scripts/scenario_62_chaos_of_war.lua:5221
+#: scripts/scenario_62_chaos_of_war.lua:5240
 msgctxt "msgGM"
 msgid "Switching player ship type to default"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5315
+#: scripts/scenario_62_chaos_of_war.lua:5188
 msgctxt "buttonGM"
 msgid "4"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5335
+#: scripts/scenario_62_chaos_of_war.lua:5208
 msgctxt "buttonGM"
 msgid "-Main from Ships"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5336
-#: scripts/scenario_62_chaos_of_war.lua:5387
+#: scripts/scenario_62_chaos_of_war.lua:5209
+#: scripts/scenario_62_chaos_of_war.lua:5260
 msgctxt "buttonGM"
 msgid "-Player Config"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5340
+#: scripts/scenario_62_chaos_of_war.lua:5213
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i ships add -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5359
+#: scripts/scenario_62_chaos_of_war.lua:5232
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i ships del -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5379
+#: scripts/scenario_62_chaos_of_war.lua:5252
 msgctxt "msgGM"
 msgid ""
 "This is where you set the number of player ships per team. The number of non-"
 "player ships is set under NPC Ships."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5386
+#: scripts/scenario_62_chaos_of_war.lua:5259
 msgctxt "buttonGM"
 msgid "-Main from Ship Types"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5401
+#: scripts/scenario_62_chaos_of_war.lua:5274
 #, lua-format
 msgctxt "msgGM"
 msgid "Default ship %s for a team of %i %s:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5422
+#: scripts/scenario_62_chaos_of_war.lua:5295
 msgctxt "msgGM"
 msgid "Spawned ship type(s):"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5436
+#: scripts/scenario_62_chaos_of_war.lua:5309
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1042,7 +1042,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5446
+#: scripts/scenario_62_chaos_of_war.lua:5319
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1053,7 +1053,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5456
+#: scripts/scenario_62_chaos_of_war.lua:5329
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1064,7 +1064,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5469
+#: scripts/scenario_62_chaos_of_war.lua:5342
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1075,7 +1075,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5479
+#: scripts/scenario_62_chaos_of_war.lua:5352
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1086,7 +1086,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5500
+#: scripts/scenario_62_chaos_of_war.lua:5373
 msgctxt "msgGM"
 msgid ""
 "This is where you determine the kinds of ships the players will use.\n"
@@ -1106,53 +1106,53 @@ msgid ""
 "+Customize Custom button."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5507
-#: scripts/scenario_62_chaos_of_war.lua:5547
+#: scripts/scenario_62_chaos_of_war.lua:5380
+#: scripts/scenario_62_chaos_of_war.lua:5420
 msgctxt "buttonGM"
 msgid "-Main from Custom"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5508
-#: scripts/scenario_62_chaos_of_war.lua:5548
+#: scripts/scenario_62_chaos_of_war.lua:5381
+#: scripts/scenario_62_chaos_of_war.lua:5421
 msgctxt "buttonGM"
 msgid "-Ship Types"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5509
+#: scripts/scenario_62_chaos_of_war.lua:5382
 msgctxt "buttonGM"
 msgid "+Customize Custom"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5521
+#: scripts/scenario_62_chaos_of_war.lua:5394
 #, lua-format
 msgctxt "msgGM"
 msgid "Ship type set %s for %i player:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5527
+#: scripts/scenario_62_chaos_of_war.lua:5400
 #, lua-format
 msgctxt "msgGM"
 msgid "Ship type set %s for %i players:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5549
+#: scripts/scenario_62_chaos_of_war.lua:5422
 msgctxt "buttonGM"
 msgid "-Custom Set"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5573
+#: scripts/scenario_62_chaos_of_war.lua:5446
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Out %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5577
+#: scripts/scenario_62_chaos_of_war.lua:5450
 #, lua-format
 msgctxt "buttonGM"
 msgid "+In %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5600
+#: scripts/scenario_62_chaos_of_war.lua:5473
 msgctxt "msgGM"
 msgid ""
 "The +Out button shows the current list of player ships. The ship named on "
@@ -1172,22 +1172,22 @@ msgid ""
 "Epsilon ships."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5642
+#: scripts/scenario_62_chaos_of_war.lua:5515
 msgctxt "buttonGM"
 msgid "-Main"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5643
+#: scripts/scenario_62_chaos_of_war.lua:5516
 msgctxt "buttonGM"
 msgid "Advance Intel Yes"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5651
+#: scripts/scenario_62_chaos_of_war.lua:5524
 msgctxt "buttonGM"
 msgid "Advance Intel No"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5663
+#: scripts/scenario_62_chaos_of_war.lua:5536
 msgctxt "msgGM"
 msgid ""
 "This setting determines whether or not the players will receive a message at "
@@ -1196,28 +1196,28 @@ msgid ""
 "for their opponents."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5671
+#: scripts/scenario_62_chaos_of_war.lua:5544
 msgctxt "buttonGM"
 msgid "-Main from Terrain"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5673
+#: scripts/scenario_62_chaos_of_war.lua:5546
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Missiles: %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5677
+#: scripts/scenario_62_chaos_of_war.lua:5550
 msgctxt "buttonGM"
 msgid "+Primary Station"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5680
+#: scripts/scenario_62_chaos_of_war.lua:5553
 msgctxt "buttonGM"
 msgid "Generate"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5688
+#: scripts/scenario_62_chaos_of_war.lua:5561
 msgctxt "msgGM"
 msgid ""
 "Explanations for missiles and primary station available by clicking those "
@@ -1232,79 +1232,79 @@ msgid ""
 "ship access control codes after you generate the terrain."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5695
+#: scripts/scenario_62_chaos_of_war.lua:5568
 msgctxt "buttonGM"
 msgid "Zero"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5703
+#: scripts/scenario_62_chaos_of_war.lua:5576
 msgctxt "buttonGM"
 msgid "5U"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5711
+#: scripts/scenario_62_chaos_of_war.lua:5584
 msgctxt "buttonGM"
 msgid "10U"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5719
+#: scripts/scenario_62_chaos_of_war.lua:5592
 msgctxt "buttonGM"
 msgid "20U"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5727
+#: scripts/scenario_62_chaos_of_war.lua:5600
 msgctxt "buttonGM"
 msgid "30U"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5739
+#: scripts/scenario_62_chaos_of_war.lua:5612
 msgctxt "msgGM"
 msgid ""
 "This is where you set the station enemy detection range. Stations that "
 "detect enemies will send a warning message to friendly player ships."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5746
+#: scripts/scenario_62_chaos_of_war.lua:5619
 msgctxt "buttonGM"
 msgid "-Main from Prm Stn"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5747
-#: scripts/scenario_62_chaos_of_war.lua:5812
-#: scripts/scenario_62_chaos_of_war.lua:5945
+#: scripts/scenario_62_chaos_of_war.lua:5620
+#: scripts/scenario_62_chaos_of_war.lua:5685
+#: scripts/scenario_62_chaos_of_war.lua:5818
 msgctxt "buttonGM"
 msgid "-Terrain"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5753
+#: scripts/scenario_62_chaos_of_war.lua:5626
 msgctxt "buttonGM"
 msgid "+Platforms: Random"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5759
+#: scripts/scenario_62_chaos_of_war.lua:5632
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Platforms: %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5766
+#: scripts/scenario_62_chaos_of_war.lua:5639
 msgctxt "buttonGM"
 msgid "Random Size ->"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5773
+#: scripts/scenario_62_chaos_of_war.lua:5646
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s ->"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5788
+#: scripts/scenario_62_chaos_of_war.lua:5661
 #, lua-format
 msgctxt "buttonGM"
 msgid "Jammer: %s ->"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5804
+#: scripts/scenario_62_chaos_of_war.lua:5677
 msgctxt "msgGM"
 msgid ""
 "An explanation for platforms can be obtained by clicking the platforms "
@@ -1317,41 +1317,41 @@ msgid ""
 "indicates the current selection."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5811
+#: scripts/scenario_62_chaos_of_war.lua:5684
 msgctxt "buttonGM"
 msgid "-Main from Platforms"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5814
+#: scripts/scenario_62_chaos_of_war.lua:5687
 msgctxt "buttonGM"
 msgid "-Primary Station"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5824
+#: scripts/scenario_62_chaos_of_war.lua:5697
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Platforms + -> Rnd"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5836
+#: scripts/scenario_62_chaos_of_war.lua:5709
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Platforms + -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5855
+#: scripts/scenario_62_chaos_of_war.lua:5728
 #, lua-format
 msgctxt "buttonGM"
 msgid "Rnd Platforms - -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5867
+#: scripts/scenario_62_chaos_of_war.lua:5740
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Platforms - -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5883
+#: scripts/scenario_62_chaos_of_war.lua:5756
 msgctxt "msgGM"
 msgid ""
 "This is where you determine the number of defense platforms surrounding the "
@@ -1360,36 +1360,36 @@ msgid ""
 "button(s) indicates the value after clicking the button."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5904
+#: scripts/scenario_62_chaos_of_war.lua:5777
 msgctxt "buttonGM"
 msgid "-Main from Time"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5908
+#: scripts/scenario_62_chaos_of_war.lua:5781
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Add 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5922
+#: scripts/scenario_62_chaos_of_war.lua:5795
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Del 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5937
+#: scripts/scenario_62_chaos_of_war.lua:5810
 msgctxt "msgGM"
 msgid ""
 "This is where you set the time limit for the game. The game ends at the end "
 "of the time limit and the faction with the highest score wins."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5944
+#: scripts/scenario_62_chaos_of_war.lua:5817
 msgctxt "buttonGM"
 msgid "-Main from Missiles"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5974
+#: scripts/scenario_62_chaos_of_war.lua:5847
 msgctxt "msgGM"
 msgid ""
 "This is where you set the missile restock availability for the stations.\n"
@@ -1403,47 +1403,47 @@ msgid ""
 "of missiles is determined randomly for each game."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5981
+#: scripts/scenario_62_chaos_of_war.lua:5854
 msgctxt "buttonGM"
 msgid "-From NPC Strength"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5982
+#: scripts/scenario_62_chaos_of_war.lua:5855
 msgctxt "buttonGM"
 msgid "NPC Ships: No"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:5985
+#: scripts/scenario_62_chaos_of_war.lua:5858
 #, lua-format
 msgctxt "buttonGM"
 msgid "NPC Ships: %i-%i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6002
+#: scripts/scenario_62_chaos_of_war.lua:5875
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i From Add -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6015
+#: scripts/scenario_62_chaos_of_war.lua:5888
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i From Del -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6028
+#: scripts/scenario_62_chaos_of_war.lua:5901
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i To Add -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6041
+#: scripts/scenario_62_chaos_of_war.lua:5914
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i To Del -> %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6056
+#: scripts/scenario_62_chaos_of_war.lua:5929
 msgctxt "msgGM"
 msgid ""
 "This is where you configure Non Player Character or NPC ships. Each team "
@@ -1459,20 +1459,20 @@ msgid ""
 "or Operations."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6405
-#: scripts/scenario_62_chaos_of_war.lua:6486
-#: scripts/scenario_62_chaos_of_war.lua:6570
+#: scripts/scenario_62_chaos_of_war.lua:6278
+#: scripts/scenario_62_chaos_of_war.lua:6359
+#: scripts/scenario_62_chaos_of_war.lua:6443
 #, lua-format
 msgctxt "scienceDescription-ship"
 msgid "%s defense platform %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6524
+#: scripts/scenario_62_chaos_of_war.lua:6397
 #, lua-format
 msgid "scienceDescription-ship"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6679
+#: scripts/scenario_62_chaos_of_war.lua:6552
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1481,7 +1481,7 @@ msgid ""
 "Using default ship set."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6687
+#: scripts/scenario_62_chaos_of_war.lua:6560
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1490,7 +1490,7 @@ msgid ""
 "Using default ship set."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6695
+#: scripts/scenario_62_chaos_of_war.lua:6568
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1499,7 +1499,7 @@ msgid ""
 "Using default ship set."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6709
+#: scripts/scenario_62_chaos_of_war.lua:6582
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1508,7 +1508,7 @@ msgid ""
 "Using default ship set."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6718
+#: scripts/scenario_62_chaos_of_war.lua:6591
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1517,43 +1517,43 @@ msgid ""
 "Using default ship set."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:6751
+#: scripts/scenario_62_chaos_of_war.lua:6624
 msgctxt "msgGM"
 msgid ""
 "One of the player ships spawned is not valid, switching to default ship set"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:8087
+#: scripts/scenario_62_chaos_of_war.lua:7960
 msgctxt "msgGM"
 msgid "Empty Template pool: fix excludes or other criteria"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:8666
+#: scripts/scenario_62_chaos_of_war.lua:8539
 msgctxt "msgGM"
 msgid "Player creation failed"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:8989
+#: scripts/scenario_62_chaos_of_war.lua:8862
 #, lua-format
 msgctxt "defensePlatform-comms"
 msgid "Transfer to %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9013
+#: scripts/scenario_62_chaos_of_war.lua:8886
 #, lua-format
 msgctxt "defensePlatform-comms"
 msgid "Don't let %s forget their friends on duty at %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9046
-#: scripts/scenario_62_chaos_of_war.lua:9707
+#: scripts/scenario_62_chaos_of_war.lua:8919
+#: scripts/scenario_62_chaos_of_war.lua:9580
 #, lua-format
 msgctxt "station-comms"
 msgid "Speak with scientist %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9054
-#: scripts/scenario_62_chaos_of_war.lua:9715
+#: scripts/scenario_62_chaos_of_war.lua:8927
+#: scripts/scenario_62_chaos_of_war.lua:9588
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1562,12 +1562,12 @@ msgid ""
 "What can I do for you?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9060
+#: scripts/scenario_62_chaos_of_war.lua:8933
 msgctxt "station-comms"
 msgid "Please come aboard our ship"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9066
+#: scripts/scenario_62_chaos_of_war.lua:8939
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1576,44 +1576,44 @@ msgid ""
 "%s boards your ship"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9075
-#: scripts/scenario_62_chaos_of_war.lua:9618
-#: scripts/scenario_62_chaos_of_war.lua:9642
-#: scripts/scenario_62_chaos_of_war.lua:9990
-#: scripts/scenario_62_chaos_of_war.lua:10159
-#: scripts/scenario_62_chaos_of_war.lua:10193
-#: scripts/scenario_62_chaos_of_war.lua:10240
-#: scripts/scenario_62_chaos_of_war.lua:10243
-#: scripts/scenario_62_chaos_of_war.lua:10307
-#: scripts/scenario_62_chaos_of_war.lua:10385
-#: scripts/scenario_62_chaos_of_war.lua:10390
-#: scripts/scenario_62_chaos_of_war.lua:10497
-#: scripts/scenario_62_chaos_of_war.lua:10504
-#: scripts/scenario_62_chaos_of_war.lua:10592
-#: scripts/scenario_62_chaos_of_war.lua:10599
-#: scripts/scenario_62_chaos_of_war.lua:10688
-#: scripts/scenario_62_chaos_of_war.lua:10695
-#: scripts/scenario_62_chaos_of_war.lua:10700
-#: scripts/scenario_62_chaos_of_war.lua:11027
-#: scripts/scenario_62_chaos_of_war.lua:11075
-#: scripts/scenario_62_chaos_of_war.lua:11122
+#: scripts/scenario_62_chaos_of_war.lua:8948
+#: scripts/scenario_62_chaos_of_war.lua:9491
+#: scripts/scenario_62_chaos_of_war.lua:9515
+#: scripts/scenario_62_chaos_of_war.lua:9863
+#: scripts/scenario_62_chaos_of_war.lua:10032
+#: scripts/scenario_62_chaos_of_war.lua:10066
+#: scripts/scenario_62_chaos_of_war.lua:10113
+#: scripts/scenario_62_chaos_of_war.lua:10116
+#: scripts/scenario_62_chaos_of_war.lua:10180
+#: scripts/scenario_62_chaos_of_war.lua:10258
+#: scripts/scenario_62_chaos_of_war.lua:10263
+#: scripts/scenario_62_chaos_of_war.lua:10370
+#: scripts/scenario_62_chaos_of_war.lua:10377
+#: scripts/scenario_62_chaos_of_war.lua:10465
+#: scripts/scenario_62_chaos_of_war.lua:10472
+#: scripts/scenario_62_chaos_of_war.lua:10561
+#: scripts/scenario_62_chaos_of_war.lua:10568
+#: scripts/scenario_62_chaos_of_war.lua:10573
+#: scripts/scenario_62_chaos_of_war.lua:10900
+#: scripts/scenario_62_chaos_of_war.lua:10948
+#: scripts/scenario_62_chaos_of_war.lua:10995
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9081
-#: scripts/scenario_62_chaos_of_war.lua:9723
+#: scripts/scenario_62_chaos_of_war.lua:8954
+#: scripts/scenario_62_chaos_of_war.lua:9596
 msgctxt "station-comms"
 msgid "Can you tell me some more about your ideas?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9092
+#: scripts/scenario_62_chaos_of_war.lua:8965
 #, lua-format
 msgctxt "station-comms"
 msgid "I'd need to visit %s to proceed further"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9131
-#: scripts/scenario_62_chaos_of_war.lua:9760
+#: scripts/scenario_62_chaos_of_war.lua:9004
+#: scripts/scenario_62_chaos_of_war.lua:9633
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1621,16 +1621,16 @@ msgid ""
 "to apply the upgrade the next time you dock there."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9141
-#: scripts/scenario_62_chaos_of_war.lua:9770
+#: scripts/scenario_62_chaos_of_war.lua:9014
+#: scripts/scenario_62_chaos_of_war.lua:9643
 msgctxt "station-comms"
 msgid ""
 "Without your primary station to apply my research, I'm afraid my information "
 "is useless"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9153
-#: scripts/scenario_62_chaos_of_war.lua:9783
+#: scripts/scenario_62_chaos_of_war.lua:9026
+#: scripts/scenario_62_chaos_of_war.lua:9656
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1641,18 +1641,18 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9190
-#: scripts/scenario_62_chaos_of_war.lua:9264
-#: scripts/scenario_62_chaos_of_war.lua:9482
-#: scripts/scenario_62_chaos_of_war.lua:9557
-#: scripts/scenario_62_chaos_of_war.lua:9820
+#: scripts/scenario_62_chaos_of_war.lua:9063
+#: scripts/scenario_62_chaos_of_war.lua:9137
+#: scripts/scenario_62_chaos_of_war.lua:9355
+#: scripts/scenario_62_chaos_of_war.lua:9430
+#: scripts/scenario_62_chaos_of_war.lua:9693
 #, lua-format
 msgctxt "shipLog"
 msgid "%s provided details from %s for an upgrade. %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9205
-#: scripts/scenario_62_chaos_of_war.lua:9497
+#: scripts/scenario_62_chaos_of_war.lua:9078
+#: scripts/scenario_62_chaos_of_war.lua:9370
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1660,17 +1660,17 @@ msgid ""
 "The upgrade details were also provided to the other players in your faction."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9241
-#: scripts/scenario_62_chaos_of_war.lua:9363
-#: scripts/scenario_62_chaos_of_war.lua:9534
-#: scripts/scenario_62_chaos_of_war.lua:9871
+#: scripts/scenario_62_chaos_of_war.lua:9114
+#: scripts/scenario_62_chaos_of_war.lua:9236
+#: scripts/scenario_62_chaos_of_war.lua:9407
+#: scripts/scenario_62_chaos_of_war.lua:9744
 msgctxt "station-comms"
 msgid "and npc ships "
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9279
-#: scripts/scenario_62_chaos_of_war.lua:9572
-#: scripts/scenario_62_chaos_of_war.lua:9909
+#: scripts/scenario_62_chaos_of_war.lua:9152
+#: scripts/scenario_62_chaos_of_war.lua:9445
+#: scripts/scenario_62_chaos_of_war.lua:9782
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1679,9 +1679,9 @@ msgid ""
 "faction."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9291
-#: scripts/scenario_62_chaos_of_war.lua:9382
-#: scripts/scenario_62_chaos_of_war.lua:9921
+#: scripts/scenario_62_chaos_of_war.lua:9164
+#: scripts/scenario_62_chaos_of_war.lua:9255
+#: scripts/scenario_62_chaos_of_war.lua:9794
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1691,7 +1691,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9314
+#: scripts/scenario_62_chaos_of_war.lua:9187
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1701,7 +1701,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9371
+#: scripts/scenario_62_chaos_of_war.lua:9244
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1709,7 +1709,7 @@ msgid ""
 "NPC ships received the upgrade as well"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9433
+#: scripts/scenario_62_chaos_of_war.lua:9306
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1719,7 +1719,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9584
+#: scripts/scenario_62_chaos_of_war.lua:9457
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1729,7 +1729,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9608
+#: scripts/scenario_62_chaos_of_war.lua:9481
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1737,19 +1737,19 @@ msgid ""
 "I had another scientist here to collaborate with, I might get further along"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9625
+#: scripts/scenario_62_chaos_of_war.lua:9498
 #, lua-format
 msgctxt "station-comms"
 msgid "Escort %s on to %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9634
+#: scripts/scenario_62_chaos_of_war.lua:9507
 #, lua-format
 msgctxt "station-comms"
 msgid "%s thanks you for your hospitality and disembarks to %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9659
+#: scripts/scenario_62_chaos_of_war.lua:9532
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1757,7 +1757,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9665
+#: scripts/scenario_62_chaos_of_war.lua:9538
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1765,26 +1765,26 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9835
+#: scripts/scenario_62_chaos_of_war.lua:9708
 msgctxt "station-comms"
 msgid ""
 "\n"
 "The upgrade details were also provided to the other players in your faction."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9894
+#: scripts/scenario_62_chaos_of_war.lua:9767
 #, lua-format
 msgctxt "station-comms"
 msgid "%s provided details from %s for an upgrade. %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9956
+#: scripts/scenario_62_chaos_of_war.lua:9829
 #, lua-format
 msgctxt "station-comms"
 msgid "Communication between %s and %s intercepted by enemy faction"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9968
+#: scripts/scenario_62_chaos_of_war.lua:9841
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -1792,19 +1792,19 @@ msgid ""
 "Suggest you contact our own scientist in the same field"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9984
+#: scripts/scenario_62_chaos_of_war.lua:9857
 msgctxt "station-comms"
 msgid ""
 "I should not discuss it over an open communication line. Perhaps you should "
 "visit and we can talk"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:9999
+#: scripts/scenario_62_chaos_of_war.lua:9872
 msgctxt "stationStats-comms"
 msgid "What ends the war?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10003
+#: scripts/scenario_62_chaos_of_war.lua:9876
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1814,7 +1814,7 @@ msgid ""
 "3) A faction either leads or trails the other factions by %i%%\n"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10011
+#: scripts/scenario_62_chaos_of_war.lua:9884
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1822,7 +1822,7 @@ msgid ""
 "Human Navy Current:%.1f Original:%.1f (%.2f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10023
+#: scripts/scenario_62_chaos_of_war.lua:9896
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1830,7 +1830,7 @@ msgid ""
 "Human Navy loss of player ship penalty: %.1f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10032
+#: scripts/scenario_62_chaos_of_war.lua:9905
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1838,7 +1838,7 @@ msgid ""
 "Kraylor Current:%.1f Original:%.1f (%.2f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10043
+#: scripts/scenario_62_chaos_of_war.lua:9916
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1846,7 +1846,7 @@ msgid ""
 "Kraylor loss of player ship penalty: %.1f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10053
+#: scripts/scenario_62_chaos_of_war.lua:9926
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1854,7 +1854,7 @@ msgid ""
 "Exuari Current:%.1f Original:%.1f (%.2f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10065
+#: scripts/scenario_62_chaos_of_war.lua:9938
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1862,7 +1862,7 @@ msgid ""
 "Exuari loss of player ship penalty: %.1f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10076
+#: scripts/scenario_62_chaos_of_war.lua:9949
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1870,7 +1870,7 @@ msgid ""
 "Ktlitan Current:%.1f Original:%.1f (%.2f%%)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10088
+#: scripts/scenario_62_chaos_of_war.lua:9961
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1878,7 +1878,7 @@ msgid ""
 "Ktlitan loss of player ship penalty: %.1f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10098
+#: scripts/scenario_62_chaos_of_war.lua:9971
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1887,7 +1887,7 @@ msgid ""
 "Station weight:%i%%   Player ship weight:%i%%   NPC weight:%i%%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10110
+#: scripts/scenario_62_chaos_of_war.lua:9983
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1895,32 +1895,32 @@ msgid ""
 "Tie breaker points:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10116
+#: scripts/scenario_62_chaos_of_war.lua:9989
 #, lua-format
 msgctxt "stationStats-comms"
 msgid "%s %s:%f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10123
+#: scripts/scenario_62_chaos_of_war.lua:9996
 #, lua-format
 msgctxt "stationStats-comms"
 msgid "%s %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10130
+#: scripts/scenario_62_chaos_of_war.lua:10003
 #, lua-format
 msgctxt "stationStats-comms"
 msgid "Station values (Total:%i)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10135
+#: scripts/scenario_62_chaos_of_war.lua:10008
 msgctxt "stationStats-comms"
 msgid "Stations: (value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10140
-#: scripts/scenario_62_chaos_of_war.lua:10174
-#: scripts/scenario_62_chaos_of_war.lua:10211
+#: scripts/scenario_62_chaos_of_war.lua:10013
+#: scripts/scenario_62_chaos_of_war.lua:10047
+#: scripts/scenario_62_chaos_of_war.lua:10084
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1928,9 +1928,9 @@ msgid ""
 "   %i, %s, %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10150
-#: scripts/scenario_62_chaos_of_war.lua:10184
-#: scripts/scenario_62_chaos_of_war.lua:10231
+#: scripts/scenario_62_chaos_of_war.lua:10023
+#: scripts/scenario_62_chaos_of_war.lua:10057
+#: scripts/scenario_62_chaos_of_war.lua:10104
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1938,29 +1938,29 @@ msgid ""
 "Total:%i multiplied by weight (%i%%) = weighted total:%.1f"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10164
+#: scripts/scenario_62_chaos_of_war.lua:10037
 #, lua-format
 msgctxt "stationStats-comms"
 msgid "Player ship values (Total:%i)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10169
+#: scripts/scenario_62_chaos_of_war.lua:10042
 msgctxt "stationStats-comms"
 msgid "Player ships: (value, type, name)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10198
+#: scripts/scenario_62_chaos_of_war.lua:10071
 #, lua-format
 msgctxt "stationStats-comms"
 msgid "NPC ship values (Total:%i)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10204
+#: scripts/scenario_62_chaos_of_war.lua:10077
 msgctxt "stationStats-comms"
 msgid "NPC assets: value, type, name (location)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10219
+#: scripts/scenario_62_chaos_of_war.lua:10092
 #, lua-format
 msgctxt "stationStats-comms"
 msgid ""
@@ -1968,18 +1968,18 @@ msgid ""
 "   %i, %s, %s (%s)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10248
+#: scripts/scenario_62_chaos_of_war.lua:10121
 msgctxt "stationIntel-comms"
 msgid "Where are the enemy headquarters?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10258
+#: scripts/scenario_62_chaos_of_war.lua:10131
 #, lua-format
 msgctxt "stationIntel-comms"
 msgid "%s primary station %s is located in sector %s."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10268
+#: scripts/scenario_62_chaos_of_war.lua:10141
 #, lua-format
 msgctxt "stationIntel-comms"
 msgid ""
@@ -1987,13 +1987,13 @@ msgid ""
 "%s primary station %s is located in sector %s."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10281
+#: scripts/scenario_62_chaos_of_war.lua:10154
 #, lua-format
 msgctxt "stationIntel-comms"
 msgid "%s primary station is off the grid."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10289
+#: scripts/scenario_62_chaos_of_war.lua:10162
 #, lua-format
 msgctxt "stationIntel-comms"
 msgid ""
@@ -2001,7 +2001,7 @@ msgid ""
 "%s primary station is off the grid."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10302
+#: scripts/scenario_62_chaos_of_war.lua:10175
 #, lua-format
 msgctxt "stationIntel-comms"
 msgid ""
@@ -2009,124 +2009,124 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10319
+#: scripts/scenario_62_chaos_of_war.lua:10192
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Can you send a supply drop via jump ship? (%d rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10328
-#: scripts/scenario_62_chaos_of_war.lua:11510
+#: scripts/scenario_62_chaos_of_war.lua:10201
+#: scripts/scenario_62_chaos_of_war.lua:11383
 msgctxt "stationAssist-comms"
 msgid "You need to set a waypoint before you can request backup."
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10335
+#: scripts/scenario_62_chaos_of_war.lua:10208
 msgctxt "stationAssist-comms"
 msgid "To which waypoint should we deliver your supplies?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10341
-#: scripts/scenario_62_chaos_of_war.lua:11503
+#: scripts/scenario_62_chaos_of_war.lua:10214
+#: scripts/scenario_62_chaos_of_war.lua:11376
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "WP %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10372
+#: scripts/scenario_62_chaos_of_war.lua:10245
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched a supply ship with a jump drive toward WP %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10381
-#: scripts/scenario_62_chaos_of_war.lua:10492
-#: scripts/scenario_62_chaos_of_war.lua:10587
-#: scripts/scenario_62_chaos_of_war.lua:10683
+#: scripts/scenario_62_chaos_of_war.lua:10254
+#: scripts/scenario_62_chaos_of_war.lua:10365
+#: scripts/scenario_62_chaos_of_war.lua:10460
+#: scripts/scenario_62_chaos_of_war.lua:10556
 msgctxt "needRep-comms"
 msgid "Not enough reputation!"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10398
+#: scripts/scenario_62_chaos_of_war.lua:10271
 msgctxt "stationAssist-comms"
 msgid "Please send reinforcements"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10404
-#: scripts/scenario_62_chaos_of_war.lua:10427
-#: scripts/scenario_62_chaos_of_war.lua:10518
-#: scripts/scenario_62_chaos_of_war.lua:10614
+#: scripts/scenario_62_chaos_of_war.lua:10277
+#: scripts/scenario_62_chaos_of_war.lua:10300
+#: scripts/scenario_62_chaos_of_war.lua:10391
+#: scripts/scenario_62_chaos_of_war.lua:10487
 msgctxt "stationAssist-comms"
 msgid "You need to set a waypoint before you can request reinforcements"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10411
+#: scripts/scenario_62_chaos_of_war.lua:10284
 msgctxt "stationAssist-comms"
 msgid "What kind of reinforcements would you like?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10418
+#: scripts/scenario_62_chaos_of_war.lua:10291
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Standard Adder MK5 (%d Rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10434
+#: scripts/scenario_62_chaos_of_war.lua:10307
 msgctxt "stationAssist-comms"
 msgid "To which waypoint should we dispatch the Adder MK5?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10442
-#: scripts/scenario_62_chaos_of_war.lua:10533
-#: scripts/scenario_62_chaos_of_war.lua:10629
+#: scripts/scenario_62_chaos_of_war.lua:10315
+#: scripts/scenario_62_chaos_of_war.lua:10406
+#: scripts/scenario_62_chaos_of_war.lua:10502
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Waypoint %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10480
-#: scripts/scenario_62_chaos_of_war.lua:10575
-#: scripts/scenario_62_chaos_of_war.lua:10671
+#: scripts/scenario_62_chaos_of_war.lua:10353
+#: scripts/scenario_62_chaos_of_war.lua:10448
+#: scripts/scenario_62_chaos_of_war.lua:10544
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to assist at waypoint %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10510
+#: scripts/scenario_62_chaos_of_war.lua:10383
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "MU52 Hornet (%d Rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10525
+#: scripts/scenario_62_chaos_of_war.lua:10398
 msgctxt "stationAssist-comms"
 msgid "To which waypoint should we dispatch the MU52 Hornet?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10606
+#: scripts/scenario_62_chaos_of_war.lua:10479
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Phobos T3 (%d Rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10621
+#: scripts/scenario_62_chaos_of_war.lua:10494
 msgctxt "stationAssist-comms"
 msgid "To which waypoint should we dispatch the Phobos T3?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10981
+#: scripts/scenario_62_chaos_of_war.lua:10854
 #, lua-format
 msgctxt "station-comms"
 msgid "Activate station defense fleet (%s rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:10992
+#: scripts/scenario_62_chaos_of_war.lua:10865
 #, lua-format
 msgctxt "station-comms"
 msgid "%s defense fleet\n"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11018
+#: scripts/scenario_62_chaos_of_war.lua:10891
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -2134,281 +2134,281 @@ msgid ""
 "activated"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11024
-#: scripts/scenario_62_chaos_of_war.lua:11072
-#: scripts/scenario_62_chaos_of_war.lua:11119
+#: scripts/scenario_62_chaos_of_war.lua:10897
+#: scripts/scenario_62_chaos_of_war.lua:10945
+#: scripts/scenario_62_chaos_of_war.lua:10992
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11042
+#: scripts/scenario_62_chaos_of_war.lua:10915
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Augment scan range with station sensors while docked (%i rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11064
+#: scripts/scenario_62_chaos_of_war.lua:10937
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "sensors increased by %i units"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11094
+#: scripts/scenario_62_chaos_of_war.lua:10967
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Overcharge Jump Drive (%s rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11110
+#: scripts/scenario_62_chaos_of_war.lua:10983
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Your jump drive has been overcharged to %ik"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11137
+#: scripts/scenario_62_chaos_of_war.lua:11010
 msgctxt "upgrade-comms"
 msgid "Your hull strength has been increased by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11140
+#: scripts/scenario_62_chaos_of_war.lua:11013
 msgctxt "upgrade-comms"
 msgid "You already have the hull strength upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11169
+#: scripts/scenario_62_chaos_of_war.lua:11042
 msgctxt "upgrade-comms"
 msgid "Your missile tube load time has been reduced by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11175
+#: scripts/scenario_62_chaos_of_war.lua:11048
 msgctxt "upgrade-comms"
 msgid "Your ship has no missile systems and thus cannot be upgraded"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11182
+#: scripts/scenario_62_chaos_of_war.lua:11055
 msgctxt "upgrade-comms"
 msgid "You already have the missile load speed upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11201
+#: scripts/scenario_62_chaos_of_war.lua:11074
 msgctxt "upgrade-comms"
 msgid ""
 "Your ship shields are now 20% stronger. They'll need to charge to their new "
 "higher capacity"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11207
+#: scripts/scenario_62_chaos_of_war.lua:11080
 msgctxt "upgrade-comms"
 msgid "Your ship has no shields and thus cannot be upgraded"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11211
+#: scripts/scenario_62_chaos_of_war.lua:11084
 msgctxt "upgrade-comms"
 msgid "You already have the shield upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11246
+#: scripts/scenario_62_chaos_of_war.lua:11119
 msgctxt "upgrade-comms"
 msgid "Your ship beam weapons damage has been increased by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11252
-#: scripts/scenario_62_chaos_of_war.lua:11298
+#: scripts/scenario_62_chaos_of_war.lua:11125
+#: scripts/scenario_62_chaos_of_war.lua:11171
 msgctxt "upgrade-comms"
 msgid "Your ship has no beam weapons and thus cannot be upgraded"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11257
+#: scripts/scenario_62_chaos_of_war.lua:11130
 msgctxt "upgrade-comms"
 msgid "You already have the beam damage upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11292
+#: scripts/scenario_62_chaos_of_war.lua:11165
 msgctxt "upgrade-comms"
 msgid "Your ship beam weapons range has been increased by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11303
+#: scripts/scenario_62_chaos_of_war.lua:11176
 msgctxt "upgrade-comms"
 msgid "You already have the beam range upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11314
+#: scripts/scenario_62_chaos_of_war.lua:11187
 msgctxt "upgrade-comms"
 msgid ""
 "Your ship batteries can now store 20% more energy. You'll need to charge "
 "them longer to use their full capacity"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11320
+#: scripts/scenario_62_chaos_of_war.lua:11193
 msgctxt "upgrade-comms"
 msgid "You already have the battery efficiency upgrade"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11332
+#: scripts/scenario_62_chaos_of_war.lua:11205
 msgctxt "upgrade-comms"
 msgid "Your maximum impulse top speed has been increased by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11336
+#: scripts/scenario_62_chaos_of_war.lua:11209
 msgctxt "upgrade-comms"
 msgid "You already have an upgraded impulse engine"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11350
+#: scripts/scenario_62_chaos_of_war.lua:11223
 msgctxt "upgrade-comms"
 msgid ""
 "Your ship's long range sensors have had their reach increased by 10 units"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11354
+#: scripts/scenario_62_chaos_of_war.lua:11227
 msgctxt "upgrade-comms"
 msgid "You already have upgraded long range sensors"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11364
+#: scripts/scenario_62_chaos_of_war.lua:11237
 msgctxt "upgrade-comms"
 msgid "Your maneuvering speed has been increased by 20%"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11368
+#: scripts/scenario_62_chaos_of_war.lua:11241
 msgctxt "upgrade-comms"
 msgid "You already have upgraded maneuvering speed"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11487
+#: scripts/scenario_62_chaos_of_war.lua:11360
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11501
+#: scripts/scenario_62_chaos_of_war.lua:11374
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Can you send a supply drop? (%d rep)"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11506
+#: scripts/scenario_62_chaos_of_war.lua:11379
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched a supply ship toward WP %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11534
+#: scripts/scenario_62_chaos_of_war.lua:11407
 #, lua-format
 msgctxt "defensePlatform-comms"
 msgid "Hi %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11557
+#: scripts/scenario_62_chaos_of_war.lua:11430
 msgctxt "defensePlatform-comms"
 msgid "Dock if you want anything"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11560
+#: scripts/scenario_62_chaos_of_war.lua:11433
 msgctxt "defensePlatform-comms"
 msgid "You must dock before we can do anything"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11562
+#: scripts/scenario_62_chaos_of_war.lua:11435
 msgctxt "defensePlatform-comms"
 msgid "Gotta dock first"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11565
+#: scripts/scenario_62_chaos_of_war.lua:11438
 msgctxt "defensePlatform-comms"
 msgid "Can't do anything for you unless you dock"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11567
+#: scripts/scenario_62_chaos_of_war.lua:11440
 msgctxt "defensePlatform-comms"
 msgid "Docking crew is standing by"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11568
+#: scripts/scenario_62_chaos_of_war.lua:11441
 msgctxt "defensePlatform-comms"
 msgid "Dock first, then talk"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11639
-#: scripts/scenario_62_chaos_of_war.lua:11742
+#: scripts/scenario_62_chaos_of_war.lua:11512
+#: scripts/scenario_62_chaos_of_war.lua:11615
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP %d"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11642
+#: scripts/scenario_62_chaos_of_war.lua:11515
 msgctxt "shipAssist-comms"
 msgid "routine system maintenance"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11643
+#: scripts/scenario_62_chaos_of_war.lua:11516
 msgctxt "shipAssist-comms"
 msgid "for idle ship gossip"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11644
+#: scripts/scenario_62_chaos_of_war.lua:11517
 msgctxt "shipAssist-comms"
 msgid "exterior paint touch-up"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11645
+#: scripts/scenario_62_chaos_of_war.lua:11518
 msgctxt "shipAssist-comms"
 msgid "exercise for continued fitness"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11646
+#: scripts/scenario_62_chaos_of_war.lua:11519
 msgctxt "shipAssist-comms"
 msgid "meditation therapy"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11647
+#: scripts/scenario_62_chaos_of_war.lua:11520
 msgctxt "shipAssist-comms"
 msgid "internal simulated flight routines"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11648
+#: scripts/scenario_62_chaos_of_war.lua:11521
 msgctxt "shipAssist-comms"
 msgid "digital dreamscape construction"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11651
+#: scripts/scenario_62_chaos_of_war.lua:11524
 msgctxt "shipAssist-comms"
 msgid "catching up on reading the latest war drama novel"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11655
+#: scripts/scenario_62_chaos_of_war.lua:11528
 msgctxt "shipAssist-comms"
 msgid "writing up results of bifurcated personality research"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11657
+#: scripts/scenario_62_chaos_of_war.lua:11530
 msgctxt "shipAssist-comms"
 msgid "categorizing nearby miniscule space particles"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11660
+#: scripts/scenario_62_chaos_of_war.lua:11533
 msgctxt "shipAssist-comms"
 msgid "continuing the count of visible stars from this region"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11662
+#: scripts/scenario_62_chaos_of_war.lua:11535
 msgctxt "shipAssist-comms"
 msgid "internal systems diagnostics"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11670
+#: scripts/scenario_62_chaos_of_war.lua:11543
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Direct fleet %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11676
+#: scripts/scenario_62_chaos_of_war.lua:11549
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Fleet %i consists of:\n"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11685
+#: scripts/scenario_62_chaos_of_war.lua:11558
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -2417,252 +2417,252 @@ msgid ""
 "What command should be given to fleet %i?"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11712
+#: scripts/scenario_62_chaos_of_war.lua:11585
 msgctxt "shipAssist-comms"
 msgid "Go offensive, attack all enemy targets"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11714
+#: scripts/scenario_62_chaos_of_war.lua:11587
 msgctxt "shipAssist-comms"
 msgid "Stop and do nothing"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11721
+#: scripts/scenario_62_chaos_of_war.lua:11594
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Fleet %s heading toward you to assist"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11728
+#: scripts/scenario_62_chaos_of_war.lua:11601
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Fleet %s is on an offensive rampage"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11733
+#: scripts/scenario_62_chaos_of_war.lua:11606
 msgctxt "shipAssist-comms"
 msgid "Stopping and defending"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11736
+#: scripts/scenario_62_chaos_of_war.lua:11609
 msgctxt "shipAssist-comms"
 msgid "Stopping and doing nothing"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11753
+#: scripts/scenario_62_chaos_of_war.lua:11626
 #, lua-format
 msgctxt "trade-comms"
 msgid "Traded your luxury for %s from %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11778
+#: scripts/scenario_62_chaos_of_war.lua:11651
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "%s Current cargo:"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11789
+#: scripts/scenario_62_chaos_of_war.lua:11662
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "     %s: %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11798
+#: scripts/scenario_62_chaos_of_war.lua:11671
 msgctxt "inventory-shipLog"
 msgid "     Empty"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:11801
+#: scripts/scenario_62_chaos_of_war.lua:11674
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "Available space: %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12065
+#: scripts/scenario_62_chaos_of_war.lua:11938
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s wins with a score of %f!\n"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12072
+#: scripts/scenario_62_chaos_of_war.lua:11945
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s:%f "
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12215
+#: scripts/scenario_62_chaos_of_war.lua:12088
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "H:%i K:%i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12221
+#: scripts/scenario_62_chaos_of_war.lua:12094
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s E:%i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12228
+#: scripts/scenario_62_chaos_of_war.lua:12101
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s B:%i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12235
+#: scripts/scenario_62_chaos_of_war.lua:12108
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12242
+#: scripts/scenario_62_chaos_of_war.lua:12115
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12321
+#: scripts/scenario_62_chaos_of_war.lua:12194
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid ""
 "[%s in %s] We detect one or more enemies nearby. At least one is of type %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12515
+#: scripts/scenario_62_chaos_of_war.lua:12388
 #, lua-format
 msgctxt "-tabRelay&Ops&Helms&Tactical"
 msgid "%s in %s"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12559
+#: scripts/scenario_62_chaos_of_war.lua:12432
 msgctxt "inventory-buttonRelay"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12573
+#: scripts/scenario_62_chaos_of_war.lua:12446
 msgctxt "inventory-buttonOperations"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12666
-#: scripts/scenario_62_chaos_of_war.lua:12729
+#: scripts/scenario_62_chaos_of_war.lua:12539
+#: scripts/scenario_62_chaos_of_war.lua:12602
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12678
-#: scripts/scenario_62_chaos_of_war.lua:12743
+#: scripts/scenario_62_chaos_of_war.lua:12551
+#: scripts/scenario_62_chaos_of_war.lua:12616
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12775
+#: scripts/scenario_62_chaos_of_war.lua:12648
 msgctxt "coolant-msgEngineer"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12789
+#: scripts/scenario_62_chaos_of_war.lua:12662
 msgctxt "coolant-msgEngineer+"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12806
+#: scripts/scenario_62_chaos_of_war.lua:12679
 msgctxt "damage-msgEngineer"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12820
+#: scripts/scenario_62_chaos_of_war.lua:12693
 msgctxt "damage-msgEngineer+"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12834
+#: scripts/scenario_62_chaos_of_war.lua:12707
 msgctxt "damage-msgEngineer"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12848
+#: scripts/scenario_62_chaos_of_war.lua:12721
 msgctxt "damage-msgEngineer+"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12862
+#: scripts/scenario_62_chaos_of_war.lua:12735
 msgctxt "damage-msgEngineer"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12876
+#: scripts/scenario_62_chaos_of_war.lua:12749
 msgctxt "damage-msgEngineer+"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12892
+#: scripts/scenario_62_chaos_of_war.lua:12765
 msgctxt "damage-msgEngineer"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12906
+#: scripts/scenario_62_chaos_of_war.lua:12779
 msgctxt "damage-msgEngineer+"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12922
+#: scripts/scenario_62_chaos_of_war.lua:12795
 msgctxt "damage-msgEngineer"
 msgid "Self destruct system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12936
+#: scripts/scenario_62_chaos_of_war.lua:12809
 msgctxt "damage-msgEngineer+"
 msgid "Self destruct system has been damaged"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12971
+#: scripts/scenario_62_chaos_of_war.lua:12844
 msgctxt "damage-msgEngineer"
 msgid "Tube damage has caused tube load time to increase"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:12985
+#: scripts/scenario_62_chaos_of_war.lua:12858
 msgctxt "damage-msgEngineer+"
 msgid "Tube damage has caused tube load time to increase"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13004
+#: scripts/scenario_62_chaos_of_war.lua:12877
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13016
+#: scripts/scenario_62_chaos_of_war.lua:12889
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13053
+#: scripts/scenario_62_chaos_of_war.lua:12926
 msgctxt "coolant-msgEngineer"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13065
+#: scripts/scenario_62_chaos_of_war.lua:12938
 msgctxt "coolant-msgEngineer+"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13122
+#: scripts/scenario_62_chaos_of_war.lua:12995
 msgctxt "-buttonEngineer"
 msgid "Damage Report"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13157
+#: scripts/scenario_62_chaos_of_war.lua:13030
 msgctxt "damage-msgEngineer"
 msgid ""
 "\n"
 "Weapon tube load time degraded"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13179
+#: scripts/scenario_62_chaos_of_war.lua:13052
 msgctxt "damage-buttonEngineer"
 msgid "Damage Report"
 msgstr ""
 
-#: scripts/scenario_62_chaos_of_war.lua:13214
+#: scripts/scenario_62_chaos_of_war.lua:13087
 msgctxt "damage-msgEngineer+"
 msgid ""
 "\n"
