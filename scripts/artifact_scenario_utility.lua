@@ -477,7 +477,7 @@ local function shieldHealth(config, spec, p, self)
                 else
                     p:setSystemHealth(
                         "rearshield",
-                        math.max(-1, health_front - 0.05)
+                        math.max(-1, health_rear - 0.05)
                     )
                     notify(
                         p,
@@ -503,7 +503,7 @@ local function shieldHealth(config, spec, p, self)
                 else
                     p:setSystemHealthMax(
                         "rearshield",
-                        math.max(-1, max_front - 0.05)
+                        math.max(-1, max_rear - 0.05)
                     )
                     notify(
                         p,
