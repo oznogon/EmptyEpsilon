@@ -68,25 +68,30 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
 
     // 5U tactical radar with piloting features.
     radar = new GuiRadarView(this, "TACTICAL_RADAR", &targets);
-    radar->setPosition(0, 0, sp::Alignment::Center)->setSize(GuiElement::GuiSizeMatchHeight, 650);
-    radar->setRangeIndicatorStepSize(1000.0)->shortRange()->enableGhostDots()->enableWaypoints()->enableCallsigns()->enableHeadingIndicators()->setStyle(GuiRadarView::Circular);
-    radar->setCallbacks(
-        [this](sp::io::Pointer::Button button, glm::vec2 position) {
-            auto last_target = targets.get();
-            targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
-            if (my_spaceship && targets.get() && (targets.get() != last_target)) {
-                my_player_info->commandSetCommsTarget(targets.get());
-                my_player_info->commandSetBeamTarget(targets.get());
-                my_player_info->commandSetMissileTarget(targets.get());
-                drag_rotate = false;
-            } else if (auto transform = my_spaceship.getComponent<sp::Transform>()) {
-                my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
-                drag_rotate = true;
-            }
-        },
-        [this](glm::vec2 position) {
-            if (drag_rotate) {
-                if (auto transform = my_spaceship.getComponent<sp::Transform>())
+    radar
+        ->setRangeIndicatorStepSize(1000.0f)
+        ->shortRange()
+        ->enableGhostDots()
+        ->enableWaypoints()
+        ->enableCallsigns()
+        ->enableHeadingIndicators()
+        ->setStyle(GuiRadarView::Circular)
+        ->setCallbacks(
+            // Mouse down
+            [this](sp::io::Pointer::Button button, glm::vec2 position)
+            {
+                auto last_target = targets.get();
+                targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
+                if (!targets.get()) targets.set(last_target);
+                if (my_spaceship && targets.get() && (targets.get() != last_target))
+                {
+                    my_player_info->commandSetCommsTarget(targets.get());
+                    my_player_info->commandSetBeamTarget(targets.get());
+                    my_player_info->commandSetMissileTarget(targets.get());
+                    drag_rotate = false;
+                }
+                else if (auto transform = my_spaceship.getComponent<sp::Transform>())
+                {
                     my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
                     drag_rotate = true;
                 }
@@ -185,14 +190,14 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
     );
     clear_target
         ->setIcon("gui/icons/lock")
-        ->setPosition(250.0f, 20.0f, sp::Alignment::TopCenter)
-        ->setSize(110.0f, 50.0f);
+        ->setPosition(30.0f, 70.0f, sp::Alignment::TopCenter)
+        ->setSize(110.0f, GuiElement::GuiSizeRow);
 
     // Missile lock button near top right of left panel.
     lock_aim = new AimLockButton(this, "LOCK_AIM", tube_controls, missile_aim);
     lock_aim
-        ->setPosition(250.0f, 70.0f, sp::Alignment::TopCenter)
-        ->setSize(110.0f, 50.0f);
+        ->setPosition(140.0f, 70.0f, sp::Alignment::TopCenter)
+        ->setSize(110.0f, GuiElement::GuiSizeRow);
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;

@@ -95,6 +95,7 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
             {
                 auto last_target = targets.get();
                 targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
+                if (!targets.get()) targets.set(last_target);
                 if (my_spaceship && targets.get() && (targets.get() != last_target))
                 {
                     my_player_info->commandSetBeamTarget(targets.get());
@@ -198,8 +199,8 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
     );
     clear_target
         ->setIcon("gui/icons/lock")
-        ->setPosition(140.0f, 20.0f, sp::Alignment::TopCenter)
-        ->setSize(110.0f, 50.0f);
+        ->setPosition(100.0f, 20.0f, sp::Alignment::TopCenter)
+        ->setSize(150.0f, GuiElement::GuiSizeRow);
 
     // Beam weapons autofire safety toggle.
     beam_safety = new GuiToggleButton(tactical_controls, "BEAM_SAFETY", tr("Autofire"),
