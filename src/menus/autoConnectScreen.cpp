@@ -28,7 +28,7 @@ AutoConnectScreen::AutoConnectScreen(std::vector<AutoConnectPosition> positions,
         scanner->scanLocalNetwork();
     }
 
-    status_label = new GuiLabel(this, "STATUS", tr("Searching for server..."), 50.0f);
+    status_label = new GuiLabel(this, "STATUS", tr("autoconnect-client-scanning", "Searching for server..."), 50.0f);
     status_label
         ->setPosition(0.0f, 300.0f, sp::Alignment::TopCenter)
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
@@ -95,7 +95,10 @@ void AutoConnectScreen::update(float delta)
             }
 
             LOG(Info, "[autoconnect] Connecting to server at " + autoconnect_address + ":" + string(autoconnect_port));
-            status_label->setText(tr("Using autoconnect server ") + autoconnect_address + ":" + string(autoconnect_port));
+            status_label->setText(tr("autoconnect-client-scanning", "Using autoconnect server {address}:{port}").format({
+                {"address", autoconnect_address},
+                {"port", string(autoconnect_port)}
+            }));
             connect_to_address = autoconnect_address;
             connect_to_port = autoconnect_port;
             tried_password = false;
@@ -108,7 +111,7 @@ void AutoConnectScreen::update(float delta)
             for (auto server : serverList) {
                 if (name_filter != "" && name_filter != server.name) continue;
 
-                status_label->setText(tr("Found server ") + server.name);
+                status_label->setText(tr("autoconnect-client-scanning", "Found server {name}").format({{"name", server.name}}));
                 connect_to_address = server.address;
                 connect_to_port = DEFAULT_SERVER_PORT;
                 tried_password = false;
@@ -117,7 +120,7 @@ void AutoConnectScreen::update(float delta)
                 return;
             }
 
-            status_label->setText(tr("Searching for server..."));
+            status_label->setText(tr("autoconnect-client-scanning", "Searching for server..."));
         }
     }
     else
@@ -127,9 +130,9 @@ void AutoConnectScreen::update(float delta)
         case GameClient::Connecting:
         case GameClient::Authenticating:
             if (!connect_to_address.getHumanReadable().empty())
-                status_label->setText(tr("Connecting") + ": " + connect_to_address.getHumanReadable()[0]);
+                status_label->setText(tr("autoconnect-client-connecting", "Connecting: {address}").format({{"address", connect_to_address.getHumanReadable()[0]}}));
             else
-                status_label->setText(tr("Connecting") + "...");
+                status_label->setText(tr("autoconnect-client-connecting", "Connecting..."));
             break;
         case GameClient::WaitingForPassword:
             if (!tried_password) {
@@ -162,9 +165,9 @@ void AutoConnectScreen::update(float delta)
                 {
                     my_player_info->commandSetName(PreferencesManager::get("username"));
                     if (!connect_to_address.getHumanReadable().empty())
-                        status_label->setText(tr("Waiting for ship on ") + connect_to_address.getHumanReadable()[0] + "...");
+                        status_label->setText(tr("autoconnect-client-connected", "Waiting for ship on {address}...").format({{"address", connect_to_address.getHumanReadable()[0]}}));
                     else
-                        status_label->setText(tr("Waiting for ship..."));
+                        status_label->setText(tr("autoconnect-client-connected", "Waiting for ship..."));
 
                     if (!my_spaceship)
                     {
@@ -200,7 +203,7 @@ void AutoConnectScreen::update(float delta)
                     }
                 }
                 else
-                    status_label->setText(tr("Connected, waiting for game data..."));
+                    status_label->setText(tr("autoconnect-client-connected", "Connected, waiting for game data..."));
             }
             break;
         }
@@ -316,5 +319,5 @@ string AutoConnectPosition::describe()
     if (is_main_screen) return tr("Main screen");
     for (auto pos : crew_positions) return getCrewPositionName(pos);
 
-    return "None";
+    return tr("autoconnect-position", "None");
 }

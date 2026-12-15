@@ -114,7 +114,7 @@ void TutorialGame::createScreens()
         ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
         ->setSize(860.0f /* 900.0f - 40.0f */, 160.0f /* 200.0f - 40.0f */);
 
-    next_button = new GuiButton(frame, "", tr("Next"),
+    next_button = new GuiButton(frame, "", tr("tutorial-next-step", "Next"),
         [this]()
         {
             LuaConsole::checkResult(_onNext.call<void>());
@@ -126,7 +126,7 @@ void TutorialGame::createScreens()
 
     if (repeated_tutorial)
     {
-        (new GuiButton(this, "", tr("Reset"),
+        (new GuiButton(this, "", tr("tutorial-restart", "Reset"),
             []()
             {
                 finish();
