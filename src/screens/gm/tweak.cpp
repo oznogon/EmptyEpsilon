@@ -4476,6 +4476,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             return ui->value_entry->getText().toFloat();
         };
     }
+    ADD_LABEL(tr("tweak-text", "Speed/acceleration of 1 = 0.06U/min, 20 = 1.2U/min"));
     ADD_LABEL(tr("tweak-text", "Impulse engine system"));
     ADD_SHIP_SYSTEM_TWEAK(ImpulseEngine);
     addPageToGroup(position_movement_group);
@@ -4658,6 +4659,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VECTOR_ANGLE_SLIDER_TWEAK(tr("tweak-text", "Turret arc:"), Mounts, mounts, turret_arc);
     ADD_VECTOR_ROTATION_TWEAK_GS(tr("tweak-text", "Turret direction:"), Mounts, mounts, getTurretDirection, setTurretDirection);
     ADD_VECTOR_NUM_TEXT_TWEAK(tr("tweak-text", "Turret rotation rate:"), Mounts, mounts, turret_rotation_rate);
+    ADD_LABEL(tr("tweak-text", "Rotation rate of 0.1 = 6 deg./sec., 1.0 = 60 deg./sec."));
 
     ADD_LABEL(tr("tweak-text", "Beam weapons system"));
     ADD_SHIP_SYSTEM_TWEAK(BeamWeaponSys);

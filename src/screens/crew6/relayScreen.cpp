@@ -239,7 +239,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
     (new GuiTextTooltip(cancel_button, "CANCEL_MODE_TIP", tr("tooltips", "Cancel the current action (waypoint placement or probe launch).")))->setWidth();
 
     // Open comms button.
-    auto* open_comms = new GuiOpenCommsButton(option_buttons, "OPEN_COMMS_BUTTON", allow_comms == true ? tr("Open comms") : tr("Link to comms"), &targets);
+    auto* open_comms = new GuiOpenCommsButton(option_buttons, "OPEN_COMMS_BUTTON", allow_comms == true ? tr("comms-button", "Open comms") : tr("comms-button", "Link to comms"), &targets);
     open_comms->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow);
     (new GuiTextTooltip(open_comms, "OPEN_COMMS_TIP", tr("tooltips", "Open a communications channel with the selected target.")))->setWidth();
 

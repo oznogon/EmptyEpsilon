@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Empty Epsilon\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-03 20:06+0100\n"
-"Last-Translator: muerteFR\n"
+"PO-Revision-Date: 2026-12-15 11:41-0800\n"
+"Last-Translator: oznogon\n"
 "Language-Team: muerteFR\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
@@ -208,13 +208,15 @@ msgstr "HVLI"
 msgid "setting"
 msgstr "Réglage"
 
-#: src/tutorialGame.cpp:118
+#: src/tutorialGame.cpp:117
+msgctxt "tutorial-next-step"
 msgid "Next"
 msgstr "Suivant"
 
-#: src/tutorialGame.cpp:130
+#: src/tutorialGame.cpp:129
+msgctxt "tutorial-restart"
 msgid "Reset"
-msgstr "Réinitialiser"
+msgstr "Recommencer"
 
 #: src/menus/joinServerMenu.cpp:19
 msgctxt "connectserver"
@@ -251,7 +253,7 @@ msgstr "Toujours connecté"
 #: src/menus/serverBrowseMenu.cpp:26
 msgctxt "game_client_disconnect_reason"
 msgid "failed to connect to server"
-msgstr "échec de connexion au serveur"
+msgstr "Échec de connexion au serveur"
 
 #: src/menus/serverBrowseMenu.cpp:28
 msgctxt "game_client_disconnect_reason"
@@ -271,7 +273,7 @@ msgstr "Délai écoulé"
 #: src/menus/serverBrowseMenu.cpp:34
 msgctxt "game_client_disconnect_reason"
 msgid "unknown"
-msgstr "Inconnu"
+msgstr "Cause inconnue"
 
 #: src/menus/serverBrowseMenu.cpp:36
 msgctxt "game_client_disconnect_reason"
@@ -1073,6 +1075,11 @@ msgstr "Écran principal"
 msgid "Ship window"
 msgstr "Vue du vaisseau"
 
+#: src/menus/autoConnectScreen.cpp:322
+msgctxt "autoconnect-position"
+msgid "None"
+msgstr "Aucun"
+
 #: src/menus/shipSelectionScreen.cpp:1187
 msgid "Alternative options"
 msgstr "Options alternatives"
@@ -1107,33 +1114,46 @@ msgstr "Aucun membre d'équipage affecté"
 msgid "Main screen (split)"
 msgstr "Écran principal (divisé)"
 
-#: src/menus/autoConnectScreen.cpp:31 src/menus/autoConnectScreen.cpp:116
+#: src/menus/autoConnectScreen.cpp:31
+#: src/menus/autoConnectScreen.cpp:123
+msgctxt "autoconnect-client-scanning"
 msgid "Searching for server..."
 msgstr "Recherche du serveur..."
 
-#: src/menus/autoConnectScreen.cpp:94
-msgid "Using autoconnect server "
-msgstr "Utilisation du serveur de connexion automatique "
+#: src/menus/autoConnectScreen.cpp:98
+msgctxt "autoconnect-client-scanning"
+msgid "Using autoconnect server {address}:{port}"
+msgstr "Connexion automatique au serveur {address}:{port}"
 
-#: src/menus/autoConnectScreen.cpp:107
-msgid "Found server "
-msgstr "Serveur trouvé "
+#: src/menus/autoConnectScreen.cpp:114
+msgctxt "autoconnect-client-scanning"
+msgid "Found server {name}"
+msgstr "Serveur trouvé : {name}"
 
-#: src/menus/autoConnectScreen.cpp:126 src/menus/autoConnectScreen.cpp:128
-msgid "Connecting"
-msgstr "Connexion"
+#: src/menus/autoConnectScreen.cpp:133
+msgctxt "autoconnect-client-connecting"
+msgid "Connecting: {address}"
+msgstr "Connexion en cours : {address}"
 
-#: src/menus/autoConnectScreen.cpp:161
-msgid "Waiting for ship on "
-msgstr "En attente du vaisseau sur "
+#: src/menus/autoConnectScreen.cpp:135
+msgctxt "autoconnect-client-connecting"
+msgid "Connecting..."
+msgstr "Connexion en cours..."
 
-#: src/menus/autoConnectScreen.cpp:163
+#: src/menus/autoConnectScreen.cpp:168
+msgctxt "autoconnect-client-connected"
+msgid "Waiting for ship on {address}..."
+msgstr "En attente d’un vaisseau sur {address}..."
+
+#: src/menus/autoConnectScreen.cpp:170
+msgctxt "autoconnect-client-connected"
 msgid "Waiting for ship..."
-msgstr "En attente du vaisseau..."
+msgstr "En attente d’un vaisseau..."
 
-#: src/menus/autoConnectScreen.cpp:199
+#: src/menus/autoConnectScreen.cpp:206
+msgctxt "autoconnect-client-connected"
 msgid "Connected, waiting for game data..."
-msgstr "Connecté, attente des données de jeu..."
+msgstr "Connecté, en attente des données de jeu..."
 
 #: src/menus/hotkeyMenu.cpp:52
 msgid "Keyboard"
@@ -1368,7 +1388,7 @@ msgstr "Secteur"
 #: src/screens/gm/gameMasterScreen.cpp:336
 #: src/screens/gm/limitedGameMasterScreen.cpp:1160
 msgid "Clock"
-msgstr "Horloge "
+msgstr "Horloge"
 
 #: src/screens/spectatorScreen.cpp:116
 msgctxt "gmTweak"
@@ -1457,9 +1477,11 @@ msgstr "Ensemble de marqueurs 4"
 msgid "Show as route"
 msgstr "Afficher comme route"
 
-#: src/screens/crew4/operationsScreen.cpp:135
-#: src/screens/crew6/relayScreen.cpp:200
 #: src/screenComponents/openCommsButton.cpp:31
+#: src/screens/crew4/operationsScreen.cpp:135
+#: src/screens/crew6/relayScreen.cpp:242
+#: src/screens/crew1/singlePilotScreen.cpp:149
+msgctxt "comms-button"
 msgid "Open comms"
 msgstr "Ouvrir comm."
 
@@ -1476,7 +1498,7 @@ msgstr "Supprimer le marqueur"
 #: src/screens/crew4/operationsScreen.cpp:157
 #: src/screens/crew6/relayScreen.cpp:295
 msgid "Reputation"
-msgstr "Réputation "
+msgstr "Réputation"
 
 #: src/screens/crew4/tacticalScreen.cpp:159
 #: src/screens/crew6/weaponsScreen.cpp:126
@@ -1808,8 +1830,9 @@ msgstr "Faction"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/screens/crew6/relayScreen.cpp:200
 #: src/screenComponents/openCommsButton.cpp:31
+#: src/screens/crew6/relayScreen.cpp:242
+msgctxt "comms-button"
 msgid "Link to comms"
 msgstr "Lier aux communications"
 
@@ -1891,10 +1914,6 @@ msgstr "Fonctions"
 msgctxt "helmsTab"
 msgid "Utility beam"
 msgstr "Faisceau utilitaire"
-
-#: src/screens/crew1/singlePilotScreen.cpp:148
-msgid "Open Comms"
-msgstr "Ouvrir Comm."
 
 #: src/screens/crew1/singlePilotScreen.cpp:190
 #: src/screens/crew1/singlePilotScreen.cpp:357
@@ -3490,6 +3509,11 @@ msgstr "{callsign} - Communiquer comme {target}"
 msgid "Unknown"
 msgstr "Inconnu"
 
+#: src/screenComponents/dockingButton.cpp:143
+msgctxt "docking-target-callsign"
+msgid "Unknown"
+msgstr "Non identifié"
+
 #: src/screens/gm/tweak.cpp:106
 msgctxt "damage_type"
 msgid "Energy"
@@ -4036,6 +4060,11 @@ msgctxt "tweak-text"
 msgid "Impulse engine system"
 msgstr "Système de propulsion à impulsion"
 
+#: src/screens/gm/tweak.cpp:4479
+msgctxt "tweak-text"
+msgid "Speed/acceleration of 1 = 0.06U/min, 20 = 1.2U/min"
+msgstr "Vit. d'accélération/décel. : 1 = 0,06 u/min ; 16,67 = 1 u/min ; 20 = 1,2 u/min"
+
 #: src/screens/gm/tweak.cpp:3576
 msgctxt "tweak-text"
 msgid "Impulse command"
@@ -4293,6 +4322,11 @@ msgstr "Direction de la tourelle :"
 msgctxt "tweak-text"
 msgid "Turret rotation rate:"
 msgstr "Vitesse de rotation de la tourelle :"
+
+#: src/screens/gm/tweak.cpp:4662
+msgctxt "tweak-text"
+msgid "Rotation rate of 0.1 = 6 deg./sec., 1.0 = 60 deg./sec."
+msgstr "Vitesse de rotation : 1,0 = 60°/s."
 
 #: src/screens/gm/tweak.cpp:3682
 msgctxt "tweak-tab"
@@ -6460,6 +6494,15 @@ msgctxt "tweak-tab"
 msgid "Science description"
 msgstr "Description scientifique"
 
+#: src/screens/gm/tweak.cpp:6798
+msgctxt "tweak-text"
+msgid ""
+"Entity will be fully scanned from the start, unless a Scan State component "
+"is added"
+msgstr ""
+"L'entité sera entièrement scannée dès le début, sauf si un composant « État "
+"du scan » est ajouté"
+
 #: src/screens/gm/tweak.cpp:5100
 msgctxt "tweak-science-description"
 msgid "Science descriptions shown at different scan levels."
@@ -6752,10 +6795,12 @@ msgid "{faction} wins"
 msgstr "{faction} gagne"
 
 #: src/screenComponents/openCommsButton.cpp:33
+msgctxt "comms-button"
 msgid "No comms target"
 msgstr "Aucune cible de communication"
 
 #: src/screenComponents/openCommsButton.cpp:35
+msgctxt "comms-button"
 msgid "Transmitting..."
 msgstr "Transmission en cours..."
 
