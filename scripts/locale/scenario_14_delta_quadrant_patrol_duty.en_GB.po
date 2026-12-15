@@ -7,10 +7,7 @@ msgid ""
 "Patrol between three stations in the Delta quadrant to protect from enemies\n"
 "\n"
 "Version 8"
-msgstr ""
-"Patrol between three stations in the Delta quadrant to protect from enemies\n"
-"\n"
-"Version 8"
+msgstr "Patrol between three stations in the Delta quadrant to protect from enemies\n\nVersion 8"
 
 # Scenario setting
 msgctxt "setting"
@@ -128,9 +125,7 @@ msgctxt "setting"
 msgid ""
 "Determines whether or not there is a fixed time limit for the game and its "
 "duration"
-msgstr ""
-"Determines whether or not there is a fixed time limit for the game and its "
-"duration"
+msgstr "Determines whether or not there is a fixed time limit for the game and its duration"
 
 msgctxt "Timed"
 msgid "No"
@@ -156,432 +151,378 @@ msgctxt "Timed"
 msgid "Thirty minute time limit"
 msgstr "Thirty minute time limit"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:240
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4394
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5512
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6658
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:241
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4238
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5356
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6502
 msgctxt "buttonGM"
 msgid "Start plot 2 sick Kojak"
 msgstr "Start plot 2 sick Kojak"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:241
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4418
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5648
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5674
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5714
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6664
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:242
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4262
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5492
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5518
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5558
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6508
 msgctxt "buttonGM"
 msgid "Start p 3 McNabbit ride"
 msgstr "Start p 3 McNabbit ride"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:242
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4434
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6670
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:243
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4278
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6514
 msgctxt "buttonGM"
 msgid "St p4 Lisbon's stowaway"
 msgstr "St p4 Lisbon's stowaway"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:243
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4441
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6675
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:244
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4285
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6519
 msgctxt "buttonGM"
 msgid "Start plot 5"
 msgstr "Start plot 5"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:244
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4402
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6680
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:245
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4246
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6524
 msgctxt "buttonGM"
 msgid "Strt plot 8 Sheila dies"
 msgstr "Strt plot 8 Sheila dies"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:245
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4410
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6685
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:246
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4254
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6529
 msgctxt "buttonGM"
 msgid "Start plot 9 ambush"
 msgstr "Start plot 9 ambush"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:246
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4426
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6690
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:247
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4270
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6534
 msgctxt "buttonGM"
 msgid "Start plot 10 ambush"
 msgstr "Start plot 10 ambush"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:247
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4627
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6700
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:248
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4471
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6544
 msgctxt "buttonGM"
 msgid "Skip to defend U.P."
 msgstr "Skip to defend U.P."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:248
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4818
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6710
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:249
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4662
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6554
 msgctxt "buttonGM"
 msgid "Skip to destroy S.C."
 msgstr "Skip to destroy S.C."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:747
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:591
 msgctxt "orders-comms"
 msgid ""
 "Patrol Asimov, Utopia Planitia and Armstrong stations. Defend if enemies "
 "attack. Dock with each station at the end of each patrol leg"
-msgstr ""
-"Patrol Asimov, Utopia Planitia and Armstrong stations. Defend if enemies "
-"attack. Dock with each station at the end of each patrol leg"
+msgstr "Patrol Asimov, Utopia Planitia and Armstrong stations. Defend if enemies attack. Dock with each station at the end of each patrol leg"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:864
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:708
 msgctxt "scienceDescription-artifact"
 msgid "Unusual object"
 msgstr "Unusual object"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:867
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:711
 msgctxt "scienceDescription-artifact"
 msgid "Potential object of scientific research"
 msgstr "Potential object of scientific research"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:879
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:723
 msgctxt "scienceDescription-artifact"
 msgid "Object outside of normal parameters"
 msgstr "Object outside of normal parameters"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:880
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:724
 msgctxt "scienceDescription-artifact"
 msgid "Good research material"
 msgstr "Good research material"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1623
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1467
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1577
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1685
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract platinum, tritanium and dilithium from these "
+"rocks. Come get some if you want some"
+msgstr "We've been able to extract platinum, tritanium and dilithium from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1476
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1584
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1694
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract platinum and tritanium from these rocks. Come get "
+"some if you want some"
+msgstr "We've been able to extract platinum and tritanium from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1485
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1591
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1703
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract platinum and dilithium from these rocks. Come get "
+"some if you want some"
+msgstr "We've been able to extract platinum and dilithium from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1494
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1598
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1712
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract tritanium and dilithium from these rocks. Come "
+"get some if you want some"
+msgstr "We've been able to extract tritanium and dilithium from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1501
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1604
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1719
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract dilithium from these rocks. Come get some if you "
+"want some"
+msgstr "We've been able to extract dilithium from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1508
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1610
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1726
+msgctxt "stationsKrk-comms"
+msgid ""
+"We've been able to extract platinum from these rocks. Come get some if you "
+"want some"
+msgstr "We've been able to extract platinum from these rocks. Come get some if you want some"
+
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1515
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1616
 #: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1733
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1841
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract platinum, tritanium and dilithium from these "
-"rocks. Come get some if you want some"
-msgstr ""
-"We've been able to extract platinum, tritanium and dilithium from these "
-"rocks. Come get some if you want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1632
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1740
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1850
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract platinum and tritanium from these rocks. Come get "
-"some if you want some"
-msgstr ""
-"We've been able to extract platinum and tritanium from these rocks. Come get "
-"some if you want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1641
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1747
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1859
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract platinum and dilithium from these rocks. Come get "
-"some if you want some"
-msgstr ""
-"We've been able to extract platinum and dilithium from these rocks. Come get "
-"some if you want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1650
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1754
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1868
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract tritanium and dilithium from these rocks. Come "
-"get some if you want some"
-msgstr ""
-"We've been able to extract tritanium and dilithium from these rocks. Come "
-"get some if you want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1657
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1760
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1875
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract dilithium from these rocks. Come get some if you "
-"want some"
-msgstr ""
-"We've been able to extract dilithium from these rocks. Come get some if you "
-"want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1664
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1766
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1882
-msgctxt "stationsKrk-comms"
-msgid ""
-"We've been able to extract platinum from these rocks. Come get some if you "
-"want some"
-msgstr ""
-"We've been able to extract platinum from these rocks. Come get some if you "
-"want some"
-
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1671
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1772
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1889
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract tritanium from these rocks. Come get some if you "
 "want some"
-msgstr ""
-"We've been able to extract tritanium from these rocks. Come get some if you "
-"want some"
+msgstr "We've been able to extract tritanium from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1678
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1522
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract cobalt from these rocks. Come get some if you "
 "want some"
-msgstr ""
-"We've been able to extract cobalt from these rocks. Come get some if you "
-"want some"
+msgstr "We've been able to extract cobalt from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1687
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1531
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract cobalt and dilithium from these rocks. Come get "
 "some if you want some"
-msgstr ""
-"We've been able to extract cobalt and dilithium from these rocks. Come get "
-"some if you want some"
+msgstr "We've been able to extract cobalt and dilithium from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1779
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1898
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1623
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1742
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract tritanium and gold from these rocks. Come get "
 "some if you want some"
-msgstr ""
-"We've been able to extract tritanium and gold from these rocks. Come get "
-"some if you want some"
+msgstr "We've been able to extract tritanium and gold from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1786
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1907
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1630
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1751
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract gold and dilithium from these rocks. Come get "
 "some if you want some"
-msgstr ""
-"We've been able to extract gold and dilithium from these rocks. Come get "
-"some if you want some"
+msgstr "We've been able to extract gold and dilithium from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1792
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1914
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1636
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1758
 msgctxt "stationsKrk-comms"
 msgid ""
 "We've been able to extract gold from these rocks. Come get some if you want "
 "some"
-msgstr ""
-"We've been able to extract gold from these rocks. Come get some if you want "
-"some"
+msgstr "We've been able to extract gold from these rocks. Come get some if you want some"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2049
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1893
 #, lua-format
 msgid "station chosen: %s"
 msgstr "station chosen: %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2067
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1911
 #, lua-format
 msgid "transport model: %s"
 msgstr "transport model: %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2099
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2106
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2114
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2122
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2130
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1943
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1950
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1958
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1966
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1974
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Optional:\n"
-msgstr ""
-"\n"
-"Optional:\n"
+msgstr "\nOptional:\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2141
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1985
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   %i Minutes remain in game"
-msgstr ""
-"\n"
-"   %i Minutes remain in game"
+msgstr "\n   %i Minutes remain in game"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2146
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1990
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Patrol mission complete"
-msgstr ""
-"\n"
-"Patrol mission complete"
+msgstr "\nPatrol mission complete"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2155
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:1999
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   patrol is %.2f percent complete"
-msgstr ""
-"\n"
-"   patrol is %.2f percent complete"
+msgstr "\n   patrol is %.2f percent complete"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2175
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2019
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Least patrolled station: Utopia Panitia"
-msgstr ""
-"\n"
-"   Least patrolled station: Utopia Panitia"
+msgstr "\n   Least patrolled station: Utopia Panitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2181
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2025
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Most patrolled station: Utopia Planitia"
-msgstr ""
-"\n"
-"   Most patrolled station: Utopia Planitia"
+msgstr "\n   Most patrolled station: Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2195
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2039
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Least patrolled station: Asimov"
-msgstr ""
-"\n"
-"   Least patrolled station: Asimov"
+msgstr "\n   Least patrolled station: Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2201
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2045
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Most patrolled station: Asimov"
-msgstr ""
-"\n"
-"   Most patrolled station: Asimov"
+msgstr "\n   Most patrolled station: Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2212
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2056
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Least patrolled station: Armstrong"
-msgstr ""
-"\n"
-"   Least patrolled station: Armstrong"
+msgstr "\n   Least patrolled station: Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2218
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2062
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   Most patrolled station: Armstrong"
-msgstr ""
-"\n"
-"   Most patrolled station: Armstrong"
+msgstr "\n   Most patrolled station: Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2243
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2087
 #, lua-format
 msgctxt "defTelemetry-comms"
 msgid "Establish defensive telemetry link (%i rep)"
 msgstr "Establish defensive telemetry link (%i rep)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2255
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2099
 msgctxt "defTelemetry-comms"
 msgid ""
 "Automated telemetry for shields and hull established.\n"
 "Damage summary should appear on Relay when damage taken"
-msgstr ""
-"Automated telemetry for shields and hull established.\n"
-"Damage summary should appear on Relay when damage taken"
+msgstr "Automated telemetry for shields and hull established.\nDamage summary should appear on Relay when damage taken"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2260
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2384
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2458
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2467
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2721
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3593
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4058
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2104
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2228
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2302
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2311
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2565
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3437
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3902
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr "Insufficient reputation"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2263
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2315
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2388
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2462
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2470
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2595
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2611
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2709
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2716
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2724
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2753
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2756
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2876
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2976
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3070
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3162
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3295
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3299
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3480
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3494
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3587
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3590
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3733
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3757
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3769
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3838
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3857
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3897
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3933
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3937
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3977
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4037
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4063
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4100
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4104
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4159
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4224
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2107
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2159
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2232
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2306
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2314
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2439
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2455
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2553
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2560
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2568
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2597
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2600
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2720
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2820
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2914
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3006
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3139
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3143
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3324
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3338
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3431
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3434
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3577
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3601
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3613
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3682
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3701
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3741
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3777
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3781
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3821
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3881
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3907
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3944
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3948
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4003
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4068
 msgid "Back"
 msgstr "Back"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2273
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2117
 msgctxt "cartographyOffice-comms"
 msgid "Visit cartography office"
 msgstr "Visit cartography office"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2280
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2124
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk looks up briefly at you then goes back to filing "
 "her nails."
-msgstr ""
-"The clerk behind the desk looks up briefly at you then goes back to filing "
-"her nails."
+msgstr "The clerk behind the desk looks up briefly at you then goes back to filing her nails."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2285
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2129
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk examines you then returns to grooming her "
 "tentacles."
-msgstr ""
-"The clerk behind the desk examines you then returns to grooming her "
-"tentacles."
+msgstr "The clerk behind the desk examines you then returns to grooming her tentacles."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2290
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2134
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk glances at you then returns to preening her "
 "feathers."
-msgstr ""
-"The clerk behind the desk glances at you then returns to preening her "
-"feathers."
+msgstr "The clerk behind the desk glances at you then returns to preening her feathers."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2298
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2142
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
@@ -589,205 +530,178 @@ msgid ""
 "\n"
 "You can examine the brochure on the coffee table, talk to the apprentice "
 "cartographer or talk to the master cartographer"
-msgstr ""
-"%s\n"
-"\n"
-"You can examine the brochure on the coffee table, talk to the apprentice "
-"cartographer or talk to the master cartographer"
+msgstr "%s\n\nYou can examine the brochure on the coffee table, talk to the apprentice cartographer or talk to the master cartographer"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2306
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2150
 msgctxt "cartographyOffice-comms"
 msgid "What's the difference between the apprentice and the master?"
 msgstr "What's the difference between the apprentice and the master?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2312
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2156
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk responds in a bored voice, 'The apprentice knows the local area "
 "and is learning the broader area. The master knows the local and the broader "
 "area but can't be bothered with the local area'"
-msgstr ""
-"The clerk responds in a bored voice, 'The apprentice knows the local area "
-"and is learning the broader area. The master knows the local and the broader "
-"area but can't be bothered with the local area'"
+msgstr "The clerk responds in a bored voice, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but can't be bothered with the local area'"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2320
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2164
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine brochure (%i rep)"
 msgstr "Examine brochure (%i rep)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2328
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2172
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The brochure has a list of nearby stations and has a list of goods nearby"
-msgstr ""
-"The brochure has a list of nearby stations and has a list of goods nearby"
+msgstr "The brochure has a list of nearby stations and has a list of goods nearby"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2335
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2179
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine station list (%i rep)"
 msgstr "Examine station list (%i rep)"
 
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2201
 #: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2357
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2513
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2646
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2490
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s"
 msgstr "%s %s %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2368
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2212
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s %s %s"
-msgstr ""
-"%s\n"
-"%s %s %s"
+msgstr "%s\n%s %s %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2395
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2239
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine goods list (%i rep)"
 msgstr "Examine goods list (%i rep)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2427
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2271
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Good, quantity, cost, station:\n"
 "%s, %i, %i, %s"
-msgstr ""
-"Good, quantity, cost, station:\n"
-"%s, %i, %i, %s"
+msgstr "Good, quantity, cost, station:\n%s, %i, %i, %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2439
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2283
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s, %i, %i, %s"
-msgstr ""
-"%s\n"
-"%s, %i, %i, %s"
+msgstr "%s\n%s, %i, %i, %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2477
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2321
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to apprentice cartographer (%i rep)"
 msgstr "Talk to apprentice cartographer (%i rep)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2486
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2330
 msgctxt "cartographyOffice-comms"
 msgid "Hi, would you like for me to locate a station or some goods for you?"
 msgstr "Hi, would you like for me to locate a station or some goods for you?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2490
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2334
 msgctxt "cartographyOffice-comms"
 msgid "Locate station"
 msgstr "Locate station"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2495
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2339
 msgctxt "cartographyOffice-comms"
 msgid "These are stations I have learned"
 msgstr "These are stations I have learned"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2527
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2656
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3418
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3532
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2371
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2500
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3262
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3376
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Good, quantity, cost"
-msgstr ""
-"%s\n"
-"Good, quantity, cost"
+msgstr "%s\nGood, quantity, cost"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2540
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2666
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3428
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3540
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2384
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2510
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3272
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3384
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "   %s, %i, %i"
-msgstr ""
-"%s\n"
-"   %s, %i, %i"
+msgstr "%s\n   %s, %i, %i"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2557
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2682
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3443
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3553
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2401
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2526
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3287
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3397
 #, lua-format
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "%s\n"
 "General Information:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"General Information:\n"
-"   %s"
+msgstr "%s\nGeneral Information:\n   %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2571
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2692
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3453
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3561
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2415
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2536
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3297
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3405
 #, lua-format
 msgctxt "stationStory-comms"
 msgid ""
 "%s\n"
 "History:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"History:\n"
-"   %s"
+msgstr "%s\nHistory:\n   %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2585
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2702
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3461
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3568
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2429
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2546
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3305
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3412
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
 "%s\n"
 "Gossip:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"Gossip:\n"
-"   %s"
+msgstr "%s\nGossip:\n   %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2607
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2451
 msgctxt "cartographyOffice-comms"
 msgid "I have learned of no stations yet"
 msgstr "I have learned of no stations yet"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2615
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2459
 msgctxt "cartographyOffice-comms"
 msgid "Locate goods"
 msgstr "Locate goods"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2620
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2464
 msgctxt "cartographyOffice-comms"
 msgid "These are the goods I know about"
 msgstr "These are the goods I know about"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2731
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2575
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to master cartographer (%i rep)"
 msgstr "Talk to master cartographer (%i rep)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2740
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2584
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk clears her throat:\n"
@@ -797,482 +711,446 @@ msgid ""
 "your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk clears her throat:\n"
-"\n"
-"My indicators show you have zero available waypoints. To get the most from "
-"the master cartographer, you should delete one or more so that he can update "
-"your systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk clears her throat:\n\nMy indicators show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2746
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2590
 msgctxt "cartographyOffice-comms"
 msgid "Continue to Master Cartographer"
 msgstr "Continue to Master Cartographer"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2773
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2617
 msgctxt "upgrade-comms"
 msgid "Check maintenance bay for ship upgrade"
 msgstr "Check maintenance bay for ship upgrade"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2779
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2623
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "Greetings %s,\n"
 "Welcome to the ship maintenance bay of %s. What can we do for you?"
-msgstr ""
-"Greetings %s,\n"
-"Welcome to the ship maintenance bay of %s. What can we do for you?"
+msgstr "Greetings %s,\nWelcome to the ship maintenance bay of %s. What can we do for you?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2789
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2633
 msgctxt "upgrade-comms"
 msgid "Upgrade beam weapons with Joshua Kojak's research"
 msgstr "Upgrade beam weapons with Joshua Kojak's research"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2796
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2991
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2640
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2835
 msgctxt "upgrade-comms"
 msgid "You already have the upgrade."
 msgstr "You already have the upgrade."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2804
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2999
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2648
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2843
 msgctxt "upgrade-comms"
 msgid "Your ship type does not support a beam weapon upgrade."
 msgstr "Your ship type does not support a beam weapon upgrade."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2848
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2692
 #, lua-format
 msgctxt "upgradeAudio1-comms"
 msgid ""
 "Thanks for the %s. Your beam weapons now have improved range, cycle time and "
 "damage."
-msgstr ""
-"Thanks for the %s. Your beam weapons now have improved range, cycle time and "
-"damage."
+msgstr "Thanks for the %s. Your beam weapons now have improved range, cycle time and damage."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2858
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2702
 #, lua-format
 msgctxt "upgradeAudio1"
 msgid ""
 "We find ourselves short of %s. Please bring us some of that kind of cargo "
 "and we can upgrade your beams"
-msgstr ""
-"We find ourselves short of %s. Please bring us some of that kind of cargo "
-"and we can upgrade your beams"
+msgstr "We find ourselves short of %s. Please bring us some of that kind of cargo and we can upgrade your beams"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2869
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2713
 msgctxt "upgradeAudio1-comms"
 msgid "Your beam weapons now have improved range, cycle time and damage."
 msgstr "Your beam weapons now have improved range, cycle time and damage."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2884
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2728
 msgctxt "upgrade-comms"
 msgid "Upgrade impulse engines with Dan McNabbit's tuning parameters"
 msgstr "Upgrade impulse engines with Dan McNabbit's tuning parameters"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2891
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3082
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3174
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2735
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2926
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3018
 msgctxt "upgrade-comms"
 msgid "You already have the upgrade"
 msgstr "You already have the upgrade"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2940
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2784
 #, lua-format
 msgctxt "upgradeAudio2-comms"
 msgid "Thanks for the %s. Your impulse engines now have improved speed"
 msgstr "Thanks for the %s. Your impulse engines now have improved speed"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2951
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2795
 #, lua-format
 msgctxt "upgradeAudio2-comms"
 msgid ""
 "We're short of %s. Please bring us some of that kind of cargo and we can "
 "upgrade your impulse engines"
-msgstr ""
-"We're short of %s. Please bring us some of that kind of cargo and we can "
-"upgrade your impulse engines"
+msgstr "We're short of %s. Please bring us some of that kind of cargo and we can upgrade your impulse engines"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2970
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2814
 msgctxt "upgradeAudio2-comms"
 msgid "Your impulse engines now have improved speed"
 msgstr "Your impulse engines now have improved speed"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2984
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2828
 msgctxt "upgrade-comms"
 msgid "Apply Commander Lisbon's beam cooling algorithm"
 msgstr "Apply Commander Lisbon's beam cooling algorithm"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3043
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2887
 #, lua-format
 msgctxt "upgradeAudio3-comms"
 msgid ""
 "Thanks for bringing us %s. Your beam weapons now generate less heat when "
 "firing"
-msgstr ""
-"Thanks for bringing us %s. Your beam weapons now generate less heat when "
-"firing"
+msgstr "Thanks for bringing us %s. Your beam weapons now generate less heat when firing"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3053
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2897
 #, lua-format
 msgctxt "upgradeAudio3-comms"
 msgid ""
 "The algorithm requires components we don't have right now. Please bring us "
 "some %s and we can apply the upgrade"
-msgstr ""
-"The algorithm requires components we don't have right now. Please bring us "
-"some %s and we can apply the upgrade"
+msgstr "The algorithm requires components we don't have right now. Please bring us some %s and we can apply the upgrade"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3064
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2908
 msgctxt "upgradeAudio3-comms"
 msgid "Your beam weapons now generate less heat when firing."
 msgstr "Your beam weapons now generate less heat when firing."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3076
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2920
 msgctxt "upgrade-comms"
 msgid "Upgrade maneuverability"
 msgstr "Upgrade maneuverability"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3136
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2980
 #, lua-format
 msgctxt "upgradeAudio4-comms"
 msgid ""
 "We needed that %s, thanks. Your maneuverability has been significantly "
 "improved"
-msgstr ""
-"We needed that %s, thanks. Your maneuverability has been significantly "
-"improved"
+msgstr "We needed that %s, thanks. Your maneuverability has been significantly improved"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3146
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:2990
 #, lua-format
 msgctxt "upgradeAudio4-comms"
 msgid "To upgrade, we need you to bring us some %s"
 msgstr "To upgrade, we need you to bring us some %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3157
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3001
 msgctxt "upgradeAudio4-comms"
 msgid "Your maneuverability has been significantly improved"
 msgstr "Your maneuverability has been significantly improved"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3168
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3012
 msgctxt "upgrade-comms"
 msgid "Add homing missile tube upgrade"
 msgstr "Add homing missile tube upgrade"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3270
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3114
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "Thanks for the %s and %s. You now have an additional homing torpedo tube"
-msgstr ""
-"Thanks for the %s and %s. You now have an additional homing torpedo tube"
+msgstr "Thanks for the %s and %s. You now have an additional homing torpedo tube"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3287
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3131
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "We're running short of supplies. To add the homing torpedo tube, we need you "
 "to bring us %s and %s"
-msgstr ""
-"We're running short of supplies. To add the homing torpedo tube, we need you "
-"to bring us %s and %s"
+msgstr "We're running short of supplies. To add the homing torpedo tube, we need you to bring us %s and %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3341
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3185
 #, lua-format
 msgctxt "station-comms"
 msgid "What kind of information do you need, %s"
 msgstr "What kind of information do you need, %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3367
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3211
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr "What kind of information do you need?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3390
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3234
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "May I help you find a station or goods?"
-msgstr ""
-"Greetings,\n"
-"May I help you find a station or goods?"
+msgstr "Greetings,\nMay I help you find a station or goods?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3393
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3237
 msgctxt "cartographyOffice-comms"
 msgid "Find station"
 msgstr "Find station"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3394
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3238
 msgctxt "cartographyOffice-comms"
 msgid "What station?"
 msgstr "What station?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3407
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3522
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3251
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3366
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s Distance:%.1fU"
 msgstr "%s %s %s Distance:%.1fU"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3471
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3578
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3315
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3422
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Added waypoint %i to your navigation system for %s"
-msgstr ""
-"%s\n"
-"Added waypoint %i to your navigation system for %s"
+msgstr "%s\nAdded waypoint %i to your navigation system for %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3490
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3334
 msgctxt "cartographyOffice-comms"
 msgid "Try the apprentice, I'm tired"
 msgstr "Try the apprentice, I'm tyred"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3496
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3340
 msgctxt "cartographyOffice-comms"
 msgid "Find Goods"
 msgstr "Find Goods"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3498
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3342
 msgctxt "cartographyOffice-comms"
 msgid "What goods are you looking for?"
 msgstr "What goods are you looking for?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3721
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4044
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3565
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3888
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
 msgstr "What do you want?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3723
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3567
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
 msgstr "Sir, how can we assist?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3725
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3569
 msgctxt "shipAssist-comms"
 msgid "Defend a waypoint"
 msgstr "Defend a waypoint"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3730
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3574
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
 msgstr "No waypoints set. Please set a waypoint first."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3736
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3580
 msgctxt "shipAssist-comms"
 msgid "Which waypoint should we defend?"
 msgstr "Which waypoint should we defend?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3741
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3585
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP %d"
 msgstr "Defend WP %d"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3752
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3596
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at WP %d."
 msgstr "We are heading to assist at WP %d."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3764
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3608
 msgctxt "shipAssist-comms"
 msgid "Assist me"
 msgstr "Assist me"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3766
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3610
 msgctxt "shipAssist-comms"
 msgid "Heading toward you to assist."
 msgstr "Heading toward you to assist."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3772
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3616
 msgctxt "shipAssist-comms"
 msgid "Report status"
 msgstr "Report status"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3774
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3618
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
 msgstr "Hull: %d%%\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3781
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3625
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield: %d%%\n"
 msgstr "Shield: %d%%\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3791
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3635
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front Shield: %d%%\n"
 msgstr "Front Shield: %d%%\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3800
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3644
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Rear Shield: %d%%\n"
 msgstr "Rear Shield: %d%%\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3811
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3655
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield %s: %d%%\n"
 msgstr "Shield %s: %d%%\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3827
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3671
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s Missiles: %d/%d\n"
 msgstr "%s Missiles: %d/%d\n"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3846
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3690
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
 msgstr "Dock at %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3852
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3696
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
 msgstr "Docking at %s."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3867
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3893
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3711
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3737
 msgctxt "trade-comms"
 msgid "Yes?"
 msgstr "Yes?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3869
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3713
 msgctxt "trade-comms"
 msgid "Do you have cargo you might sell?"
 msgstr "Do you have cargo you might sell?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3872
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3716
 msgctxt "trade-comms"
 msgid "We've got "
 msgstr "We've got "
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3877
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3721
 msgctxt "trade-comms"
 msgid ", "
 msgstr ", "
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3886
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3730
 msgctxt "trade-comms"
 msgid "nothing"
 msgstr "nothing"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3895
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3739
 msgctxt "trade-comms"
 msgid "Where are you headed?"
 msgstr "Where are you headed?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3908
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4075
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3752
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3919
 msgctxt "trade-comms"
 msgid "Jettison cargo"
 msgstr "Jettison cargo"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3913
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4080
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3757
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3924
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What would you like to jettison?"
-msgstr ""
-"Available space: %i\n"
-"What would you like to jettison?"
+msgstr "Available space: %i\nWhat would you like to jettison?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3928
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4095
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3772
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3939
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
 msgstr "One %s jettisoned"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3960
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3804
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
 msgstr "Trade luxury for %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3975
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3819
 msgctxt "trade-comms"
 msgid "Traded"
 msgstr "Traded"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3997
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4119
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4180
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3841
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3963
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4024
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
 msgstr "Buy one %s for %i reputation"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4023
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4145
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4210
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3867
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3989
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4054
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchased %s from %s"
 msgstr "Purchased %s from %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4033
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4155
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4220
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3877
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3999
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4064
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
 msgstr "Insufficient reputation for purchase"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4051
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:3895
 #, lua-format
 msgctxt "trade-comms"
 msgid "Where are you headed? (cost: %f reputation)"
 msgstr "Where are you headed? (cost: %f reputation)"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4166
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4010
 msgctxt "trade-comms"
 msgid "Why are you bothering me?"
 msgstr "Why are you bothering me?"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4237
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4081
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
-msgstr ""
-"Sorry, we have no time to chat with you.\n"
-"We are on an important mission."
+msgstr "Sorry, we have no time to chat with you.\nWe are on an important mission."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4242
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4086
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
-msgstr ""
-"We have nothing for you.\n"
-"Good day."
+msgstr "We have nothing for you.\nGood day."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4267
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4111
 #, lua-format
 msgctxt "goal-shipLog"
 msgid ""
 "Welcome to the delta quadrant, %s. The independent stations in the area "
 "outnumber the human naval stations, but they all rely on us to protect them."
-msgstr ""
-"Welcome to the delta quadrant, %s. The independent stations in the area "
-"outnumber the human naval stations, but they all rely on us to protect them."
+msgstr "Welcome to the delta quadrant, %s. The independent stations in the area outnumber the human naval stations, but they all rely on us to protect them."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4276
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4120
 msgctxt "goal-shipLog"
 msgid ""
 "Your job is to patrol between the three major human naval stations: Asimov, "
@@ -1285,44 +1163,34 @@ msgid ""
 "secondary objective. Spread goodwill in this high growth, high value "
 "quadrant. Our enemies dearly wish to give us a black eye here and claim it "
 "for their own."
-msgstr ""
-"Your job is to patrol between the three major human naval stations: Asimov, "
-"Utopia Planitia and Armstrong. You'll need to dock with each of these "
-"stations. Automated systems will extract your routes and track your progress "
-"on patrolling between these stations. The primary objective of your patrol "
-"is to watch for enemy ships and intercept them, prevent them from destroying "
-"the three bases mentioned as your patrol endpoints. Enemies in the area may "
-"harass other stations in the area. Protecting the other stations is your "
-"secondary objective. Spread goodwill in this high growth, high value "
-"quadrant. Our enemies dearly wish to give us a black eye here and claim it "
-"for their own."
+msgstr "Your job is to patrol between the three major human naval stations: Asimov, Utopia Planitia and Armstrong. You'll need to dock with each of these stations. Automated systems will extract your routes and track your progress on patrolling between these stations. The primary objective of your patrol is to watch for enemy ships and intercept them, prevent them from destroying the three bases mentioned as your patrol endpoints. Enemies in the area may harass other stations in the area. Protecting the other stations is your secondary objective. Spread goodwill in this high growth, high value quadrant. Our enemies dearly wish to give us a black eye here and claim it for their own."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4288
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4493
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4132
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4337
 msgctxt "msgMainscreen"
 msgid "Asimov station destroyed"
 msgstr "Asimov station destroyed"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4294
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4498
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4645
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4138
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4342
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4489
 msgctxt "msgMainscreen"
 msgid "Utopia Planitia station destroyed"
 msgstr "Utopia Planitia station destroyed"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4300
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4503
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4144
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4347
 msgctxt "msgMainscreen"
 msgid "Armstrong station destroyed"
 msgstr "Armstrong station destroyed"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4545
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4389
 #, lua-format
 msgctxt "orders-comms"
 msgid "Rid the area of remaining enemies. Combined sensors show %i ships"
 msgstr "Rid the area of remaining enemies. Combined sensors show %i ships"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4557
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4401
 #, lua-format
 msgctxt "orders-shipLog"
 msgid ""
@@ -1331,157 +1199,132 @@ msgid ""
 "put the current count at %i enemy ships. Feel free to continue to dock to "
 "repair and replenish if desired. Oh yes, I almost forgot, you're still "
 "responsible for protecting stations Asimov, Armstrong and Utopia Planitia"
-msgstr ""
-"You completed your patrol docking duties, but enemy ships still pollute the "
-"area. Be sure to clean those up. Combined sensor readings from area stations "
-"put the current count at %i enemy ships. Feel free to continue to dock to "
-"repair and replenish if desired. Oh yes, I almost forgot, you're still "
-"responsible for protecting stations Asimov, Armstrong and Utopia Planitia"
+msgstr "You completed your patrol docking duties, but enemy ships still pollute the area. Be sure to clean those up. Combined sensor readings from area stations put the current count at %i enemy ships. Feel free to continue to dock to repair and replenish if desired. Oh yes, I almost forgot, you're still responsible for protecting stations Asimov, Armstrong and Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4575
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4419
 msgctxt "UPlanitia1Orders-shipLog"
 msgid "Stop patrol and Defend Utopia Planitia"
 msgstr "Stop patrol and Defend Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4588
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4432
 msgctxt "UPlanitia1Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed to log, stored for playback: "
 "UTPLNT441"
-msgstr ""
-"Audio message received, auto-transcribed to log, stored for playback: "
-"UTPLNT441"
+msgstr "Audio message received, auto-transcribed to log, stored for playback: UTPLNT441"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4594
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4438
 msgctxt "UPlanitia1Audio-shipLog"
 msgid ""
 "[UTPLNT441](Utopia Planitia) Our long range sensors show a number of enemy "
 "ships approaching. Cease patrolling other stations and defend station Utopia "
 "Planitia."
-msgstr ""
-"[UTPLNT441](Utopia Planitia) Our long range sensors show a number of enemy "
-"ships approaching. Cease patrolling other stations and defend station Utopia "
-"Planitia."
+msgstr "[UTPLNT441](Utopia Planitia) Our long range sensors show a number of enemy ships approaching. Cease patrolling other stations and defend station Utopia Planitia."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4603
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4447
 msgctxt "UPlanitia1Audio-buttonRelay"
 msgid "|> UTPLNT441"
 msgstr "|> UTPLNT441"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4610
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4454
 msgctxt "UPlanitia1Audio-buttonOperations"
 msgid "|> UTPLNT441"
 msgstr "|> UTPLNT441"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4618
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4462
 msgctxt "UPlanitia1Audio-incCall"
 msgid ""
 "Our long range sensors show a number of enemy ships approaching. Cease "
 "patrolling other stations and defend station Utopia Planitia"
-msgstr ""
-"Our long range sensors show a number of enemy ships approaching. Cease "
-"patrolling other stations and defend station Utopia Planitia"
+msgstr "Our long range sensors show a number of enemy ships approaching. Cease patrolling other stations and defend station Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4623
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4467
 msgctxt "UPlanitia1AudioOrders-comms"
 msgid "Defend Utopia Planitia"
 msgstr "Defend Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4703
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4547
 msgctxt "UPlanitia2Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed to log, stored for playback: "
 "UTPLNT477"
-msgstr ""
-"Audio message received, auto-transcribed to log, stored for playback: "
-"UTPLNT477"
+msgstr "Audio message received, auto-transcribed to log, stored for playback: UTPLNT477"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4709
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4553
 msgctxt "UPlanitia2Audio-shipLog"
 msgid ""
 "[UTPLNT477](Utopia Planitia) You have taken care of the closest enemies. Our "
 "extreme range sensors show more, but they should not arrive for a couple of "
 "minutes"
-msgstr ""
-"[UTPLNT477](Utopia Planitia) You have taken care of the closest enemies. Our "
-"extreme range sensors show more, but they should not arrive for a couple of "
-"minutes"
+msgstr "[UTPLNT477](Utopia Planitia) You have taken care of the closest enemies. Our extreme range sensors show more, but they should not arrive for a couple of minutes"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4718
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4562
 msgctxt "UPlanitia2Audio-buttonRelay"
 msgid "|> UTPLNT477"
 msgstr "|> UTPLNT477"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4727
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4571
 msgctxt "UPlanitia2Audio-buttonOperations"
 msgid "|> UTPLNT477"
 msgstr "|> UTPLNT477"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4739
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4583
 msgctxt "UPlanitia2Audio-shipLog"
 msgid "Nearest ships cleared. More to come shortly."
 msgstr "Nearest ships cleared. More to come shortly."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4914
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4758
 #, lua-format
 msgctxt "strongHold-shipLog"
 msgid ""
 "Enemy base nearby located in sector %s. Fleet assembled near Utopia Planitia "
 "to assist if needed. Destroy base."
-msgstr ""
-"Enemy base nearby located in sector %s. Fleet assembled near Utopia Planitia "
-"to assist if needed. Destroy base."
+msgstr "Enemy base nearby located in sector %s. Fleet assembled near Utopia Planitia to assist if needed. Destroy base."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4928
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4772
 #, lua-format
 msgctxt "strongHoldOrders-comms"
 msgid "Destroy enemy base in sector %s"
 msgstr "Destroy enemy base in sector %s"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5014
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4858
 msgctxt "Asimov1Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "ASMVSNSR003"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"ASMVSNSR003"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: ASMVSNSR003"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5020
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4864
 msgctxt "Asimov1Audio-shipLog"
 msgid ""
 "[ASMVSNSR003](Asimov sensor technician) Our long range sensors show enemies "
 "approaching"
-msgstr ""
-"[ASMVSNSR003](Asimov sensor technician) Our long range sensors show enemies "
-"approaching"
+msgstr "[ASMVSNSR003](Asimov sensor technician) Our long range sensors show enemies approaching"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5029
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4873
 msgctxt "Asimov1Audio-buttonRelay"
 msgid "|> ASMVSNSR003"
 msgstr "|> ASMVSNSR003"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5036
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4880
 msgctxt "Asimov1Audio-buttonOperations"
 msgid "|> ASMVSNSR003"
 msgstr "|> ASMVSNSR003"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5088
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4932
 #, lua-format
 msgctxt "Kojak1AudioOrders-comms"
 msgid "Pick up Joshua Kojak from %s in sector %s and take him to Bethesda"
 msgstr "Pick up Joshua Kojak from %s in sector %s and take him to Bethesda"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5100
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4944
 msgctxt "Kojak1Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "MINSTN014"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"MINSTN014"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: MINSTN014"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5107
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4951
 #, lua-format
 msgctxt "Kojak1Audio-shipLog"
 msgid ""
@@ -1490,299 +1333,250 @@ msgid ""
 "but he can't do us any good while he's sick. Can you transport him to "
 "Bethesda station? I hear they've got some clever doctors there that might "
 "help."
-msgstr ""
-"[MINSTN014](%s in sector %s) Joshua Kojak has come down with something our "
-"autodoc can't handle. He's supposed to be helping us mine these asteroids, "
-"but he can't do us any good while he's sick. Can you transport him to "
-"Bethesda station? I hear they've got some clever doctors there that might "
-"help."
+msgstr "[MINSTN014](%s in sector %s) Joshua Kojak has come down with something our autodoc can't handle. He's supposed to be helping us mine these asteroids, but he can't do us any good while he's sick. Can you transport him to Bethesda station? I hear they've got some clever doctors there that might help."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5120
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4964
 msgctxt "Kojak1Audio-buttonRelay"
 msgid "|> MINSTN014"
 msgstr "|> MINSTN014"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5128
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:4972
 msgctxt "Kojak1Audio-buttonOperations"
 msgid "|> MINSTN014"
 msgstr "|> MINSTN014"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5157
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5001
 msgctxt "Kojak2Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "MINSTN019"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"MINSTN019"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: MINSTN019"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5163
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5007
 msgctxt "Kojak2Audio-shipLog"
 msgid ""
 "[MINSTN019]Thanks for getting Joshua aboard. Please take him to Bethesda"
-msgstr ""
-"[MINSTN019]Thanks for getting Joshua aboard. Please take him to Bethesda"
+msgstr "[MINSTN019]Thanks for getting Joshua aboard. Please take him to Bethesda"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5174
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5018
 msgctxt "Kojak2Audio-buttonRelay"
 msgid "|> MINSTN019"
 msgstr "|> MINSTN019"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5182
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5026
 msgctxt "Kojak2Audio-buttonOperations"
 msgid "|> MINSTN019"
 msgstr "|> MINSTN019"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5208
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5052
 msgctxt "Kojak3Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "BTHSDA002"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"BTHSDA002"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: BTHSDA002"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5214
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5058
 msgctxt "Kojak3Audio-shipLog"
 msgid ""
 "[BTHSDA002] Joshua Kojak is being treated. He shows every sign of recovering"
-msgstr ""
-"[BTHSDA002] Joshua Kojak is being treated. He shows every sign of recovering"
+msgstr "[BTHSDA002] Joshua Kojak is being treated. He shows every sign of recovering"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5223
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5067
 msgctxt "Kojak3Audio-buttonRelay"
 msgid "|> BTHSDA002"
 msgstr "|> BTHSDA002"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5230
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5074
 msgctxt "Kojak3Audio-buttonOperations"
 msgid "|> BTHSDA002"
 msgstr "|> BTHSDA002"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5261
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5105
 msgctxt "Kojak4Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "BTHSDA034"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"BTHSDA034"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: BTHSDA034"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5267
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5111
 msgctxt "Kojak4Audio-shipLog"
 msgid ""
 "[BTHSDA034](Joshua Kojak) Thanks for bringing me to Bethesda. I'm feeling "
 "much better. I'm transmitting my research on power systems and exotic "
 "metals. You may find it interesting. Mining leaves me lots of time for "
 "thinking"
-msgstr ""
-"[BTHSDA034](Joshua Kojak) Thanks for bringing me to Bethesda. I'm feeling "
-"much better. I'm transmitting my research on power systems and exotic "
-"metals. You may find it interesting. Mining leaves me lots of time for "
-"thinking"
+msgstr "[BTHSDA034](Joshua Kojak) Thanks for bringing me to Bethesda. I'm feeling much better. I'm transmitting my research on power systems and exotic metals. You may find it interesting. Mining leaves me lots of time for thinking"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5277
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5121
 msgctxt "Kojak4Audio-buttonRelay"
 msgid "|> BTHSDA034"
 msgstr "|> BTHSDA034"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5284
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5128
 msgctxt "Kojak4Audio-buttonOperations"
 msgid "|> BTHSDA034"
 msgstr "|> BTHSDA034"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5312
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5156
 msgctxt "Kojak5-msgScience"
 msgid ""
 "While reading through Joshua Kojak's research, you discover a potential "
 "application to on-board ship systems. Click the 'Send to engineer' button to "
 "submit insight to engineering. You may find the button under the 'scanning' "
 "label"
-msgstr ""
-"While reading through Joshua Kojak's research, you discover a potential "
-"application to on-board ship systems. Click the 'Send to engineer' button to "
-"submit insight to engineering. You may find the button under the 'scanning' "
-"label"
+msgstr "While reading through Joshua Kojak's research, you discover a potential application to on-board ship systems. Click the 'Send to engineer' button to submit insight to engineering. You may find the button under the 'scanning' label"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5321
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5165
 msgctxt "Kojak5-msgOperations"
 msgid ""
 "While reading through Joshua Kojak's research, you discover a potential "
 "application to on-board ship systems. Click the 'Send to engineer' button to "
 "submit insight to engineering."
-msgstr ""
-"While reading through Joshua Kojak's research, you discover a potential "
-"application to on-board ship systems. Click the 'Send to engineer' button to "
-"submit insight to engineering."
+msgstr "While reading through Joshua Kojak's research, you discover a potential application to on-board ship systems. Click the 'Send to engineer' button to submit insight to engineering."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5328
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5172
 msgctxt "Kojak5-buttonScience"
 msgid "Send to engineer"
 msgstr "Send to engineer"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5335
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5179
 msgctxt "Kojak5-buttonOperations"
 msgid "Send to engineer"
 msgstr "Send to engineer"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5369
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5213
 msgctxt "Kojak6-msgEngineer"
 msgid ""
 "The science officer sent you some thoughts on Joshua Kojak's research. You "
 "think it applies to beam weapon improvement. Click the 'Send to weapons' "
 "button to suggest changes to weapons"
-msgstr ""
-"The science officer sent you some thoughts on Joshua Kojak's research. You "
-"think it applies to beam weapon improvement. Click the 'Send to weapons' "
-"button to suggest changes to weapons"
+msgstr "The science officer sent you some thoughts on Joshua Kojak's research. You think it applies to beam weapon improvement. Click the 'Send to weapons' button to suggest changes to weapons"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5378
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5222
 msgctxt "Kojak6-msgEngineer+"
 msgid ""
 "The science officer sent you some thoughts on Joshua Kojak's research. You "
 "think it applies to beam weapon improvement. Click the 'Send to weapons' "
 "button to suggest changes to weapons"
-msgstr ""
-"The science officer sent you some thoughts on Joshua Kojak's research. You "
-"think it applies to beam weapon improvement. Click the 'Send to weapons' "
-"button to suggest changes to weapons"
+msgstr "The science officer sent you some thoughts on Joshua Kojak's research. You think it applies to beam weapon improvement. Click the 'Send to weapons' button to suggest changes to weapons"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5385
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5229
 msgctxt "Kojak6-buttonEngineer"
 msgid "Send to weapons"
 msgstr "Send to weapons"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5392
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5236
 msgctxt "Kojak6-buttonEngineer+"
 msgid "Send to weapons"
 msgstr "Send to weapons"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5435
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5279
 msgctxt "Kojak7-msgWeapons"
 msgid ""
 "The engineer sent you some thoughts on Joshua Kojak's research. You know how "
 "to apply it to the beam weapons, but lack the tools to do it immediately. "
 "Click the 'Send to Utopia Planitia' button to transmit upgrade instructions "
 "to Utopia Planitia station"
-msgstr ""
-"The engineer sent you some thoughts on Joshua Kojak's research. You know how "
-"to apply it to the beam weapons, but lack the tools to do it immediately. "
-"Click the 'Send to Utopia Planitia' button to transmit upgrade instructions "
-"to Utopia Planitia station"
+msgstr "The engineer sent you some thoughts on Joshua Kojak's research. You know how to apply it to the beam weapons, but lack the tools to do it immediately. Click the 'Send to Utopia Planitia' button to transmit upgrade instructions to Utopia Planitia station"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5444
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5288
 msgctxt "Kojak7-msgTactical"
 msgid ""
 "The engineer sent you some thoughts on Joshua Kojak's research. You know how "
 "to apply it to the beam weapons, but lack the tools to do it immediately. "
 "Click the 'Send to Utopia Planitia' button to transmit upgrade instructions "
 "to Utopia Planitia station"
-msgstr ""
-"The engineer sent you some thoughts on Joshua Kojak's research. You know how "
-"to apply it to the beam weapons, but lack the tools to do it immediately. "
-"Click the 'Send to Utopia Planitia' button to transmit upgrade instructions "
-"to Utopia Planitia station"
+msgstr "The engineer sent you some thoughts on Joshua Kojak's research. You know how to apply it to the beam weapons, but lack the tools to do it immediately. Click the 'Send to Utopia Planitia' button to transmit upgrade instructions to Utopia Planitia station"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5451
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5295
 msgctxt "Kojak7-buttonWeapons"
 msgid "Send to Utopia Planitia"
 msgstr "Send to Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5458
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5302
 msgctxt "Kojak7-buttonTactical"
 msgid "Send to Utopia Planitia"
 msgstr "Send to Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5499
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5343
 msgctxt "Koja8kUP-incCall"
 msgid "Thanks for the information. We can upgrade you next time you dock."
 msgstr "Thanks for the information. We can upgrade you next time you dock."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5505
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5349
 msgctxt "Kojak8UP-shipLog"
 msgid ""
 "[Utopia Planitia] Thanks for the information. We can upgrade you next time "
 "you dock"
-msgstr ""
-"[Utopia Planitia] Thanks for the information. We can upgrade you next time "
-"you dock"
+msgstr "[Utopia Planitia] Thanks for the information. We can upgrade you next time you dock"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5561
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5405
 msgctxt "UPlanitia3Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "UTPLNT103"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"UTPLNT103"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: UTPLNT103"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5567
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5411
 msgctxt "UPlanitia3Audio-shipLog"
 msgid ""
 "[UTPLNT103](Utopia Planitia sensor technician) Our long range sensors show "
 "enemies approaching"
-msgstr ""
-"[UTPLNT103](Utopia Planitia sensor technician) Our long range sensors show "
-"enemies approaching"
+msgstr "[UTPLNT103](Utopia Planitia sensor technician) Our long range sensors show enemies approaching"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5578
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5422
 msgctxt "UPlanitia3Audio-buttonRelay"
 msgid "|> UTPLNT103"
 msgstr "|> UTPLNT103"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5586
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5430
 msgctxt "UPlanitia3Audio-buttonOperations"
 msgid "|> UTPLNT103"
 msgstr "|> UTPLNT103"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5630
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5474
 #, lua-format
 msgctxt "Nabbit1-shipLog"
 msgid "[%s in sector %s] Engineer Dan McNabbit requests a ride to Armstrong"
 msgstr "[%s in sector %s] Engineer Dan McNabbit requests a ride to Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5640
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5484
 #, lua-format
 msgctxt "Nabbit1Orders-comms"
 msgid "Pick up Dan McNabbit from %s in sector %s and take him to Armstrong"
 msgstr "Pick up Dan McNabbit from %s in sector %s and take him to Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5664
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5508
 msgctxt "Nabbit2-shipLog"
 msgid "Engineer Dan McNabbit aboard and ready to go to Armstrong"
 msgstr "Engineer Dan McNabbit aboard and ready to go to Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5698
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5542
 msgctxt "Nabbit3Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "ASTGDN038"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"ASTGDN038"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: ASTGDN038"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5704
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5548
 msgctxt "Nabbit3Audio-shipLog"
 msgid ""
 "[ASTGDN038](Dan McNabbit) Thanks for the ride. I've tuned your impulse "
 "engines en route. I transmitted my engine tuning parameters to Utopia "
 "Planitia. Expect faster impulse speeds."
-msgstr ""
-"[ASTGDN038](Dan McNabbit) Thanks for the ride. I've tuned your impulse "
-"engines en route. I transmitted my engine tuning parameters to Utopia "
-"Planitia. Expect faster impulse speeds."
+msgstr "[ASTGDN038](Dan McNabbit) Thanks for the ride. I've tuned your impulse engines en route. I transmitted my engine tuning parameters to Utopia Planitia. Expect faster impulse speeds."
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5720
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5564
 msgctxt "Nabbit3Audio-buttonRelay"
 msgid "|> ASTGDN038"
 msgstr "|> ASTGDN038"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5727
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5571
 msgctxt "Nabbit3Audio-buttonOperations"
 msgid "|> ASTGDN038"
 msgstr "|> ASTGDN038"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5764
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5608
 msgctxt "attackTimer-shipLog"
 msgid ""
 "Stations Asimov, Utopia Planitia and Armstrong say that their long range "
@@ -1790,23 +1584,16 @@ msgid ""
 "preventing accurate sensor readings. We suggest you check with these "
 "stations periodically to see if their normal sensors have picked up any "
 "enemy activity"
-msgstr ""
-"Stations Asimov, Utopia Planitia and Armstrong say that their long range "
-"sensors no longer read properly beyond 30U. This implies enemy activity is "
-"preventing accurate sensor readings. We suggest you check with these "
-"stations periodically to see if their normal sensors have picked up any "
-"enemy activity"
+msgstr "Stations Asimov, Utopia Planitia and Armstrong say that their long range sensors no longer read properly beyond 30U. This implies enemy activity is preventing accurate sensor readings. We suggest you check with these stations periodically to see if their normal sensors have picked up any enemy activity"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5814
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5658
 msgctxt "Lisbon1Audio-incCall"
 msgid ""
 "Audio message received, auto-transcribed into log, stored for playback: "
 "BTHSDA271"
-msgstr ""
-"Audio message received, auto-transcribed into log, stored for playback: "
-"BTHSDA271"
+msgstr "Audio message received, auto-transcribed into log, stored for playback: BTHSDA271"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5821
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5665
 #, lua-format
 msgctxt "Lisbon1Audio-shipLog"
 msgid ""
@@ -1814,100 +1601,83 @@ msgid ""
 "After extensive investigation, she believes Francis is aboard %s currently "
 "in sector %s\n"
 "She requests a rendezvous with the freighter to bring back her child"
-msgstr ""
-"[BTHSDA271] Commander Lisbon reports her child stowed away on a freighter. "
-"After extensive investigation, she believes Francis is aboard %s currently "
-"in sector %s\n"
-"She requests a rendezvous with the freighter to bring back her child"
+msgstr "[BTHSDA271] Commander Lisbon reports her child stowed away on a freighter. After extensive investigation, she believes Francis is aboard %s currently in sector %s\nShe requests a rendezvous with the freighter to bring back her child"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5834
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5678
 msgctxt "Lisbon1Audio-buttonRelay"
 msgid "|> BTHSDA271"
 msgstr "|> BTHSDA271"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5841
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5685
 msgctxt "Lisbon1Audio-buttonOperations"
 msgid "|> BTHSDA271"
 msgstr "|> BTHSDA271"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5849
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5693
 #, lua-format
 msgctxt "Lisbon1AudioOrders-comms"
 msgid ""
 "Retrieve Francis from freighter %s last reported in sector %s and return "
 "child to station Bethesda"
-msgstr ""
-"Retrieve Francis from freighter %s last reported in sector %s and return "
-"child to station Bethesda"
+msgstr "Retrieve Francis from freighter %s last reported in sector %s and return child to station Bethesda"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5871
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5715
 msgctxt "Lisbon2-shipLog"
 msgid "The stowaway, Francis, is aboard. Commander Lisbon awaits at Bethesda"
 msgstr "The stowaway, Francis, is aboard. Commander Lisbon awaits at Bethesda"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5878
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5722
 #, lua-format
 msgctxt "Lisbon2Orders-comms"
 msgid "%s: Return Commander Lisbon's child to station Bethesda"
 msgstr "%s: Return Commander Lisbon's child to station Bethesda"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5903
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5747
 msgctxt "Lisbon3-shipLog"
 msgid ""
 "[Commander Lisbon] Thanks for bringing Francis back. I am entrusting you "
 "with my beam system cooling algorithm research. Take it to station Utopia "
 "Planitia so that they can decrypt it and it may be applied to human navy "
 "ships"
-msgstr ""
-"[Commander Lisbon] Thanks for bringing Francis back. I am entrusting you "
-"with my beam system cooling algorithm research. Take it to station Utopia "
-"Planitia so that they can decrypt it and it may be applied to human navy "
-"ships"
+msgstr "[Commander Lisbon] Thanks for bringing Francis back. I am entrusting you with my beam system cooling algorithm research. Take it to station Utopia Planitia so that they can decrypt it and it may be applied to human navy ships"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5911
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5755
 #, lua-format
 msgctxt "Lisbon3Orders-comms"
 msgid ""
 "%s: Deliver Commander Lisbon's encrypted beam system cooling algorithm to "
 "station Utopia Planitia"
-msgstr ""
-"%s: Deliver Commander Lisbon's encrypted beam system cooling algorithm to "
-"station Utopia Planitia"
+msgstr "%s: Deliver Commander Lisbon's encrypted beam system cooling algorithm to station Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5935
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:5779
 msgctxt "Lisbon4-shipLog"
 msgid ""
 "[Utopia Planitia] Received Commander Lisbon's beam cooling research. Upgrade "
 "available to human navy ships"
-msgstr ""
-"[Utopia Planitia] Received Commander Lisbon's beam cooling research. Upgrade "
-"available to human navy ships"
+msgstr "[Utopia Planitia] Received Commander Lisbon's beam cooling research. Upgrade available to human navy ships"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6174
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6018
 #, lua-format
 msgctxt "Asimov2-shipLog"
 msgid "[Asimov] Our sensors show enemies approximately %.2f units away"
 msgstr "[Asimov] Our sensors show enemies approximately %.2f units away"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6205
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6049
 #, lua-format
 msgctxt "Armstrong1-shipLog"
 msgid ""
 "[Armstrong] Our long range sensors show enemies approximately %.2f units away"
-msgstr ""
-"[Armstrong] Our long range sensors show enemies approximately %.2f units away"
+msgstr "[Armstrong] Our long range sensors show enemies approximately %.2f units away"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6236
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6080
 #, lua-format
 msgctxt "UPlanitia4-shipLog"
 msgid ""
 "[Utopia Planitia] Our long range sensors show enemies approximately %.2f "
 "units away"
-msgstr ""
-"[Utopia Planitia] Our long range sensors show enemies approximately %.2f "
-"units away"
+msgstr "[Utopia Planitia] Our long range sensors show enemies approximately %.2f units away"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6288
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6132
 #, lua-format
 msgctxt "Sheila1-shipLog"
 msgid ""
@@ -1915,26 +1685,21 @@ msgid ""
 "effects she left a data store for the academy on station Asimov. Her "
 "personal effects are located on station %s in sector %s. Please dock and "
 "pick up the data store and transport it to station Asimov"
-msgstr ""
-"Sheila Long, A former naval officer recenly perished. Among her personal "
-"effects she left a data store for the academy on station Asimov. Her "
-"personal effects are located on station %s in sector %s. Please dock and "
-"pick up the data store and transport it to station Asimov"
+msgstr "Sheila Long, A former naval officer recenly perished. Among her personal effects she left a data store for the academy on station Asimov. Her personal effects are located on station %s in sector %s. Please dock and pick up the data store and transport it to station Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6298
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6142
 #, lua-format
 msgctxt "Sheila1Orders-comms"
 msgid ""
 "Get Sheila Long's package from %s in sector %s and take to station Asimov"
-msgstr ""
-"Get Sheila Long's package from %s in sector %s and take to station Asimov"
+msgstr "Get Sheila Long's package from %s in sector %s and take to station Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6321
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6165
 msgctxt "Sheila2-shipLog"
 msgid "Sheila Long's package for station Asimov is aboard"
 msgstr "Sheila Long's package for station Asimov is aboard"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6343
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6187
 msgctxt "Sheila3-shipLog"
 msgid ""
 "Sheila Long's package received. The archive curator discovered some research "
@@ -1942,181 +1707,166 @@ msgid ""
 "received the information and stated that they believe they can add an extra "
 "homing missile weapons tube to any ship in the fleet if the ship will dock "
 "with Utopia Planitia"
-msgstr ""
-"Sheila Long's package received. The archive curator discovered some research "
-"on weapons systems miniaturization in the data store. Utopia Planitia "
-"received the information and stated that they believe they can add an extra "
-"homing missile weapons tube to any ship in the fleet if the ship will dock "
-"with Utopia Planitia"
+msgstr "Sheila Long's package received. The archive curator discovered some research on weapons systems miniaturization in the data store. Utopia Planitia received the information and stated that they believe they can add an extra homing missile weapons tube to any ship in the fleet if the ship will dock with Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6385
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6229
 msgctxt "tube-msgWeapons"
 msgid ""
 "Automated systems removed our new weapons tube due to malfunction. "
 "Technicians investigating"
-msgstr ""
-"Automated systems removed our new weapons tube due to malfunction. "
-"Technicians investigating"
+msgstr "Automated systems removed our new weapons tube due to malfunction. Technicians investigating"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6394
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6238
 msgctxt "tube-msgTactical"
 msgid ""
 "Automated systems removed our new weapons tube due to malfunction. "
 "Technicians investigating"
-msgstr ""
-"Automated systems removed our new weapons tube due to malfunction. "
-"Technicians investigating"
+msgstr "Automated systems removed our new weapons tube due to malfunction. Technicians investigating"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6405
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6249
 msgctxt "tube-msgWeapons"
 msgid "Technicians fixed the new tube. Click 'Redeploy' button to enable"
 msgstr "Technicians fixed the new tube. Click 'Redeploy' button to enable"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6414
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6258
 msgctxt "tube-msgTactical"
 msgid "Technicians fixed the new tube. Click 'Redeploy' button to enable"
 msgstr "Technicians fixed the new tube. Click 'Redeploy' button to enable"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6421
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6265
 msgctxt "tube-buttonWeapons"
 msgid "Redeploy"
 msgstr "Redeploy"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6428
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6272
 msgctxt "tube-buttonTactical"
 msgid "Redeploy"
 msgstr "Redeploy"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6518
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6362
 msgctxt "UPlanitia5Audio-shipLog"
 msgid ""
 "[UTPLNT116](Utopia Planitia) Scanned artifacts show promise for ship systems "
 "improvement. Recommend retrieval"
-msgstr ""
-"[UTPLNT116](Utopia Planitia) Scanned artifacts show promise for ship systems "
-"improvement. Recommend retrieval"
+msgstr "[UTPLNT116](Utopia Planitia) Scanned artifacts show promise for ship systems improvement. Recommend retrieval"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6530
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6374
 msgctxt "UPlanitia5Audio-incCall"
 msgid "Audio message received, stored for playback: UTPLNT116"
 msgstr "Audio message received, stored for playback: UTPLNT116"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6536
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6380
 msgctxt "UPlanitia5Audio-buttonRelay"
 msgid "|> UTPLNT116"
 msgstr "|> UTPLNT116"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6543
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6387
 msgctxt "UPlanitia5Audio-buttonOperations"
 msgid "|> UTPLNT116"
 msgstr "|> UTPLNT116"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6572
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6416
 msgctxt "UPlanitia6-shipLog"
 msgid ""
 "[Utopia Planitia] Bring artifacts to Utopia Planitia and we can improve ship "
 "maneuverability"
-msgstr ""
-"[Utopia Planitia] Bring artifacts to Utopia Planitia and we can improve ship "
-"maneuverability"
+msgstr "[Utopia Planitia] Bring artifacts to Utopia Planitia and we can improve ship maneuverability"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6605
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6449
 msgctxt "UPlanitia7-shipLog"
 msgid ""
 "[Utopia Planitia] We received the artifacts. We can improve ship "
 "maneuverability next time you dock"
-msgstr ""
-"[Utopia Planitia] We received the artifacts. We can improve ship "
-"maneuverability next time you dock"
+msgstr "[Utopia Planitia] We received the artifacts. We can improve ship maneuverability next time you dock"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6902
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6746
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr "Medical team has revived one of your repair crew"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6914
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6758
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr "Medical team has revived one of your repair crew"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6936
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6780
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr "One of your repair crew has perished"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6947
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6791
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr "One of your repair crew has perished"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6956
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6965
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6800
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6809
 msgctxt "-tabRelay&Operations"
 msgid "Game Timer"
 msgstr "Game Timer"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6968
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6812
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i"
 msgstr "%s %i"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6974
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6818
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i:%.2i"
 msgstr "%s %i:%.2i"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7009
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6853
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%i%% Complete"
 msgstr "%i%% Complete"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7025
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6869
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s -Utopia Planitia"
 msgstr "%s -Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7033
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6877
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s +Utopia Planitia"
 msgstr "%s +Utopia Planitia"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7044
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6888
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s -Asimov"
 msgstr "%s -Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7049
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6893
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s +Asimov"
 msgstr "%s +Asimov"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7056
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6900
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s -Armstrong"
 msgstr "%s -Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7061
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6905
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s +Armstrong"
 msgstr "%s +Armstrong"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7092
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:6936
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "Asimov S:%i%% H:%i%%"
 msgstr "Asimov S:%i%% H:%i%%"
 
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7160
-#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7227
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7004
+#: scripts/scenario_14_delta_quadrant_patrol_duty.lua:7071
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "U.P. WS:%i%% H:%i%%"

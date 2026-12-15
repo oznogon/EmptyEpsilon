@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Empty Epsilon\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-20 18:50+0100\n"
+"PO-Revision-Date: 2026-12-03 20:06+0100\n"
 "Last-Translator: muerteFR\n"
 "Language-Team: muerteFR\n"
 "Language: fr_FR\n"
@@ -1461,7 +1461,7 @@ msgstr "Afficher comme route"
 #: src/screens/crew6/relayScreen.cpp:200
 #: src/screenComponents/openCommsButton.cpp:31
 msgid "Open comms"
-msgstr "Ouvrir les comms"
+msgstr "Ouvrir comm."
 
 #: src/screens/crew4/operationsScreen.cpp:139
 #: src/screens/crew6/relayScreen.cpp:228
@@ -1574,7 +1574,7 @@ msgstr "Vitesse lumière max"
 
 #: src/screens/crew6/engineeringScreen.cpp:493
 msgid "Time to jump activation"
-msgstr "Temps avant activation du saut"
+msgstr "Délai avant le saut"
 
 #: src/screens/crew6/engineeringScreen.cpp:493
 #: src/screens/extra/droneOperationsScreen.cpp:1263
@@ -3131,7 +3131,7 @@ msgstr "Énergie :"
 #: src/screens/gm/limitedGameMasterScreen.cpp:700
 msgctxt "tweak-text"
 msgid "Max energy:"
-msgstr "Énergie max :"
+msgstr "Niveau d'énergie max : "
 
 #: src/screens/gm/limitedGameMasterScreen.cpp:712
 msgctxt "tweak-tab"
@@ -3439,12 +3439,12 @@ msgstr "Cible - Utilise les communications scriptées"
 #: src/screens/gm/chatDialog.cpp:89
 msgctxt "chatGM"
 msgid "Target - Destroyed"
-msgstr "Cible - détruite"
+msgstr "Cible - Détruite"
 
 #: src/screens/gm/chatDialog.cpp:94
 msgctxt "chatGM"
 msgid "Target - No Transmitter"
-msgstr "Cible - Pas d'émetteur"
+msgstr "Cible - Plus d'émetteur"
 
 #: src/screens/gm/chatDialog.cpp:109
 msgctxt "chatGM"
@@ -4246,7 +4246,7 @@ msgstr "Temps de cycle :"
 #: src/screens/gm/tweak.cpp:3669
 msgctxt "tweak-text"
 msgid "Damage:"
-msgstr "Dégâts :"
+msgstr "Dégâts produits par tir : "
 
 #: src/screens/gm/tweak.cpp:3670
 msgctxt "tweak-text"
@@ -4404,7 +4404,7 @@ msgstr "Système de faisceau utilitaire"
 #: src/screens/gm/tweak.cpp:3730
 msgctxt "tweak-tab"
 msgid "Missile system"
-msgstr "Système de missiles"
+msgstr "Missiles"
 
 #: src/screens/gm/tweak.cpp:3731
 msgctxt "tweak-missile-system"
@@ -4452,7 +4452,7 @@ msgstr "Direction :"
 #: src/screens/gm/tweak.cpp:3744
 msgctxt "tweak-text"
 msgid "Load time:"
-msgstr "Temps de chargement :"
+msgstr "Temps de (dé)chargement (s) : "
 
 #: src/screens/gm/tweak.cpp:3746
 msgctxt "tweak-text"
@@ -7196,7 +7196,7 @@ msgstr "Normal"
 #: src/systems/comms.cpp:91 src/systems/comms.cpp:173
 msgctxt "chatdialog"
 msgid "Opened comms with {name}"
-msgstr "Communication établie avec {name}"
+msgstr "Communication établie avec {name} :"
 
 #: src/systems/comms.cpp:94
 msgctxt "shiplog"
@@ -7206,7 +7206,7 @@ msgstr "Salutations : {name}."
 #: src/systems/comms.cpp:116 src/systems/comms.cpp:117
 msgctxt "chatdialog"
 msgid "Opened comms to {callsign}"
-msgstr "Communication établie avec {callsign}"
+msgstr "Communication établie avec {callsign} :"
 
 #: src/systems/comms.cpp:119 src/systems/comms.cpp:121
 msgctxt "shiplog"
@@ -8255,7 +8255,7 @@ msgstr "Sélectionner le système de missiles"
 #: src/gui/hotkeyConfig.cpp:1136
 msgctxt "hotkey_Engineering"
 msgid "Select maneuvering system"
-msgstr "Sélectionner la manoeuvre"
+msgstr "Sélectionner la manœuvre"
 
 #: src/gui/hotkeyConfig.cpp:1137
 msgctxt "hotkey_Engineering"

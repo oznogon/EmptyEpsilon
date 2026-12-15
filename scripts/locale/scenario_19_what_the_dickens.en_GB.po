@@ -11,14 +11,7 @@ msgid ""
 "\n"
 "USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
 "There's one nearly every weekend. All experience levels are welcome."
-msgstr ""
-"Patrol around the London area during Christmas. Bah! Humbug! Only one player "
-"ship.\n"
-"\n"
-"Version 2\n"
-"\n"
-"USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
-"There's one nearly every weekend. All experience levels are welcome."
+msgstr "Patrol around the London area during Christmas. Bah! Humbug! Only one player ship.\n\nVersion 2\n\nUSN Discord: https://discord.gg/PntGG3a where you can join a game online. There's one nearly every weekend. All experience levels are welcome."
 
 # Scenario setting
 msgctxt "setting"
@@ -37,9 +30,7 @@ msgctxt "Enemies"
 msgid ""
 "Easy goals and/or enemies. Good for solo players, short handed crews or less "
 "experienced crews."
-msgstr ""
-"Easy goals and/or enemies. Good for solo players, short handed crews or less "
-"experienced crews."
+msgstr "Easy goals and/or enemies. Good for solo players, short handed crews or less experienced crews."
 
 msgctxt "Enemies"
 msgid "Normal"
@@ -57,9 +48,7 @@ msgctxt "Enemies"
 msgid ""
 "Hard goals and/or enemies. Good for experienced crews looking for a "
 "challenge."
-msgstr ""
-"Hard goals and/or enemies. Good for experienced crews looking for a "
-"challenge."
+msgstr "Hard goals and/or enemies. Good for experienced crews looking for a challenge."
 
 #: scripts/scenario_19_what_the_dickens.lua:109
 msgctxt "scienceDescription-station"
@@ -103,9 +92,7 @@ msgctxt "riverWarning-shipLog"
 msgid ""
 "Reminder to all newcomers to the London area: the river area damages ship "
 "systems. Jump the river or use the provided bridges"
-msgstr ""
-"Reminder to all newcomers to the London area: the river area damages ship "
-"systems. Jump the river or use the provided bridges"
+msgstr "Reminder to all newcomers to the London area: the river area damages ship systems. Jump the river or use the provided bridges"
 
 #: scripts/scenario_19_what_the_dickens.lua:731
 #: scripts/scenario_19_what_the_dickens.lua:753
@@ -141,10 +128,7 @@ msgid ""
 "The City station represents one of the most developed stations in the area. "
 "Correlating the station to olde Earth, this would be where the walled "
 "medieval area of London would have been located"
-msgstr ""
-"The City station represents one of the most developed stations in the area. "
-"Correlating the station to olde Earth, this would be where the walled "
-"medieval area of London would have been located"
+msgstr "The City station represents one of the most developed stations in the area. Correlating the station to olde Earth, this would be where the walled medieval area of London would have been located"
 
 #: scripts/scenario_19_what_the_dickens.lua:755
 msgctxt "areaDescription-comms"
@@ -157,10 +141,7 @@ msgid ""
 "Much of the area's financial business is handled at the station named "
 "Change. The station name is an oblique reference to the Royal Exchange of "
 "London"
-msgstr ""
-"Much of the area's financial business is handled at the station named "
-"Change. The station name is an oblique reference to the Royal Exchange of "
-"London"
+msgstr "Much of the area's financial business is handled at the station named Change. The station name is an oblique reference to the Royal Exchange of London"
 
 #: scripts/scenario_19_what_the_dickens.lua:765
 msgctxt "areaDescription-comms"
@@ -173,10 +154,7 @@ msgid ""
 "Foundling station specializes in medical research for children. The station "
 "name honors Foundling Hospital in London, an orphanage established in 1739 "
 "by Captain Thomas Coram, a retired seaman"
-msgstr ""
-"Foundling station specialises in medical research for children. The station "
-"name honours Foundling Hospital in London, an orphanage established in 1739 "
-"by Captain Thomas Coram, a retired seaman"
+msgstr "Foundling station specialises in medical research for children. The station name honours Foundling Hospital in London, an orphanage established in 1739 by Captain Thomas Coram, a retired seaman"
 
 #: scripts/scenario_19_what_the_dickens.lua:776
 msgctxt "areaDescription-comms"
@@ -191,12 +169,7 @@ msgid ""
 "zoneexcept by bridges designated due to the adverse effects it has on ship "
 "systems. This is why navigation systems automatically show this region for "
 "all ships in the area."
-msgstr ""
-"The zone running through this area coloured blue is named Thames after the "
-"river Thames in London of olde Earth. Ships should avoid entering this "
-"zoneexcept by bridges designated due to the adverse effects it has on ship "
-"systems. This is why navigation systems automatically show this region for "
-"all ships in the area."
+msgstr "The zone running through this area coloured blue is named Thames after the river Thames in London of olde Earth. Ships should avoid entering this zoneexcept by bridges designated due to the adverse effects it has on ship systems. This is why navigation systems automatically show this region for all ships in the area."
 
 #: scripts/scenario_19_what_the_dickens.lua:785
 msgctxt "areaDescription-comms"
@@ -209,10 +182,7 @@ msgid ""
 "Most of the area's food supply comes from station Covent. It specializes in "
 "hydroponics. THe station derives its name from Covent Garden from olde Earth "
 "London where fruits, vegetables and flowers were bought and sold"
-msgstr ""
-"Most of the area's food supply comes from station Covent. It specialises in "
-"hydroponics. THe station derives its name from Covent Garden from olde Earth "
-"London where fruits, vegetables and flowers were bought and sold"
+msgstr "Most of the area's food supply comes from station Covent. It specialises in hydroponics. THe station derives its name from Covent Garden from olde Earth London where fruits, vegetables and flowers were bought and sold"
 
 #: scripts/scenario_19_what_the_dickens.lua:794
 msgctxt "areaDescription-comms"
@@ -224,7 +194,7 @@ msgctxt "areaDescription-comms"
 msgid ""
 "You can find fine dining and drinking at Cheshire station. The name alludes "
 "to the Ye Olde Cheshire Cheese pub from London of olde earth"
-msgstr ""
+msgstr "You can find fine dining and drinking at Cheshire station. The name alludes to the Ye Olde Cheshire Cheese pub from London of olde earth"
 
 #: scripts/scenario_19_what_the_dickens.lua:803
 msgctxt "areaDescription-comms"
@@ -236,9 +206,7 @@ msgctxt "areaDescription-comms"
 msgid ""
 "Station Tower serves as a residence for the wealthiest members of the London "
 "area community"
-msgstr ""
-"Station Tower serves as a residence for the wealthiest members of the London "
-"area community"
+msgstr "Station Tower serves as a residence for the wealthiest members of the London area community"
 
 #: scripts/scenario_19_what_the_dickens.lua:822
 msgctxt "station-comms"
@@ -250,33 +218,32 @@ msgstr "What do you know about unusual readings around here?"
 msgctxt "station-comms"
 msgid ""
 "The unusual readings happen in %s. They are sporadic, illogical, and creepy."
-msgstr ""
-"The unusual readings happen in %s. They are sporadic, illogical, and creepy."
+msgstr "The unusual readings happen in %s. They are sporadic, illogical, and creepy."
 
 #: scripts/scenario_19_what_the_dickens.lua:882
 msgctxt "ammo-comms"
 msgid "Do you have spare homing missiles for us? ("
-msgstr ""
+msgstr "Do you have spare homing missiles for us? ("
 
 #: scripts/scenario_19_what_the_dickens.lua:885
 msgctxt "ammo-comms"
 msgid "Can you restock us with HVLI? ("
-msgstr ""
+msgstr "Can you restock us with HVLI? ("
 
 #: scripts/scenario_19_what_the_dickens.lua:888
 msgctxt "ammo-comms"
 msgid "Please re-stock our mines. ("
-msgstr ""
+msgstr "Please re-stock our mines. ("
 
 #: scripts/scenario_19_what_the_dickens.lua:891
 msgctxt "ammo-comms"
 msgid "Can you supply us with some nukes? ("
-msgstr ""
+msgstr "Can you supply us with some nukes? ("
 
 #: scripts/scenario_19_what_the_dickens.lua:894
 msgctxt "ammo-comms"
 msgid "Please re-stock our EMP missiles. ("
-msgstr ""
+msgstr "Please re-stock our EMP missiles. ("
 
 #: scripts/scenario_19_what_the_dickens.lua:918
 #, lua-format
@@ -291,10 +258,7 @@ msgid ""
 "Your mission is to protect station Somerset in %s. Other missions may be "
 "added. Dock with Somerset for additional mission parameters. Welcome to the "
 "London area of human navy influence"
-msgstr ""
-"Your mission is to protect station Somerset in %s. Other missions may be "
-"added. Dock with Somerset for additional mission parameters. Welcome to the "
-"London area of human navy influence"
+msgstr "Your mission is to protect station Somerset in %s. Other missions may be added. Dock with Somerset for additional mission parameters. Welcome to the London area of human navy influence"
 
 #: scripts/scenario_19_what_the_dickens.lua:946
 #: scripts/scenario_19_what_the_dickens.lua:1147
@@ -333,19 +297,14 @@ msgid ""
 "[Jacob Marley] Do you remember your partner from previous missions? "
 "Especially the one where Marley station was destroyed? I am doomed to haunt "
 "this area of space forever. Take care or suffer the same fate."
-msgstr ""
-"[Jacob Marley] Do you remember your partner from previous missions? "
-"Especially the one where Marley station was destroyed? I am doomed to haunt "
-"this area of space forever. Take care or suffer the same fate."
+msgstr "[Jacob Marley] Do you remember your partner from previous missions? Especially the one where Marley station was destroyed? I am doomed to haunt this area of space forever. Take care or suffer the same fate."
 
 #: scripts/scenario_19_what_the_dickens.lua:1117
 msgctxt "ordersAudio-shipLog"
 msgid ""
 "[Jacob Marley] You must defeat the chains that bind you in the form of "
 "Kraylor ships"
-msgstr ""
-"[Jacob Marley] You must defeat the chains that bind you in the form of "
-"Kraylor ships"
+msgstr "[Jacob Marley] You must defeat the chains that bind you in the form of Kraylor ships"
 
 #: scripts/scenario_19_what_the_dickens.lua:1122
 msgctxt "orders-comms"
@@ -358,9 +317,7 @@ msgctxt "ordersAudio-shipLog"
 msgid ""
 "[Jacob Marley] Defeating the Kraylors gives you an idea of what is to come. "
 "Return to Somerset in %s and prepare for three ghostly visits"
-msgstr ""
-"[Jacob Marley] Defeating the Kraylors gives you an idea of what is to come. "
-"Return to Somerset in %s and prepare for three ghostly visits"
+msgstr "[Jacob Marley] Defeating the Kraylors gives you an idea of what is to come. Return to Somerset in %s and prepare for three ghostly visits"
 
 #: scripts/scenario_19_what_the_dickens.lua:1160
 #, lua-format
@@ -369,10 +326,7 @@ msgid ""
 "I'm guessing you handled whatever was in %s. Those unusual readings have "
 "disappeared. However, we show an unusually high level of chroniton particles "
 "near station Millbank in %s. Recommend you investigate."
-msgstr ""
-"I'm guessing you handled whatever was in %s. Those unusual readings have "
-"disappeared. However, we show an unusually high level of chroniton particles "
-"near station Millbank in %s. Recommend you investigate."
+msgstr "I'm guessing you handled whatever was in %s. Those unusual readings have disappeared. However, we show an unusually high level of chroniton particles near station Millbank in %s. Recommend you investigate."
 
 #: scripts/scenario_19_what_the_dickens.lua:1171
 #, lua-format
@@ -412,10 +366,7 @@ msgid ""
 "You did not protect Belle, your dearest love. HMS Scrooge experienced "
 "catastrophic environmental systems failure due to crew anguish. All of you "
 "suffocated."
-msgstr ""
-"You did not protect Belle, your dearest love. HMS Scrooge experienced "
-"catastrophic environmental systems failure due to crew anguish. All of you "
-"suffocated."
+msgstr "You did not protect Belle, your dearest love. HMS Scrooge experienced catastrophic environmental systems failure due to crew anguish. All of you suffocated."
 
 #: scripts/scenario_19_what_the_dickens.lua:1445
 msgctxt "ordersAudio-shipLog"
@@ -430,11 +381,7 @@ msgid ""
 "of course. We started level three diagnostics on our sensors to discover "
 "what's wrong. Just before starting the diagnostic, we picked up unusual "
 "readings near Bedlam in %s. Perhaps you should investigate"
-msgstr ""
-"Our sensors indicated nebulas forming then disappearing. That is impossible, "
-"of course. We started level three diagnostics on our sensors to discover "
-"what's wrong. Just before starting the diagnostic, we picked up unusual "
-"readings near Bedlam in %s. Perhaps you should investigate"
+msgstr "Our sensors indicated nebulas forming then disappearing. That is impossible, of course. We started level three diagnostics on our sensors to discover what's wrong. Just before starting the diagnostic, we picked up unusual readings near Bedlam in %s. Perhaps you should investigate"
 
 #: scripts/scenario_19_what_the_dickens.lua:1477
 #, lua-format
@@ -449,11 +396,7 @@ msgid ""
 "time to make our holiday bright. I know it is against your nature, but "
 "surely you can decorate our skies with alien enemy ship explosions. In the "
 "worst case, we will get a sky decorated with your ship exploding."
-msgstr ""
-"[Bob Cratchit on station Bedlam] Happy Christmas, Scrooge! You are just in "
-"time to make our holiday bright. I know it is against your nature, but "
-"surely you can decorate our skies with alien enemy ship explosions. In the "
-"worst case, we will get a sky decorated with your ship exploding."
+msgstr "[Bob Cratchit on station Bedlam] Happy Christmas, Scrooge! You are just in time to make our holiday bright. I know it is against your nature, but surely you can decorate our skies with alien enemy ship explosions. In the worst case, we will get a sky decorated with your ship exploding."
 
 #: scripts/scenario_19_what_the_dickens.lua:1506
 msgctxt "orders-comms"
@@ -468,12 +411,7 @@ msgid ""
 "facilities cannot diagnose, much less treat him. The medical ship Turkey "
 "Surprise should be able to help. Could you dock with Bedlam and transport "
 "Tim to Turkey Surprise?"
-msgstr ""
-"[Bob Cratchit on station Bedlam] I hate to dampen your spirits, but my young "
-"maintenance technician, Tim, has become seriously ill. Our medical "
-"facilities cannot diagnose, much less treat him. The medical ship Turkey "
-"Surprise should be able to help. Could you dock with Bedlam and transport "
-"Tim to Turkey Surprise?"
+msgstr "[Bob Cratchit on station Bedlam] I hate to dampen your spirits, but my young maintenance technician, Tim, has become seriously ill. Our medical facilities cannot diagnose, much less treat him. The medical ship Turkey Surprise should be able to help. Could you dock with Bedlam and transport Tim to Turkey Surprise?"
 
 #: scripts/scenario_19_what_the_dickens.lua:1576
 msgctxt "orders-comms"
@@ -487,11 +425,7 @@ msgid ""
 "maintenance technician perished along with the others aboard station Bedlam. "
 "Your engineering crew were so overcome with grief that they neglected a "
 "routie maintenance cycle causing engine failure on HMS Scrooge."
-msgstr ""
-"While you fought off the ships near Bedlam, Tiny Tim, Bob Cratchit's "
-"maintenance technician perished along with the others aboard station Bedlam. "
-"Your engineering crew were so overcome with grief that they neglected a "
-"routie maintenance cycle causing engine failure on HMS Scrooge."
+msgstr "While you fought off the ships near Bedlam, Tiny Tim, Bob Cratchit's maintenance technician perished along with the others aboard station Bedlam. Your engineering crew were so overcome with grief that they neglected a routie maintenance cycle causing engine failure on HMS Scrooge."
 
 #: scripts/scenario_19_what_the_dickens.lua:1605
 #, lua-format
@@ -499,9 +433,7 @@ msgctxt "shipLog"
 msgid ""
 "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
 "The doctors say he has about %i seconds to live"
-msgstr ""
-"[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
-"The doctors say he has about %i seconds to live"
+msgstr "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. The doctors say he has about %i seconds to live"
 
 #: scripts/scenario_19_what_the_dickens.lua:1618
 #, lua-format
@@ -509,9 +441,7 @@ msgctxt "shipLog"
 msgid ""
 "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
 "The doctors say he has about %i minutes to live"
-msgstr ""
-"[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
-"The doctors say he has about %i minutes to live"
+msgstr "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. The doctors say he has about %i minutes to live"
 
 #: scripts/scenario_19_what_the_dickens.lua:1630
 #, lua-format
@@ -519,9 +449,7 @@ msgctxt "shipLog"
 msgid ""
 "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
 "The doctors say he has about %i minute to live"
-msgstr ""
-"[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. "
-"The doctors say he has about %i minute to live"
+msgstr "[Bob Cratchit] Tim has been transported aboard %s. Hurry to Turkey Surprise. The doctors say he has about %i minute to live"
 
 #: scripts/scenario_19_what_the_dickens.lua:1647
 #, lua-format
@@ -529,9 +457,7 @@ msgctxt "shipLog"
 msgid ""
 "[Bob Cratchit] Please hurry, the doctors say Tim has less than %i seconds to "
 "live"
-msgstr ""
-"[Bob Cratchit] Please hurry, the doctors say Tim has less than %i seconds to "
-"live"
+msgstr "[Bob Cratchit] Please hurry, the doctors say Tim has less than %i seconds to live"
 
 #: scripts/scenario_19_what_the_dickens.lua:1663
 #, lua-format
@@ -544,15 +470,13 @@ msgstr "[Sick Bay] Tim has less than %i seconds to live"
 msgctxt "audio-shipLog"
 msgid ""
 "[Turkey Surprise] We cannot transport through your shields. Please lower them"
-msgstr ""
-"[Turkey Surprise] We cannot transport through your shields. Please lower them"
+msgstr "[Turkey Surprise] We cannot transport through your shields. Please lower them"
 
 #: scripts/scenario_19_what_the_dickens.lua:1689
 msgctxt "ordersAudio-shipLog"
 msgid ""
 "[Turkey Surprise] We have transported Tim and our doctors are examining him"
-msgstr ""
-"[Turkey Surprise] We have transported Tim and our doctors are examining him"
+msgstr "[Turkey Surprise] We have transported Tim and our doctors are examining him"
 
 #: scripts/scenario_19_what_the_dickens.lua:1697
 msgctxt "orders-comms"
@@ -566,8 +490,7 @@ msgstr "Protect Turkey Surprise"
 msgctxt "msgMainscreen"
 msgid ""
 "Tim dies with Turkey Surprise. %s disabled by a broken heart (engine failure)"
-msgstr ""
-"Tim dies with Turkey Surprise. %s disabled by a broken heart (engine failure)"
+msgstr "Tim dies with Turkey Surprise. %s disabled by a broken heart (engine failure)"
 
 #: scripts/scenario_19_what_the_dickens.lua:1719
 #, lua-format
@@ -581,10 +504,7 @@ msgid ""
 "[Bob Cratchit] Turkey Surprise tells me Tim is doing fine. In fact, he's "
 "ready to return to duty. We need him here for critical repairs. Would you "
 "bring him home, please?"
-msgstr ""
-"[Bob Cratchit] Turkey Surprise tells me Tim is doing fine. In fact, he's "
-"ready to return to duty. We need him here for critical repairs. Would you "
-"bring him home, please?"
+msgstr "[Bob Cratchit] Turkey Surprise tells me Tim is doing fine. In fact, he's ready to return to duty. We need him here for critical repairs. Would you bring him home, please?"
 
 #: scripts/scenario_19_what_the_dickens.lua:1740
 msgctxt "orders-comms"
@@ -596,18 +516,14 @@ msgctxt "ordersAudio-shipLog"
 msgid ""
 "[Bob Cratchit] We are so glad Tim is better. He serves a critical role here. "
 "Somerset is looking for you"
-msgstr ""
-"[Bob Cratchit] We are so glad Tim is better. He serves a critical role here. "
-"Somerset is looking for you"
+msgstr "[Bob Cratchit] We are so glad Tim is better. He serves a critical role here. Somerset is looking for you"
 
 #: scripts/scenario_19_what_the_dickens.lua:1788
 msgctxt "shipLog"
 msgid ""
 "[Transporter Room] Tim has been transported aboard. Bedlam is wating for us "
 "to bring him back to work on repairs"
-msgstr ""
-"[Transporter Room] Tim has been transported aboard. Bedlam is wating for us "
-"to bring him back to work on repairs"
+msgstr "[Transporter Room] Tim has been transported aboard. Bedlam is wating for us to bring him back to work on repairs"
 
 #: scripts/scenario_19_what_the_dickens.lua:1826
 #, lua-format
@@ -617,11 +533,7 @@ msgid ""
 "nowhere! We still saw some impossible sensor readings even after our sensor "
 "overhaul. We are now conducting a level 5 diagnostic and repair regimen. "
 "Keep an eye on the City in %s"
-msgstr ""
-"We are glad you took care of those Ghosts in the machine. They came out of "
-"nowhere! We still saw some impossible sensor readings even after our sensor "
-"overhaul. We are now conducting a level 5 diagnostic and repair regimen. "
-"Keep an eye on the City in %s"
+msgstr "We are glad you took care of those Ghosts in the machine. They came out of nowhere! We still saw some impossible sensor readings even after our sensor overhaul. We are now conducting a level 5 diagnostic and repair regimen. Keep an eye on the City in %s"
 
 #: scripts/scenario_19_what_the_dickens.lua:1834
 #, lua-format
@@ -654,18 +566,14 @@ msgctxt "returnAudio-shipLog"
 msgid ""
 "May the shadows of the things that have been continue to remind you of the "
 "joy of Christmas"
-msgstr ""
-"May the shadows of the things that have been continue to remind you of the "
-"joy of Christmas"
+msgstr "May the shadows of the things that have been continue to remind you of the joy of Christmas"
 
 #: scripts/scenario_19_what_the_dickens.lua:2199
 msgctxt "return-shipLog"
 msgid ""
 "Despite Ignorance and Want, prisons and workhouses, know each day fully and "
 "celebrate it, especially Christmas"
-msgstr ""
-"Despite Ignorance and Want, prisons and workhouses, know each day fully and "
-"celebrate it, especially Christmas"
+msgstr "Despite Ignorance and Want, prisons and workhouses, know each day fully and celebrate it, especially Christmas"
 
 #: scripts/scenario_19_what_the_dickens.lua:2216
 msgctxt "returnAudio-shipLog"
@@ -674,29 +582,21 @@ msgid ""
 "Happy Christmas, sir!\n"
 "Top o' the day to ya!\n"
 "Thanks for the shillings!"
-msgstr ""
-"[Urchin Express]\n"
-"Happy Christmas, sir!\n"
-"Top o' the day to ya!\n"
-"Thanks for the shillings!"
+msgstr "[Urchin Express]\nHappy Christmas, sir!\nTop o' the day to ya!\nThanks for the shillings!"
 
 #: scripts/scenario_19_what_the_dickens.lua:2234
 msgctxt "returnAudio-shipLog"
 msgid ""
 "[Fred from QE17] Merry Christmas, uncle! Stop by and share Christmas dinner "
 "with us when you're off duty"
-msgstr ""
-"[Fred from QE17] Merry Christmas, uncle! Stop by and share Christmas dinner "
-"with us when you're off duty"
+msgstr "[Fred from QE17] Merry Christmas, uncle! Stop by and share Christmas dinner with us when you're off duty"
 
 #: scripts/scenario_19_what_the_dickens.lua:2252
 msgctxt "returnAudio-shipLog"
 msgid ""
 "[Bob on Cratchit Cruiser] Happy Christmas, Mr. Scrooge. Thanks for the raise "
 "and for helping Tiny Tim"
-msgstr ""
-"[Bob on Cratchit Cruiser] Happy Christmas, Mr. Scrooge. Thanks for the raise "
-"and for helping Tiny Tim"
+msgstr "[Bob on Cratchit Cruiser] Happy Christmas, Mr. Scrooge. Thanks for the raise and for helping Tiny Tim"
 
 #: scripts/scenario_19_what_the_dickens.lua:2270
 msgctxt "returnAudio-shipLog"

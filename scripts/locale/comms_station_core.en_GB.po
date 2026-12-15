@@ -1,27 +1,27 @@
 #: scripts/comms_station_core.lua:166
 msgctxt "station-comms"
 msgid "We are under attack! No time for chatting!"
-msgstr ""
+msgstr "We are under attack! No time for chatting!"
 
 #: scripts/comms_station_core.lua:209 scripts/comms_station_core.lua:247
 #: scripts/comms_station_core.lua:308
 #, lua-format
 msgctxt "trade-comms"
 msgid "Recruit repair crew member for %i reputation"
-msgstr ""
+msgstr "Recruit repair crew member for %i reputation"
 
 #: scripts/comms_station_core.lua:214 scripts/comms_station_core.lua:252
 #: scripts/comms_station_core.lua:326 scripts/comms_station_core.lua:519
 #: scripts/comms_station_core.lua:562 scripts/comms_station_core.lua:641
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
-msgstr ""
+msgstr "Insufficient reputation"
 
 #: scripts/comms_station_core.lua:220 scripts/comms_station_core.lua:257
 #: scripts/comms_station_core.lua:346
 msgctxt "trade-comms"
 msgid "Repair crew member hired"
-msgstr ""
+msgstr "Repair crew member hired"
 
 #: scripts/comms_station_core.lua:223 scripts/comms_station_core.lua:260
 #: scripts/comms_station_core.lua:349 scripts/comms_station_core.lua:483
@@ -32,85 +32,85 @@ msgstr ""
 #: scripts/comms_station_core.lua:1039 scripts/comms_station_core.lua:1083
 #: scripts/comms_station_core.lua:1097
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_station_core.lua:276
 msgctxt "trade-comms"
 msgid "Recruit repair crew member"
-msgstr ""
+msgstr "Recruit repair crew member"
 
 #: scripts/comms_station_core.lua:301
 msgctxt "trade-comms"
 msgid "We have a repair crew candidate for you to consider"
-msgstr ""
+msgstr "We have a repair crew candidate for you to consider"
 
 #: scripts/comms_station_core.lua:317 scripts/comms_station_core.lua:630
 #: scripts/comms_station_core.lua:870 scripts/comms_station_core.lua:991
 #: scripts/comms_station_core.lua:1047
 msgctxt "station-comms"
 msgid "You need to stay docked for that action."
-msgstr ""
+msgstr "You need to stay docked for that action."
 
 #: scripts/comms_station_core.lua:356 scripts/comms_station_core.lua:415
 msgctxt "trade-comms"
 msgid ""
 "A possible repair recruit is awaiting final certification. They should be "
 "available in "
-msgstr ""
+msgstr "A possible repair recruit is awaiting final certification. They should be available in "
 
 #: scripts/comms_station_core.lua:360 scripts/comms_station_core.lua:419
 msgctxt "trade-comms"
 msgid ""
 "There's one repair crew candidate completing their license application. They "
 "should be available in "
-msgstr ""
+msgstr "There's one repair crew candidate completing their license application. They should be available in "
 
 #: scripts/comms_station_core.lua:364 scripts/comms_station_core.lua:423
 msgctxt "trade-comms"
 msgid "One repair crew should be getting here from their medical checkout in "
-msgstr ""
+msgstr "One repair crew should be getting here from their medical checkout in "
 
 #: scripts/comms_station_core.lua:374 scripts/comms_station_core.lua:388
 #, lua-format
 msgctxt "trade-comms"
 msgid "%s %i seconds"
-msgstr ""
+msgstr "%s %i seconds"
 
 #: scripts/comms_station_core.lua:396
 #, lua-format
 msgctxt "trade-comms"
 msgid "%s a second"
-msgstr ""
+msgstr "%s a second"
 
 #: scripts/comms_station_core.lua:435
 #, lua-format
 msgctxt "trade-comms"
 msgid "Several arrived on station earlier. %s %i seconds"
-msgstr ""
+msgstr "Several arrived on station earlier. %s %i seconds"
 
 #: scripts/comms_station_core.lua:449 scripts/comms_station_core.lua:737
 #, lua-format
 msgctxt "trade-comms"
 msgid "%i seconds"
-msgstr ""
+msgstr "%i seconds"
 
 #: scripts/comms_station_core.lua:452 scripts/comms_station_core.lua:742
 #, lua-format
 msgctxt "trade-comms"
 msgid "%i second"
-msgstr ""
+msgstr "%i second"
 
 #: scripts/comms_station_core.lua:459 scripts/comms_station_core.lua:749
 #, lua-format
 msgctxt "trade-comms"
 msgid "%i minutes and %s"
-msgstr ""
+msgstr "%i minutes and %s"
 
 #: scripts/comms_station_core.lua:465 scripts/comms_station_core.lua:755
 #, lua-format
 msgctxt "trade-comms"
 msgid "%i minute and %s"
-msgstr ""
+msgstr "%i minute and %s"
 
 #: scripts/comms_station_core.lua:475
 #, lua-format
@@ -118,30 +118,30 @@ msgctxt "trade-comms"
 msgid ""
 "There are some repair crew recruits in route for %s. Travel time remaining "
 "is %s."
-msgstr ""
+msgstr "There are some repair crew recruits in route for %s. Travel time remaining is %s."
 
 #: scripts/comms_station_core.lua:514 scripts/comms_station_core.lua:557
 #: scripts/comms_station_core.lua:621
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchase coolant for %i reputation"
-msgstr ""
+msgstr "Purchase coolant for %i reputation"
 
 #: scripts/comms_station_core.lua:526 scripts/comms_station_core.lua:566
 #: scripts/comms_station_core.lua:660
 msgctxt "trade-comms"
 msgid "Additional coolant purchased"
-msgstr ""
+msgstr "Additional coolant purchased"
 
 #: scripts/comms_station_core.lua:587
 msgctxt "trade-comms"
 msgid "Purchase Coolant"
-msgstr ""
+msgstr "Purchase Coolant"
 
 #: scripts/comms_station_core.lua:614
 msgctxt "trade-comms"
 msgid "We've got some coolant available for you"
-msgstr ""
+msgstr "We've got some coolant available for you"
 
 #: scripts/comms_station_core.lua:675 scripts/comms_station_core.lua:691
 #, lua-format
@@ -149,14 +149,14 @@ msgctxt "trade-comms"
 msgid ""
 "The coolant preparation facility is having difficulty packaging the coolant "
 "for transport. They say they should have it working in about %i seconds"
-msgstr ""
+msgstr "The coolant preparation facility is having difficulty packaging the coolant for transport. They say they should have it working in about %i seconds"
 
 #: scripts/comms_station_core.lua:700
 msgctxt "trade-comms"
 msgid ""
 "The coolant preparation facility is having difficulty packaging the coolant "
 "for transportation. They say they should have it working in a second"
-msgstr ""
+msgstr "The coolant preparation facility is having difficulty packaging the coolant for transportation. They say they should have it working in a second"
 
 #: scripts/comms_station_core.lua:724
 #, lua-format
@@ -164,7 +164,7 @@ msgctxt "trade-comms"
 msgid ""
 "Our coolant production facility just made some, but it's not quite ready to "
 "be transported. The preparation facility says it should take about %i seconds"
-msgstr ""
+msgstr "Our coolant production facility just made some, but it's not quite ready to be transported. The preparation facility says it should take about %i seconds"
 
 #: scripts/comms_station_core.lua:765
 #, lua-format
@@ -172,7 +172,7 @@ msgctxt "trade-comms"
 msgid ""
 "Our coolant production facility is making more right now. Coolant "
 "manufacturing time remaining is %s."
-msgstr ""
+msgstr "Our coolant production facility is making more right now. Coolant manufacturing time remaining is %s."
 
 #: scripts/comms_station_core.lua:825
 #, lua-format
@@ -180,88 +180,88 @@ msgctxt "ammo-comms"
 msgid ""
 "\n"
 "Station inventory of %s type weapons reduced to %i"
-msgstr ""
+msgstr "\nStation inventory of %s type weapons reduced to %i"
 
 #: scripts/comms_station_core.lua:842
 msgctxt "ammo-comms"
 msgid "All nukes are charged and primed for destruction."
-msgstr ""
+msgstr "All nukes are charged and primed for destruction."
 
 #: scripts/comms_station_core.lua:847
 msgctxt "ammo-comms"
 msgid "Sorry, sir, but you are as fully stocked as I can allow."
-msgstr ""
+msgstr "Sorry, sir, but you are as fully stocked as I can allow."
 
 #: scripts/comms_station_core.lua:857
 msgctxt "ammo-comms"
 msgid "You are fully loaded and ready to explode things."
-msgstr ""
+msgstr "You are fully loaded and ready to explode things."
 
 #: scripts/comms_station_core.lua:862
 msgctxt "ammo-comms"
 msgid ""
 "We generously resupplied you with some weapon charges.\n"
 "Put them to good use."
-msgstr ""
+msgstr "We generously resupplied you with some weapon charges.\nPut them to good use."
 
 #: scripts/comms_station_core.lua:879 scripts/comms_station_core.lua:1000
 #: scripts/comms_station_core.lua:1056
 msgctxt "ammo-comms"
 msgid "We do not deal in weapons of mass destruction."
-msgstr ""
+msgstr "We do not deal in weapons of mass destruction."
 
 #: scripts/comms_station_core.lua:884 scripts/comms_station_core.lua:1005
 #: scripts/comms_station_core.lua:1061
 msgctxt "ammo-comms"
 msgid "We do not deal in weapons of mass disruption."
-msgstr ""
+msgstr "We do not deal in weapons of mass disruption."
 
 #: scripts/comms_station_core.lua:887 scripts/comms_station_core.lua:1008
 #: scripts/comms_station_core.lua:1064
 msgctxt "ammo-comms"
 msgid "We do not deal in those weapons."
-msgstr ""
+msgstr "We do not deal in those weapons."
 
 #: scripts/comms_station_core.lua:913 scripts/comms_station_core.lua:943
 #: scripts/comms_station_core.lua:950 scripts/comms_station_core.lua:1028
 #: scripts/comms_station_core.lua:1086
 msgctxt "needRep-comms"
 msgid "Not enough reputation."
-msgstr ""
+msgstr "Not enough reputation."
 
 #: scripts/comms_station_core.lua:929
 msgctxt "ammo-comms"
 msgid "You can't afford as much as I'd like to give you"
-msgstr ""
+msgstr "You can't afford as much as I'd like to give you"
 
 #: scripts/comms_station_core.lua:931
 msgctxt "ammo-comms"
 msgid "Get just one"
-msgstr ""
+msgstr "Get just one"
 
 #: scripts/comms_station_core.lua:1104
 msgctxt "scienceDB"
 msgid "Stations"
-msgstr ""
+msgstr "Stations"
 
 #: scripts/comms_station_core.lua:1114
 msgctxt "scienceDB"
 msgid "Friendly"
-msgstr ""
+msgstr "Friendly"
 
 #: scripts/comms_station_core.lua:1122
 msgctxt "scienceDB"
 msgid ""
 "Friendly stations share their short range telemetry with your ship on the "
 "Relay and Strategic Map consoles. These are the known friendly stations."
-msgstr ""
+msgstr "Friendly stations share their short range telemetry with your ship on the Relay and Strategic Map consoles. These are the known friendly stations."
 
 #: scripts/comms_station_core.lua:1143
 msgctxt "scienceDB"
 msgid ""
 "Neutral stations don't share their short range telemetry with your ship, but "
 "they do allow for docking. These are the known neutral stations."
-msgstr ""
+msgstr "Neutral stations don't share their short range telemetry with your ship, but they do allow for docking. These are the known neutral stations."
 
 #: scripts/comms_station_core.lua:1167
 #, lua-format
@@ -270,7 +270,7 @@ msgid ""
 "%s\n"
 "\n"
 "General Information: %s"
-msgstr ""
+msgstr "%s\n\nGeneral Information: %s"
 
 #: scripts/comms_station_core.lua:1177
 #, lua-format
@@ -279,251 +279,251 @@ msgid ""
 "%s\n"
 "\n"
 "History: %s"
-msgstr ""
+msgstr "%s\n\nHistory: %s"
 
 #: scripts/comms_station_core.lua:1188
 msgctxt "scienceDB"
 msgid "Small Station"
-msgstr ""
+msgstr "Small Station"
 
 #: scripts/comms_station_core.lua:1189
 msgctxt "scienceDB"
 msgid "Medium Station"
-msgstr ""
+msgstr "Medium Station"
 
 #: scripts/comms_station_core.lua:1190
 msgctxt "scienceDB"
 msgid "Large Station"
-msgstr ""
+msgstr "Large Station"
 
 #: scripts/comms_station_core.lua:1191
 msgctxt "scienceDB"
 msgid "Huge Station"
-msgstr ""
+msgstr "Huge Station"
 
 #: scripts/comms_station_core.lua:1193
 msgctxt "scienceDB"
 msgid "Small"
-msgstr ""
+msgstr "Small"
 
 #: scripts/comms_station_core.lua:1201
 msgctxt "scienceDB"
 msgid "Medium"
-msgstr ""
+msgstr "Medium"
 
 #: scripts/comms_station_core.lua:1209
 msgctxt "scienceDB"
 msgid "Large"
-msgstr ""
+msgstr "Large"
 
 #: scripts/comms_station_core.lua:1217
 msgctxt "scienceDB"
 msgid "Huge"
-msgstr ""
+msgstr "Huge"
 
 #: scripts/comms_station_core.lua:1225
 msgctxt "scienceDB"
 msgid "Size"
-msgstr ""
+msgstr "Size"
 
 #: scripts/comms_station_core.lua:1228
 msgctxt "scienceDB"
 msgid "Location, Faction"
-msgstr ""
+msgstr "Location, Faction"
 
 #: scripts/comms_station_core.lua:1241
 msgctxt "scienceDB"
 msgid "share energy"
-msgstr ""
+msgstr "share energy"
 
 #: scripts/comms_station_core.lua:1246
 msgctxt "scienceDB"
 msgid "repair hull"
-msgstr ""
+msgstr "repair hull"
 
 #: scripts/comms_station_core.lua:1249
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s, repair hull"
-msgstr ""
+msgstr "%s, repair hull"
 
 #: scripts/comms_station_core.lua:1255
 msgctxt "scienceDB"
 msgid "replenish probes"
-msgstr ""
+msgstr "replenish probes"
 
 #: scripts/comms_station_core.lua:1258
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s, replenish probes"
-msgstr ""
+msgstr "%s, replenish probes"
 
 #: scripts/comms_station_core.lua:1265
 msgctxt "scienceDB"
 msgid "Docking Services"
-msgstr ""
+msgstr "Docking Services"
 
 #: scripts/comms_station_core.lua:1267
 msgctxt "scienceDB"
 msgid "Docking Service"
-msgstr ""
+msgstr "Docking Service"
 
 #: scripts/comms_station_core.lua:1289
 msgctxt "scienceDB"
 msgid "Restock Homing"
-msgstr ""
+msgstr "Restock Homing"
 
 #: scripts/comms_station_core.lua:1290
 msgctxt "scienceDB"
 msgid "Restock HVLI"
-msgstr ""
+msgstr "Restock HVLI"
 
 #: scripts/comms_station_core.lua:1291
 msgctxt "scienceDB"
 msgid "Restock Mine"
-msgstr ""
+msgstr "Restock Mine"
 
 #: scripts/comms_station_core.lua:1292
 msgctxt "scienceDB"
 msgid "Restock Nuke"
-msgstr ""
+msgstr "Restock Nuke"
 
 #: scripts/comms_station_core.lua:1293
 msgctxt "scienceDB"
 msgid "Restock EMP"
-msgstr ""
+msgstr "Restock EMP"
 
 #: scripts/comms_station_core.lua:1299
 #, lua-format
 msgctxt "scienceDB"
 msgid "%i reputation each"
-msgstr ""
+msgstr "%i reputation each"
 
 #: scripts/comms_station_core.lua:1311 scripts/comms_station_core.lua:1327
 msgctxt "scienceDB"
 msgid "Repair scanners"
-msgstr ""
+msgstr "Repair scanners"
 
 #: scripts/comms_station_core.lua:1314
 msgctxt "scienceDB"
 msgid "Repair combat maneuver"
-msgstr ""
+msgstr "Repair combat manoeuvre"
 
 #: scripts/comms_station_core.lua:1316
 msgctxt "scienceDB"
 msgid "Repair hacking"
-msgstr ""
+msgstr "Repair hacking"
 
 #: scripts/comms_station_core.lua:1319
 msgctxt "scienceDB"
 msgid "Repair probe launch"
-msgstr ""
+msgstr "Repair probe launch"
 
 #: scripts/comms_station_core.lua:1323
 msgctxt "scienceDB"
 msgid "Repair slow tube"
-msgstr ""
+msgstr "Repair slow tube"
 
 #: scripts/comms_station_core.lua:1334 scripts/comms_station_core.lua:1419
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s reputation"
-msgstr ""
+msgstr "%s reputation"
 
 #: scripts/comms_station_core.lua:1343
 msgctxt "scienceDB"
 msgid "Repair reactor"
-msgstr ""
+msgstr "Repair reactor"
 
 #: scripts/comms_station_core.lua:1346
 msgctxt "scienceDB"
 msgid "Repair beam weapons"
-msgstr ""
+msgstr "Repair beam weapons"
 
 #: scripts/comms_station_core.lua:1350
 msgctxt "scienceDB"
 msgid "Repair missile weapons"
-msgstr ""
+msgstr "Repair missile weapons"
 
 #: scripts/comms_station_core.lua:1354
 msgctxt "scienceDB"
 msgid "Repair maneuvering"
-msgstr ""
+msgstr "Repair manoeuvring"
 
 #: scripts/comms_station_core.lua:1356
 msgctxt "scienceDB"
 msgid "Repair impulse"
-msgstr ""
+msgstr "Repair impulse"
 
 #: scripts/comms_station_core.lua:1357
 msgctxt "scienceDB"
 msgid "Repair warp drive"
-msgstr ""
+msgstr "Repair warp drive"
 
 #: scripts/comms_station_core.lua:1360
 msgctxt "scienceDB"
 msgid "Repair jump drive"
-msgstr ""
+msgstr "Repair jump drive"
 
 #: scripts/comms_station_core.lua:1364
 msgctxt "scienceDB"
 msgid "Repair front shield"
-msgstr ""
+msgstr "Repair front shield"
 
 #: scripts/comms_station_core.lua:1368
 msgctxt "scienceDB"
 msgid "Repair rear shield"
-msgstr ""
+msgstr "Repair rear shield"
 
 #: scripts/comms_station_core.lua:1375
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s reputation, up to %.1f%% max"
-msgstr ""
+msgstr "%s reputation, up to %.1f%% max"
 
 #: scripts/comms_station_core.lua:1388
 msgctxt "scienceDB"
 msgid "Drop supplies"
-msgstr ""
+msgstr "Drop supplies"
 
 #: scripts/comms_station_core.lua:1392
 msgctxt "scienceDB"
 msgid "Standard reinforcements"
-msgstr ""
+msgstr "Standard reinforcements"
 
 #: scripts/comms_station_core.lua:1396
 msgctxt "scienceDB"
 msgid "Hornet reinforcements"
-msgstr ""
+msgstr "Hornet reinforcements"
 
 #: scripts/comms_station_core.lua:1400
 msgctxt "scienceDB"
 msgid "Phobos reinforcements"
-msgstr ""
+msgstr "Phobos reinforcements"
 
 #: scripts/comms_station_core.lua:1404
 msgctxt "scienceDB"
 msgid "Adder3 reinforcements"
-msgstr ""
+msgstr "Adder3 reinforcements"
 
 #: scripts/comms_station_core.lua:1408
 msgctxt "scienceDB"
 msgid "Adder8 reinforcements"
-msgstr ""
+msgstr "Adder8 reinforcements"
 
 #: scripts/comms_station_core.lua:1412
 msgctxt "scienceDB"
 msgid "Shield overcharge"
-msgstr ""
+msgstr "Shield overcharge"
 
 #: scripts/comms_station_core.lua:1437
 #, lua-format
 msgctxt "scienceDB"
 msgid "Sells %s"
-msgstr ""
+msgstr "Sells %s"
 
 #: scripts/comms_station_core.lua:1439
 #, lua-format
 msgctxt "scienceDB"
 msgid "for %s reputation each"
-msgstr ""
+msgstr "for %s reputation each"

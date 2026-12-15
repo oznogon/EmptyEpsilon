@@ -15,18 +15,7 @@ msgid ""
 "\n"
 "USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
 "There's usually one every weekend. All experience levels are welcome."
-msgstr ""
-"The system holds destructive nebulae at bay but enemies sabotage our "
-"defensive apparatus. Stop them before the system is overwhelmed.\n"
-"\n"
-"Designed for one or more player ships. Terrain changes each time the "
-"scenario is run. Scenario inspired by aspects of a scenario written by "
-"srps.\n"
-"\n"
-"Version 1\n"
-"\n"
-"USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
-"There's usually one every weekend. All experience levels are welcome."
+msgstr "The system holds destructive nebulae at bay but enemies sabotage our defensive apparatus. Stop them before the system is overwhelmed.\n\nDesigned for one or more player ships. Terrain changes each time the scenario is run. Scenario inspired by aspects of a scenario written by srps.\n\nVersion 1\n\nUSN Discord: https://discord.gg/PntGG3a where you can join a game online. There's usually one every weekend. All experience levels are welcome."
 
 # Scenario setting
 msgctxt "setting"
@@ -135,9 +124,7 @@ msgctxt "setting"
 msgid ""
 "Configures whether the player ship or ships automatically respawn in game or "
 "not and how often if they do automatically respawn"
-msgstr ""
-"Configures whether the player ship or ships automatically respawn in game or "
-"not and how often if they do automatically respawn"
+msgstr "Configures whether the player ship or ships automatically respawn in game or not and how often if they do automatically respawn"
 
 msgctxt "Respawn"
 msgid "None"
@@ -187,8 +174,7 @@ msgstr "ReputationGoal"
 msgctxt "setting"
 msgid ""
 "Sets the reputation goal to win the game. Default 500 runs about an hour"
-msgstr ""
-"Sets the reputation goal to win the game. Default 500 runs about an hour"
+msgstr "Sets the reputation goal to win the game. Default 500 runs about an hour"
 
 msgctxt "ReputationGoal"
 msgid "300"
@@ -270,1044 +256,988 @@ msgctxt "ReputationGoal"
 msgid "Accumulate 1200 reputation points to win"
 msgstr "Accumulate 1200 reputation points to win"
 
-#: scripts/scenario_45_iris_siege.lua:3326
+#: scripts/scenario_45_iris_siege.lua:3108
 msgctxt "buttonGM"
 msgid "Random"
 msgstr "Random"
 
-#: scripts/scenario_45_iris_siege.lua:3327
+#: scripts/scenario_45_iris_siege.lua:3109
 msgctxt "buttonGM"
 msgid "Fighters"
 msgstr "Fighters"
 
-#: scripts/scenario_45_iris_siege.lua:3328
+#: scripts/scenario_45_iris_siege.lua:3110
 msgctxt "buttonGM"
 msgid "Chasers"
 msgstr "Chasers"
 
-#: scripts/scenario_45_iris_siege.lua:3329
+#: scripts/scenario_45_iris_siege.lua:3111
 msgctxt "buttonGM"
 msgid "Frigates"
 msgstr "Frigates"
 
-#: scripts/scenario_45_iris_siege.lua:3330
+#: scripts/scenario_45_iris_siege.lua:3112
 msgctxt "buttonGM"
 msgid "Beamers"
 msgstr "Beamers"
 
-#: scripts/scenario_45_iris_siege.lua:3331
+#: scripts/scenario_45_iris_siege.lua:3113
 msgctxt "buttonGM"
 msgid "Missilers"
 msgstr "Missilers"
 
-#: scripts/scenario_45_iris_siege.lua:3332
+#: scripts/scenario_45_iris_siege.lua:3114
 msgctxt "buttonGM"
 msgid "Adders"
 msgstr "Adders"
 
-#: scripts/scenario_45_iris_siege.lua:3333
+#: scripts/scenario_45_iris_siege.lua:3115
 msgctxt "buttonGM"
 msgid "Non-DB"
 msgstr "Non-DB"
 
-#: scripts/scenario_45_iris_siege.lua:3334
+#: scripts/scenario_45_iris_siege.lua:3116
 msgctxt "buttonGM"
 msgid "Drones"
 msgstr "Drones"
 
-#: scripts/scenario_45_iris_siege.lua:3340
+#: scripts/scenario_45_iris_siege.lua:3122
 msgctxt "scienceDescription-buoy"
 msgid "Come to Billy Bob's for the best food in the sector"
 msgstr "Come to Billy Bob's for the best food in the sector"
 
-#: scripts/scenario_45_iris_siege.lua:3344
+#: scripts/scenario_45_iris_siege.lua:3126
 msgctxt "scienceDescription-buoy"
 msgid "It's never too late to buy life insurance"
 msgstr "It's never too late to buy life insurance"
 
-#: scripts/scenario_45_iris_siege.lua:3346
+#: scripts/scenario_45_iris_siege.lua:3128
 msgctxt "scienceDescription-buoy"
 msgid "You'll feel better in an Adder Mark 9"
 msgstr "You'll feel better in an Adder Mark 9"
 
-#: scripts/scenario_45_iris_siege.lua:3349
+#: scripts/scenario_45_iris_siege.lua:3131
 msgctxt "scienceDescription-buoy"
 msgid ""
 "Melinda's Mynock Management service: excellent rates, satisfaction guaranteed"
-msgstr ""
-"Melinda's Mynock Management service: excellent rates, satisfaction guaranteed"
+msgstr "Melinda's Mynock Management service: excellent rates, satisfaction guaranteed"
 
-#: scripts/scenario_45_iris_siege.lua:3353
+#: scripts/scenario_45_iris_siege.lua:3135
 msgctxt "scienceDescription-buoy"
 msgid "Visit Repulse shipyards for the best deals"
 msgstr "Visit Repulse shipyards for the best deals"
 
-#: scripts/scenario_45_iris_siege.lua:3355
+#: scripts/scenario_45_iris_siege.lua:3137
 msgctxt "scienceDescription-buoy"
 msgid "Fresh fish! We catch, you buy!"
 msgstr "Fresh fish! We catch, you buy!"
 
-#: scripts/scenario_45_iris_siege.lua:3356
+#: scripts/scenario_45_iris_siege.lua:3138
 msgctxt "scienceDescription-buoy"
 msgid "Get your fuel cells at Mariana's Market"
 msgstr "Get your fuel cells at Mariana's Market"
 
-#: scripts/scenario_45_iris_siege.lua:3359
+#: scripts/scenario_45_iris_siege.lua:3141
 msgctxt "scienceDescription-buoy"
 msgid "Find a special companion. All species available"
 msgstr "Find a special companion. All species available"
 
-#: scripts/scenario_45_iris_siege.lua:3363
+#: scripts/scenario_45_iris_siege.lua:3145
 msgctxt "scienceDescription-buoy"
 msgid "Feeling down? Robotherapist is there for you"
 msgstr "Feeling down? Robotherapist is there for you"
 
-#: scripts/scenario_45_iris_siege.lua:3365
+#: scripts/scenario_45_iris_siege.lua:3147
 msgctxt "scienceDescription-buoy"
 msgid "30 days, 30 kilograms, guaranteed"
 msgstr "30 days, 30 kilograms, guaranteed"
 
-#: scripts/scenario_45_iris_siege.lua:3366
+#: scripts/scenario_45_iris_siege.lua:3148
 msgctxt "scienceDescription-buoy"
 msgid "Be sure to drink your Ovaltine"
 msgstr "Be sure to drink your Ovaltine"
 
-#: scripts/scenario_45_iris_siege.lua:3369
+#: scripts/scenario_45_iris_siege.lua:3151
 msgctxt "scienceDescription-buoy"
 msgid "Need a personal upgrade? Contact Celine's Cybernetic Implants"
 msgstr "Need a personal upgrade? Contact Celine's Cybernetic Implants"
 
-#: scripts/scenario_45_iris_siege.lua:3373
+#: scripts/scenario_45_iris_siege.lua:3155
 msgctxt "scienceDescription-buoy"
 msgid "Try our asteroid dust diet weight loss program"
 msgstr "Try our asteroid dust diet weight loss program"
 
-#: scripts/scenario_45_iris_siege.lua:3377
+#: scripts/scenario_45_iris_siege.lua:3159
 msgctxt "scienceDescription-buoy"
 msgid "Best tasting water in the quadrant at Willy's Waterway"
 msgstr "Best tasting water in the quadrant at Willy's Waterway"
 
-#: scripts/scenario_45_iris_siege.lua:3381
+#: scripts/scenario_45_iris_siege.lua:3163
 msgctxt "scienceDescription-buoy"
 msgid "Amazing shows every night at Lenny's Lounge"
 msgstr "Amazing shows every night at Lenny's Lounge"
 
-#: scripts/scenario_45_iris_siege.lua:3385
+#: scripts/scenario_45_iris_siege.lua:3167
 msgctxt "scienceDescription-buoy"
 msgid "Get all your vaccinations at Fred's Pharmacy. Pick up some snacks, too"
 msgstr "Get all your vaccinations at Fred's Pharmacy. Pick up some snacks, too"
 
-#: scripts/scenario_45_iris_siege.lua:3389
+#: scripts/scenario_45_iris_siege.lua:3171
 msgctxt "scienceDescription-buoy"
 msgid "Tip: make lemons an integral part of your diet"
 msgstr "Tip: make lemons an integral part of your diet"
 
-#: scripts/scenario_45_iris_siege.lua:3393
+#: scripts/scenario_45_iris_siege.lua:3175
 msgctxt "scienceDescription-buoy"
 msgid "Visit the Proboscis shop for all your specialty probe needs"
 msgstr "Visit the Proboscis shop for all your specialty probe needs"
 
-#: scripts/scenario_45_iris_siege.lua:3421
+#: scripts/scenario_45_iris_siege.lua:3203
 msgctxt "scienceDescription-star"
 msgid "Yellow, spectral type G8 III"
 msgstr "Yellow, spectral type G8 III"
 
-#: scripts/scenario_45_iris_siege.lua:3425
+#: scripts/scenario_45_iris_siege.lua:3207
 msgctxt "scienceDescription-star"
 msgid ""
 "Yellow, spectral type G8 III, giant, surface temperature 4,833 K, 11 solar "
 "radii"
-msgstr ""
-"Yellow, spectral type G8 III, giant, surface temperature 4,833 K, 11 solar "
-"radii"
+msgstr "Yellow, spectral type G8 III, giant, surface temperature 4,833 K, 11 solar radii"
 
-#: scripts/scenario_45_iris_siege.lua:3432
+#: scripts/scenario_45_iris_siege.lua:3214
 msgctxt "scienceDescription-star"
 msgid "Classification G5 II"
 msgstr "Classification G5 II"
 
-#: scripts/scenario_45_iris_siege.lua:3436
+#: scripts/scenario_45_iris_siege.lua:3218
 msgctxt "scienceDescription-star"
 msgid "Classification G5 II, bright giant, possible binary"
 msgstr "Classification G5 II, bright giant, possible binary"
 
-#: scripts/scenario_45_iris_siege.lua:3443
+#: scripts/scenario_45_iris_siege.lua:3225
 msgctxt "scienceDescription-star"
 msgid "Classification K0 V or G9 V"
 msgstr "Classification K0 V or G9 V"
 
-#: scripts/scenario_45_iris_siege.lua:3447
+#: scripts/scenario_45_iris_siege.lua:3229
 msgctxt "scienceDescription-star"
 msgid "Classification K0 V or G9 V, main sequence dwarf, 84% of Sol mass"
 msgstr "Classification K0 V or G9 V, main sequence dwarf, 84% of Sol mass"
 
-#: scripts/scenario_45_iris_siege.lua:3454
+#: scripts/scenario_45_iris_siege.lua:3236
 msgctxt "scienceDescription-star"
 msgid "Classification A7 Ib"
 msgstr "Classification A7 Ib"
 
-#: scripts/scenario_45_iris_siege.lua:3458
+#: scripts/scenario_45_iris_siege.lua:3240
 msgctxt "scienceDescription-star"
 msgid "Classification A7 Ib, supergiant, temperature 7,500 K, 7xSol mass"
 msgstr "Classification A7 Ib, supergiant, temperature 7,500 K, 7xSol mass"
 
-#: scripts/scenario_45_iris_siege.lua:3465
+#: scripts/scenario_45_iris_siege.lua:3247
 msgctxt "scienceDescription-star"
 msgid "Classification A1 Vn"
 msgstr "Classification A1 Vn"
 
-#: scripts/scenario_45_iris_siege.lua:3469
+#: scripts/scenario_45_iris_siege.lua:3251
 msgctxt "scienceDescription-star"
 msgid "Classification A1 Vn, type A main sequence, binary, nebulous"
 msgstr "Classification A1 Vn, type A main sequence, binary, nebulous"
 
-#: scripts/scenario_45_iris_siege.lua:3476
+#: scripts/scenario_45_iris_siege.lua:3258
 msgctxt "scienceDescription-star"
 msgid "Classification K5V"
 msgstr "Classification K5V"
 
-#: scripts/scenario_45_iris_siege.lua:3480
+#: scripts/scenario_45_iris_siege.lua:3262
 msgctxt "scienceDescription-star"
 msgid "Classification K5V, orange, temperature 4,649 K"
 msgstr "Classification K5V, orange, temperature 4,649 K"
 
-#: scripts/scenario_45_iris_siege.lua:3487
+#: scripts/scenario_45_iris_siege.lua:3269
 msgctxt "scienceDescription-star"
 msgid "Classification G2 IV"
 msgstr "Classification G2 IV"
 
-#: scripts/scenario_45_iris_siege.lua:3491
+#: scripts/scenario_45_iris_siege.lua:3273
 msgctxt "scienceDescription-star"
 msgid "Classification G2 IV, 113% of Sol mass, 185% Sol radius"
 msgstr "Classification G2 IV, 113% of Sol mass, 185% Sol radius"
 
-#: scripts/scenario_45_iris_siege.lua:3498
+#: scripts/scenario_45_iris_siege.lua:3280
 msgctxt "scienceDescription-star"
 msgid "Classification A3 IV-V"
 msgstr "Classification A3 IV-V"
 
-#: scripts/scenario_45_iris_siege.lua:3502
+#: scripts/scenario_45_iris_siege.lua:3284
 msgctxt "scienceDescription-star"
 msgid "Classification A3 IV-V, binary, 2.6xSol mass"
 msgstr "Classification A3 IV-V, binary, 2.6xSol mass"
 
-#: scripts/scenario_45_iris_siege.lua:3509
+#: scripts/scenario_45_iris_siege.lua:3291
 msgctxt "scienceDescription-star"
 msgid "Classification B2 III or B2 V"
 msgstr "Classification B2 III or B2 V"
 
-#: scripts/scenario_45_iris_siege.lua:3513
+#: scripts/scenario_45_iris_siege.lua:3295
 msgctxt "scienceDescription-star"
 msgid "Classification B2 III or B2 V, 8.6xSol mass, temperature 22,000 K"
 msgstr "Classification B2 III or B2 V, 8.6xSol mass, temperature 22,000 K"
 
-#: scripts/scenario_45_iris_siege.lua:3520
+#: scripts/scenario_45_iris_siege.lua:3302
 msgctxt "scienceDescription-star"
 msgid "Classification G8 IIIb Fe-0.5"
 msgstr "Classification G8 IIIb Fe-0.5"
 
-#: scripts/scenario_45_iris_siege.lua:3524
+#: scripts/scenario_45_iris_siege.lua:3306
 msgctxt "scienceDescription-star"
 msgid "Classification G8 IIIb Fe-0.5, yellow, red clump giant"
 msgstr "Classification G8 IIIb Fe-0.5, yellow, red clump giant"
 
-#: scripts/scenario_45_iris_siege.lua:3531
+#: scripts/scenario_45_iris_siege.lua:3313
 msgctxt "scienceDescription-star"
 msgid "Classification F5 IV-V"
 msgstr "Classification F5 IV-V"
 
-#: scripts/scenario_45_iris_siege.lua:3535
+#: scripts/scenario_45_iris_siege.lua:3317
 msgctxt "scienceDescription-star"
 msgid ""
 "Classification F5 IV-V, binary, F-type subgiant and F-type main sequence"
-msgstr ""
-"Classification F5 IV-V, binary, F-type subgiant and F-type main sequence"
+msgstr "Classification F5 IV-V, binary, F-type subgiant and F-type main sequence"
 
-#: scripts/scenario_45_iris_siege.lua:3542
+#: scripts/scenario_45_iris_siege.lua:3324
 msgctxt "scienceDescription-star"
 msgid "Classification B7 III"
 msgstr "Classification B7 III"
 
-#: scripts/scenario_45_iris_siege.lua:3546
+#: scripts/scenario_45_iris_siege.lua:3328
 msgctxt "scienceDescription-star"
 msgid "Classification B7 III, B-class giant, double star, 5xSol mass"
 msgstr "Classification B7 III, B-class giant, double star, 5xSol mass"
 
-#: scripts/scenario_45_iris_siege.lua:3553
+#: scripts/scenario_45_iris_siege.lua:3335
 msgctxt "scienceDescription-star"
 msgid "Classification K0"
 msgstr "Classification K0"
 
-#: scripts/scenario_45_iris_siege.lua:3557
+#: scripts/scenario_45_iris_siege.lua:3339
 msgctxt "scienceDescription-star"
 msgid "Classification K0, orange-red, temperature ~4,000 K"
 msgstr "Classification K0, orange-red, temperature ~4,000 K"
 
-#: scripts/scenario_45_iris_siege.lua:3564
+#: scripts/scenario_45_iris_siege.lua:3346
 msgctxt "scienceDescription-star"
 msgid "Pulsar or Neutron star"
 msgstr "Pulsar or Neutron star"
 
-#: scripts/scenario_45_iris_siege.lua:3568
+#: scripts/scenario_45_iris_siege.lua:3350
 msgctxt "scienceDescription-star"
 msgid "Pulsar or Neutron star, gamma ray source"
 msgstr "Pulsar or Neutron star, gamma ray source"
 
-#: scripts/scenario_45_iris_siege.lua:3575
+#: scripts/scenario_45_iris_siege.lua:3357
 msgctxt "scienceDescription-star"
 msgid "Classification G2V"
 msgstr "Classification G2V"
 
-#: scripts/scenario_45_iris_siege.lua:3579
+#: scripts/scenario_45_iris_siege.lua:3361
 msgctxt "scienceDescription-star"
 msgid "Classification G2V, yellow, temperature 5,571 K"
 msgstr "Classification G2V, yellow, temperature 5,571 K"
 
-#: scripts/scenario_45_iris_siege.lua:3586
+#: scripts/scenario_45_iris_siege.lua:3368
 msgctxt "scienceDescription-star"
 msgid "Classification G1V(w)"
 msgstr "Classification G1V(w)"
 
-#: scripts/scenario_45_iris_siege.lua:3590
+#: scripts/scenario_45_iris_siege.lua:3372
 msgctxt "scienceDescription-star"
 msgid ""
 "Classification G1V(w), 1.24xSol mass, 7th magnitude G-type main sequence"
-msgstr ""
-"Classification G1V(w), 1.24xSol mass, 7th magnitude G-type main sequence"
+msgstr "Classification G1V(w), 1.24xSol mass, 7th magnitude G-type main sequence"
 
-#: scripts/scenario_45_iris_siege.lua:3597
+#: scripts/scenario_45_iris_siege.lua:3379
 msgctxt "scienceDescription-star"
 msgid "Classification F3 III"
 msgstr "Classification F3 III"
 
-#: scripts/scenario_45_iris_siege.lua:3601
+#: scripts/scenario_45_iris_siege.lua:3383
 msgctxt "scienceDescription-star"
 msgid "Classification F3 III, F-type giant, temperature 6,309 K"
 msgstr "Classification F3 III, F-type giant, temperature 6,309 K"
 
-#: scripts/scenario_45_iris_siege.lua:3608
+#: scripts/scenario_45_iris_siege.lua:3390
 msgctxt "scienceDescription-star"
 msgid "Classification K1 IIIb"
 msgstr "Classification K1 IIIb"
 
-#: scripts/scenario_45_iris_siege.lua:3612
+#: scripts/scenario_45_iris_siege.lua:3394
 msgctxt "scienceDescription-star"
 msgid "Classification K1 IIIb, giant, temperature 4,768 K"
 msgstr "Classification K1 IIIb, giant, temperature 4,768 K"
 
-#: scripts/scenario_45_iris_siege.lua:3619
+#: scripts/scenario_45_iris_siege.lua:3401
 msgctxt "scienceDescription-star"
 msgid "Classification G0V"
 msgstr "Classification G0V"
 
-#: scripts/scenario_45_iris_siege.lua:3623
+#: scripts/scenario_45_iris_siege.lua:3405
 msgctxt "scienceDescription-star"
 msgid "Classification G0V, G-type giant, temperature 5,741 K"
 msgstr "Classification G0V, G-type giant, temperature 5,741 K"
 
-#: scripts/scenario_45_iris_siege.lua:3630
+#: scripts/scenario_45_iris_siege.lua:3412
 msgctxt "scienceDescription-star"
 msgid "Classification K2IV-V or K3V"
 msgstr "Classification K2IV-V or K3V"
 
-#: scripts/scenario_45_iris_siege.lua:3634
+#: scripts/scenario_45_iris_siege.lua:3416
 msgctxt "scienceDescription-star"
 msgid ""
 "Classification K2IV-V or K3V, orange, K-type main sequence, temperature "
 "5,030 K"
-msgstr ""
-"Classification K2IV-V or K3V, orange, K-type main sequence, temperature "
-"5,030 K"
+msgstr "Classification K2IV-V or K3V, orange, K-type main sequence, temperature 5,030 K"
 
-#: scripts/scenario_45_iris_siege.lua:3838
+#: scripts/scenario_45_iris_siege.lua:3620
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s has been destroyed."
 msgstr "%s has been destroyed."
 
-#: scripts/scenario_45_iris_siege.lua:3857
+#: scripts/scenario_45_iris_siege.lua:3639
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "The %s has respawned %s to replace %s."
 msgstr "The %s has respawned %s to replace %s."
 
-#: scripts/scenario_45_iris_siege.lua:4037
-#: scripts/scenario_45_iris_siege.lua:4236
+#: scripts/scenario_45_iris_siege.lua:3819
+#: scripts/scenario_45_iris_siege.lua:4018
 #, lua-format
 msgctxt "scienceDescription-station"
 msgid "%s. Provides nebula defense."
 msgstr "%s. Provides nebula defence."
 
-#: scripts/scenario_45_iris_siege.lua:4084
-#: scripts/scenario_45_iris_siege.lua:4284
-#: scripts/scenario_45_iris_siege.lua:4508
-#: scripts/scenario_45_iris_siege.lua:6043
+#: scripts/scenario_45_iris_siege.lua:3866
+#: scripts/scenario_45_iris_siege.lua:4066
+#: scripts/scenario_45_iris_siege.lua:4290
+#: scripts/scenario_45_iris_siege.lua:5825
 msgctxt "scienceDescription-warpJammer"
 msgid "Warp jammer"
 msgstr "Warp jammer"
 
-#: scripts/scenario_45_iris_siege.lua:4088
-#: scripts/scenario_45_iris_siege.lua:4288
-#: scripts/scenario_45_iris_siege.lua:4512
+#: scripts/scenario_45_iris_siege.lua:3870
+#: scripts/scenario_45_iris_siege.lua:4070
+#: scripts/scenario_45_iris_siege.lua:4294
 #, lua-format
 msgctxt "scienceDescription-warpJammer"
 msgid "Warp jammer. Provides nebula defense. Identifier: %s"
 msgstr "Warp jammer. Provides nebula defence. Identifier: %s"
 
-#: scripts/scenario_45_iris_siege.lua:4398
+#: scripts/scenario_45_iris_siege.lua:4180
 msgctxt "scienceDescription-nebula"
 msgid "reactor"
 msgstr "reactor"
 
-#: scripts/scenario_45_iris_siege.lua:4399
+#: scripts/scenario_45_iris_siege.lua:4181
 msgctxt "scienceDescription-nebula"
 msgid "beamweapons"
 msgstr "beamweapons"
 
-#: scripts/scenario_45_iris_siege.lua:4400
+#: scripts/scenario_45_iris_siege.lua:4182
 msgctxt "scienceDescription-nebula"
 msgid "missilesystem"
 msgstr "missilesystem"
 
-#: scripts/scenario_45_iris_siege.lua:4401
+#: scripts/scenario_45_iris_siege.lua:4183
 msgctxt "scienceDescription-nebula"
 msgid "maneuver"
 msgstr "manoeuvre"
 
-#: scripts/scenario_45_iris_siege.lua:4402
+#: scripts/scenario_45_iris_siege.lua:4184
 msgctxt "scienceDescription-nebula"
 msgid "impulse"
 msgstr "impulse"
 
-#: scripts/scenario_45_iris_siege.lua:4403
+#: scripts/scenario_45_iris_siege.lua:4185
 msgctxt "scienceDescription-nebula"
 msgid "warp"
 msgstr "warp"
 
-#: scripts/scenario_45_iris_siege.lua:4404
+#: scripts/scenario_45_iris_siege.lua:4186
 msgctxt "scienceDescription-nebula"
 msgid "jumpdrive"
 msgstr "jumpdrive"
 
-#: scripts/scenario_45_iris_siege.lua:4405
+#: scripts/scenario_45_iris_siege.lua:4187
 msgctxt "scienceDescription-nebula"
 msgid "frontshield"
 msgstr "frontshield"
 
-#: scripts/scenario_45_iris_siege.lua:4406
+#: scripts/scenario_45_iris_siege.lua:4188
 msgctxt "scienceDescription-nebula"
 msgid "rearshield"
 msgstr "rearshield"
 
-#: scripts/scenario_45_iris_siege.lua:4407
+#: scripts/scenario_45_iris_siege.lua:4189
 msgctxt "scienceDescription-nebula"
 msgid "coolant"
 msgstr "coolant"
 
-#: scripts/scenario_45_iris_siege.lua:4408
+#: scripts/scenario_45_iris_siege.lua:4190
 msgctxt "scienceDescription-nebula"
 msgid "hull"
 msgstr "hull"
 
-#: scripts/scenario_45_iris_siege.lua:4427
+#: scripts/scenario_45_iris_siege.lua:4209
 msgctxt "scienceDescription-nebula"
 msgid "Nebula impacts these systems:"
 msgstr "Nebula impacts these systems:"
 
-#: scripts/scenario_45_iris_siege.lua:4436
-#: scripts/scenario_45_iris_siege.lua:5465
-#: scripts/scenario_45_iris_siege.lua:5466
-#: scripts/scenario_45_iris_siege.lua:6223
-#: scripts/scenario_45_iris_siege.lua:6224
-#: scripts/scenario_45_iris_siege.lua:6235
-#: scripts/scenario_45_iris_siege.lua:6236
-#: scripts/scenario_45_iris_siege.lua:6249
-#: scripts/scenario_45_iris_siege.lua:6250
+#: scripts/scenario_45_iris_siege.lua:4218
+#: scripts/scenario_45_iris_siege.lua:5247
+#: scripts/scenario_45_iris_siege.lua:5248
+#: scripts/scenario_45_iris_siege.lua:6005
+#: scripts/scenario_45_iris_siege.lua:6006
+#: scripts/scenario_45_iris_siege.lua:6017
+#: scripts/scenario_45_iris_siege.lua:6018
+#: scripts/scenario_45_iris_siege.lua:6031
+#: scripts/scenario_45_iris_siege.lua:6032
 msgctxt "scienceDescription-nebula"
 msgid "Nebula"
 msgstr "Nebula"
 
-#: scripts/scenario_45_iris_siege.lua:4437
+#: scripts/scenario_45_iris_siege.lua:4219
 msgid "scienceDescription-nebula"
 msgstr "scienceDescription-nebula"
 
-#: scripts/scenario_45_iris_siege.lua:5881
-#: scripts/scenario_45_iris_siege.lua:5907
-#: scripts/scenario_45_iris_siege.lua:5924
-#: scripts/scenario_45_iris_siege.lua:5939
-#: scripts/scenario_45_iris_siege.lua:5951
-#: scripts/scenario_45_iris_siege.lua:5966
-#: scripts/scenario_45_iris_siege.lua:5981
+#: scripts/scenario_45_iris_siege.lua:5663
+#: scripts/scenario_45_iris_siege.lua:5689
+#: scripts/scenario_45_iris_siege.lua:5706
+#: scripts/scenario_45_iris_siege.lua:5721
+#: scripts/scenario_45_iris_siege.lua:5733
+#: scripts/scenario_45_iris_siege.lua:5748
+#: scripts/scenario_45_iris_siege.lua:5763
 msgctxt "scienceDescription-supplyDrop"
 msgid "Supply Drop"
 msgstr "Supply Drop"
 
-#: scripts/scenario_45_iris_siege.lua:5885
+#: scripts/scenario_45_iris_siege.lua:5667
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%i energy boost supply drop."
 msgstr "%i energy boost supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5911
+#: scripts/scenario_45_iris_siege.lua:5693
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%i %s supply drop."
 msgstr "%i %s supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5929
+#: scripts/scenario_45_iris_siege.lua:5711
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%.1f%% coolant supply drop."
 msgstr "%.1f%% coolant supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5943
+#: scripts/scenario_45_iris_siege.lua:5725
 msgctxt "scienceDescription-supplyDrop"
 msgid "Robotic repair crew supply drop."
 msgstr "Robotic repair crew supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5956
+#: scripts/scenario_45_iris_siege.lua:5738
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%i probes supply drop."
 msgstr "%i probes supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5971
+#: scripts/scenario_45_iris_siege.lua:5753
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%.1f hull repair points supply drop."
 msgstr "%.1f hull repair points supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:5986
+#: scripts/scenario_45_iris_siege.lua:5768
 #, lua-format
 msgctxt "scienceDescription-supplyDrop"
 msgid "%.1fK jump drive charge supply drop."
 msgstr "%.1fK jump drive charge supply drop."
 
-#: scripts/scenario_45_iris_siege.lua:6047
+#: scripts/scenario_45_iris_siege.lua:5829
 #, lua-format
 msgctxt "scienceDescription-warpJammer"
 msgid "Warp jammer. Operated by %s. Placed by station %s. Identifier: %s"
 msgstr "Warp jammer. Operated by %s. Placed by station %s. Identifier: %s"
 
-#: scripts/scenario_45_iris_siege.lua:6093
+#: scripts/scenario_45_iris_siege.lua:5875
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s station %s in %s"
 msgstr "Sensor Record: %s station %s in %s"
 
-#: scripts/scenario_45_iris_siege.lua:6103
+#: scripts/scenario_45_iris_siege.lua:5885
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s, %s station %s in %s"
 msgstr "%s, %s station %s in %s"
 
-#: scripts/scenario_45_iris_siege.lua:6154
+#: scripts/scenario_45_iris_siege.lua:5936
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s %s %s in %s carrying %s"
 msgstr "Sensor Record: %s %s %s in %s carrying %s"
 
-#: scripts/scenario_45_iris_siege.lua:6166
+#: scripts/scenario_45_iris_siege.lua:5948
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s; %s %s %s in %s carrying %s"
 msgstr "%s; %s %s %s in %s carrying %s"
 
-#: scripts/scenario_45_iris_siege.lua:6182
+#: scripts/scenario_45_iris_siege.lua:5964
 msgctxt "scienceDescription-buoy"
 msgid "No data recorded"
 msgstr "No data recorded"
 
-#: scripts/scenario_45_iris_siege.lua:6187
-#: scripts/scenario_45_iris_siege.lua:6211
+#: scripts/scenario_45_iris_siege.lua:5969
+#: scripts/scenario_45_iris_siege.lua:5993
 msgctxt "scienceDescription-buoy"
 msgid "Automated data gathering device"
 msgstr "Automated data gathering device"
 
-#: scripts/scenario_45_iris_siege.lua:6284
+#: scripts/scenario_45_iris_siege.lua:6066
 #, lua-format
 msgctxt "observatory-comms"
 msgid ""
 "%s is operational.\n"
 "Range: %su"
-msgstr ""
-"%s is operational.\n"
-"Range: %su"
+msgstr "%s is operational.\nRange: %su"
 
-#: scripts/scenario_45_iris_siege.lua:6298
-#: scripts/scenario_45_iris_siege.lua:7601
+#: scripts/scenario_45_iris_siege.lua:6080
+#: scripts/scenario_45_iris_siege.lua:7383
 #, lua-format
 msgctxt "probeTypes-buttonRelay"
 msgid "Probes: %s"
 msgstr "Probes: %s"
 
-#: scripts/scenario_45_iris_siege.lua:6328
+#: scripts/scenario_45_iris_siege.lua:6110
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Increase long range sensors by 5 units (%i rep)"
 msgstr "Increase long range sensors by 5 units (%i rep)"
 
-#: scripts/scenario_45_iris_siege.lua:6348
+#: scripts/scenario_45_iris_siege.lua:6130
 msgctxt "upgrade-comms"
 msgid "Sensor range improved by five units"
 msgstr "Sensor range improved by five units"
 
-#: scripts/scenario_45_iris_siege.lua:6353
-#: scripts/scenario_45_iris_siege.lua:6489
-#: scripts/scenario_45_iris_siege.lua:6600
-#: scripts/scenario_45_iris_siege.lua:6716
-#: scripts/scenario_45_iris_siege.lua:6837
-#: scripts/scenario_45_iris_siege.lua:6961
-#: scripts/scenario_45_iris_siege.lua:7088
-#: scripts/scenario_45_iris_siege.lua:7224
+#: scripts/scenario_45_iris_siege.lua:6135
+#: scripts/scenario_45_iris_siege.lua:6271
+#: scripts/scenario_45_iris_siege.lua:6382
+#: scripts/scenario_45_iris_siege.lua:6498
+#: scripts/scenario_45_iris_siege.lua:6619
+#: scripts/scenario_45_iris_siege.lua:6743
+#: scripts/scenario_45_iris_siege.lua:6870
+#: scripts/scenario_45_iris_siege.lua:7006
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr "Insufficient reputation"
 
-#: scripts/scenario_45_iris_siege.lua:6356
-#: scripts/scenario_45_iris_siege.lua:6493
-#: scripts/scenario_45_iris_siege.lua:6498
-#: scripts/scenario_45_iris_siege.lua:6604
-#: scripts/scenario_45_iris_siege.lua:6609
-#: scripts/scenario_45_iris_siege.lua:6720
-#: scripts/scenario_45_iris_siege.lua:6725
-#: scripts/scenario_45_iris_siege.lua:6841
-#: scripts/scenario_45_iris_siege.lua:6846
-#: scripts/scenario_45_iris_siege.lua:6965
-#: scripts/scenario_45_iris_siege.lua:6970
-#: scripts/scenario_45_iris_siege.lua:7092
-#: scripts/scenario_45_iris_siege.lua:7097
-#: scripts/scenario_45_iris_siege.lua:7242
-#: scripts/scenario_45_iris_siege.lua:7247
-#: scripts/scenario_45_iris_siege.lua:7250
-#: scripts/scenario_45_iris_siege.lua:7296
-#: scripts/scenario_45_iris_siege.lua:7314
+#: scripts/scenario_45_iris_siege.lua:6138
+#: scripts/scenario_45_iris_siege.lua:6275
+#: scripts/scenario_45_iris_siege.lua:6280
+#: scripts/scenario_45_iris_siege.lua:6386
+#: scripts/scenario_45_iris_siege.lua:6391
+#: scripts/scenario_45_iris_siege.lua:6502
+#: scripts/scenario_45_iris_siege.lua:6507
+#: scripts/scenario_45_iris_siege.lua:6623
+#: scripts/scenario_45_iris_siege.lua:6628
+#: scripts/scenario_45_iris_siege.lua:6747
+#: scripts/scenario_45_iris_siege.lua:6752
+#: scripts/scenario_45_iris_siege.lua:6874
+#: scripts/scenario_45_iris_siege.lua:6879
+#: scripts/scenario_45_iris_siege.lua:7024
+#: scripts/scenario_45_iris_siege.lua:7029
+#: scripts/scenario_45_iris_siege.lua:7032
+#: scripts/scenario_45_iris_siege.lua:7078
+#: scripts/scenario_45_iris_siege.lua:7096
 msgid "Back"
 msgstr "Back"
 
-#: scripts/scenario_45_iris_siege.lua:6363
+#: scripts/scenario_45_iris_siege.lua:6145
 msgctxt "probeShop-comms"
 msgid "Visit the specialty probe shop"
 msgstr "Visit the specialty probe shop"
 
-#: scripts/scenario_45_iris_siege.lua:6364
+#: scripts/scenario_45_iris_siege.lua:6146
 msgctxt "probeShop-comms"
 msgid "Visit the Proboscis Probe Shop"
 msgstr "Visit the Proboscis Probe Shop"
 
-#: scripts/scenario_45_iris_siege.lua:6365
+#: scripts/scenario_45_iris_siege.lua:6147
 msgctxt "probeShop-comms"
 msgid "Get some specialty probes"
 msgstr "Get some specialty probes"
 
-#: scripts/scenario_45_iris_siege.lua:6366
+#: scripts/scenario_45_iris_siege.lua:6148
 msgctxt "probeShop-comms"
 msgid "Check out the Proboscis Probe Shop"
 msgstr "Check out the Proboscis Probe Shop"
 
-#: scripts/scenario_45_iris_siege.lua:6372
+#: scripts/scenario_45_iris_siege.lua:6154
 msgctxt "probeShop-comms"
 msgid ""
 "Welcome to the Proboscis Probe Shop. I'm Calon Proboscis, owner and "
 "proprietor. How can I help you?"
-msgstr ""
-"Welcome to the Proboscis Probe Shop. I'm Calon Proboscis, owner and "
-"proprietor. How can I help you?"
+msgstr "Welcome to the Proboscis Probe Shop. I'm Calon Proboscis, owner and proprietor. How can I help you?"
 
-#: scripts/scenario_45_iris_siege.lua:6376
+#: scripts/scenario_45_iris_siege.lua:6158
 msgctxt "probeShop-comms"
 msgid ""
 "Hi there, I'm Calon Proboscis, owner and proprietor of the Proboscis Probe "
 "Shop. How can I help you?"
-msgstr ""
-"Hi there, I'm Calon Proboscis, owner and proprietor of the Proboscis Probe "
-"Shop. How can I help you?"
+msgstr "Hi there, I'm Calon Proboscis, owner and proprietor of the Proboscis Probe Shop. How can I help you?"
 
-#: scripts/scenario_45_iris_siege.lua:6380
+#: scripts/scenario_45_iris_siege.lua:6162
 msgctxt "probeShop-comms"
 msgid ""
 "A man comes over with a big smile and says, 'Welcome to my store, the "
 "Proboscis Probe Shop. I'm Calon Proboscis. How may I help you?'"
-msgstr ""
-"A man comes over with a big smile and says, 'Welcome to my store, the "
-"Proboscis Probe Shop. I'm Calon Proboscis. How may I help you?'"
+msgstr "A man comes over with a big smile and says, 'Welcome to my store, the Proboscis Probe Shop. I'm Calon Proboscis. How may I help you?'"
 
-#: scripts/scenario_45_iris_siege.lua:6384
+#: scripts/scenario_45_iris_siege.lua:6166
 msgctxt "probeShop-comms"
 msgid ""
 "A guy with a name tag that reads 'Calon Proboscis' greets you and says, 'We "
 "have all kinds of scan probe enhancements here in my Proboscis Probe Shop. "
 "What are you looking for?'"
-msgstr ""
-"A guy with a name tag that reads 'Calon Proboscis' greets you and says, 'We "
-"have all kinds of scan probe enhancements here in my Proboscis Probe Shop. "
-"What are you looking for?'"
+msgstr "A guy with a name tag that reads 'Calon Proboscis' greets you and says, 'We have all kinds of scan probe enhancements here in my Proboscis Probe Shop. What are you looking for?'"
 
-#: scripts/scenario_45_iris_siege.lua:6388
+#: scripts/scenario_45_iris_siege.lua:6170
 msgctxt "probeShop-comms"
 msgid "Patrol probes"
 msgstr "Patrol probes"
 
-#: scripts/scenario_45_iris_siege.lua:6391
+#: scripts/scenario_45_iris_siege.lua:6173
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these kits to your probe to make them orbit your ship in a hexagon "
 "pattern until they run out of energy. They come in batches of 5."
-msgstr ""
-"Attach these kits to your probe to make them orbit your ship in a hexagon "
-"pattern until they run out of energy. They come in batches of 5."
+msgstr "Attach these kits to your probe to make them orbit your ship in a hexagon pattern until they run out of energy. They come in batches of 5."
 
-#: scripts/scenario_45_iris_siege.lua:6396
-#: scripts/scenario_45_iris_siege.lua:6508
+#: scripts/scenario_45_iris_siege.lua:6178
+#: scripts/scenario_45_iris_siege.lua:6290
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, cost %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, cost %i"
+msgstr "%s\n%s: warp %.1f, cost %i"
 
-#: scripts/scenario_45_iris_siege.lua:6411
-#: scripts/scenario_45_iris_siege.lua:6523
-#: scripts/scenario_45_iris_siege.lua:6638
-#: scripts/scenario_45_iris_siege.lua:6757
-#: scripts/scenario_45_iris_siege.lua:6880
-#: scripts/scenario_45_iris_siege.lua:7008
-#: scripts/scenario_45_iris_siege.lua:7130
+#: scripts/scenario_45_iris_siege.lua:6193
+#: scripts/scenario_45_iris_siege.lua:6305
+#: scripts/scenario_45_iris_siege.lua:6420
+#: scripts/scenario_45_iris_siege.lua:6539
+#: scripts/scenario_45_iris_siege.lua:6662
+#: scripts/scenario_45_iris_siege.lua:6790
+#: scripts/scenario_45_iris_siege.lua:6912
 #, lua-format
 msgctxt "probeShop-comms"
 msgid "%s (%i reputation for %i)"
 msgstr "%s (%i reputation for %i)"
 
-#: scripts/scenario_45_iris_siege.lua:6452
-#: scripts/scenario_45_iris_siege.lua:6563
-#: scripts/scenario_45_iris_siege.lua:6679
-#: scripts/scenario_45_iris_siege.lua:6800
-#: scripts/scenario_45_iris_siege.lua:6924
-#: scripts/scenario_45_iris_siege.lua:7051
-#: scripts/scenario_45_iris_siege.lua:7184
+#: scripts/scenario_45_iris_siege.lua:6234
+#: scripts/scenario_45_iris_siege.lua:6345
+#: scripts/scenario_45_iris_siege.lua:6461
+#: scripts/scenario_45_iris_siege.lua:6582
+#: scripts/scenario_45_iris_siege.lua:6706
+#: scripts/scenario_45_iris_siege.lua:6833
+#: scripts/scenario_45_iris_siege.lua:6966
 #, lua-format
 msgctxt "probeShop-comms"
 msgid "%i %s specialty probe kits added to your inventory."
 msgstr "%i %s specialty probe kits added to your inventory."
 
-#: scripts/scenario_45_iris_siege.lua:6500
+#: scripts/scenario_45_iris_siege.lua:6282
 msgctxt "probeShop-comms"
 msgid "Faster probes"
 msgstr "Faster probes"
 
-#: scripts/scenario_45_iris_siege.lua:6503
+#: scripts/scenario_45_iris_siege.lua:6285
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these kits to your probe to make them travel faster to their "
 "destination. The typical probe travels at warp 1. They come in batches of 5."
-msgstr ""
-"Attach these kits to your probe to make them travel faster to their "
-"destination. The typical probe travels at warp 1. They come in batches of 5."
+msgstr "Attach these kits to your probe to make them travel faster to their destination. The typical probe travels at warp 1. They come in batches of 5."
 
-#: scripts/scenario_45_iris_siege.lua:6611
+#: scripts/scenario_45_iris_siege.lua:6393
 msgctxt "probeShop-comms"
 msgid "Warp Jammer probes"
 msgstr "Warp Jammer probes"
 
-#: scripts/scenario_45_iris_siege.lua:6614
+#: scripts/scenario_45_iris_siege.lua:6396
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these kits to your probe and when the probe reaches its destination, "
 "it will drop a warp jammer. They come in batches of 5."
-msgstr ""
-"Attach these kits to your probe and when the probe reaches its destination, "
-"it will drop a warp jammer. They come in batches of 5."
+msgstr "Attach these kits to your probe and when the probe reaches its destination, it will drop a warp jammer. They come in batches of 5."
 
-#: scripts/scenario_45_iris_siege.lua:6621
+#: scripts/scenario_45_iris_siege.lua:6403
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, warp jam range: %iu, cost: %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, warp jam range: %iu, cost: %i"
+msgstr "%s\n%s: warp %.1f, warp jam range: %iu, cost: %i"
 
-#: scripts/scenario_45_iris_siege.lua:6728
+#: scripts/scenario_45_iris_siege.lua:6510
 msgctxt "probeShop-comms"
 msgid "Sensor range boosting probes"
 msgstr "Sensor range boosting probes"
 
-#: scripts/scenario_45_iris_siege.lua:6732
+#: scripts/scenario_45_iris_siege.lua:6514
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these kits to your probe and the probe will boost your long range "
 "sensor range. They come in batches of 5."
-msgstr ""
-"Attach these kits to your probe and the probe will boost your long range "
-"sensor range. They come in batches of 5."
+msgstr "Attach these kits to your probe and the probe will boost your long range sensor range. They come in batches of 5."
 
-#: scripts/scenario_45_iris_siege.lua:6739
+#: scripts/scenario_45_iris_siege.lua:6521
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, sensor boost: range: %iu, power: %iu cost: %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, sensor boost: range: %iu, power: %iu cost: %i"
+msgstr "%s\n%s: warp %.1f, sensor boost: range: %iu, power: %iu cost: %i"
 
-#: scripts/scenario_45_iris_siege.lua:6850
+#: scripts/scenario_45_iris_siege.lua:6632
 msgctxt "probeShop-comms"
 msgid "Observatory deployment probes"
 msgstr "Observatory deployment probes"
 
-#: scripts/scenario_45_iris_siege.lua:6854
+#: scripts/scenario_45_iris_siege.lua:6636
 msgctxt "probeShop-comms"
 msgid ""
 "This kit causes the probe to deploy a friendly self-powered observatory at "
 "its destination. The kit comes in batches of 3."
-msgstr ""
-"This kit causes the probe to deploy a friendly self-powered observatory at "
-"its destination. The kit comes in batches of 3."
+msgstr "This kit causes the probe to deploy a friendly self-powered observatory at its destination. The kit comes in batches of 3."
 
-#: scripts/scenario_45_iris_siege.lua:6861
+#: scripts/scenario_45_iris_siege.lua:6643
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, range %iu, hull/shield: %i/%i, cost: %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, range %iu, hull/shield: %i/%i, cost: %i"
+msgstr "%s\n%s: warp %.1f, range %iu, hull/shield: %i/%i, cost: %i"
 
-#: scripts/scenario_45_iris_siege.lua:6974
+#: scripts/scenario_45_iris_siege.lua:6756
 msgctxt "probeShop-comms"
 msgid "Automated ship scanning probes"
 msgstr "Automated ship scanning probes"
 
-#: scripts/scenario_45_iris_siege.lua:6978
+#: scripts/scenario_45_iris_siege.lua:6760
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these kits to your probe and the probe will automatically scan ships "
 "in range. They come in batches of 3."
-msgstr ""
-"Attach these kits to your probe and the probe will automatically scan ships "
-"in range. They come in batches of 3."
+msgstr "Attach these kits to your probe and the probe will automatically scan ships in range. They come in batches of 3."
 
-#: scripts/scenario_45_iris_siege.lua:6983
+#: scripts/scenario_45_iris_siege.lua:6765
 msgctxt "probeShop-comms"
 msgid "simple scan"
 msgstr "simple scan"
 
-#: scripts/scenario_45_iris_siege.lua:6985
+#: scripts/scenario_45_iris_siege.lua:6767
 msgctxt "probeShop-comms"
 msgid "full scan"
 msgstr "full scan"
 
-#: scripts/scenario_45_iris_siege.lua:6990
+#: scripts/scenario_45_iris_siege.lua:6772
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, range %iu, %s, cost: %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, range %iu, %s, cost: %i"
+msgstr "%s\n%s: warp %.1f, range %iu, %s, cost: %i"
 
-#: scripts/scenario_45_iris_siege.lua:7101
+#: scripts/scenario_45_iris_siege.lua:6883
 msgctxt "probeShop-comms"
 msgid "Mine deployment probes"
 msgstr "Mine deployment probes"
 
-#: scripts/scenario_45_iris_siege.lua:7105
+#: scripts/scenario_45_iris_siege.lua:6887
 msgctxt "probeShop-comms"
 msgid ""
 "Attach these probe kits to your probe and when the probe reaches its "
 "destination, it goes into stealth mode after 5 seconds. Once the birth "
 "period has passed, it will deploy one or more mines. These probe kits come "
 "in batches of 3."
-msgstr ""
-"Attach these probe kits to your probe and when the probe reaches its "
-"destination, it goes into stealth mode after 5 seconds. Once the birth "
-"period has passed, it will deploy one or more mines. These probe kits come "
-"in batches of 3."
+msgstr "Attach these probe kits to your probe and when the probe reaches its destination, it goes into stealth mode after 5 seconds. Once the birth period has passed, it will deploy one or more mines. These probe kits come in batches of 3."
 
-#: scripts/scenario_45_iris_siege.lua:7112
+#: scripts/scenario_45_iris_siege.lua:6894
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "%s\n"
 "%s: warp %.1f, birth: %i seconds, mines: %i, cost: %i"
-msgstr ""
-"%s\n"
-"%s: warp %.1f, birth: %i seconds, mines: %i, cost: %i"
+msgstr "%s\n%s: warp %.1f, birth: %i seconds, mines: %i, cost: %i"
 
-#: scripts/scenario_45_iris_siege.lua:7233
+#: scripts/scenario_45_iris_siege.lua:7015
 #, lua-format
 msgctxt "probeShop-comms"
 msgid ""
 "Your mine storage capacity of %i is insufficient for this LDSM probe kit, "
 "which requires %i mines."
-msgstr ""
-"Your mine storage capacity of %i is insufficient for this LDSM probe kit, "
-"which requires %i mines."
+msgstr "Your mine storage capacity of %i is insufficient for this LDSM probe kit, which requires %i mines."
 
-#: scripts/scenario_45_iris_siege.lua:7256
+#: scripts/scenario_45_iris_siege.lua:7038
 msgctxt "intelligence-comms"
 msgid "Where are the enemy ships?"
 msgstr "Where are the enemy ships?"
 
-#: scripts/scenario_45_iris_siege.lua:7262
+#: scripts/scenario_45_iris_siege.lua:7044
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "We have reports of enemies on the following bearings from %s:"
 msgstr "We have reports of enemies on the following bearings from %s:"
 
-#: scripts/scenario_45_iris_siege.lua:7270
+#: scripts/scenario_45_iris_siege.lua:7052
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "We have a report of an enemy on this bearing from %s:"
 msgstr "We have a report of an enemy on this bearing from %s:"
 
-#: scripts/scenario_45_iris_siege.lua:7283
+#: scripts/scenario_45_iris_siege.lua:7065
 #, lua-format
 msgctxt "intelligence-comms"
 msgid ""
 "%s\n"
 "This report omits distance information"
-msgstr ""
-"%s\n"
-"This report omits distance information"
+msgstr "%s\nThis report omits distance information"
 
-#: scripts/scenario_45_iris_siege.lua:7292
+#: scripts/scenario_45_iris_siege.lua:7074
 msgctxt "intelligence-comms"
 msgid "We have no reports of enemies at this time."
 msgstr "We have no reports of enemies at this time."
 
-#: scripts/scenario_45_iris_siege.lua:7302
+#: scripts/scenario_45_iris_siege.lua:7084
 msgctxt "orders-comms"
 msgid "Current orders?"
 msgstr "Current orders?"
 
-#: scripts/scenario_45_iris_siege.lua:7303
+#: scripts/scenario_45_iris_siege.lua:7085
 msgctxt "orders-comms"
 msgid "What are my current orders?"
 msgstr "What are my current orders?"
 
-#: scripts/scenario_45_iris_siege.lua:7305
+#: scripts/scenario_45_iris_siege.lua:7087
 #, lua-format
 msgctxt "orders-comms"
 msgid "Current orders for %s?"
 msgstr "Current orders for %s?"
 
-#: scripts/scenario_45_iris_siege.lua:7308
+#: scripts/scenario_45_iris_siege.lua:7090
 msgctxt "orders-comms"
 msgid "Remind me of our current orders, please"
 msgstr "Remind me of our current orders, please"
 
-#: scripts/scenario_45_iris_siege.lua:7759
+#: scripts/scenario_45_iris_siege.lua:7541
 #, lua-format
 msgctxt "scienceDescription-station"
 msgid "Sensor Observatory %s"
 msgstr "Sensor Observatory %s"
 
-#: scripts/scenario_45_iris_siege.lua:7998
+#: scripts/scenario_45_iris_siege.lua:7780
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Task force launched by %s station %s in sector %s"
 msgstr "Task force launched by %s station %s in sector %s"
 
-#: scripts/scenario_45_iris_siege.lua:8053
+#: scripts/scenario_45_iris_siege.lua:7835
 msgctxt "msgRelay"
 msgid ""
 "Defense Network Report:                    (A|X) = (Active|Destroyed) Sector "
 "Type Faction Name|ID"
-msgstr ""
-"Defence Network Report:                    (A|X) = (Active|Destroyed) Sector "
-"Type Faction Name|ID"
+msgstr "Defence Network Report:                    (A|X) = (Active|Destroyed) Sector Type Faction Name|ID"
 
-#: scripts/scenario_45_iris_siege.lua:8070
+#: scripts/scenario_45_iris_siege.lua:7852
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s station %s in sector %s lost, part of the nebula defense network."
 msgstr "%s station %s in sector %s lost, part of the nebula defence network."
 
-#: scripts/scenario_45_iris_siege.lua:8084
+#: scripts/scenario_45_iris_siege.lua:7866
 #, lua-format
 msgctxt "goal-incCall"
 msgid "%s %s vessel %s delivered the final destructive blow."
 msgstr "%s %s vessel %s delivered the final destructive blow."
 
-#: scripts/scenario_45_iris_siege.lua:8170
+#: scripts/scenario_45_iris_siege.lua:7952
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s ended with %s reputation points (goal: %s)."
 msgstr "%s ended with %s reputation points (goal: %s)."
 
-#: scripts/scenario_45_iris_siege.lua:8180
+#: scripts/scenario_45_iris_siege.lua:7962
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s ended without a final reputation score (goal: %s)."
 msgstr "%s ended without a final reputation score (goal: %s)."
 
-#: scripts/scenario_45_iris_siege.lua:8187
+#: scripts/scenario_45_iris_siege.lua:7969
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%i waves cleared."
 msgstr "%i waves cleared."
 
-#: scripts/scenario_45_iris_siege.lua:8189
+#: scripts/scenario_45_iris_siege.lua:7971
 msgctxt "msgMainscreen"
 msgid "No waves cleared."
 msgstr "No waves cleared."
 
-#: scripts/scenario_45_iris_siege.lua:8191
+#: scripts/scenario_45_iris_siege.lua:7973
 msgctxt "msgMainscreen"
 msgid "One wave cleared."
 msgstr "One wave cleared."
 
-#: scripts/scenario_45_iris_siege.lua:8199
+#: scripts/scenario_45_iris_siege.lua:7981
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "%s\n"
 "Wave:%i Task forces:%i"
-msgstr ""
-"%s\n"
-"Wave:%i Task forces:%i"
+msgstr "%s\nWave:%i Task forces:%i"
 
-#: scripts/scenario_45_iris_siege.lua:8303
+#: scripts/scenario_45_iris_siege.lua:8085
 #, lua-format
 msgctxt "tabRelay&Operations"
 msgid "Wave:%i Task force:%i"
 msgstr "Wave:%i Task force:%i"
 
-#: scripts/scenario_45_iris_siege.lua:8336
+#: scripts/scenario_45_iris_siege.lua:8118
 msgctxt "msgMainscreen"
 msgid "All players destroyed."
 msgstr "All players destroyed."
 
-#: scripts/scenario_45_iris_siege.lua:8340
+#: scripts/scenario_45_iris_siege.lua:8122
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "%s\n"
 "%s out of %s friendly station nebula defense nodes remain."
-msgstr ""
-"%s\n"
-"%s out of %s friendly station nebula defence nodes remain."
+msgstr "%s\n%s out of %s friendly station nebula defence nodes remain."
 
-#: scripts/scenario_45_iris_siege.lua:8355
+#: scripts/scenario_45_iris_siege.lua:8137
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "All %i friendly station nebula defense nodes destroyed."
 msgstr "All %i friendly station nebula defence nodes destroyed."
 
-#: scripts/scenario_45_iris_siege.lua:8373
+#: scripts/scenario_45_iris_siege.lua:8155
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s out of %s friendly station nebula defense nodes remain."
 msgstr "%s out of %s friendly station nebula defence nodes remain."
 
-#: scripts/scenario_45_iris_siege.lua:8389
+#: scripts/scenario_45_iris_siege.lua:8171
 #, lua-format
 msgctxt "goal-incCall"
 msgid ""
@@ -1317,15 +1247,9 @@ msgid ""
 "installed the defense nodes on some friendly stations, some neutral stations "
 "and some warp jammers. Your mission is to accumulate %s reputation points "
 "before the friendly stations with the nebula defense nodes are destroyed."
-msgstr ""
-"Enemies of the %s have deployed destructive nebulae against the region "
-"around the planet %s. The deployment mechanism resembles a closing iris door "
-"as the nebulae converge on %s. We have created a nebula defence network. We "
-"installed the defence nodes on some friendly stations, some neutral stations "
-"and some warp jammers. Your mission is to accumulate %s reputation points "
-"before the friendly stations with the nebula defence nodes are destroyed."
+msgstr "Enemies of the %s have deployed destructive nebulae against the region around the planet %s. The deployment mechanism resembles a closing iris door as the nebulae converge on %s. We have created a nebula defence network. We installed the defence nodes on some friendly stations, some neutral stations and some warp jammers. Your mission is to accumulate %s reputation points before the friendly stations with the nebula defence nodes are destroyed."
 
-#: scripts/scenario_45_iris_siege.lua:8420
+#: scripts/scenario_45_iris_siege.lua:8202
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Wave %i cleared"

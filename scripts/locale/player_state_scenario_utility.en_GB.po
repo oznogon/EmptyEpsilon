@@ -1,42 +1,42 @@
 #: scripts/player_state_scenario_utility.lua:140
 msgctxt "buttonRelay"
 msgid "Command Log"
-msgstr ""
+msgstr "Command Log"
 
 #: scripts/player_state_scenario_utility.lua:151
 msgctxt "buttonOperations"
 msgid "Command Log"
-msgstr ""
+msgstr "Command Log"
 
 #: scripts/player_state_scenario_utility.lua:163
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s tubes: %s"
-msgstr ""
+msgstr "%s tubes: %s"
 
 #: scripts/player_state_scenario_utility.lua:169
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s tube: %s"
-msgstr ""
+msgstr "%s tube: %s"
 
 #: scripts/player_state_scenario_utility.lua:183
 #, lua-format
 msgctxt "tabHelms-id"
 msgid "%s %s in %s"
-msgstr ""
+msgstr "%s %s in %s"
 
 #: scripts/player_state_scenario_utility.lua:394
 msgctxt "tubeSize-tabWeapons"
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: scripts/player_state_scenario_utility.lua:395
 msgctxt "tubeSize-tabWeapons"
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: scripts/player_state_scenario_utility.lua:396
 msgctxt "tubeSize-tabWeapons"
 msgid "L"
-msgstr ""
+msgstr "L"

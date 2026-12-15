@@ -147,198 +147,198 @@ msgctxt "Reputation"
 msgid "200 reputation - everyone knows you and relies on you for help"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:72
+#: scripts/scenario_32_planet_devourer.lua:73
 msgctxt "buttonGM"
 msgid "-From Enemy Power"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:80
+#: scripts/scenario_32_planet_devourer.lua:81
 msgctxt "buttonGM"
 msgid "-From Difficulty"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:88
+#: scripts/scenario_32_planet_devourer.lua:89
 msgctxt "buttonGM"
 msgid "-From Reputation"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:270
-#: scripts/scenario_32_planet_devourer.lua:4549
+#: scripts/scenario_32_planet_devourer.lua:271
+#: scripts/scenario_32_planet_devourer.lua:4379
 msgctxt "orders-comms"
 msgid "Save the planets from destruction"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2663
+#: scripts/scenario_32_planet_devourer.lua:2493
 msgctxt "trade-comms"
 msgid "food"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2664
+#: scripts/scenario_32_planet_devourer.lua:2494
 msgctxt "trade-comms"
 msgid "medicine"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2665
+#: scripts/scenario_32_planet_devourer.lua:2495
 msgctxt "trade-comms"
 msgid "luxury"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2666
+#: scripts/scenario_32_planet_devourer.lua:2496
 msgctxt "trade-comms"
 msgid "cobalt"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2667
+#: scripts/scenario_32_planet_devourer.lua:2497
 msgctxt "trade-comms"
 msgid "dilithium"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2668
+#: scripts/scenario_32_planet_devourer.lua:2498
 msgctxt "trade-comms"
 msgid "gold"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2669
+#: scripts/scenario_32_planet_devourer.lua:2499
 msgctxt "trade-comms"
 msgid "nickel"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2670
+#: scripts/scenario_32_planet_devourer.lua:2500
 msgctxt "trade-comms"
 msgid "platinum"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2671
+#: scripts/scenario_32_planet_devourer.lua:2501
 msgctxt "trade-comms"
 msgid "tritanium"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2672
+#: scripts/scenario_32_planet_devourer.lua:2502
 msgctxt "trade-comms"
 msgid "autodoc"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2673
+#: scripts/scenario_32_planet_devourer.lua:2503
 msgctxt "trade-comms"
 msgid "android"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2674
+#: scripts/scenario_32_planet_devourer.lua:2504
 msgctxt "trade-comms"
 msgid "battery"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2675
+#: scripts/scenario_32_planet_devourer.lua:2505
 msgctxt "trade-comms"
 msgid "beam"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2676
+#: scripts/scenario_32_planet_devourer.lua:2506
 msgctxt "trade-comms"
 msgid "circuit"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2677
+#: scripts/scenario_32_planet_devourer.lua:2507
 msgctxt "trade-comms"
 msgid "communication"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2678
+#: scripts/scenario_32_planet_devourer.lua:2508
 msgctxt "trade-comms"
 msgid "filament"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2679
+#: scripts/scenario_32_planet_devourer.lua:2509
 msgctxt "trade-comms"
 msgid "impulse"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2680
+#: scripts/scenario_32_planet_devourer.lua:2510
 msgctxt "trade-comms"
 msgid "lifter"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2681
+#: scripts/scenario_32_planet_devourer.lua:2511
 msgctxt "trade-comms"
 msgid "nanites"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2682
+#: scripts/scenario_32_planet_devourer.lua:2512
 msgctxt "trade-comms"
 msgid "optic"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2683
+#: scripts/scenario_32_planet_devourer.lua:2513
 msgctxt "trade-comms"
 msgid "repulsor"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2684
+#: scripts/scenario_32_planet_devourer.lua:2514
 msgctxt "trade-comms"
 msgid "robotic"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2685
+#: scripts/scenario_32_planet_devourer.lua:2515
 msgctxt "trade-comms"
 msgid "sensor"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2686
+#: scripts/scenario_32_planet_devourer.lua:2516
 msgctxt "trade-comms"
 msgid "shield"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2687
+#: scripts/scenario_32_planet_devourer.lua:2517
 msgctxt "trade-comms"
 msgid "software"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2688
+#: scripts/scenario_32_planet_devourer.lua:2518
 msgctxt "trade-comms"
 msgid "tractor"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2689
+#: scripts/scenario_32_planet_devourer.lua:2519
 msgctxt "trade-comms"
 msgid "transporter"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2690
+#: scripts/scenario_32_planet_devourer.lua:2520
 msgctxt "trade-comms"
 msgid "warp"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2691
+#: scripts/scenario_32_planet_devourer.lua:2521
 msgctxt "trade-comms"
 msgid "gold pressed latinum"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2692
+#: scripts/scenario_32_planet_devourer.lua:2522
 msgctxt "trade-comms"
 msgid "unobtanium"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2693
+#: scripts/scenario_32_planet_devourer.lua:2523
 msgctxt "trade-comms"
 msgid "eludium"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2694
+#: scripts/scenario_32_planet_devourer.lua:2524
 msgctxt "trade-comms"
 msgid "impossibrium"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2728
-#: scripts/scenario_32_planet_devourer.lua:2743
-#: scripts/scenario_32_planet_devourer.lua:2761
+#: scripts/scenario_32_planet_devourer.lua:2558
+#: scripts/scenario_32_planet_devourer.lua:2573
+#: scripts/scenario_32_planet_devourer.lua:2591
 #, lua-format
 msgctxt "buttonGM"
 msgid "Version %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2731
-#: scripts/scenario_32_planet_devourer.lua:2746
-#: scripts/scenario_32_planet_devourer.lua:2764
+#: scripts/scenario_32_planet_devourer.lua:2561
+#: scripts/scenario_32_planet_devourer.lua:2576
+#: scripts/scenario_32_planet_devourer.lua:2594
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -346,61 +346,61 @@ msgid ""
 " LUA version %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2738
-#: scripts/scenario_32_planet_devourer.lua:2753
-#: scripts/scenario_32_planet_devourer.lua:2771
+#: scripts/scenario_32_planet_devourer.lua:2568
+#: scripts/scenario_32_planet_devourer.lua:2583
+#: scripts/scenario_32_planet_devourer.lua:2601
 msgctxt "buttonGM"
 msgid "+Station Reports"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2754
+#: scripts/scenario_32_planet_devourer.lua:2584
 msgctxt "buttonGM"
 msgid "+Difficulty"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2755
+#: scripts/scenario_32_planet_devourer.lua:2585
 msgctxt "buttonGM"
 msgid "+Enemy Power"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2756
+#: scripts/scenario_32_planet_devourer.lua:2586
 msgctxt "buttonGM"
 msgid "+Reputation"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2772
+#: scripts/scenario_32_planet_devourer.lua:2602
 msgctxt "buttonGM"
 msgid "Nerf Devourer"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2773
+#: scripts/scenario_32_planet_devourer.lua:2603
 msgctxt "buttonGM"
 msgid "Un-nerf Devourer"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2783
+#: scripts/scenario_32_planet_devourer.lua:2613
 msgctxt "buttonGM"
 msgid "Protector End"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2787
+#: scripts/scenario_32_planet_devourer.lua:2617
 msgctxt "buttonGM"
 msgid "-Main"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2801
+#: scripts/scenario_32_planet_devourer.lua:2631
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid "%s %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2809
+#: scripts/scenario_32_planet_devourer.lua:2639
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid "%s %s  %s  %s  Friendliness:%s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2820
+#: scripts/scenario_32_planet_devourer.lua:2650
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -408,7 +408,7 @@ msgid ""
 "Shares Energy: %s,  Repairs Hull: %s,  Restocks Scan Probes: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2830
+#: scripts/scenario_32_planet_devourer.lua:2660
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -417,7 +417,7 @@ msgid ""
 "Destruct: %s, Fix Slow Tube: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2884
+#: scripts/scenario_32_planet_devourer.lua:2714
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -425,7 +425,7 @@ msgid ""
 "Homing: %s %s,   Nuke: %s %s,   Mine: %s %s,   EMP: %s %s,   HVLI: %s %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2902
+#: scripts/scenario_32_planet_devourer.lua:2732
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -433,7 +433,7 @@ msgid ""
 "Services and their costs and availability:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2910
+#: scripts/scenario_32_planet_devourer.lua:2740
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -441,7 +441,7 @@ msgid ""
 "      %s: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2921
+#: scripts/scenario_32_planet_devourer.lua:2751
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -449,7 +449,7 @@ msgid ""
 "      jump overcharge: 10"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2930
+#: scripts/scenario_32_planet_devourer.lua:2760
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -457,7 +457,7 @@ msgid ""
 "Upgrade paths for player ship types and their max level:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2940
+#: scripts/scenario_32_planet_devourer.lua:2770
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -465,7 +465,7 @@ msgid ""
 "      Ship template type: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2951
+#: scripts/scenario_32_planet_devourer.lua:2781
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -473,7 +473,7 @@ msgid ""
 "            %s: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2966
+#: scripts/scenario_32_planet_devourer.lua:2796
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -481,7 +481,7 @@ msgid ""
 "Goods:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2973
+#: scripts/scenario_32_planet_devourer.lua:2803
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -489,7 +489,7 @@ msgid ""
 "    Sell:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2983
+#: scripts/scenario_32_planet_devourer.lua:2813
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -497,7 +497,7 @@ msgid ""
 "        %s: Cost:%s   Quantity:%s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:2996
+#: scripts/scenario_32_planet_devourer.lua:2826
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -505,8 +505,8 @@ msgid ""
 "    Trade:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3006
-#: scripts/scenario_32_planet_devourer.lua:3025
+#: scripts/scenario_32_planet_devourer.lua:2836
+#: scripts/scenario_32_planet_devourer.lua:2855
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -514,7 +514,7 @@ msgid ""
 "        %s: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3016
+#: scripts/scenario_32_planet_devourer.lua:2846
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -522,13 +522,13 @@ msgid ""
 "    Buy:"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3046
-#: scripts/scenario_32_planet_devourer.lua:3055
+#: scripts/scenario_32_planet_devourer.lua:2876
+#: scripts/scenario_32_planet_devourer.lua:2885
 msgctxt "stationReport-msgGM"
 msgid "No applicable stations. Reports useless. No action taken"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3100
+#: scripts/scenario_32_planet_devourer.lua:2930
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
@@ -536,28 +536,28 @@ msgid ""
 "PlayerShipStats"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3272
-#: scripts/scenario_32_planet_devourer.lua:3318
+#: scripts/scenario_32_planet_devourer.lua:3102
+#: scripts/scenario_32_planet_devourer.lua:3148
 msgctxt "scienceDB"
 msgid "Planet Devourer"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3316
+#: scripts/scenario_32_planet_devourer.lua:3146
 msgctxt "scienceDB"
 msgid "Ships"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3317
+#: scripts/scenario_32_planet_devourer.lua:3147
 msgctxt "scienceDB"
 msgid "Dreadnought"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3319
+#: scripts/scenario_32_planet_devourer.lua:3149
 msgctxt "scienceDB"
 msgid "Odin"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3334
+#: scripts/scenario_32_planet_devourer.lua:3164
 msgctxt "scienceDB"
 msgid ""
 "The Planet Devourer is a modified Odin. The jump drive was removed in favor "
@@ -581,112 +581,112 @@ msgid ""
 "(Star Wars and Star Trek respectively)."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3680
+#: scripts/scenario_32_planet_devourer.lua:3510
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s station %s in %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3690
+#: scripts/scenario_32_planet_devourer.lua:3520
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s, %s station %s in %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3734
+#: scripts/scenario_32_planet_devourer.lua:3564
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s %s %s in %s carrying %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3746
+#: scripts/scenario_32_planet_devourer.lua:3576
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s; %s %s %s in %s carrying %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3762
+#: scripts/scenario_32_planet_devourer.lua:3592
 msgctxt "scienceDescription-buoy"
 msgid "No data recorded"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3765
-#: scripts/scenario_32_planet_devourer.lua:3832
+#: scripts/scenario_32_planet_devourer.lua:3595
+#: scripts/scenario_32_planet_devourer.lua:3662
 msgctxt "scienceDescription-buoy"
 msgid "Automated data gathering device"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3782
+#: scripts/scenario_32_planet_devourer.lua:3612
 msgctxt "scienceDescription-buoy"
 msgid "Come to Billy Bob's for the best food in the sector"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3786
+#: scripts/scenario_32_planet_devourer.lua:3616
 msgctxt "scienceDescription-buoy"
 msgid "It's never too late to buy life insurance"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3790
+#: scripts/scenario_32_planet_devourer.lua:3620
 msgctxt "scienceDescription-buoy"
 msgid "You'll feel better in an Adder Mark 9"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3794
+#: scripts/scenario_32_planet_devourer.lua:3624
 msgctxt "scienceDescription-buoy"
 msgid "Visit Repulse shipyards for the best deals"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3796
+#: scripts/scenario_32_planet_devourer.lua:3626
 msgctxt "scienceDescription-buoy"
 msgid "Fresh fish! We catch, you buy!"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3799
+#: scripts/scenario_32_planet_devourer.lua:3629
 msgctxt "scienceDescription-buoy"
 msgid "Get your fuel cells at Melinda's Market"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3803
+#: scripts/scenario_32_planet_devourer.lua:3633
 msgctxt "scienceDescription-buoy"
 msgid "Find a special companion. All species available"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3807
+#: scripts/scenario_32_planet_devourer.lua:3637
 msgctxt "scienceDescription-buoy"
 msgid "Feeling down? Robotherapist is there for you"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3809
+#: scripts/scenario_32_planet_devourer.lua:3639
 msgctxt "scienceDescription-buoy"
 msgid "30 days, 30 kilograms, guaranteed"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3812
+#: scripts/scenario_32_planet_devourer.lua:3642
 msgctxt "scienceDescription-buoy"
 msgid "Try our asteroid dust diet weight loss program"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3816
+#: scripts/scenario_32_planet_devourer.lua:3646
 msgctxt "scienceDescription-buoy"
 msgid "Best tasting water in the quadrant at Willy's Waterway"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3820
+#: scripts/scenario_32_planet_devourer.lua:3650
 msgctxt "scienceDescription-buoy"
 msgid "Amazing shows every night at Lenny's Lounge"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3824
+#: scripts/scenario_32_planet_devourer.lua:3654
 msgctxt "scienceDescription-buoy"
 msgid "Tip: make lemons an integral part of your diet"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:3828
+#: scripts/scenario_32_planet_devourer.lua:3658
 msgctxt "scienceDescription-buoy"
 msgid "Sam's Spacesuits - now with automatic micrometeorite puncture sealing"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4152
+#: scripts/scenario_32_planet_devourer.lua:3982
 msgctxt "shipLog"
 msgid ""
 "Sensors show that the Kraylor have launched a squad of protectors against "
@@ -695,90 +695,90 @@ msgid ""
 "jammer. Very dangerous. It's been nice knowing you."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4189
+#: scripts/scenario_32_planet_devourer.lua:4019
 msgctxt "mission-comms"
 msgid "Locate Planet Devourer"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4192
+#: scripts/scenario_32_planet_devourer.lua:4022
 #, lua-format
 msgctxt "mission-comms"
 msgid "%s is located in sector %s."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4203
+#: scripts/scenario_32_planet_devourer.lua:4033
 #, lua-format
 msgctxt "mission-comms"
 msgid "%s We project that %s plans to destroy %s in sector %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4212
-#: scripts/scenario_32_planet_devourer.lua:4281
-#: scripts/scenario_32_planet_devourer.lua:4286
-#: scripts/scenario_32_planet_devourer.lua:4369
-#: scripts/scenario_32_planet_devourer.lua:4414
-#: scripts/scenario_32_planet_devourer.lua:4422
-#: scripts/scenario_32_planet_devourer.lua:4429
-#: scripts/scenario_32_planet_devourer.lua:4447
-#: scripts/scenario_32_planet_devourer.lua:4471
-#: scripts/scenario_32_planet_devourer.lua:4477
-#: scripts/scenario_32_planet_devourer.lua:4483
-#: scripts/scenario_32_planet_devourer.lua:4496
-#: scripts/scenario_32_planet_devourer.lua:4500
-#: scripts/scenario_32_planet_devourer.lua:4522
-#: scripts/scenario_32_planet_devourer.lua:4537
+#: scripts/scenario_32_planet_devourer.lua:4042
+#: scripts/scenario_32_planet_devourer.lua:4111
+#: scripts/scenario_32_planet_devourer.lua:4116
+#: scripts/scenario_32_planet_devourer.lua:4199
+#: scripts/scenario_32_planet_devourer.lua:4244
+#: scripts/scenario_32_planet_devourer.lua:4252
+#: scripts/scenario_32_planet_devourer.lua:4259
+#: scripts/scenario_32_planet_devourer.lua:4277
+#: scripts/scenario_32_planet_devourer.lua:4301
+#: scripts/scenario_32_planet_devourer.lua:4307
+#: scripts/scenario_32_planet_devourer.lua:4313
+#: scripts/scenario_32_planet_devourer.lua:4326
+#: scripts/scenario_32_planet_devourer.lua:4330
+#: scripts/scenario_32_planet_devourer.lua:4352
+#: scripts/scenario_32_planet_devourer.lua:4367
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4219
-#: scripts/scenario_32_planet_devourer.lua:4512
+#: scripts/scenario_32_planet_devourer.lua:4049
+#: scripts/scenario_32_planet_devourer.lua:4342
 #, lua-format
 msgctxt "mission-comms"
 msgid "How do we destroy %s?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4230
+#: scripts/scenario_32_planet_devourer.lua:4060
 msgctxt "mission-comms"
 msgid "Were you able to get the plans?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4236
-#: scripts/scenario_32_planet_devourer.lua:4529
+#: scripts/scenario_32_planet_devourer.lua:4066
+#: scripts/scenario_32_planet_devourer.lua:4359
 msgctxt "mission-comms"
 msgid "We got the plans. Now what?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4239
+#: scripts/scenario_32_planet_devourer.lua:4069
 msgctxt "mission-comms"
 msgid "Four"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4241
+#: scripts/scenario_32_planet_devourer.lua:4071
 msgctxt "mission-comms"
 msgid "three"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4243
+#: scripts/scenario_32_planet_devourer.lua:4073
 msgctxt "mission-comms"
 msgid "Six"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4244
+#: scripts/scenario_32_planet_devourer.lua:4074
 msgctxt "mission-comms"
 msgid "six"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4246
+#: scripts/scenario_32_planet_devourer.lua:4076
 msgctxt "mission-comms"
 msgid "Eight"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4248
+#: scripts/scenario_32_planet_devourer.lua:4078
 msgctxt "mission-comms"
 msgid "nine"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4254
+#: scripts/scenario_32_planet_devourer.lua:4084
 #, lua-format
 msgctxt "mission-comms"
 msgid ""
@@ -793,12 +793,12 @@ msgid ""
 "easier for you to deliver destructuve beam and missile fire to %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4265
+#: scripts/scenario_32_planet_devourer.lua:4095
 msgctxt "mission-comms"
 msgid "How do we upload this virus?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4274
+#: scripts/scenario_32_planet_devourer.lua:4104
 #, lua-format
 msgctxt "mission-comms"
 msgid ""
@@ -813,19 +813,19 @@ msgid ""
 "calibrate your shields, too."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4293
+#: scripts/scenario_32_planet_devourer.lua:4123
 msgctxt "mission-comms"
 msgid ""
 "It's a monster. If we had the technical readouts for the Planet Devourer, we "
 "might find a weakness, and exploit it."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4299
+#: scripts/scenario_32_planet_devourer.lua:4129
 msgctxt "mission-comms"
 msgid "Where can we get the plans for the Planet Devourer?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4326
+#: scripts/scenario_32_planet_devourer.lua:4156
 #, lua-format
 msgctxt "mission-comms"
 msgid ""
@@ -833,44 +833,44 @@ msgid ""
 "heavily protected."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4335
+#: scripts/scenario_32_planet_devourer.lua:4165
 msgctxt "mission-comms"
 msgid "How can we get those plans?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4341
+#: scripts/scenario_32_planet_devourer.lua:4171
 msgctxt "mission-comms"
 msgid "You can't"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4347
+#: scripts/scenario_32_planet_devourer.lua:4177
 msgctxt "mission-comms"
 msgid "What? There must be something we can do"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4353
+#: scripts/scenario_32_planet_devourer.lua:4183
 msgctxt "mission-comms"
 msgid "I can't think of anything. Do you have any ideas?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4359
+#: scripts/scenario_32_planet_devourer.lua:4189
 msgctxt "mission-comms"
 msgid "Threaten to destroy them unless they give up the plans."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4365
+#: scripts/scenario_32_planet_devourer.lua:4195
 msgctxt "mission-comms"
 msgid ""
 "They'd call your bluff. We can't get the plans if the station has been "
 "destroyed."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4377
+#: scripts/scenario_32_planet_devourer.lua:4207
 msgctxt "mission-comms"
 msgid "Sneak aboard the station and steal the plans."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4383
+#: scripts/scenario_32_planet_devourer.lua:4213
 msgctxt "mission-comms"
 msgid ""
 "They would not let you dock. Even if you could force your way onto the "
@@ -879,36 +879,36 @@ msgid ""
 "close and stay close for it to work."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4389
+#: scripts/scenario_32_planet_devourer.lua:4219
 msgctxt "mission-comms"
 msgid "That sounds better than nothing. Let's try it"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4395
+#: scripts/scenario_32_planet_devourer.lua:4225
 msgctxt "mission-comms"
 msgid ""
 "You'd have to get within 2.5 units and stay there for at least 47 seconds "
 "for the system to infiltrate and extract the plans."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4401
+#: scripts/scenario_32_planet_devourer.lua:4231
 msgctxt "mission-comms"
 msgid "Got it. Please install it quickly"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4409
+#: scripts/scenario_32_planet_devourer.lua:4239
 msgctxt "mission-comms"
 msgid ""
 "We installed the cyber system. Your engineer will see an activation button "
 "when you get in range."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4437
+#: scripts/scenario_32_planet_devourer.lua:4267
 msgctxt "mission-comms"
 msgid "Check with other stations for the plans."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4443
+#: scripts/scenario_32_planet_devourer.lua:4273
 msgctxt "mission-comms"
 msgid ""
 "Those plans are highly classified by the Kraylor. We've been trying to talk "
@@ -917,13 +917,13 @@ msgid ""
 "space."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4456
+#: scripts/scenario_32_planet_devourer.lua:4286
 #, lua-format
 msgctxt "mission-comms"
 msgid "Deep scan %s ourselves to determine a weakness"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4465
+#: scripts/scenario_32_planet_devourer.lua:4295
 #, lua-format
 msgctxt "mission-comms"
 msgid ""
@@ -932,12 +932,12 @@ msgid ""
 "weakness, the planets in this area will all have been destroyed."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4492
+#: scripts/scenario_32_planet_devourer.lua:4322
 msgctxt "mission-comms"
 msgid "All the Kraylor stations in the area have been destroyed. Too bad."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4519
+#: scripts/scenario_32_planet_devourer.lua:4349
 msgctxt "mission-comms"
 msgid ""
 "What a terrible thing to contemplate, much less say out loud. Seriously, if "
@@ -946,7 +946,7 @@ msgid ""
 "protocols."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4534
+#: scripts/scenario_32_planet_devourer.lua:4364
 msgctxt "mission-comms"
 msgid ""
 "Bring them to a friendly station for analysis. Subspace communications "
@@ -955,12 +955,12 @@ msgid ""
 "physical plans to complete it and provide an exploitable weakness."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4552
+#: scripts/scenario_32_planet_devourer.lua:4382
 msgctxt "orders-comms"
 msgid "Save the planets from destruction."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4554
+#: scripts/scenario_32_planet_devourer.lua:4384
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
@@ -968,7 +968,7 @@ msgid ""
 "%s%s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4563
+#: scripts/scenario_32_planet_devourer.lua:4393
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
@@ -976,59 +976,59 @@ msgid ""
 "   %i Minutes remain in game"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4582
+#: scripts/scenario_32_planet_devourer.lua:4412
 msgctxt "station-comms"
 msgid "Station services (restock ordnance, repairs)"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4585
+#: scripts/scenario_32_planet_devourer.lua:4415
 msgctxt "station-comms"
 msgid "What do you need to know?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4614
+#: scripts/scenario_32_planet_devourer.lua:4444
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4632
+#: scripts/scenario_32_planet_devourer.lua:4462
 msgctxt "station-comms"
 msgid "Station services (ordnance restock, repair)"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4649
+#: scripts/scenario_32_planet_devourer.lua:4479
 msgctxt "orders-comms"
 msgid "Steal Planet Devourer plans from Kraylor"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4653
+#: scripts/scenario_32_planet_devourer.lua:4483
 msgctxt "orders-comms"
 msgid "Deliver stolen Planet Devourer plans to friendly station"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4657
+#: scripts/scenario_32_planet_devourer.lua:4487
 msgctxt "orders-comms"
 msgid "Upload virus to Planet Devourer"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4846
+#: scripts/scenario_32_planet_devourer.lua:4676
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s tubes: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4852
+#: scripts/scenario_32_planet_devourer.lua:4682
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s tube: %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:4888
+#: scripts/scenario_32_planet_devourer.lua:4718
 msgctxt "msgMainscreen"
 msgid "All the planets have been destroyed"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5181
+#: scripts/scenario_32_planet_devourer.lua:5011
 #, lua-format
 msgctxt "mission-msgEngineer"
 msgid ""
@@ -1036,7 +1036,7 @@ msgid ""
 "Kraylor station %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5194
+#: scripts/scenario_32_planet_devourer.lua:5024
 #, lua-format
 msgctxt "mission-msgEngineer+"
 msgid ""
@@ -1044,7 +1044,7 @@ msgid ""
 "Kraylor station %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5207
+#: scripts/scenario_32_planet_devourer.lua:5037
 #, lua-format
 msgctxt "mission-msgDamageControl"
 msgid ""
@@ -1052,63 +1052,63 @@ msgid ""
 "Kraylor station %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5219
-#: scripts/scenario_32_planet_devourer.lua:5277
-#: scripts/scenario_32_planet_devourer.lua:5352
-#: scripts/scenario_32_planet_devourer.lua:5427
+#: scripts/scenario_32_planet_devourer.lua:5049
+#: scripts/scenario_32_planet_devourer.lua:5107
+#: scripts/scenario_32_planet_devourer.lua:5182
+#: scripts/scenario_32_planet_devourer.lua:5257
 #, lua-format
 msgctxt "mission-tabEngineer"
 msgid "Extract timer:%i"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5229
-#: scripts/scenario_32_planet_devourer.lua:5292
-#: scripts/scenario_32_planet_devourer.lua:5367
-#: scripts/scenario_32_planet_devourer.lua:5442
+#: scripts/scenario_32_planet_devourer.lua:5059
+#: scripts/scenario_32_planet_devourer.lua:5122
+#: scripts/scenario_32_planet_devourer.lua:5197
+#: scripts/scenario_32_planet_devourer.lua:5272
 #, lua-format
 msgctxt "mission-tabEngineer+"
 msgid "Extract timer:%i"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5241
-#: scripts/scenario_32_planet_devourer.lua:5307
-#: scripts/scenario_32_planet_devourer.lua:5382
-#: scripts/scenario_32_planet_devourer.lua:5457
+#: scripts/scenario_32_planet_devourer.lua:5071
+#: scripts/scenario_32_planet_devourer.lua:5137
+#: scripts/scenario_32_planet_devourer.lua:5212
+#: scripts/scenario_32_planet_devourer.lua:5287
 #, lua-format
 msgctxt "mission-tabDamageControl"
 msgid "Extract timer:%i"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5252
-#: scripts/scenario_32_planet_devourer.lua:5322
-#: scripts/scenario_32_planet_devourer.lua:5397
-#: scripts/scenario_32_planet_devourer.lua:5472
+#: scripts/scenario_32_planet_devourer.lua:5082
+#: scripts/scenario_32_planet_devourer.lua:5152
+#: scripts/scenario_32_planet_devourer.lua:5227
+#: scripts/scenario_32_planet_devourer.lua:5302
 #, lua-format
 msgctxt "mission-tabHelms"
 msgid "Extract timer:%i"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5264
+#: scripts/scenario_32_planet_devourer.lua:5094
 msgctxt "mission-buttonEngineer"
 msgid "Extract Plans"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5339
+#: scripts/scenario_32_planet_devourer.lua:5169
 msgctxt "mission-buttonEngineer+"
 msgid "Extract Plans"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5414
+#: scripts/scenario_32_planet_devourer.lua:5244
 msgctxt "mission-buttonDamageControl"
 msgid "Extract Plans"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5515
+#: scripts/scenario_32_planet_devourer.lua:5345
 msgctxt "mission-buttonEngineer"
 msgid "Upload Virus"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5532
+#: scripts/scenario_32_planet_devourer.lua:5362
 #, lua-format
 msgctxt "mission-msgEngineer"
 msgid ""
@@ -1116,12 +1116,12 @@ msgid ""
 "and missile systems have entered maintenance mode."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5544
+#: scripts/scenario_32_planet_devourer.lua:5374
 msgctxt "mission-buttonEngineer+"
 msgid "Upload Virus"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5561
+#: scripts/scenario_32_planet_devourer.lua:5391
 #, lua-format
 msgctxt "mission-msgEngineer+"
 msgid ""
@@ -1129,12 +1129,12 @@ msgid ""
 "and missile systems have entered maintenance mode."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5573
+#: scripts/scenario_32_planet_devourer.lua:5403
 msgctxt "mission-buttonDamageControl"
 msgid "Upload Virus"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5590
+#: scripts/scenario_32_planet_devourer.lua:5420
 #, lua-format
 msgctxt "mission-msgDamageControl"
 msgid ""
@@ -1142,18 +1142,18 @@ msgid ""
 "and missile systems have entered maintenance mode."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5733
+#: scripts/scenario_32_planet_devourer.lua:5563
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Planet Devourer destroyed. %i out of 5 planets saved."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5794
+#: scripts/scenario_32_planet_devourer.lua:5624
 msgctxt "msgMainscreen"
 msgid "Scenario needs the 'Per-system damage' option under 'Extra settings'"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5814
+#: scripts/scenario_32_planet_devourer.lua:5644
 #, lua-format
 msgctxt "goal-shipLog"
 msgid ""
@@ -1165,7 +1165,7 @@ msgid ""
 "Good luck."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5837
+#: scripts/scenario_32_planet_devourer.lua:5667
 msgctxt "mission-incCall"
 msgid ""
 "We intercepted some Kraylor transmissions on that weapons test. They say "
@@ -1177,7 +1177,7 @@ msgid ""
 "all the planets in the area, because that's just the kind of beings they are."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5843
+#: scripts/scenario_32_planet_devourer.lua:5673
 #, lua-format
 msgctxt "mission-incCall"
 msgid ""
@@ -1191,13 +1191,13 @@ msgid ""
 "the kind of beings they are."
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5872
+#: scripts/scenario_32_planet_devourer.lua:5702
 #, lua-format
 msgctxt "mission-tabHelms"
 msgid "%s %s in %s"
 msgstr ""
 
-#: scripts/scenario_32_planet_devourer.lua:5884
+#: scripts/scenario_32_planet_devourer.lua:5714
 #, lua-format
 msgctxt "mission-tabTactical"
 msgid "%s %s in %s"

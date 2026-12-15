@@ -33,36 +33,7 @@ msgid ""
 "Stephen Priddy\n"
 "\n"
 "Version 2"
-msgstr ""
-"Get rid of the unwanted visitors. Other missions follow. Check friendly "
-"stations for mission orders. Dispatch office provides new missions. Continue "
-"or stand down after each mission.\n"
-"\n"
-"Each mission takes 15 - 50 minutes. That can add up. Four missions in the "
-"first area, three in the second area and in the third area, one open ended "
-"mission, chosen from three possibilities.\n"
-"\n"
-"When returning to this scenario, choose \"selectable\" to perform missions "
-"you have not yet completed. Choose \"Random\" to be surprised at the "
-"missions selected.\n"
-"\n"
-"GM buttons slow or speed celestial body orbits, turn on or off server "
-"voices, insert unique player ships or end the mission.\n"
-"\n"
-"USN Discord: https://discord.gg/PntGG3a where you can join a game online.\n"
-"\n"
-"Voice Actors:\n"
-"Admiral U. E.\n"
-"David Priddy\n"
-"Jordy Kruijer\n"
-"Kilted Klingon\n"
-"Kristen Priddy\n"
-"Nick Mercier\n"
-"Peter Priddy\n"
-"Slate https://www.amazon.com/T.-L.-Ford/e/B0034Q6Q2S\n"
-"Stephen Priddy\n"
-"\n"
-"Version 2"
+msgstr "Get rid of the unwanted visitors. Other missions follow. Check friendly stations for mission orders. Dispatch office provides new missions. Continue or stand down after each mission.\n\nEach mission takes 15 - 50 minutes. That can add up. Four missions in the first area, three in the second area and in the third area, one open ended mission, chosen from three possibilities.\n\nWhen returning to this scenario, choose \"selectable\" to perform missions you have not yet completed. Choose \"Random\" to be surprised at the missions selected.\n\nGM buttons slow or speed celestial body orbits, turn on or off server voices, insert unique player ships or end the mission.\n\nUSN Discord: https://discord.gg/PntGG3a where you can join a game online.\n\nVoice Actors:\nAdmiral U. E.\nDavid Priddy\nJordy Kruijer\nKilted Klingon\nKristen Priddy\nNick Mercier\nPeter Priddy\nSlate https://www.amazon.com/T.-L.-Ford/e/B0034Q6Q2S\nStephen Priddy\n\nVersion 2"
 
 # Scenario setting
 msgctxt "setting"
@@ -156,10 +127,7 @@ msgid ""
 "Configures the scenario missions. There are different regions with missions. "
 "The default setting lets the players choose to move to the next region. The "
 "players must always complete the first mission."
-msgstr ""
-"Configures the scenario missions. There are different regions with missions. "
-"The default setting lets the players choose to move to the next region. The "
-"players must always complete the first mission."
+msgstr "Configures the scenario missions. There are different regions with missions. The default setting lets the players choose to move to the next region. The players must always complete the first mission."
 
 msgctxt "Mission"
 msgid "Random"
@@ -185,89 +153,89 @@ msgctxt "Mission"
 msgid "Players may choose each individual mission in each region"
 msgstr "Players may choose each individual mission in each region"
 
-#: scripts/scenario_37_unwanted_visitors.lua:134
+#: scripts/scenario_37_unwanted_visitors.lua:135
 msgctxt "DispatchOffice-comms"
 msgid "Survive"
 msgstr "Survive"
 
-#: scripts/scenario_37_unwanted_visitors.lua:148
+#: scripts/scenario_37_unwanted_visitors.lua:149
 msgctxt "buttonGM"
 msgid "+Player ships"
 msgstr "+Player ships"
 
-#: scripts/scenario_37_unwanted_visitors.lua:149
+#: scripts/scenario_37_unwanted_visitors.lua:150
 msgctxt "buttonGM"
 msgid "+Adjust speed"
 msgstr "+Adjust speed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:150
+#: scripts/scenario_37_unwanted_visitors.lua:151
 msgctxt "buttonGM"
 msgid "+End Mission"
 msgstr "+End Mission"
 
-#: scripts/scenario_37_unwanted_visitors.lua:151
+#: scripts/scenario_37_unwanted_visitors.lua:152
 msgctxt "buttonGM"
 msgid "+Voices"
 msgstr "+Voices"
 
-#: scripts/scenario_37_unwanted_visitors.lua:152
+#: scripts/scenario_37_unwanted_visitors.lua:153
 msgctxt "buttonGM"
 msgid "+Spawn Ship(s)"
 msgstr "+Spawn Ship(s)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:153
+#: scripts/scenario_37_unwanted_visitors.lua:154
 msgctxt "buttonGM"
 msgid "+Control Codes"
 msgstr "+Control Codes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:154
+#: scripts/scenario_37_unwanted_visitors.lua:155
 msgctxt "buttonGM"
 msgid "Humorous Ending"
 msgstr "Humorous Ending"
 
-#: scripts/scenario_37_unwanted_visitors.lua:162
+#: scripts/scenario_37_unwanted_visitors.lua:163
 msgctxt "msgGM"
 msgid "Humorous Exuari Neutralization Division (END) ending initiated."
 msgstr "Humorous Exuari Neutralization Division (END) ending initiated."
 
-#: scripts/scenario_37_unwanted_visitors.lua:168
-#: scripts/scenario_37_unwanted_visitors.lua:335
-#: scripts/scenario_37_unwanted_visitors.lua:351
-#: scripts/scenario_37_unwanted_visitors.lua:384
-#: scripts/scenario_37_unwanted_visitors.lua:417
-#: scripts/scenario_37_unwanted_visitors.lua:450
-#: scripts/scenario_37_unwanted_visitors.lua:481
-#: scripts/scenario_37_unwanted_visitors.lua:524
-#: scripts/scenario_37_unwanted_visitors.lua:567
-#: scripts/scenario_37_unwanted_visitors.lua:600
-#: scripts/scenario_37_unwanted_visitors.lua:643
-#: scripts/scenario_37_unwanted_visitors.lua:699
-#: scripts/scenario_37_unwanted_visitors.lua:712
+#: scripts/scenario_37_unwanted_visitors.lua:169
+#: scripts/scenario_37_unwanted_visitors.lua:336
+#: scripts/scenario_37_unwanted_visitors.lua:352
+#: scripts/scenario_37_unwanted_visitors.lua:385
+#: scripts/scenario_37_unwanted_visitors.lua:418
+#: scripts/scenario_37_unwanted_visitors.lua:451
+#: scripts/scenario_37_unwanted_visitors.lua:482
+#: scripts/scenario_37_unwanted_visitors.lua:525
+#: scripts/scenario_37_unwanted_visitors.lua:568
+#: scripts/scenario_37_unwanted_visitors.lua:601
+#: scripts/scenario_37_unwanted_visitors.lua:644
+#: scripts/scenario_37_unwanted_visitors.lua:700
+#: scripts/scenario_37_unwanted_visitors.lua:713
 msgctxt "buttonGM"
 msgid "-Main"
 msgstr "-Main"
 
-#: scripts/scenario_37_unwanted_visitors.lua:170
+#: scripts/scenario_37_unwanted_visitors.lua:171
 msgctxt "buttonGM"
 msgid "Narsil"
 msgstr "Narsil"
 
-#: scripts/scenario_37_unwanted_visitors.lua:173
+#: scripts/scenario_37_unwanted_visitors.lua:174
 msgctxt "buttonGM"
 msgid "Headhunter"
 msgstr "Headhunter"
 
-#: scripts/scenario_37_unwanted_visitors.lua:176
+#: scripts/scenario_37_unwanted_visitors.lua:177
 msgctxt "buttonGM"
 msgid "Blazon"
 msgstr "Blazon"
 
-#: scripts/scenario_37_unwanted_visitors.lua:179
+#: scripts/scenario_37_unwanted_visitors.lua:180
 msgctxt "buttonGM"
 msgid "Sting"
 msgstr "Sting"
 
-#: scripts/scenario_37_unwanted_visitors.lua:325
+#: scripts/scenario_37_unwanted_visitors.lua:326
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -281,442 +249,387 @@ msgid ""
 "Primus: %s\n"
 "Secondus: %s\n"
 "Tertius: %s"
-msgstr ""
-"Primus is the planet closest to the sun. Secondus is the next planet out "
-"from the sun. Tertius is the third planet out from the sun. Sol Belt 1 is "
-"the belt of asteroids and stations closest to the sun. Sol Belt 2 is the "
-"next one out. Tertius moon belt is the asteroid, moon and station belt "
-"orbiting Tertius. Tertius belt 2 is the next one out from Tertius.\n"
-"--- Celestial Body Names ---\n"
-"Sun: %s\n"
-"Primus: %s\n"
-"Secondus: %s\n"
-"Tertius: %s"
+msgstr "Primus is the planet closest to the sun. Secondus is the next planet out from the sun. Tertius is the third planet out from the sun. Sol Belt 1 is the belt of asteroids and stations closest to the sun. Sol Belt 2 is the next one out. Tertius moon belt is the asteroid, moon and station belt orbiting Tertius. Tertius belt 2 is the next one out from Tertius.\n--- Celestial Body Names ---\nSun: %s\nPrimus: %s\nSecondus: %s\nTertius: %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:336
+#: scripts/scenario_37_unwanted_visitors.lua:337
 msgctxt "buttonGM"
 msgid "Primus"
 msgstr "Primus"
 
-#: scripts/scenario_37_unwanted_visitors.lua:337
+#: scripts/scenario_37_unwanted_visitors.lua:338
 msgctxt "buttonGM"
 msgid "Primus Moon"
 msgstr "Primus Moon"
 
-#: scripts/scenario_37_unwanted_visitors.lua:338
+#: scripts/scenario_37_unwanted_visitors.lua:339
 msgctxt "buttonGM"
 msgid "Secondus"
 msgstr "Secondus"
 
-#: scripts/scenario_37_unwanted_visitors.lua:339
+#: scripts/scenario_37_unwanted_visitors.lua:340
 msgctxt "buttonGM"
 msgid "Secondus Station"
 msgstr "Secondus Station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:340
+#: scripts/scenario_37_unwanted_visitors.lua:341
 msgctxt "buttonGM"
 msgid "Sol Belt 1"
 msgstr "Sol Belt 1"
 
-#: scripts/scenario_37_unwanted_visitors.lua:341
+#: scripts/scenario_37_unwanted_visitors.lua:342
 msgctxt "buttonGM"
 msgid "Sol Belt 2"
 msgstr "Sol Belt 2"
 
-#: scripts/scenario_37_unwanted_visitors.lua:342
+#: scripts/scenario_37_unwanted_visitors.lua:343
 msgctxt "buttonGM"
 msgid "Tertius"
 msgstr "Tertius"
 
-#: scripts/scenario_37_unwanted_visitors.lua:344
+#: scripts/scenario_37_unwanted_visitors.lua:345
 msgctxt "buttonGM"
 msgid "Tertius Moon Belt"
 msgstr "Tertius Moon Belt"
 
-#: scripts/scenario_37_unwanted_visitors.lua:347
+#: scripts/scenario_37_unwanted_visitors.lua:348
 msgctxt "buttonGM"
 msgid "Tertius Belt 2"
 msgstr "Tertius Belt 2"
 
-#: scripts/scenario_37_unwanted_visitors.lua:352
+#: scripts/scenario_37_unwanted_visitors.lua:353
 msgctxt "buttonGM"
 msgid "-From Primus"
 msgstr "-From Primus"
 
-#: scripts/scenario_37_unwanted_visitors.lua:353
-#: scripts/scenario_37_unwanted_visitors.lua:386
-#: scripts/scenario_37_unwanted_visitors.lua:419
-#: scripts/scenario_37_unwanted_visitors.lua:452
-#: scripts/scenario_37_unwanted_visitors.lua:483
-#: scripts/scenario_37_unwanted_visitors.lua:526
-#: scripts/scenario_37_unwanted_visitors.lua:569
-#: scripts/scenario_37_unwanted_visitors.lua:602
-#: scripts/scenario_37_unwanted_visitors.lua:645
+#: scripts/scenario_37_unwanted_visitors.lua:354
+#: scripts/scenario_37_unwanted_visitors.lua:387
+#: scripts/scenario_37_unwanted_visitors.lua:420
+#: scripts/scenario_37_unwanted_visitors.lua:453
+#: scripts/scenario_37_unwanted_visitors.lua:484
+#: scripts/scenario_37_unwanted_visitors.lua:527
+#: scripts/scenario_37_unwanted_visitors.lua:570
+#: scripts/scenario_37_unwanted_visitors.lua:603
+#: scripts/scenario_37_unwanted_visitors.lua:646
 msgctxt "buttonGM"
 msgid "Slower"
 msgstr "Slower"
 
-#: scripts/scenario_37_unwanted_visitors.lua:355
-#: scripts/scenario_37_unwanted_visitors.lua:369
+#: scripts/scenario_37_unwanted_visitors.lua:356
+#: scripts/scenario_37_unwanted_visitors.lua:370
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Primus speed: %.1f"
 msgstr "Current Primus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:361
+#: scripts/scenario_37_unwanted_visitors.lua:362
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Primus speed: %.1f"
-msgstr ""
-"%s\n"
-"New slower Primus speed: %.1f"
+msgstr "%s\nNew slower Primus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:367
-#: scripts/scenario_37_unwanted_visitors.lua:400
-#: scripts/scenario_37_unwanted_visitors.lua:433
-#: scripts/scenario_37_unwanted_visitors.lua:465
-#: scripts/scenario_37_unwanted_visitors.lua:502
-#: scripts/scenario_37_unwanted_visitors.lua:545
-#: scripts/scenario_37_unwanted_visitors.lua:583
-#: scripts/scenario_37_unwanted_visitors.lua:621
-#: scripts/scenario_37_unwanted_visitors.lua:670
+#: scripts/scenario_37_unwanted_visitors.lua:368
+#: scripts/scenario_37_unwanted_visitors.lua:401
+#: scripts/scenario_37_unwanted_visitors.lua:434
+#: scripts/scenario_37_unwanted_visitors.lua:466
+#: scripts/scenario_37_unwanted_visitors.lua:503
+#: scripts/scenario_37_unwanted_visitors.lua:546
+#: scripts/scenario_37_unwanted_visitors.lua:584
+#: scripts/scenario_37_unwanted_visitors.lua:622
+#: scripts/scenario_37_unwanted_visitors.lua:671
 msgctxt "buttonGM"
 msgid "Faster"
 msgstr "Faster"
 
-#: scripts/scenario_37_unwanted_visitors.lua:375
+#: scripts/scenario_37_unwanted_visitors.lua:376
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Primus speed: %.1f"
-msgstr ""
-"%s\n"
-"New faster Primus speed: %.1f"
+msgstr "%s\nNew faster Primus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:385
+#: scripts/scenario_37_unwanted_visitors.lua:386
 msgctxt "buttonGM"
 msgid "-From Primus Moon"
 msgstr "-From Primus Moon"
 
-#: scripts/scenario_37_unwanted_visitors.lua:388
-#: scripts/scenario_37_unwanted_visitors.lua:402
+#: scripts/scenario_37_unwanted_visitors.lua:389
+#: scripts/scenario_37_unwanted_visitors.lua:403
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Primus moon speed: %.1f"
 msgstr "Current Primus moon speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:394
+#: scripts/scenario_37_unwanted_visitors.lua:395
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Primus moon speed: %.1f"
-msgstr ""
-"%s\n"
-"New slower Primus moon speed: %.1f"
+msgstr "%s\nNew slower Primus moon speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:408
+#: scripts/scenario_37_unwanted_visitors.lua:409
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Primus moon speed: %.1f"
-msgstr ""
-"%s\n"
-"New faster Primus moon speed: %.1f"
+msgstr "%s\nNew faster Primus moon speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:418
+#: scripts/scenario_37_unwanted_visitors.lua:419
 msgctxt "buttonGM"
 msgid "-From Secondus"
 msgstr "-From Secondus"
 
-#: scripts/scenario_37_unwanted_visitors.lua:421
-#: scripts/scenario_37_unwanted_visitors.lua:435
+#: scripts/scenario_37_unwanted_visitors.lua:422
+#: scripts/scenario_37_unwanted_visitors.lua:436
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Secondus speed: %.1f"
 msgstr "Current Secondus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:427
+#: scripts/scenario_37_unwanted_visitors.lua:428
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Secondus speed: %.1f"
-msgstr ""
-"%s\n"
-"New slower Secondus speed: %.1f"
+msgstr "%s\nNew slower Secondus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:441
+#: scripts/scenario_37_unwanted_visitors.lua:442
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Secondus speed: %.1f"
-msgstr ""
-"%s\n"
-"New faster Secondus speed: %.1f"
+msgstr "%s\nNew faster Secondus speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:451
+#: scripts/scenario_37_unwanted_visitors.lua:452
 msgctxt "buttonGM"
 msgid "-From Secondus Stn"
 msgstr "-From Secondus Stn"
 
-#: scripts/scenario_37_unwanted_visitors.lua:454
-#: scripts/scenario_37_unwanted_visitors.lua:467
+#: scripts/scenario_37_unwanted_visitors.lua:455
+#: scripts/scenario_37_unwanted_visitors.lua:468
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Secondus station speed: %.3f"
 msgstr "Current Secondus station speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:459
+#: scripts/scenario_37_unwanted_visitors.lua:460
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Secondus station speed: %.3f"
-msgstr ""
-"%s\n"
-"New slower Secondus station speed: %.3f"
+msgstr "%s\nNew slower Secondus station speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:472
+#: scripts/scenario_37_unwanted_visitors.lua:473
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Secondus station speed: %.3f"
-msgstr ""
-"%s\n"
-"New faster Secondus station speed: %.3f"
+msgstr "%s\nNew faster Secondus station speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:482
+#: scripts/scenario_37_unwanted_visitors.lua:483
 msgctxt "buttonGM"
 msgid "-From Sol Belt 1"
 msgstr "-From Sol Belt 1"
 
-#: scripts/scenario_37_unwanted_visitors.lua:485
-#: scripts/scenario_37_unwanted_visitors.lua:504
+#: scripts/scenario_37_unwanted_visitors.lua:486
+#: scripts/scenario_37_unwanted_visitors.lua:505
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Sol Belt 1 speed: %.3f"
 msgstr "Current Sol Belt 1 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:496
+#: scripts/scenario_37_unwanted_visitors.lua:497
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Sol Belt 1 speed: %.3f"
-msgstr ""
-"%s\n"
-"New slower Sol Belt 1 speed: %.3f"
+msgstr "%s\nNew slower Sol Belt 1 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:515
+#: scripts/scenario_37_unwanted_visitors.lua:516
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Sol Belt 1 speed: %.3f"
-msgstr ""
-"%s\n"
-"New faster Sol Belt 1 speed: %.3f"
+msgstr "%s\nNew faster Sol Belt 1 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:525
+#: scripts/scenario_37_unwanted_visitors.lua:526
 msgctxt "buttonGM"
 msgid "-From Sol Belt 2"
 msgstr "-From Sol Belt 2"
 
-#: scripts/scenario_37_unwanted_visitors.lua:528
-#: scripts/scenario_37_unwanted_visitors.lua:547
+#: scripts/scenario_37_unwanted_visitors.lua:529
+#: scripts/scenario_37_unwanted_visitors.lua:548
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Sol Belt 2 speed: %.3f"
 msgstr "Current Sol Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:539
+#: scripts/scenario_37_unwanted_visitors.lua:540
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Sol Belt 2 speed: %.3f"
-msgstr ""
-"%s\n"
-"New slower Sol Belt 2 speed: %.3f"
+msgstr "%s\nNew slower Sol Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:558
+#: scripts/scenario_37_unwanted_visitors.lua:559
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Sol Belt 2 speed: %.3f"
-msgstr ""
-"%s\n"
-"New faster Sol Belt 2 speed: %.3f"
+msgstr "%s\nNew faster Sol Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:568
+#: scripts/scenario_37_unwanted_visitors.lua:569
 msgctxt "buttonGM"
 msgid "-From Tertius"
 msgstr "-From Tertius"
 
-#: scripts/scenario_37_unwanted_visitors.lua:571
-#: scripts/scenario_37_unwanted_visitors.lua:585
+#: scripts/scenario_37_unwanted_visitors.lua:572
+#: scripts/scenario_37_unwanted_visitors.lua:586
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Tertius speed: %.1f"
 msgstr "Current Tertius speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:577
+#: scripts/scenario_37_unwanted_visitors.lua:578
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Tertius speed: %.1f"
-msgstr ""
-"%s\n"
-"New slower Tertius speed: %.1f"
+msgstr "%s\nNew slower Tertius speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:591
+#: scripts/scenario_37_unwanted_visitors.lua:592
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Tertius speed: %.1f"
-msgstr ""
-"%s\n"
-"New faster Tertius speed: %.1f"
+msgstr "%s\nNew faster Tertius speed: %.1f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:601
+#: scripts/scenario_37_unwanted_visitors.lua:602
 msgctxt "buttonGM"
 msgid "-From Tertius Moon"
 msgstr "-From Tertius Moon"
 
-#: scripts/scenario_37_unwanted_visitors.lua:604
-#: scripts/scenario_37_unwanted_visitors.lua:623
+#: scripts/scenario_37_unwanted_visitors.lua:605
+#: scripts/scenario_37_unwanted_visitors.lua:624
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Tertius Moon Belt speed: %.3f"
 msgstr "Current Tertius Moon Belt speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:615
+#: scripts/scenario_37_unwanted_visitors.lua:616
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Tertius Moon Belt speed: %.3f"
-msgstr ""
-"%s\n"
-"New slower Tertius Moon Belt speed: %.3f"
+msgstr "%s\nNew slower Tertius Moon Belt speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:634
+#: scripts/scenario_37_unwanted_visitors.lua:635
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Tertius Moon Belt speed: %.3f"
-msgstr ""
-"%s\n"
-"New faster Tertius Moon Belt speed: %.3f"
+msgstr "%s\nNew faster Tertius Moon Belt speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:644
+#: scripts/scenario_37_unwanted_visitors.lua:645
 msgctxt "buttonGM"
 msgid "-From Tertius Belt 2"
 msgstr "-From Tertius Belt 2"
 
-#: scripts/scenario_37_unwanted_visitors.lua:647
-#: scripts/scenario_37_unwanted_visitors.lua:672
+#: scripts/scenario_37_unwanted_visitors.lua:648
+#: scripts/scenario_37_unwanted_visitors.lua:673
 #, lua-format
 msgctxt "msgGM"
 msgid "Current Tertius Belt 2 speed: %.3f"
 msgstr "Current Tertius Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:664
+#: scripts/scenario_37_unwanted_visitors.lua:665
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New slower Tertius Belt 2 speed: %.3f"
-msgstr ""
-"%s\n"
-"New slower Tertius Belt 2 speed: %.3f"
+msgstr "%s\nNew slower Tertius Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:689
+#: scripts/scenario_37_unwanted_visitors.lua:690
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "%s\n"
 "New faster Tertius Belt 2 speed: %.3f"
-msgstr ""
-"%s\n"
-"New faster Tertius Belt 2 speed: %.3f"
+msgstr "%s\nNew faster Tertius Belt 2 speed: %.3f"
 
-#: scripts/scenario_37_unwanted_visitors.lua:700
+#: scripts/scenario_37_unwanted_visitors.lua:701
 msgctxt "buttonGM"
 msgid "Human victory"
 msgstr "Human victory"
 
-#: scripts/scenario_37_unwanted_visitors.lua:704
+#: scripts/scenario_37_unwanted_visitors.lua:705
 msgctxt "buttonGM"
 msgid "Exuari victory"
 msgstr "Exuari victory"
 
-#: scripts/scenario_37_unwanted_visitors.lua:713
+#: scripts/scenario_37_unwanted_visitors.lua:714
 msgctxt "buttonGM"
 msgid "Voices On"
 msgstr "Voices On"
 
-#: scripts/scenario_37_unwanted_visitors.lua:721
+#: scripts/scenario_37_unwanted_visitors.lua:722
 msgctxt "buttonGM"
 msgid "Voices Off"
 msgstr "Voices Off"
 
-#: scripts/scenario_37_unwanted_visitors.lua:3385
+#: scripts/scenario_37_unwanted_visitors.lua:3198
 msgctxt "scienceDescription-artifact"
 msgid "Sensor readings change as the object orbits with the asteroid belt"
 msgstr "Sensor readings change as the object orbits with the asteroid belt"
 
-#: scripts/scenario_37_unwanted_visitors.lua:3389
+#: scripts/scenario_37_unwanted_visitors.lua:3202
 msgctxt "scienceDescription-artifact"
 msgid "Object exhibits periodic spikes of chroniton particles"
 msgstr "Object exhibits periodic spikes of chroniton particles"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4749
+#: scripts/scenario_37_unwanted_visitors.lua:4562
 msgctxt "characterInfo-comms"
 msgid ""
 "He dabbles in ship system innovations. He's been working on improving beam "
 "weapons by reducing the amount of time between firing. I hear he's already "
 "installed some improvements on ships that have docked here previously"
-msgstr ""
-"He dabbles in ship system innovations. He's been working on improving beam "
-"weapons by reducing the amount of time between firing. I hear he's already "
-"installed some improvements on ships that have docked here previously"
+msgstr "He dabbles in ship system innovations. He's been working on improving beam weapons by reducing the amount of time between firing. I hear he's already installed some improvements on ships that have docked here previously"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4760
+#: scripts/scenario_37_unwanted_visitors.lua:4573
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "I heard there's a guy named %s that can fix ship beam systems up so that "
 "they shoot faster. He lives out on %s in %s. He won't charge you much, but "
 "it won't be free."
-msgstr ""
-"I heard there's a guy named %s that can fix ship beam systems up so that "
-"they shoot faster. He lives out on %s in %s. He won't charge you much, but "
-"it won't be free."
+msgstr "I heard there's a guy named %s that can fix ship beam systems up so that they shoot faster. He lives out on %s in %s. He won't charge you much, but it won't be free."
 
-#: scripts/scenario_37_unwanted_visitors.lua:4771
+#: scripts/scenario_37_unwanted_visitors.lua:4584
 msgctxt "characterInfo-comms"
 msgid ""
 "She tinkers with ship systems like engines and thrusters. She's consulted "
 "with the military on tuning spin time by increasing thruster power. She's "
 "got prototypes that are awaiting formal military approval before installation"
-msgstr ""
-"She tinkers with ship systems like engines and thrusters. She's consulted "
-"with the military on tuning spin time by increasing thruster power. She's "
-"got prototypes that are awaiting formal military approval before installation"
+msgstr "She tinkers with ship systems like engines and thrusters. She's consulted with the military on tuning spin time by increasing thruster power. She's got prototypes that are awaiting formal military approval before installation"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4782
+#: scripts/scenario_37_unwanted_visitors.lua:4595
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
@@ -724,486 +637,437 @@ msgid ""
 "up this side gig. She's been improving ship systems and she's pretty good at "
 "it. She set up shop on %s in %s. I hear she's even lining up a contract with "
 "the navy for her improvements."
-msgstr ""
-"My friend, %s recently quit her job as a ship maintenance technician to set "
-"up this side gig. She's been improving ship systems and she's pretty good at "
-"it. She set up shop on %s in %s. I hear she's even lining up a contract with "
-"the navy for her improvements."
+msgstr "My friend, %s recently quit her job as a ship maintenance technician to set up this side gig. She's been improving ship systems and she's pretty good at it. She set up shop on %s in %s. I hear she's even lining up a contract with the navy for her improvements."
 
-#: scripts/scenario_37_unwanted_visitors.lua:4793
+#: scripts/scenario_37_unwanted_visitors.lua:4606
 msgctxt "characterInfo-comms"
 msgid ""
 "He specializes in miniaturization of weapons systems. He's come up with a "
 "way to add a missile tube and some missiles to any ship regardless of size "
 "or configuration"
-msgstr ""
-"He specialises in miniaturization of weapons systems. He's come up with a "
-"way to add a missile tube and some missiles to any ship regardless of size "
-"or configuration"
+msgstr "He specialises in miniaturization of weapons systems. He's come up with a way to add a missile tube and some missiles to any ship regardless of size or configuration"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4804
+#: scripts/scenario_37_unwanted_visitors.lua:4617
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "There's this guy, %s out on %s in %s that can add a missile tube to your "
 "ship. He even added one to my cousin's souped up freighter. You should see "
 "the new paint job: amusingly phallic"
-msgstr ""
-"There's this guy, %s out on %s in %s that can add a missile tube to your "
-"ship. He even added one to my cousin's souped up freighter. You should see "
-"the new paint job: amusingly phallic"
+msgstr "There's this guy, %s out on %s in %s that can add a missile tube to your ship. He even added one to my cousin's souped up freighter. You should see the new paint job: amusingly phallic"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4815
+#: scripts/scenario_37_unwanted_visitors.lua:4628
 msgctxt "characterInfo-comms"
 msgid ""
 "She developed this technique for cooling beam systems so that they can be "
 "fired more often without burning out"
-msgstr ""
-"She developed this technique for cooling beam systems so that they can be "
-"fired more often without burning out"
+msgstr "She developed this technique for cooling beam systems so that they can be fired more often without burning out"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4826
+#: scripts/scenario_37_unwanted_visitors.lua:4639
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "There's this girl on %s in %s. She is hot. Her name is %s. When I say she is "
 "hot, I mean she has a way of keeping your beam weapons from excessive heat."
-msgstr ""
-"There's this girl on %s in %s. She is hot. Her name is %s. When I say she is "
-"hot, I mean she has a way of keeping your beam weapons from excessive heat."
+msgstr "There's this girl on %s in %s. She is hot. Her name is %s. When I say she is hot, I mean she has a way of keeping your beam weapons from excessive heat."
 
-#: scripts/scenario_37_unwanted_visitors.lua:4837
+#: scripts/scenario_37_unwanted_visitors.lua:4650
 msgctxt "characterInfo-comms"
 msgid "He knows how to modify beam systems to extend their range"
 msgstr "He knows how to modify beam systems to extend their range"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4848
+#: scripts/scenario_37_unwanted_visitors.lua:4661
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "Do you know about %s? He can extend the range of your beam weapons. He's on "
 "%s in %s"
-msgstr ""
-"Do you know about %s? He can extend the range of your beam weapons. He's on "
-"%s in %s"
+msgstr "Do you know about %s? He can extend the range of your beam weapons. He's on %s in %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4858
+#: scripts/scenario_37_unwanted_visitors.lua:4671
 msgctxt "characterInfo-comms"
 msgid "She can make your beams hit harder"
 msgstr "She can make your beams hit harder"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4868
+#: scripts/scenario_37_unwanted_visitors.lua:4681
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "You should visit %s in %s. There's a specialist in beam technology that can "
 "increase the damage done by your beams. Her name is %s"
-msgstr ""
-"You should visit %s in %s. There's a specialist in beam technology that can "
-"increase the damage done by your beams. Her name is %s"
+msgstr "You should visit %s in %s. There's a specialist in beam technology that can increase the damage done by your beams. Her name is %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4878
+#: scripts/scenario_37_unwanted_visitors.lua:4691
 msgctxt "characterInfo-comms"
 msgid "He can fit more missiles aboard your ship"
 msgstr "He can fit more missiles aboard your ship"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4888
+#: scripts/scenario_37_unwanted_visitors.lua:4701
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "Want to store more missiles on your ship? Talk to %s on station %s in %s. He "
 "can retrain your missile loaders and missile storage automation such that "
 "you will be able to store more missiles"
-msgstr ""
-"Want to store more missiles on your ship? Talk to %s on station %s in %s. He "
-"can retrain your missile loaders and missile storage automation such that "
-"you will be able to store more missiles"
+msgstr "Want to store more missiles on your ship? Talk to %s on station %s in %s. He can retrain your missile loaders and missile storage automation such that you will be able to store more missiles"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4898
+#: scripts/scenario_37_unwanted_visitors.lua:4711
 msgctxt "characterInfo-comms"
 msgid "She can soup up your impulse engines"
 msgstr "She can soup up your impulse engines"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4908
+#: scripts/scenario_37_unwanted_visitors.lua:4721
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "%s, an engineer/mechanic who knows propulsion systems backwards and forwards "
 "has a bay at the shipyard on %s in %s. She can give your impulse engines a "
 "significant boost to their top speed"
-msgstr ""
-"%s, an engineer/mechanic who knows propulsion systems backwards and forwards "
-"has a bay at the shipyard on %s in %s. She can give your impulse engines a "
-"significant boost to their top speed"
+msgstr "%s, an engineer/mechanic who knows propulsion systems backwards and forwards has a bay at the shipyard on %s in %s. She can give your impulse engines a significant boost to their top speed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4918
+#: scripts/scenario_37_unwanted_visitors.lua:4731
 msgctxt "characterInfo-comms"
 msgid "He can strengthen your hull"
 msgstr "He can strengthen your hull"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4929
+#: scripts/scenario_37_unwanted_visitors.lua:4742
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "I know of a materials specialist on %s in %s named %s. He can strengthen the "
 "hull on your ship"
-msgstr ""
-"I know of a materials specialist on %s in %s named %s. He can strengthen the "
-"hull on your ship"
+msgstr "I know of a materials specialist on %s in %s named %s. He can strengthen the hull on your ship"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4940
+#: scripts/scenario_37_unwanted_visitors.lua:4753
 msgctxt "characterInfo-comms"
 msgid ""
 "She knows how to increase your maximum energy capacity by improving battery "
 "efficiency"
-msgstr ""
-"She knows how to increase your maximum energy capacity by improving battery "
-"efficiency"
+msgstr "She knows how to increase your maximum energy capacity by improving battery efficiency"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4952
+#: scripts/scenario_37_unwanted_visitors.lua:4765
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "Have you heard about %s? She's on %s in %s and she can give your ship "
 "greater energy capacity by improving your battery efficiency"
-msgstr ""
-"Have you heard about %s? She's on %s in %s and she can give your ship "
-"greater energy capacity by improving your battery efficiency"
+msgstr "Have you heard about %s? She's on %s in %s and she can give your ship greater energy capacity by improving your battery efficiency"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4962
+#: scripts/scenario_37_unwanted_visitors.lua:4775
 msgctxt "characterInfo-comms"
 msgid "He can strengthen your shields"
 msgstr "He can strengthen your shields"
 
-#: scripts/scenario_37_unwanted_visitors.lua:4973
+#: scripts/scenario_37_unwanted_visitors.lua:4786
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "If you stop at %s in %s, you should talk to %s. He can strengthen your "
 "shields. Trust me, it's always good to have stronger shields"
-msgstr ""
-"If you stop at %s in %s, you should talk to %s. He can strengthen your "
-"shields. Trust me, it's always good to have stronger shields"
+msgstr "If you stop at %s in %s, you should talk to %s. He can strengthen your shields. Trust me, it's always good to have stronger shields"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5052
+#: scripts/scenario_37_unwanted_visitors.lua:4865
 msgctxt "inventory-buttonRelay"
 msgid "Inventory"
 msgstr "Inventory"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5063
+#: scripts/scenario_37_unwanted_visitors.lua:4876
 msgctxt "inventory-buttonOperations"
 msgid "Inventory"
 msgstr "Inventory"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5076
+#: scripts/scenario_37_unwanted_visitors.lua:4889
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "%s Current cargo:"
 msgstr "%s Current cargo:"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5087
+#: scripts/scenario_37_unwanted_visitors.lua:4900
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "     %s: %i"
 msgstr "     %s: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5098
+#: scripts/scenario_37_unwanted_visitors.lua:4911
 msgctxt "inventory-shipLog"
 msgid "     Empty\n"
 msgstr "     Empty\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5101
+#: scripts/scenario_37_unwanted_visitors.lua:4914
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "Available space: %i"
 msgstr "Available space: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5117
-#: scripts/scenario_37_unwanted_visitors.lua:5257
-#: scripts/scenario_37_unwanted_visitors.lua:5412
+#: scripts/scenario_37_unwanted_visitors.lua:4930
+#: scripts/scenario_37_unwanted_visitors.lua:5070
+#: scripts/scenario_37_unwanted_visitors.lua:5225
 msgctxt "DispatchOffice-comms"
 msgid "Visit dispatch office"
 msgstr "Visit dispatch office"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5123
+#: scripts/scenario_37_unwanted_visitors.lua:4936
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid ""
 "Excellent work on your last assignment, %s. You may stand down or take "
 "another assignment"
-msgstr ""
-"Excellent work on your last assignment, %s. You may stand down or take "
-"another assignment"
+msgstr "Excellent work on your last assignment, %s. You may stand down or take another assignment"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5130
-#: scripts/scenario_37_unwanted_visitors.lua:5389
-#: scripts/scenario_37_unwanted_visitors.lua:5537
+#: scripts/scenario_37_unwanted_visitors.lua:4943
+#: scripts/scenario_37_unwanted_visitors.lua:5202
+#: scripts/scenario_37_unwanted_visitors.lua:5350
 msgctxt "DispatchOffice-comms"
 msgid "Stand down"
 msgstr "Stand down"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5135
-#: scripts/scenario_37_unwanted_visitors.lua:5394
-#: scripts/scenario_37_unwanted_visitors.lua:5542
+#: scripts/scenario_37_unwanted_visitors.lua:4948
+#: scripts/scenario_37_unwanted_visitors.lua:5207
+#: scripts/scenario_37_unwanted_visitors.lua:5355
 msgctxt "DispatchOffice-comms"
 msgid "Congratulations and thank you"
 msgstr "Congratulations and thank you"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5147
+#: scripts/scenario_37_unwanted_visitors.lua:4960
 msgctxt "DispatchOffice-comms"
 msgid "Move to next region of available missions"
 msgstr "Move to next region of available missions"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5154
-#: scripts/scenario_37_unwanted_visitors.lua:5217
+#: scripts/scenario_37_unwanted_visitors.lua:4967
+#: scripts/scenario_37_unwanted_visitors.lua:5030
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid ""
 "Dock with station %s for the details of your next assignment. Beware the "
 "asteroids"
-msgstr ""
-"Dock with station %s for the details of your next assignment. Beware the "
-"asteroids"
+msgstr "Dock with station %s for the details of your next assignment. Beware the asteroids"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5165
-#: scripts/scenario_37_unwanted_visitors.lua:5228
-#: scripts/scenario_37_unwanted_visitors.lua:5300
-#: scripts/scenario_37_unwanted_visitors.lua:5369
+#: scripts/scenario_37_unwanted_visitors.lua:4978
+#: scripts/scenario_37_unwanted_visitors.lua:5041
+#: scripts/scenario_37_unwanted_visitors.lua:5113
+#: scripts/scenario_37_unwanted_visitors.lua:5182
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid "Dock with station %s"
 msgstr "Dock with station %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5176
-#: scripts/scenario_37_unwanted_visitors.lua:5210
-#: scripts/scenario_37_unwanted_visitors.lua:5311
-#: scripts/scenario_37_unwanted_visitors.lua:5346
+#: scripts/scenario_37_unwanted_visitors.lua:4989
+#: scripts/scenario_37_unwanted_visitors.lua:5023
+#: scripts/scenario_37_unwanted_visitors.lua:5124
+#: scripts/scenario_37_unwanted_visitors.lua:5159
 msgctxt "DispatchOffice-comms"
 msgid "Request next assignment"
 msgstr "Request next assignment"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5243
-#: scripts/scenario_37_unwanted_visitors.lua:5247
-#: scripts/scenario_37_unwanted_visitors.lua:5384
-#: scripts/scenario_37_unwanted_visitors.lua:5402
-#: scripts/scenario_37_unwanted_visitors.lua:5451
-#: scripts/scenario_37_unwanted_visitors.lua:5472
+#: scripts/scenario_37_unwanted_visitors.lua:5056
+#: scripts/scenario_37_unwanted_visitors.lua:5060
+#: scripts/scenario_37_unwanted_visitors.lua:5197
+#: scripts/scenario_37_unwanted_visitors.lua:5215
+#: scripts/scenario_37_unwanted_visitors.lua:5264
+#: scripts/scenario_37_unwanted_visitors.lua:5285
+#: scripts/scenario_37_unwanted_visitors.lua:5311
+#: scripts/scenario_37_unwanted_visitors.lua:5327
+#: scripts/scenario_37_unwanted_visitors.lua:5343
+#: scripts/scenario_37_unwanted_visitors.lua:5346
+#: scripts/scenario_37_unwanted_visitors.lua:5363
+#: scripts/scenario_37_unwanted_visitors.lua:5393
+#: scripts/scenario_37_unwanted_visitors.lua:5466
 #: scripts/scenario_37_unwanted_visitors.lua:5498
-#: scripts/scenario_37_unwanted_visitors.lua:5514
-#: scripts/scenario_37_unwanted_visitors.lua:5530
-#: scripts/scenario_37_unwanted_visitors.lua:5533
-#: scripts/scenario_37_unwanted_visitors.lua:5550
-#: scripts/scenario_37_unwanted_visitors.lua:5580
-#: scripts/scenario_37_unwanted_visitors.lua:5653
-#: scripts/scenario_37_unwanted_visitors.lua:5685
-#: scripts/scenario_37_unwanted_visitors.lua:5770
-#: scripts/scenario_37_unwanted_visitors.lua:5776
-#: scripts/scenario_37_unwanted_visitors.lua:5798
-#: scripts/scenario_37_unwanted_visitors.lua:5844
-#: scripts/scenario_37_unwanted_visitors.lua:5882
+#: scripts/scenario_37_unwanted_visitors.lua:5583
+#: scripts/scenario_37_unwanted_visitors.lua:5589
+#: scripts/scenario_37_unwanted_visitors.lua:5611
+#: scripts/scenario_37_unwanted_visitors.lua:5657
+#: scripts/scenario_37_unwanted_visitors.lua:5695
+#: scripts/scenario_37_unwanted_visitors.lua:5744
+#: scripts/scenario_37_unwanted_visitors.lua:5750
+#: scripts/scenario_37_unwanted_visitors.lua:5775
+#: scripts/scenario_37_unwanted_visitors.lua:5839
+#: scripts/scenario_37_unwanted_visitors.lua:5878
 #: scripts/scenario_37_unwanted_visitors.lua:5931
 #: scripts/scenario_37_unwanted_visitors.lua:5937
-#: scripts/scenario_37_unwanted_visitors.lua:5962
-#: scripts/scenario_37_unwanted_visitors.lua:6026
-#: scripts/scenario_37_unwanted_visitors.lua:6065
-#: scripts/scenario_37_unwanted_visitors.lua:6118
-#: scripts/scenario_37_unwanted_visitors.lua:6124
-#: scripts/scenario_37_unwanted_visitors.lua:6151
-#: scripts/scenario_37_unwanted_visitors.lua:6154
-#: scripts/scenario_37_unwanted_visitors.lua:6210
-#: scripts/scenario_37_unwanted_visitors.lua:6232
-#: scripts/scenario_37_unwanted_visitors.lua:6258
-#: scripts/scenario_37_unwanted_visitors.lua:6289
-#: scripts/scenario_37_unwanted_visitors.lua:6319
-#: scripts/scenario_37_unwanted_visitors.lua:6322
-#: scripts/scenario_37_unwanted_visitors.lua:6352
-#: scripts/scenario_37_unwanted_visitors.lua:6355
-#: scripts/scenario_37_unwanted_visitors.lua:6385
-#: scripts/scenario_37_unwanted_visitors.lua:6388
-#: scripts/scenario_37_unwanted_visitors.lua:6418
-#: scripts/scenario_37_unwanted_visitors.lua:6421
-#: scripts/scenario_37_unwanted_visitors.lua:6482
-#: scripts/scenario_37_unwanted_visitors.lua:6487
-#: scripts/scenario_37_unwanted_visitors.lua:6551
-#: scripts/scenario_37_unwanted_visitors.lua:6555
-#: scripts/scenario_37_unwanted_visitors.lua:6620
-#: scripts/scenario_37_unwanted_visitors.lua:6624
-#: scripts/scenario_37_unwanted_visitors.lua:6691
-#: scripts/scenario_37_unwanted_visitors.lua:6695
-#: scripts/scenario_37_unwanted_visitors.lua:7093
-#: scripts/scenario_37_unwanted_visitors.lua:7160
-#: scripts/scenario_37_unwanted_visitors.lua:7249
-#: scripts/scenario_37_unwanted_visitors.lua:7323
-#: scripts/scenario_37_unwanted_visitors.lua:7331
-#: scripts/scenario_37_unwanted_visitors.lua:7470
-#: scripts/scenario_37_unwanted_visitors.lua:7486
-#: scripts/scenario_37_unwanted_visitors.lua:7594
-#: scripts/scenario_37_unwanted_visitors.lua:7601
-#: scripts/scenario_37_unwanted_visitors.lua:7609
-#: scripts/scenario_37_unwanted_visitors.lua:7638
-#: scripts/scenario_37_unwanted_visitors.lua:7641
-#: scripts/scenario_37_unwanted_visitors.lua:7995
-#: scripts/scenario_37_unwanted_visitors.lua:8009
-#: scripts/scenario_37_unwanted_visitors.lua:8117
-#: scripts/scenario_37_unwanted_visitors.lua:8120
-#: scripts/scenario_37_unwanted_visitors.lua:8194
-#: scripts/scenario_37_unwanted_visitors.lua:8226
-#: scripts/scenario_37_unwanted_visitors.lua:8259
-#: scripts/scenario_37_unwanted_visitors.lua:8292
-#: scripts/scenario_37_unwanted_visitors.lua:8325
-#: scripts/scenario_37_unwanted_visitors.lua:8350
-#: scripts/scenario_37_unwanted_visitors.lua:8353
-#: scripts/scenario_37_unwanted_visitors.lua:8371
-#: scripts/scenario_37_unwanted_visitors.lua:8783
-#: scripts/scenario_37_unwanted_visitors.lua:8807
-#: scripts/scenario_37_unwanted_visitors.lua:8819
-#: scripts/scenario_37_unwanted_visitors.lua:8886
-#: scripts/scenario_37_unwanted_visitors.lua:8905
+#: scripts/scenario_37_unwanted_visitors.lua:5964
+#: scripts/scenario_37_unwanted_visitors.lua:5967
+#: scripts/scenario_37_unwanted_visitors.lua:6023
+#: scripts/scenario_37_unwanted_visitors.lua:6045
+#: scripts/scenario_37_unwanted_visitors.lua:6071
+#: scripts/scenario_37_unwanted_visitors.lua:6102
+#: scripts/scenario_37_unwanted_visitors.lua:6132
+#: scripts/scenario_37_unwanted_visitors.lua:6135
+#: scripts/scenario_37_unwanted_visitors.lua:6165
+#: scripts/scenario_37_unwanted_visitors.lua:6168
+#: scripts/scenario_37_unwanted_visitors.lua:6198
+#: scripts/scenario_37_unwanted_visitors.lua:6201
+#: scripts/scenario_37_unwanted_visitors.lua:6231
+#: scripts/scenario_37_unwanted_visitors.lua:6234
+#: scripts/scenario_37_unwanted_visitors.lua:6295
+#: scripts/scenario_37_unwanted_visitors.lua:6300
+#: scripts/scenario_37_unwanted_visitors.lua:6364
+#: scripts/scenario_37_unwanted_visitors.lua:6368
+#: scripts/scenario_37_unwanted_visitors.lua:6433
+#: scripts/scenario_37_unwanted_visitors.lua:6437
+#: scripts/scenario_37_unwanted_visitors.lua:6504
+#: scripts/scenario_37_unwanted_visitors.lua:6508
+#: scripts/scenario_37_unwanted_visitors.lua:6906
+#: scripts/scenario_37_unwanted_visitors.lua:6973
+#: scripts/scenario_37_unwanted_visitors.lua:7062
+#: scripts/scenario_37_unwanted_visitors.lua:7136
+#: scripts/scenario_37_unwanted_visitors.lua:7144
+#: scripts/scenario_37_unwanted_visitors.lua:7283
+#: scripts/scenario_37_unwanted_visitors.lua:7299
+#: scripts/scenario_37_unwanted_visitors.lua:7407
+#: scripts/scenario_37_unwanted_visitors.lua:7414
+#: scripts/scenario_37_unwanted_visitors.lua:7422
+#: scripts/scenario_37_unwanted_visitors.lua:7451
+#: scripts/scenario_37_unwanted_visitors.lua:7454
+#: scripts/scenario_37_unwanted_visitors.lua:7808
+#: scripts/scenario_37_unwanted_visitors.lua:7822
+#: scripts/scenario_37_unwanted_visitors.lua:7930
+#: scripts/scenario_37_unwanted_visitors.lua:7933
+#: scripts/scenario_37_unwanted_visitors.lua:8007
+#: scripts/scenario_37_unwanted_visitors.lua:8039
+#: scripts/scenario_37_unwanted_visitors.lua:8072
+#: scripts/scenario_37_unwanted_visitors.lua:8105
+#: scripts/scenario_37_unwanted_visitors.lua:8138
+#: scripts/scenario_37_unwanted_visitors.lua:8163
+#: scripts/scenario_37_unwanted_visitors.lua:8166
+#: scripts/scenario_37_unwanted_visitors.lua:8184
+#: scripts/scenario_37_unwanted_visitors.lua:8596
+#: scripts/scenario_37_unwanted_visitors.lua:8620
+#: scripts/scenario_37_unwanted_visitors.lua:8632
+#: scripts/scenario_37_unwanted_visitors.lua:8699
+#: scripts/scenario_37_unwanted_visitors.lua:8718
+#: scripts/scenario_37_unwanted_visitors.lua:8833
+#: scripts/scenario_37_unwanted_visitors.lua:8894
+#: scripts/scenario_37_unwanted_visitors.lua:8914
+#: scripts/scenario_37_unwanted_visitors.lua:8926
+#: scripts/scenario_37_unwanted_visitors.lua:8967
 #: scripts/scenario_37_unwanted_visitors.lua:9020
-#: scripts/scenario_37_unwanted_visitors.lua:9081
-#: scripts/scenario_37_unwanted_visitors.lua:9101
-#: scripts/scenario_37_unwanted_visitors.lua:9113
-#: scripts/scenario_37_unwanted_visitors.lua:9154
-#: scripts/scenario_37_unwanted_visitors.lua:9207
-#: scripts/scenario_37_unwanted_visitors.lua:9262
-#: scripts/scenario_37_unwanted_visitors.lua:9323
-#: scripts/scenario_37_unwanted_visitors.lua:9378
-#: scripts/scenario_37_unwanted_visitors.lua:9440
-#: scripts/scenario_37_unwanted_visitors.lua:9470
-#: scripts/scenario_37_unwanted_visitors.lua:9719
-#: scripts/scenario_37_unwanted_visitors.lua:9774
-#: scripts/scenario_37_unwanted_visitors.lua:9834
-#: scripts/scenario_37_unwanted_visitors.lua:9889
-#: scripts/scenario_37_unwanted_visitors.lua:9949
+#: scripts/scenario_37_unwanted_visitors.lua:9075
+#: scripts/scenario_37_unwanted_visitors.lua:9136
+#: scripts/scenario_37_unwanted_visitors.lua:9191
+#: scripts/scenario_37_unwanted_visitors.lua:9253
+#: scripts/scenario_37_unwanted_visitors.lua:9283
+#: scripts/scenario_37_unwanted_visitors.lua:9532
+#: scripts/scenario_37_unwanted_visitors.lua:9587
+#: scripts/scenario_37_unwanted_visitors.lua:9647
+#: scripts/scenario_37_unwanted_visitors.lua:9702
+#: scripts/scenario_37_unwanted_visitors.lua:9762
 msgid "Back"
 msgstr "Back"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5263
+#: scripts/scenario_37_unwanted_visitors.lua:5076
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid ""
 "Welcome to %s station, %s. We're glad you're here. These are your choices "
 "for assignments"
-msgstr ""
-"Welcome to %s station, %s. We're glad you're here. These are your choices "
-"for assignments"
+msgstr "Welcome to %s station, %s. We're glad you're here. These are your choices for assignments"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5275
+#: scripts/scenario_37_unwanted_visitors.lua:5088
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid "Move on to missions in %s area"
 msgstr "Move on to missions in %s area"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5284
-#: scripts/scenario_37_unwanted_visitors.lua:5353
+#: scripts/scenario_37_unwanted_visitors.lua:5097
+#: scripts/scenario_37_unwanted_visitors.lua:5166
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid "Dock with station %s for your next assignment"
 msgstr "Dock with station %s for your next assignment"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5418
+#: scripts/scenario_37_unwanted_visitors.lua:5231
 #, lua-format
 msgctxt "DispatchOffice-comms"
 msgid ""
 "Welcome, %s. Everything is bigger at %s station. We could use your help with "
 "one of these mission options"
-msgstr ""
-"Welcome, %s. Everything is bigger at %s station. We could use your help with "
-"one of these mission options"
+msgstr "Welcome, %s. Everything is bigger at %s station. We could use your help with one of these mission options"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5426
+#: scripts/scenario_37_unwanted_visitors.lua:5239
 msgctxt "Exuari1-comms"
 msgid "Exuari Exterminates Extraterrestrials"
 msgstr "Exuari Exterminates Extraterrestrials"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5431
+#: scripts/scenario_37_unwanted_visitors.lua:5244
 msgctxt "Exuari1-comms"
 msgid ""
 "The Exuari have unlimited resources and continually send more ships of "
 "greater and greater power and nastier surprises. No victory condition exists"
-msgstr ""
-"The Exuari have unlimited resources and continually send more ships of "
-"greater and greater power and nastier surprises. No victory condition exists"
+msgstr "The Exuari have unlimited resources and continually send more ships of greater and greater power and nastier surprises. No victory condition exists"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5436
-#: scripts/scenario_37_unwanted_visitors.lua:5465
+#: scripts/scenario_37_unwanted_visitors.lua:5249
+#: scripts/scenario_37_unwanted_visitors.lua:5278
 msgctxt "DispatchOfficeOrders-comms"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5443
+#: scripts/scenario_37_unwanted_visitors.lua:5256
 #, lua-format
 msgctxt "Exuari1-comms"
 msgid ""
 "The Exuari are on their way. They will target you and the assets in and "
 "around %s"
-msgstr ""
-"The Exuari are on their way. They will target you and the assets in and "
-"around %s"
+msgstr "The Exuari are on their way. They will target you and the assets in and around %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5455
+#: scripts/scenario_37_unwanted_visitors.lua:5268
 msgctxt "Exuari2-comms"
 msgid "Eliminate Exuari stronghold"
 msgstr "Eliminate Exuari stronghold"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5460
+#: scripts/scenario_37_unwanted_visitors.lua:5273
 msgctxt "Exuari2-comms"
 msgid ""
 "The Exuari have unlimited resources, but they are constrained to funnel them "
 "through their stronghold. Obtain victory by finding and destroying the "
 "Exuari stronghold."
-msgstr ""
-"The Exuari have unlimited resources, but they are constrained to funnel them "
-"through their stronghold. Obtain victory by finding and destroying the "
-"Exuari stronghold."
+msgstr "The Exuari have unlimited resources, but they are constrained to funnel them through their stronghold. Obtain victory by finding and destroying the Exuari stronghold."
 
-#: scripts/scenario_37_unwanted_visitors.lua:5468
+#: scripts/scenario_37_unwanted_visitors.lua:5281
 msgctxt "Exuari2-comms"
 msgid "Good luck"
 msgstr "Good luck"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5476
+#: scripts/scenario_37_unwanted_visitors.lua:5289
 msgctxt "Exuari3-comms"
 msgid "Survive Exuari offensive"
 msgstr "Survive Exuari offensive"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5481
+#: scripts/scenario_37_unwanted_visitors.lua:5294
 msgctxt "Exuari3-comms"
 msgid ""
 "The Exuari launch their invasion offensive. You must survive their attack. "
 "You will have a limited amount of time during which you must survive"
-msgstr ""
-"The Exuari launch their invasion offensive. You must survive their attack. "
-"You will have a limited amount of time during which you must survive"
+msgstr "The Exuari launch their invasion offensive. You must survive their attack. You will have a limited amount of time during which you must survive"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5486
+#: scripts/scenario_37_unwanted_visitors.lua:5299
 msgctxt "Exuari3-comms"
 msgid "15 minutes"
 msgstr "15 minutes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5494
-#: scripts/scenario_37_unwanted_visitors.lua:5510
-#: scripts/scenario_37_unwanted_visitors.lua:5526
+#: scripts/scenario_37_unwanted_visitors.lua:5307
+#: scripts/scenario_37_unwanted_visitors.lua:5323
+#: scripts/scenario_37_unwanted_visitors.lua:5339
 msgctxt "Exuari3-comms"
 msgid "The countdown has begun"
 msgstr "The countdown has begun"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5502
+#: scripts/scenario_37_unwanted_visitors.lua:5315
 msgctxt "Exuari3-comms"
 msgid "30 minutes"
 msgstr "30 minutes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5518
+#: scripts/scenario_37_unwanted_visitors.lua:5331
 msgctxt "Exuari3-comms"
 msgid "45 minutes"
 msgstr "45 minutes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5565
+#: scripts/scenario_37_unwanted_visitors.lua:5378
 msgctxt "Polly-comms"
 msgid "Pick up astronomer Polly Hobbs"
 msgstr "Pick up astronomer Polly Hobbs"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5570
+#: scripts/scenario_37_unwanted_visitors.lua:5383
 msgctxt "Polly-comms"
 msgid ""
 "[Polly Hobbs] Thank you for picking me up. I found the source of the "
@@ -1211,83 +1075,70 @@ msgid ""
 "brought specialized scanning instruments, but they must be closer than 1 "
 "unit to be effective. Also, we will need baseline scan data from your ship's "
 "instruments"
-msgstr ""
-"[Polly Hobbs] Thank you for picking me up. I found the source of the "
-"anomalous readings near the end of the inner solar asteroid belt. I've "
-"brought specialised scanning instruments, but they must be closer than 1 "
-"unit to be effective. Also, we will need baseline scan data from your ship's "
-"instruments"
+msgstr "[Polly Hobbs] Thank you for picking me up. I found the source of the anomalous readings near the end of the inner solar asteroid belt. I've brought specialised scanning instruments, but they must be closer than 1 unit to be effective. Also, we will need baseline scan data from your ship's instruments"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5576
+#: scripts/scenario_37_unwanted_visitors.lua:5389
 msgctxt "Polly-comms"
 msgid ""
 "Bring astronomer Polly Hobbs close to artifact for additional sensor readings"
-msgstr ""
-"Bring astronomer Polly Hobbs close to artifact for additional sensor readings"
+msgstr "Bring astronomer Polly Hobbs close to artifact for additional sensor readings"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5590
+#: scripts/scenario_37_unwanted_visitors.lua:5403
 msgctxt "planetologist-comms"
 msgid "Pick up planetologist"
 msgstr "Pick up planetologist"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5595
+#: scripts/scenario_37_unwanted_visitors.lua:5408
 msgctxt "planetologist-comms"
 msgid ""
 "I'm not sure he's ready. He's not at the dock ready to board or in the "
 "transporter room. Our station is undergoing repairs, so several systems are "
 "offline"
-msgstr ""
-"I'm not sure he's ready. He's not at the dock ready to board or in the "
-"transporter room. Our station is undergoing repairs, so several systems are "
-"offline"
+msgstr "I'm not sure he's ready. He's not at the dock ready to board or in the transporter room. Our station is undergoing repairs, so several systems are offline"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5599
+#: scripts/scenario_37_unwanted_visitors.lua:5412
 msgctxt "planetologist-comms"
 msgid "Look for planetologist"
 msgstr "Look for planetologist"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5604
+#: scripts/scenario_37_unwanted_visitors.lua:5417
 msgctxt "planetologist-comms"
 msgid ""
 "The likeliest places to find him are his quarters, the lab or the "
 "observation lounge"
-msgstr ""
-"The likeliest places to find him are his quarters, the lab or the "
-"observation lounge"
+msgstr "The likeliest places to find him are his quarters, the lab or the observation lounge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5608
+#: scripts/scenario_37_unwanted_visitors.lua:5421
 msgctxt "planetologist-comms"
 msgid "Try his quarters"
 msgstr "Try his quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5621
+#: scripts/scenario_37_unwanted_visitors.lua:5434
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Yes? What can I do for you? Please be quick about it, "
 "I'm in a bit of a hurry"
-msgstr ""
-"[Enrique Flogistan] Yes? What can I do for you? Please be quick about it, "
-"I'm in a bit of a hurry"
+msgstr "[Enrique Flogistan] Yes? What can I do for you? Please be quick about it, I'm in a bit of a hurry"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5629
+#: scripts/scenario_37_unwanted_visitors.lua:5442
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Ready to begin your observations of %s?"
 msgstr "Ready to begin your observations of %s?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5647
+#: scripts/scenario_37_unwanted_visitors.lua:5460
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "[Enrique Flogistan] Almost. Let me grab something from %s"
 msgstr "[Enrique Flogistan] Almost. Let me grab something from %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5662
+#: scripts/scenario_37_unwanted_visitors.lua:5475
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "We are here to transport you to %s"
 msgstr "We are here to transport you to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5678
+#: scripts/scenario_37_unwanted_visitors.lua:5491
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
@@ -1295,96 +1146,84 @@ msgid ""
 "I still need to pack a few things.\n"
 "\n"
 "He heads off down the corridor towards %s"
-msgstr ""
-"[Enrique Flogistan] You're not my normal transport representative. Besides, "
-"I still need to pack a few things.\n"
-"\n"
-"He heads off down the corridor towards %s"
+msgstr "[Enrique Flogistan] You're not my normal transport representative. Besides, I still need to pack a few things.\n\nHe heads off down the corridor towards %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5694
+#: scripts/scenario_37_unwanted_visitors.lua:5507
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "My ship, %s, is here to transport you"
 msgstr "My ship, %s, is here to transport you"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5702
+#: scripts/scenario_37_unwanted_visitors.lua:5515
 msgctxt "planetologist-comms"
 msgid "Is your ship armed?"
 msgstr "Is your ship armed?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5709
+#: scripts/scenario_37_unwanted_visitors.lua:5522
 msgctxt "planetologist-comms"
 msgid "Yes, we can handle any Exuari in the area"
 msgstr "Yes, we can handle any Exuari in the area"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5732
-#: scripts/scenario_37_unwanted_visitors.lua:6460
+#: scripts/scenario_37_unwanted_visitors.lua:5545
+#: scripts/scenario_37_unwanted_visitors.lua:6273
 msgctxt "planetologist-comms"
 msgid "He's already boarded a ship"
 msgstr "He's already boarded a ship"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5739
+#: scripts/scenario_37_unwanted_visitors.lua:5552
 msgctxt "planetologist-comms"
 msgid ""
 "Good. Let's go\n"
 "\n"
 "He joins you as you go back to the ship"
-msgstr ""
-"Good. Let's go\n"
-"\n"
-"He joins you as you go back to the ship"
+msgstr "Good. Let's go\n\nHe joins you as you go back to the ship"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5752
+#: scripts/scenario_37_unwanted_visitors.lua:5565
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Good. I still need a couple of items from %s"
 msgstr "Good. I still need a couple of items from %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5792
+#: scripts/scenario_37_unwanted_visitors.lua:5605
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "He's not in his quarters. His digital room assistant predicts he went to %s"
-msgstr ""
-"He's not in his quarters. His digital room assistant predicts he went to %s"
+msgstr "He's not in his quarters. His digital room assistant predicts he went to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5802
+#: scripts/scenario_37_unwanted_visitors.lua:5615
 msgctxt "planetologist-comms"
 msgid "Try the lab"
 msgstr "Try the lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5813
+#: scripts/scenario_37_unwanted_visitors.lua:5626
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Hello, welcome to the planetology lab. Can I help you?"
-msgstr ""
-"[Enrique Flogistan] Hello, welcome to the planetology lab. Can I help you?"
+msgstr "[Enrique Flogistan] Hello, welcome to the planetology lab. Can I help you?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5821
+#: scripts/scenario_37_unwanted_visitors.lua:5634
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Ready to go observe %s?"
 msgstr "Ready to go observe %s?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5837
+#: scripts/scenario_37_unwanted_visitors.lua:5650
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Almost. Let me get one more thing.\n"
 "\n"
 "He leaves the lab for %s"
-msgstr ""
-"[Enrique Flogistan] Almost. Let me get one more thing.\n"
-"\n"
-"He leaves the lab for %s"
+msgstr "[Enrique Flogistan] Almost. Let me get one more thing.\n\nHe leaves the lab for %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5853
+#: scripts/scenario_37_unwanted_visitors.lua:5666
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "We're ready to transport you to %s"
 msgstr "We're ready to transport you to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5870
+#: scripts/scenario_37_unwanted_visitors.lua:5683
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
@@ -1393,339 +1232,309 @@ msgid ""
 "He quickly leaves the lab. The lab technician looks over as he leaves\n"
 "\n"
 "[Lab technician] I think he's going to %s"
-msgstr ""
-"[Enrique Flogistan] Already?!\n"
-"\n"
-"He quickly leaves the lab. The lab technician looks over as he leaves\n"
-"\n"
-"[Lab technician] I think he's going to %s"
+msgstr "[Enrique Flogistan] Already?!\n\nHe quickly leaves the lab. The lab technician looks over as he leaves\n\n[Lab technician] I think he's going to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5891
+#: scripts/scenario_37_unwanted_visitors.lua:5704
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "%s has docked and is waiting on you"
 msgstr "%s has docked and is waiting on you"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5899
+#: scripts/scenario_37_unwanted_visitors.lua:5712
 msgctxt "planetologist-comms"
 msgid "Are you aware of the Exuari that have been spotted in the area?"
 msgstr "Are you aware of the Exuari that have been spotted in the area?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5906
+#: scripts/scenario_37_unwanted_visitors.lua:5719
 msgctxt "planetologist-comms"
 msgid "Yes, don't worry about them"
 msgstr "Yes, don't worry about them"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5913
+#: scripts/scenario_37_unwanted_visitors.lua:5726
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Good to know. I need to finishing packing in my quarters"
-msgstr ""
-"[Enrique Flogistan] Good to know. I need to finishing packing in my quarters"
+msgstr "[Enrique Flogistan] Good to know. I need to finishing packing in my quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5923
+#: scripts/scenario_37_unwanted_visitors.lua:5736
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Good to know. I left some notes in the observation lounge"
-msgstr ""
-"[Enrique Flogistan] Good to know. I left some notes in the observation lounge"
+msgstr "[Enrique Flogistan] Good to know. I left some notes in the observation lounge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5956
+#: scripts/scenario_37_unwanted_visitors.lua:5769
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "[Lab technician] You just missed him. I think he said he was going to %s"
-msgstr ""
-"[Lab technician] You just missed him. I think he said he was going to %s"
+msgstr "[Lab technician] You just missed him. I think he said he was going to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5966
+#: scripts/scenario_37_unwanted_visitors.lua:5779
 msgctxt "planetologist-comms"
 msgid "Try observation lounge"
 msgstr "Try observation lounge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:5990
+#: scripts/scenario_37_unwanted_visitors.lua:5803
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "[Enrique Flogistan] Just take in the gorgeous view of %s from here"
 msgstr "[Enrique Flogistan] Just take in the gorgeous view of %s from here"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6000
+#: scripts/scenario_37_unwanted_visitors.lua:5813
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Ready for a closer view of %s?"
 msgstr "Ready for a closer view of %s?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6019
+#: scripts/scenario_37_unwanted_visitors.lua:5832
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Just about. I forgot to pack something.\n"
 "\n"
 "He leaves the observation lounge to go to %s"
-msgstr ""
-"[Enrique Flogistan] Just about. I forgot to pack something.\n"
-"\n"
-"He leaves the observation lounge to go to %s"
+msgstr "[Enrique Flogistan] Just about. I forgot to pack something.\n\nHe leaves the observation lounge to go to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6035
+#: scripts/scenario_37_unwanted_visitors.lua:5848
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "We're ready to take you to %s"
 msgstr "We're ready to take you to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6047
+#: scripts/scenario_37_unwanted_visitors.lua:5860
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Well I'm not. I just need a few more items from my "
 "quarters"
-msgstr ""
-"[Enrique Flogistan] Well I'm not. I just need a few more items from my "
-"quarters"
+msgstr "[Enrique Flogistan] Well I'm not. I just need a few more items from my quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6057
+#: scripts/scenario_37_unwanted_visitors.lua:5870
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] Well I'm not. I just need a few more items from the lab"
-msgstr ""
-"[Enrique Flogistan] Well I'm not. I just need a few more items from the lab"
+msgstr "[Enrique Flogistan] Well I'm not. I just need a few more items from the lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6074
+#: scripts/scenario_37_unwanted_visitors.lua:5887
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "%s has been ordered to get you to %s"
 msgstr "%s has been ordered to get you to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6086
+#: scripts/scenario_37_unwanted_visitors.lua:5899
 msgctxt "planetologist-comms"
 msgid ""
 "I heard about your encounter with the Exuari. You know they could come back, "
 "right?"
-msgstr ""
-"I heard about your encounter with the Exuari. You know they could come back, "
-"right?"
+msgstr "I heard about your encounter with the Exuari. You know they could come back, right?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6093
+#: scripts/scenario_37_unwanted_visitors.lua:5906
 msgctxt "planetologist-comms"
 msgid "Certainly. We'll be ready, don't worry"
 msgstr "Certainly. We'll be ready, don't worry"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6100
+#: scripts/scenario_37_unwanted_visitors.lua:5913
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] I admire your confidence. I'll get my things from my "
 "quarters"
-msgstr ""
-"[Enrique Flogistan] I admire your confidence. I'll get my things from my "
-"quarters"
+msgstr "[Enrique Flogistan] I admire your confidence. I'll get my things from my quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6110
+#: scripts/scenario_37_unwanted_visitors.lua:5923
 msgctxt "planetologist-comms"
 msgid ""
 "[Enrique Flogistan] I admire your confidence. I'll get my research material "
 "from the lab"
-msgstr ""
-"[Enrique Flogistan] I admire your confidence. I'll get my research material "
-"from the lab"
+msgstr "[Enrique Flogistan] I admire your confidence. I'll get my research material from the lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6145
+#: scripts/scenario_37_unwanted_visitors.lua:5958
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "[Station repair crewman] He just left for %s"
 msgstr "[Station repair crewman] He just left for %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6158
+#: scripts/scenario_37_unwanted_visitors.lua:5971
 msgctxt "planetologist-comms"
 msgid "Contact planetologist directly"
 msgstr "Contact planetologist directly"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6163
+#: scripts/scenario_37_unwanted_visitors.lua:5976
 msgctxt "planetologist-comms"
 msgid "Repair work prevents contact with individual"
 msgstr "Repair work prevents contact with individual"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6169
+#: scripts/scenario_37_unwanted_visitors.lua:5982
 msgctxt "planetologist-comms"
 msgid "Contact Enrique Flogistan's quarters"
 msgstr "Contact Enrique Flogistan's quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6176
+#: scripts/scenario_37_unwanted_visitors.lua:5989
 msgctxt "planetologist-comms"
 msgid "[Enrique Flogistan] Who is it?"
 msgstr "[Enrique Flogistan] Who is it?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6185
+#: scripts/scenario_37_unwanted_visitors.lua:5998
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "This is %s. We are your transportation to %s"
 msgstr "This is %s. We are your transportation to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6204
+#: scripts/scenario_37_unwanted_visitors.lua:6017
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "I'm going to %s before we leave"
 msgstr "I'm going to %s before we leave"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6228
+#: scripts/scenario_37_unwanted_visitors.lua:6041
 msgctxt "planetologist-comms"
 msgid "No reply from Enrique Flogistan's quarters"
 msgstr "No reply from Enrique Flogistan's quarters"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6236
+#: scripts/scenario_37_unwanted_visitors.lua:6049
 msgctxt "planetologist-comms"
 msgid "Contact planetology lab"
 msgstr "Contact planetology lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6253
+#: scripts/scenario_37_unwanted_visitors.lua:6066
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "A lab technician answers and tells you Enrique Flogistan is probably going "
 "to %s"
-msgstr ""
-"A lab technician answers and tells you Enrique Flogistan is probably going "
-"to %s"
+msgstr "A lab technician answers and tells you Enrique Flogistan is probably going to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6264
+#: scripts/scenario_37_unwanted_visitors.lua:6077
 msgctxt "planetologist-comms"
 msgid "Contact observation lounge"
 msgstr "Contact observation lounge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6284
+#: scripts/scenario_37_unwanted_visitors.lua:6097
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "A repair crewman answers and tells you Enrique Flogistan is probably going "
 "to %s"
-msgstr ""
-"A repair crewman answers and tells you Enrique Flogistan is probably going "
-"to %s"
+msgstr "A repair crewman answers and tells you Enrique Flogistan is probably going to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6293
+#: scripts/scenario_37_unwanted_visitors.lua:6106
 msgctxt "planetologist-comms"
 msgid "Contact station galley"
 msgstr "Contact station galley"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6299
+#: scripts/scenario_37_unwanted_visitors.lua:6112
 msgctxt "planetologist-comms"
 msgid "[Cook] Hello, who's there?"
 msgstr "[Cook] Hello, who's there?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6307
+#: scripts/scenario_37_unwanted_visitors.lua:6120
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "I'm from %s. I'm looking for Enrique Flogistan"
 msgstr "I'm from %s. I'm looking for Enrique Flogistan"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6315
+#: scripts/scenario_37_unwanted_visitors.lua:6128
 msgctxt "planetologist-comms"
 msgid ""
 "He was here about an hour ago. You might try his quarters, the observation "
 "lounge or the lab"
-msgstr ""
-"He was here about an hour ago. You might try his quarters, the observation "
-"lounge or the lab"
+msgstr "He was here about an hour ago. You might try his quarters, the observation lounge or the lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6328
+#: scripts/scenario_37_unwanted_visitors.lua:6141
 msgctxt "planetologist-comms"
 msgid "Contact station security office"
 msgstr "Contact station security office"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6335
+#: scripts/scenario_37_unwanted_visitors.lua:6148
 msgctxt "planetologist-comms"
 msgid "[Security officer] May I help you?"
 msgstr "[Security officer] May I help you?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6342
+#: scripts/scenario_37_unwanted_visitors.lua:6155
 msgctxt "planetologist-comms"
 msgid "I'm looking for Enrique Flogistan"
 msgstr "I'm looking for Enrique Flogistan"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6349
+#: scripts/scenario_37_unwanted_visitors.lua:6162
 msgctxt "planetologist-comms"
 msgid ""
 "He's not here in the security office. Our records show he often frequents "
 "his quarters, the observation lounge and the planetology lab"
-msgstr ""
-"He's not here in the security office. Our records show he often frequents "
-"his quarters, the observation lounge and the planetology lab"
+msgstr "He's not here in the security office. Our records show he often frequents his quarters, the observation lounge and the planetology lab"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6361
+#: scripts/scenario_37_unwanted_visitors.lua:6174
 msgctxt "planetologist-comms"
 msgid "Contact station maintenance office"
 msgstr "Contact station maintenance office"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6368
+#: scripts/scenario_37_unwanted_visitors.lua:6181
 msgctxt "planetologist-comms"
 msgid "[Maintenance technician] Hi, what's broken?"
 msgstr "[Maintenance technician] Hi, what's broken?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6375
+#: scripts/scenario_37_unwanted_visitors.lua:6188
 msgctxt "planetologist-comms"
 msgid "Nothing. I'm looking for Enrique Flogistan"
 msgstr "Nothing. I'm looking for Enrique Flogistan"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6382
+#: scripts/scenario_37_unwanted_visitors.lua:6195
 msgctxt "planetologist-comms"
 msgid "He's not here. Good luck finding him"
 msgstr "He's not here. Good luck finding him"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6394
+#: scripts/scenario_37_unwanted_visitors.lua:6207
 msgctxt "planetologist-comms"
 msgid "Contact station operations office"
 msgstr "Contact station operations office"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6401
+#: scripts/scenario_37_unwanted_visitors.lua:6214
 msgctxt "planetologist-comms"
 msgid "[Operations manager] Yes?"
 msgstr "[Operations manager] Yes?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6408
+#: scripts/scenario_37_unwanted_visitors.lua:6221
 msgctxt "planetologist-comms"
 msgid "Can you help me find Enrique Flogistan?"
 msgstr "Can you help me find Enrique Flogistan?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6415
+#: scripts/scenario_37_unwanted_visitors.lua:6228
 msgctxt "planetologist-comms"
 msgid ""
 "He's not here in operations. We are short handed right now with all the "
 "repairs going on. I'm afraid you'll have to find him yourself"
-msgstr ""
-"He's not here in operations. We are short handed right now with all the "
-"repairs going on. I'm afraid you'll have to find him yourself"
+msgstr "He's not here in operations. We are short handed right now with all the repairs going on. I'm afraid you'll have to find him yourself"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6427
+#: scripts/scenario_37_unwanted_visitors.lua:6240
 msgctxt "planetologist-comms"
 msgid "Scan for planetologist"
 msgstr "Scan for planetologist"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6441
+#: scripts/scenario_37_unwanted_visitors.lua:6254
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Sensors show him in %s"
 msgstr "Sensors show him in %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6450
+#: scripts/scenario_37_unwanted_visitors.lua:6263
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Beam him over from %s"
 msgstr "Beam him over from %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6467
+#: scripts/scenario_37_unwanted_visitors.lua:6280
 msgctxt "planetologist-comms"
 msgid "He has been beamed aboard"
 msgstr "He has been beamed aboard"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6477
+#: scripts/scenario_37_unwanted_visitors.lua:6290
 msgctxt "planetologist-comms"
 msgid "Interference from station repairs prevents a transporter lock"
 msgstr "Interference from station repairs prevents a transporter lock"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6499
+#: scripts/scenario_37_unwanted_visitors.lua:6312
 msgctxt "satellites-comms"
 msgid "Satellite problems?"
 msgstr "Satellite problems?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6504
+#: scripts/scenario_37_unwanted_visitors.lua:6317
 #, lua-format
 msgctxt "satellites-comms"
 msgid ""
@@ -1733,308 +1542,276 @@ msgid ""
 "However, They are unable to fix it with available parts. They need %s. "
 "They've requested delivery, but hear it will take weeks before the next "
 "delivery cycle. I don't suppose you could bring us what we need?"
-msgstr ""
-"Yes. Our technicians have tracked back the problem to a faulty relay module. "
-"However, They are unable to fix it with available parts. They need %s. "
-"They've requested delivery, but hear it will take weeks before the next "
-"delivery cycle. I don't suppose you could bring us what we need?"
+msgstr "Yes. Our technicians have tracked back the problem to a faulty relay module. However, They are unable to fix it with available parts. They need %s. They've requested delivery, but hear it will take weeks before the next delivery cycle. I don't suppose you could bring us what we need?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6535
-#: scripts/scenario_37_unwanted_visitors.lua:6673
+#: scripts/scenario_37_unwanted_visitors.lua:6348
+#: scripts/scenario_37_unwanted_visitors.lua:6486
 #, lua-format
 msgctxt "satellites-comms"
 msgid "Provide %s"
 msgstr "Provide %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6546
+#: scripts/scenario_37_unwanted_visitors.lua:6359
 msgctxt "satellites-comms"
 msgid "Thanks. With your help, we fixed the faulty relay module"
 msgstr "Thanks. With your help, we fixed the faulty relay module"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6564
+#: scripts/scenario_37_unwanted_visitors.lua:6377
 msgctxt "satellites-comms"
 msgid "Having satellite trouble?"
 msgstr "Having satellite trouble?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6571
+#: scripts/scenario_37_unwanted_visitors.lua:6384
 #, lua-format
 msgctxt "satellites-comms"
 msgid ""
 "It seems we've got an outdated servo motor. Replacement will take time. Our "
 "repairman says he can fix it with %s, so we don't have to wait. Do you have "
 "any?"
-msgstr ""
-"It seems we've got an outdated servo motor. Replacement will take time. Our "
-"repairman says he can fix it with %s, so we don't have to wait. Do you have "
-"any?"
+msgstr "It seems we've got an outdated servo motor. Replacement will take time. Our repairman says he can fix it with %s, so we don't have to wait. Do you have any?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6604
+#: scripts/scenario_37_unwanted_visitors.lua:6417
 #, lua-format
 msgctxt "satellites-comms"
 msgid "Give %s to %s"
 msgstr "Give %s to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6615
+#: scripts/scenario_37_unwanted_visitors.lua:6428
 msgctxt "satellites-comms"
 msgid "That worked. Thanks"
 msgstr "That worked. Thanks"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6634
+#: scripts/scenario_37_unwanted_visitors.lua:6447
 msgctxt "satellites-comms"
 msgid "Can we help with your satellite?"
 msgstr "Can we help with your satellite?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6641
+#: scripts/scenario_37_unwanted_visitors.lua:6454
 #, lua-format
 msgctxt "satellites-comms"
 msgid "Only if you've got %s aboard your ship. Otherwise, we're stuck"
 msgstr "Only if you've got %s aboard your ship. Otherwise, we're stuck"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6685
+#: scripts/scenario_37_unwanted_visitors.lua:6498
 msgctxt "satellites-comms"
 msgid ""
 "You have saved us a tremendous headache. We thought we'd have to wait two "
 "months before we could fix the problem. Thanks"
-msgstr ""
-"You have saved us a tremendous headache. We thought we'd have to wait two "
-"months before we could fix the problem. Thanks"
+msgstr "You have saved us a tremendous headache. We thought we'd have to wait two months before we could fix the problem. Thanks"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6704
+#: scripts/scenario_37_unwanted_visitors.lua:6517
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "Never heard of %s"
 msgstr "Never heard of %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6708
+#: scripts/scenario_37_unwanted_visitors.lua:6521
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "%s died last week. The funeral was yesterday"
 msgstr "%s died last week. The funeral was yesterday"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6715
+#: scripts/scenario_37_unwanted_visitors.lua:6528
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "%s? Who's %s? There's nobody here named %s"
 msgstr "%s? Who's %s? There's nobody here named %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6724
+#: scripts/scenario_37_unwanted_visitors.lua:6537
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "We don't talk about %s. They are gone and good riddance"
 msgstr "We don't talk about %s. They are gone and good riddance"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6728
+#: scripts/scenario_37_unwanted_visitors.lua:6541
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "I think %s moved away"
 msgstr "I think %s moved away"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6732
+#: scripts/scenario_37_unwanted_visitors.lua:6545
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid ""
 "My aunt's neighbor's second cousin is named %s. However, %s lives far away "
 "from here."
-msgstr ""
-"My aunt's neighbor's second cousin is named %s. However, %s lives far away "
-"from here."
+msgstr "My aunt's neighbor's second cousin is named %s. However, %s lives far away from here."
 
-#: scripts/scenario_37_unwanted_visitors.lua:6788
+#: scripts/scenario_37_unwanted_visitors.lua:6601
 msgctxt "station-comms"
 msgid "Request access to isolated transporter pad"
 msgstr "Request access to isolated transporter pad"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6793
+#: scripts/scenario_37_unwanted_visitors.lua:6606
 msgctxt "station-comms"
 msgid "That will damage your reputation. Do you wish to proceed?"
 msgstr "That will damage your reputation. Do you wish to proceed?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6799
+#: scripts/scenario_37_unwanted_visitors.lua:6612
 msgctxt "station-comms"
 msgid "Proceed regardless of the reputation cost"
 msgstr "Proceed regardless of the reputation cost"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6809
+#: scripts/scenario_37_unwanted_visitors.lua:6622
 msgctxt "station-comms"
 msgid ""
 "You are transported to an unknown location. A small man in front of a vast "
 "array of virtual monitors showing constantly changing pictures of different "
 "planetary systems asks you what you want"
-msgstr ""
-"You are transported to an unknown location. A small man in front of a vast "
-"array of virtual monitors showing constantly changing pictures of different "
-"planetary systems asks you what you want"
+msgstr "You are transported to an unknown location. A small man in front of a vast array of virtual monitors showing constantly changing pictures of different planetary systems asks you what you want"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6814
-#: scripts/scenario_37_unwanted_visitors.lua:6861
-#: scripts/scenario_37_unwanted_visitors.lua:6964
+#: scripts/scenario_37_unwanted_visitors.lua:6627
+#: scripts/scenario_37_unwanted_visitors.lua:6674
+#: scripts/scenario_37_unwanted_visitors.lua:6777
 #, lua-format
 msgctxt "station-comms"
 msgid "Slow orbital speed of %s"
 msgstr "Slow orbital speed of %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6828
+#: scripts/scenario_37_unwanted_visitors.lua:6641
 msgctxt "station-comms"
 msgid "He twists a small dial and says, 'Done.'"
 msgstr "He twists a small dial and says, 'Done.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6838
+#: scripts/scenario_37_unwanted_visitors.lua:6651
 #, lua-format
 msgctxt "station-comms"
 msgid "Slow orbital speed of the moon orbiting %s"
 msgstr "Slow orbital speed of the moon orbiting %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6853
+#: scripts/scenario_37_unwanted_visitors.lua:6666
 msgctxt "station-comms"
 msgid "He moves a slider and says, 'OK.'"
 msgstr "He moves a slider and says, 'OK.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6875
+#: scripts/scenario_37_unwanted_visitors.lua:6688
 msgctxt "station-comms"
 msgid "He types in a couple of numbers and says, 'Happy?'"
 msgstr "He types in a couple of numbers and says, 'Happy?'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6885
+#: scripts/scenario_37_unwanted_visitors.lua:6698
 #, lua-format
 msgctxt "station-comms"
 msgid "Slow orbital speed of stations orbiting %s"
 msgstr "Slow orbital speed of stations orbiting %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6896
+#: scripts/scenario_37_unwanted_visitors.lua:6709
 msgctxt "station-comms"
 msgid "He flips a couple of switches and says, 'I love programmable stations'"
 msgstr "He flips a couple of switches and says, 'I love programmable stations'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6906
-#: scripts/scenario_37_unwanted_visitors.lua:6988
+#: scripts/scenario_37_unwanted_visitors.lua:6719
+#: scripts/scenario_37_unwanted_visitors.lua:6801
 #, lua-format
 msgctxt "station-comms"
 msgid "Slow orbital speed of the inner belt around %s"
 msgstr "Slow orbital speed of the inner belt around %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6926
+#: scripts/scenario_37_unwanted_visitors.lua:6739
 msgctxt "station-comms"
 msgid "He rubs one of the monitors a bit and says 'that should do it.'"
 msgstr "He rubs one of the monitors a bit and says 'that should do it.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6936
-#: scripts/scenario_37_unwanted_visitors.lua:7019
+#: scripts/scenario_37_unwanted_visitors.lua:6749
+#: scripts/scenario_37_unwanted_visitors.lua:6832
 #, lua-format
 msgctxt "station-comms"
 msgid "Slow orbital speed of the outer belt around %s"
 msgstr "Slow orbital speed of the outer belt around %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:6956
+#: scripts/scenario_37_unwanted_visitors.lua:6769
 msgctxt "station-comms"
 msgid ""
 "He says, 'if you insist' and opens a small panel in the wall and enters a "
 "code on a keypad."
-msgstr ""
-"He says, 'if you insist' and opens a small panel in the wall and enters a "
-"code on a keypad."
+msgstr "He says, 'if you insist' and opens a small panel in the wall and enters a code on a keypad."
 
-#: scripts/scenario_37_unwanted_visitors.lua:6978
+#: scripts/scenario_37_unwanted_visitors.lua:6791
 msgctxt "station-comms"
 msgid ""
 "He sighs, stands up, grabs a large lever and pulls it about two inches "
 "towards him then says, 'there.'"
-msgstr ""
-"He sighs, stands up, grabs a large lever and pulls it about two inches "
-"towards him then says, 'there.'"
+msgstr "He sighs, stands up, grabs a large lever and pulls it about two inches towards him then says, 'there.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7009
+#: scripts/scenario_37_unwanted_visitors.lua:6822
 msgctxt "station-comms"
 msgid ""
 "He pulls a keyboard out from under his desk, types a couple of things and "
 "says, 'Alright.'"
-msgstr ""
-"He pulls a keyboard out from under his desk, types a couple of things and "
-"says, 'Alright.'"
+msgstr "He pulls a keyboard out from under his desk, types a couple of things and says, 'Alright.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7046
+#: scripts/scenario_37_unwanted_visitors.lua:6859
 msgctxt "station-comms"
 msgid ""
 "He dons a couple of purple haptic gloves, makes a couple of arcane gestures "
 "and says, 'You asked for it.'"
-msgstr ""
-"He dons a couple of purple haptic gloves, makes a couple of arcane gestures "
-"and says, 'You asked for it.'"
+msgstr "He dons a couple of purple haptic gloves, makes a couple of arcane gestures and says, 'You asked for it.'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7066
+#: scripts/scenario_37_unwanted_visitors.lua:6879
 #, lua-format
 msgctxt "station-comms"
 msgid "Where is %s? (cost 10 reputation)"
 msgstr "Where is %s? (cost 10 reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7074
+#: scripts/scenario_37_unwanted_visitors.lua:6887
 #, lua-format
 msgctxt "station-comms"
 msgid "%s is near %s"
 msgstr "%s is near %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7084
+#: scripts/scenario_37_unwanted_visitors.lua:6897
 #, lua-format
 msgctxt "station-comms"
 msgid "%s is along the inner solar asteroid belt"
 msgstr "%s is along the inner solar asteroid belt"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7091
+#: scripts/scenario_37_unwanted_visitors.lua:6904
 msgctxt "needRep-comms"
 msgid "Not enough reputation"
 msgstr "Not enough reputation"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7106
+#: scripts/scenario_37_unwanted_visitors.lua:6919
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   %i Minutes remain in game"
-msgstr ""
-"\n"
-"   %i Minutes remain in game"
+msgstr "\n   %i Minutes remain in game"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7115
+#: scripts/scenario_37_unwanted_visitors.lua:6928
 msgctxt "cartographyOffice-comms"
 msgid "Visit cartography office"
 msgstr "Visit cartography office"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7121
+#: scripts/scenario_37_unwanted_visitors.lua:6934
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk looks up briefly at you then goes back to filing "
 "her nails."
-msgstr ""
-"The clerk behind the desk looks up briefly at you then goes back to filing "
-"her nails."
+msgstr "The clerk behind the desk looks up briefly at you then goes back to filing her nails."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7125
+#: scripts/scenario_37_unwanted_visitors.lua:6938
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk examines you then returns to grooming her "
 "tentacles."
-msgstr ""
-"The clerk behind the desk examines you then returns to grooming her "
-"tentacles."
+msgstr "The clerk behind the desk examines you then returns to grooming her tentacles."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7129
+#: scripts/scenario_37_unwanted_visitors.lua:6942
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk glances at you then returns to preening her "
 "feathers."
-msgstr ""
-"The clerk behind the desk glances at you then returns to preening her "
-"feathers."
+msgstr "The clerk behind the desk glances at you then returns to preening her feathers."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7133
+#: scripts/scenario_37_unwanted_visitors.lua:6946
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk pauses, points a cluster of antennae at you, then "
 "continues manipulating an elaborate keyboard."
-msgstr ""
-"The clerk behind the desk pauses, points a cluster of antennae at you, then "
-"continues manipulating an elaborate keyboard."
+msgstr "The clerk behind the desk pauses, points a cluster of antennae at you, then continues manipulating an elaborate keyboard."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7143
+#: scripts/scenario_37_unwanted_visitors.lua:6956
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
@@ -2042,233 +1819,206 @@ msgid ""
 "\n"
 "You can examine the brochure on the coffee table, talk to the apprentice "
 "cartographer or talk to the master cartographer"
-msgstr ""
-"%s\n"
-"\n"
-"You can examine the brochure on the coffee table, talk to the apprentice "
-"cartographer or talk to the master cartographer"
+msgstr "%s\n\nYou can examine the brochure on the coffee table, talk to the apprentice cartographer or talk to the master cartographer"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7151
+#: scripts/scenario_37_unwanted_visitors.lua:6964
 msgctxt "cartographyOffice-comms"
 msgid "What's the difference between the apprentice and the master?"
 msgstr "What's the difference between the apprentice and the master?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7157
+#: scripts/scenario_37_unwanted_visitors.lua:6970
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk responds in a bored voice, 'The apprentice knows the local area "
 "and is learning the broader area. The master knows the local and the broader "
 "area but can't be bothered with the local area'"
-msgstr ""
-"The clerk responds in a bored voice, 'The apprentice knows the local area "
-"and is learning the broader area. The master knows the local and the broader "
-"area but can't be bothered with the local area'"
+msgstr "The clerk responds in a bored voice, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but can't be bothered with the local area'"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7167
+#: scripts/scenario_37_unwanted_visitors.lua:6980
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine brochure (%i reputation)"
 msgstr "Examine brochure (%i reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7176
+#: scripts/scenario_37_unwanted_visitors.lua:6989
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The brochure has a list of nearby stations and has a list of goods nearby"
-msgstr ""
-"The brochure has a list of nearby stations and has a list of goods nearby"
+msgstr "The brochure has a list of nearby stations and has a list of goods nearby"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7183
+#: scripts/scenario_37_unwanted_visitors.lua:6996
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine station list (%i reputation)"
 msgstr "Examine station list (%i reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7205
-#: scripts/scenario_37_unwanted_visitors.lua:7374
-#: scripts/scenario_37_unwanted_visitors.lua:7521
+#: scripts/scenario_37_unwanted_visitors.lua:7018
+#: scripts/scenario_37_unwanted_visitors.lua:7187
+#: scripts/scenario_37_unwanted_visitors.lua:7334
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s"
 msgstr "%s %s %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7216
+#: scripts/scenario_37_unwanted_visitors.lua:7029
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s %s %s"
-msgstr ""
-"%s\n"
-"%s %s %s"
+msgstr "%s\n%s %s %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7231
-#: scripts/scenario_37_unwanted_visitors.lua:7388
-#: scripts/scenario_37_unwanted_visitors.lua:7531
-#: scripts/scenario_37_unwanted_visitors.lua:7916
-#: scripts/scenario_37_unwanted_visitors.lua:8045
+#: scripts/scenario_37_unwanted_visitors.lua:7044
+#: scripts/scenario_37_unwanted_visitors.lua:7201
+#: scripts/scenario_37_unwanted_visitors.lua:7344
+#: scripts/scenario_37_unwanted_visitors.lua:7729
+#: scripts/scenario_37_unwanted_visitors.lua:7858
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7245
-#: scripts/scenario_37_unwanted_visitors.lua:7319
-#: scripts/scenario_37_unwanted_visitors.lua:7328
-#: scripts/scenario_37_unwanted_visitors.lua:7606
-#: scripts/scenario_37_unwanted_visitors.lua:7806
-#: scripts/scenario_37_unwanted_visitors.lua:7827
-#: scripts/scenario_37_unwanted_visitors.lua:7851
-#: scripts/scenario_37_unwanted_visitors.lua:7875
-#: scripts/scenario_37_unwanted_visitors.lua:8123
-#: scripts/scenario_37_unwanted_visitors.lua:9715
-#: scripts/scenario_37_unwanted_visitors.lua:9770
-#: scripts/scenario_37_unwanted_visitors.lua:9830
-#: scripts/scenario_37_unwanted_visitors.lua:9885
-#: scripts/scenario_37_unwanted_visitors.lua:9945
+#: scripts/scenario_37_unwanted_visitors.lua:7058
+#: scripts/scenario_37_unwanted_visitors.lua:7132
+#: scripts/scenario_37_unwanted_visitors.lua:7141
+#: scripts/scenario_37_unwanted_visitors.lua:7419
+#: scripts/scenario_37_unwanted_visitors.lua:7619
+#: scripts/scenario_37_unwanted_visitors.lua:7640
+#: scripts/scenario_37_unwanted_visitors.lua:7664
+#: scripts/scenario_37_unwanted_visitors.lua:7688
+#: scripts/scenario_37_unwanted_visitors.lua:7936
+#: scripts/scenario_37_unwanted_visitors.lua:9528
+#: scripts/scenario_37_unwanted_visitors.lua:9583
+#: scripts/scenario_37_unwanted_visitors.lua:9643
+#: scripts/scenario_37_unwanted_visitors.lua:9698
+#: scripts/scenario_37_unwanted_visitors.lua:9758
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr "Insufficient reputation"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7256
+#: scripts/scenario_37_unwanted_visitors.lua:7069
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine goods list (%i reputation)"
 msgstr "Examine goods list (%i reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7288
+#: scripts/scenario_37_unwanted_visitors.lua:7101
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Good, quantity, cost, station:\n"
 "%s, %i, %i, %s"
-msgstr ""
-"Good, quantity, cost, station:\n"
-"%s, %i, %i, %s"
+msgstr "Good, quantity, cost, station:\n%s, %i, %i, %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7300
+#: scripts/scenario_37_unwanted_visitors.lua:7113
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s, %i, %i, %s"
-msgstr ""
-"%s\n"
-"%s, %i, %i, %s"
+msgstr "%s\n%s, %i, %i, %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7338
+#: scripts/scenario_37_unwanted_visitors.lua:7151
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to apprentice cartographer (%i reputation)"
 msgstr "Talk to apprentice cartographer (%i reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7347
+#: scripts/scenario_37_unwanted_visitors.lua:7160
 msgctxt "cartographyOffice-comms"
 msgid "Hi, would you like for me to locate a station or some goods for you?"
 msgstr "Hi, would you like for me to locate a station or some goods for you?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7351
+#: scripts/scenario_37_unwanted_visitors.lua:7164
 msgctxt "cartographyOffice-comms"
 msgid "Locate station"
 msgstr "Locate station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7356
+#: scripts/scenario_37_unwanted_visitors.lua:7169
 msgctxt "cartographyOffice-comms"
 msgid "These are stations I have learned about"
 msgstr "These are stations I have learned about"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7402
-#: scripts/scenario_37_unwanted_visitors.lua:7541
-#: scripts/scenario_37_unwanted_visitors.lua:7925
-#: scripts/scenario_37_unwanted_visitors.lua:8054
+#: scripts/scenario_37_unwanted_visitors.lua:7215
+#: scripts/scenario_37_unwanted_visitors.lua:7354
+#: scripts/scenario_37_unwanted_visitors.lua:7738
+#: scripts/scenario_37_unwanted_visitors.lua:7867
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Good, quantity, cost"
-msgstr ""
-"%s\n"
-"Good, quantity, cost"
+msgstr "%s\nGood, quantity, cost"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7415
-#: scripts/scenario_37_unwanted_visitors.lua:7551
-#: scripts/scenario_37_unwanted_visitors.lua:7935
-#: scripts/scenario_37_unwanted_visitors.lua:8062
+#: scripts/scenario_37_unwanted_visitors.lua:7228
+#: scripts/scenario_37_unwanted_visitors.lua:7364
+#: scripts/scenario_37_unwanted_visitors.lua:7748
+#: scripts/scenario_37_unwanted_visitors.lua:7875
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "   %s, %i, %i"
-msgstr ""
-"%s\n"
-"   %s, %i, %i"
+msgstr "%s\n   %s, %i, %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7432
-#: scripts/scenario_37_unwanted_visitors.lua:7567
-#: scripts/scenario_37_unwanted_visitors.lua:7950
-#: scripts/scenario_37_unwanted_visitors.lua:8075
+#: scripts/scenario_37_unwanted_visitors.lua:7245
+#: scripts/scenario_37_unwanted_visitors.lua:7380
+#: scripts/scenario_37_unwanted_visitors.lua:7763
+#: scripts/scenario_37_unwanted_visitors.lua:7888
 #, lua-format
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "%s\n"
 "General Information:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"General Information:\n"
-"   %s"
+msgstr "%s\nGeneral Information:\n   %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7446
-#: scripts/scenario_37_unwanted_visitors.lua:7577
-#: scripts/scenario_37_unwanted_visitors.lua:7960
-#: scripts/scenario_37_unwanted_visitors.lua:8083
+#: scripts/scenario_37_unwanted_visitors.lua:7259
+#: scripts/scenario_37_unwanted_visitors.lua:7390
+#: scripts/scenario_37_unwanted_visitors.lua:7773
+#: scripts/scenario_37_unwanted_visitors.lua:7896
 #, lua-format
 msgctxt "stationStory-comms"
 msgid ""
 "%s\n"
 "History:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"History:\n"
-"   %s"
+msgstr "%s\nHistory:\n   %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7460
-#: scripts/scenario_37_unwanted_visitors.lua:7587
-#: scripts/scenario_37_unwanted_visitors.lua:7968
-#: scripts/scenario_37_unwanted_visitors.lua:8090
+#: scripts/scenario_37_unwanted_visitors.lua:7273
+#: scripts/scenario_37_unwanted_visitors.lua:7400
+#: scripts/scenario_37_unwanted_visitors.lua:7781
+#: scripts/scenario_37_unwanted_visitors.lua:7903
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
 "%s\n"
 "Gossip:\n"
 "   %s"
-msgstr ""
-"%s\n"
-"Gossip:\n"
-"   %s"
+msgstr "%s\nGossip:\n   %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7482
+#: scripts/scenario_37_unwanted_visitors.lua:7295
 msgctxt "cartographyOffice-comms"
 msgid "I have learned of no stations yet"
 msgstr "I have learned of no stations yet"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7490
+#: scripts/scenario_37_unwanted_visitors.lua:7303
 msgctxt "cartographyOffice-comms"
 msgid "Locate goods"
 msgstr "Locate goods"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7495
+#: scripts/scenario_37_unwanted_visitors.lua:7308
 msgctxt "cartographyOffice-comms"
 msgid "These are the goods I know about"
 msgstr "These are the goods I know about"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7616
+#: scripts/scenario_37_unwanted_visitors.lua:7429
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to master cartographer (%i reputation)"
 msgstr "Talk to master cartographer (%i reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7625
+#: scripts/scenario_37_unwanted_visitors.lua:7438
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk clears her throat:\n"
@@ -2278,909 +2028,863 @@ msgid ""
 "your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
-"The clerk clears her throat:\n"
-"\n"
-"My indicators show you have zero available waypoints. To get the most from "
-"the master cartographer, you should delete one or more so that he can update "
-"your systems appropriately.\n"
-"\n"
-"I just want you to get the maximum benefit for the time you spend with him"
+msgstr "The clerk clears her throat:\n\nMy indicators show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7631
+#: scripts/scenario_37_unwanted_visitors.lua:7444
 msgctxt "cartographyOffice-comms"
 msgid "Continue to Master Cartographer"
 msgstr "Continue to Master Cartographer"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7710
+#: scripts/scenario_37_unwanted_visitors.lua:7523
 msgctxt "ammo-comms"
 msgid "What type of ordnance do you need?"
 msgstr "What type of ordnance do you need?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7711
+#: scripts/scenario_37_unwanted_visitors.lua:7524
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s (%d rep each)"
 msgstr "%s (%d rep each)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7715
+#: scripts/scenario_37_unwanted_visitors.lua:7528
 msgctxt "ammo-comms"
 msgid "Can you supply us with some nukes?"
 msgstr "Can you supply us with some nukes?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7716
+#: scripts/scenario_37_unwanted_visitors.lua:7529
 msgctxt "ammo-comms"
 msgid "We really need some nukes."
 msgstr "We really need some nukes."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7717
+#: scripts/scenario_37_unwanted_visitors.lua:7530
 msgctxt "ammo-comms"
 msgid "Can you restock our nuclear missiles?"
 msgstr "Can you restock our nuclear missiles?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7720
+#: scripts/scenario_37_unwanted_visitors.lua:7533
 msgctxt "ammo-comms"
 msgid "Please restock our EMP missiles."
 msgstr "Please restock our EMP missiles."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7721
+#: scripts/scenario_37_unwanted_visitors.lua:7534
 msgctxt "ammo-comms"
 msgid "Got any EMPs?"
 msgstr "Got any EMPs?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7722
+#: scripts/scenario_37_unwanted_visitors.lua:7535
 msgctxt "ammo-comms"
 msgid "We need Electro-Magnetic Pulse missiles."
 msgstr "We need Electro-Magnetic Pulse missiles."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7727
+#: scripts/scenario_37_unwanted_visitors.lua:7540
 msgctxt "ammo-comms"
 msgid "Do you have spare homing missiles for us?"
 msgstr "Do you have spare homing missiles for us?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7729
+#: scripts/scenario_37_unwanted_visitors.lua:7542
 msgctxt "ammo-comms"
 msgid "Do you have extra homing missiles?"
 msgstr "Do you have extra homing missiles?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7730
+#: scripts/scenario_37_unwanted_visitors.lua:7543
 msgctxt "ammo-comms"
 msgid "Please replenish our homing missiles."
 msgstr "Please replenish our homing missiles."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7733
+#: scripts/scenario_37_unwanted_visitors.lua:7546
 msgctxt "ammo-comms"
 msgid "We could use some mines."
 msgstr "We could use some mines."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7734
+#: scripts/scenario_37_unwanted_visitors.lua:7547
 msgctxt "ammo-comms"
 msgid "How about mines?"
 msgstr "How about mines?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7735
+#: scripts/scenario_37_unwanted_visitors.lua:7548
 msgctxt "ammo-comms"
 msgid "Got mines for us?"
 msgstr "Got mines for us?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7738
+#: scripts/scenario_37_unwanted_visitors.lua:7551
 msgctxt "ammo-comms"
 msgid "What about HVLI?"
 msgstr "What about HVLI?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7739
+#: scripts/scenario_37_unwanted_visitors.lua:7552
 msgctxt "ammo-comms"
 msgid "Could you provide HVLI?"
 msgstr "Could you provide HVLI?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7740
+#: scripts/scenario_37_unwanted_visitors.lua:7553
 msgctxt "ammo-comms"
 msgid "We need High Velocity Lead Impactors."
 msgstr "We need High Velocity Lead Impactors."
 
-#: scripts/scenario_37_unwanted_visitors.lua:7772
+#: scripts/scenario_37_unwanted_visitors.lua:7585
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr "What kind of information do you need?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7797
+#: scripts/scenario_37_unwanted_visitors.lua:7610
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Can you send a supply drop? (%s reputation)"
 msgstr "Can you send a supply drop? (%s reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7799
-#: scripts/scenario_37_unwanted_visitors.lua:7820
-#: scripts/scenario_37_unwanted_visitors.lua:7844
-#: scripts/scenario_37_unwanted_visitors.lua:7868
+#: scripts/scenario_37_unwanted_visitors.lua:7612
+#: scripts/scenario_37_unwanted_visitors.lua:7633
+#: scripts/scenario_37_unwanted_visitors.lua:7657
+#: scripts/scenario_37_unwanted_visitors.lua:7681
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Waypoint %s"
 msgstr "Waypoint %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7802
+#: scripts/scenario_37_unwanted_visitors.lua:7615
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched a supply ship toward waypoint %s"
 msgstr "We have dispatched a supply ship toward waypoint %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7815
+#: scripts/scenario_37_unwanted_visitors.lua:7628
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Adder MK5 reinforcements! (%s reputation)"
 msgstr "Please send Adder MK5 reinforcements! (%s reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7823
-#: scripts/scenario_37_unwanted_visitors.lua:7847
-#: scripts/scenario_37_unwanted_visitors.lua:7871
+#: scripts/scenario_37_unwanted_visitors.lua:7636
+#: scripts/scenario_37_unwanted_visitors.lua:7660
+#: scripts/scenario_37_unwanted_visitors.lua:7684
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to assist at waypoint %s"
 msgstr "We have dispatched %s to assist at waypoint %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7839
+#: scripts/scenario_37_unwanted_visitors.lua:7652
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Phobos T3 reinforcements! (%s reputation)"
 msgstr "Please send Phobos T3 reinforcements! (%s reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7863
+#: scripts/scenario_37_unwanted_visitors.lua:7676
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Stalker Q7 reinforcements! (%s reputation)"
 msgstr "Please send Stalker Q7 reinforcements! (%s reputation)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7890
+#: scripts/scenario_37_unwanted_visitors.lua:7703
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "May I help you find a station or goods?"
-msgstr ""
-"Greetings,\n"
-"May I help you find a station or goods?"
+msgstr "Greetings,\nMay I help you find a station or goods?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7893
+#: scripts/scenario_37_unwanted_visitors.lua:7706
 msgctxt "cartographyOffice-comms"
 msgid "Find station"
 msgstr "Find station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7894
+#: scripts/scenario_37_unwanted_visitors.lua:7707
 msgctxt "cartographyOffice-comms"
 msgid "What station?"
 msgstr "What station?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7907
-#: scripts/scenario_37_unwanted_visitors.lua:8037
+#: scripts/scenario_37_unwanted_visitors.lua:7720
+#: scripts/scenario_37_unwanted_visitors.lua:7850
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s Distance:%.1fU"
 msgstr "%s %s %s Distance:%.1fU"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7978
-#: scripts/scenario_37_unwanted_visitors.lua:8100
+#: scripts/scenario_37_unwanted_visitors.lua:7791
+#: scripts/scenario_37_unwanted_visitors.lua:7913
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Added waypoint %i to your navigation system for %s"
-msgstr ""
-"%s\n"
-"Added waypoint %i to your navigation system for %s"
+msgstr "%s\nAdded waypoint %i to your navigation system for %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:7988
-#: scripts/scenario_37_unwanted_visitors.lua:8110
+#: scripts/scenario_37_unwanted_visitors.lua:7801
+#: scripts/scenario_37_unwanted_visitors.lua:7923
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Note: this waypoint will be out of date shortly since %s is in motion"
-msgstr ""
-"%s\n"
-"Note: this waypoint will be out of date shortly since %s is in motion"
+msgstr "%s\nNote: this waypoint will be out of date shortly since %s is in motion"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8005
+#: scripts/scenario_37_unwanted_visitors.lua:7818
 msgctxt "cartographyOffice-comms"
 msgid "Try the apprentice, I'm tired"
 msgstr "Try the apprentice, I'm tyred"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8011
+#: scripts/scenario_37_unwanted_visitors.lua:7824
 msgctxt "cartographyOffice-comms"
 msgid "Find Goods"
 msgstr "Find Goods"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8013
+#: scripts/scenario_37_unwanted_visitors.lua:7826
 msgctxt "cartographyOffice-comms"
 msgid "What goods are you looking for?"
 msgstr "What goods are you looking for?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8161
+#: scripts/scenario_37_unwanted_visitors.lua:7974
 msgctxt "statistics-comms"
 msgid "Show me the current statistics, please"
 msgstr "Show me the current statistics, please"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8164
+#: scripts/scenario_37_unwanted_visitors.lua:7977
 msgctxt "statistics-comms"
 msgid "What would you like statistics on?"
 msgstr "What would you like statistics on?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8171
+#: scripts/scenario_37_unwanted_visitors.lua:7984
 msgctxt "statistics-comms"
 msgid "Human Stations Destroyed"
 msgstr "Human Stations Destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8188
-#: scripts/scenario_37_unwanted_visitors.lua:8220
+#: scripts/scenario_37_unwanted_visitors.lua:8001
+#: scripts/scenario_37_unwanted_visitors.lua:8033
 #, lua-format
 msgctxt "statistics-comms"
 msgid ""
 "Count: %i, Total strength: %i\n"
 "   Station Name, Strength"
-msgstr ""
-"Count: %i, Total strength: %i\n"
-"   Station Name, Strength"
+msgstr "Count: %i, Total strength: %i\n   Station Name, Strength"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8203
+#: scripts/scenario_37_unwanted_visitors.lua:8016
 msgctxt "statistics-comms"
 msgid "Neutral Stations Destroyed"
 msgstr "Neutral Stations Destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8235
+#: scripts/scenario_37_unwanted_visitors.lua:8048
 msgctxt "statistics-comms"
 msgid "Kraylor Vessels Destroyed"
 msgstr "Kraylor Vessels Destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8253
-#: scripts/scenario_37_unwanted_visitors.lua:8286
-#: scripts/scenario_37_unwanted_visitors.lua:8319
+#: scripts/scenario_37_unwanted_visitors.lua:8066
+#: scripts/scenario_37_unwanted_visitors.lua:8099
+#: scripts/scenario_37_unwanted_visitors.lua:8132
 #, lua-format
 msgctxt "statistics-comms"
 msgid ""
 "Count: %i, Total strength: %i\n"
 "   Vessel Name, Type, Strength"
-msgstr ""
-"Count: %i, Total strength: %i\n"
-"   Vessel Name, Type, Strength"
+msgstr "Count: %i, Total strength: %i\n   Vessel Name, Type, Strength"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8268
+#: scripts/scenario_37_unwanted_visitors.lua:8081
 msgctxt "statistics-comms"
 msgid "Exuari Vessels Destroyed"
 msgstr "Exuari Vessels Destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8301
+#: scripts/scenario_37_unwanted_visitors.lua:8114
 msgctxt "statistics-comms"
 msgid "Arlenian Vessels Destroyed"
 msgstr "Arlenian Vessels Destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8330
+#: scripts/scenario_37_unwanted_visitors.lua:8143
 msgctxt "statistics-comms"
 msgid "Missions completed"
 msgstr "Missions completed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8337
+#: scripts/scenario_37_unwanted_visitors.lua:8150
 #, lua-format
 msgctxt "statistics-comms"
 msgid "Missions completed so far: %i"
 msgstr "Missions completed so far: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8346
+#: scripts/scenario_37_unwanted_visitors.lua:8159
 msgctxt "statistics-comms"
 msgid "No missions completed yet"
 msgstr "No missions completed yet"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8363
+#: scripts/scenario_37_unwanted_visitors.lua:8176
 msgctxt "Polly-comms"
 msgid "Contact astronomer Polly Hobbs"
 msgstr "Contact astronomer Polly Hobbs"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8367
+#: scripts/scenario_37_unwanted_visitors.lua:8180
 msgctxt "Polly-comms"
 msgid ""
 "[Polly Hobbs] I've constructed a sensitive scanning device to gather "
 "additional data. However, the device needs to be much closer. Can you "
 "transport me closer to the location of the readings?"
-msgstr ""
-"[Polly Hobbs] I've constructed a sensitive scanning device to gather "
-"additional data. However, the device needs to be much closer. Can you "
-"transport me closer to the location of the readings?"
+msgstr "[Polly Hobbs] I've constructed a sensitive scanning device to gather additional data. However, the device needs to be much closer. Can you transport me closer to the location of the readings?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8377
+#: scripts/scenario_37_unwanted_visitors.lua:8190
 msgctxt "scienceDB"
 msgid "Stations"
 msgstr "Stations"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8387
+#: scripts/scenario_37_unwanted_visitors.lua:8200
 msgctxt "scienceDB"
 msgid "Friendly"
 msgstr "Friendly"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8395
+#: scripts/scenario_37_unwanted_visitors.lua:8208
 msgctxt "scienceDB"
 msgid ""
 "Friendly stations share their short range telemetry with your ship on the "
 "Relay and Strategic Map consoles. These are the known friendly stations."
-msgstr ""
-"Friendly stations share their short range telemetry with your ship on the "
-"Relay and Strategic Map consoles. These are the known friendly stations."
+msgstr "Friendly stations share their short range telemetry with your ship on the Relay and Strategic Map consoles. These are the known friendly stations."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8416
+#: scripts/scenario_37_unwanted_visitors.lua:8229
 msgctxt "scienceDB"
 msgid ""
 "Neutral stations don't share their short range telemetry with your ship, but "
 "they do allow for docking. These are the known neutral stations."
-msgstr ""
-"Neutral stations don't share their short range telemetry with your ship, but "
-"they do allow for docking. These are the known neutral stations."
+msgstr "Neutral stations don't share their short range telemetry with your ship, but they do allow for docking. These are the known neutral stations."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8440
+#: scripts/scenario_37_unwanted_visitors.lua:8253
 #, lua-format
 msgctxt "scienceDB"
 msgid ""
 "%s\n"
 "\n"
 "General Information: %s"
-msgstr ""
-"%s\n"
-"\n"
-"General Information: %s"
+msgstr "%s\n\nGeneral Information: %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8450
+#: scripts/scenario_37_unwanted_visitors.lua:8263
 #, lua-format
 msgctxt "scienceDB"
 msgid ""
 "%s\n"
 "\n"
 "History: %s"
-msgstr ""
-"%s\n"
-"\n"
-"History: %s"
+msgstr "%s\n\nHistory: %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8461
+#: scripts/scenario_37_unwanted_visitors.lua:8274
 msgctxt "scienceDB"
 msgid "Small Station"
 msgstr "Small Station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8462
+#: scripts/scenario_37_unwanted_visitors.lua:8275
 msgctxt "scienceDB"
 msgid "Medium Station"
 msgstr "Medium Station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8463
+#: scripts/scenario_37_unwanted_visitors.lua:8276
 msgctxt "scienceDB"
 msgid "Large Station"
 msgstr "Large Station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8464
+#: scripts/scenario_37_unwanted_visitors.lua:8277
 msgctxt "scienceDB"
 msgid "Huge Station"
 msgstr "Huge Station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8466
+#: scripts/scenario_37_unwanted_visitors.lua:8279
 msgctxt "scienceDB"
 msgid "Small"
 msgstr "Small"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8474
+#: scripts/scenario_37_unwanted_visitors.lua:8287
 msgctxt "scienceDB"
 msgid "Medium"
 msgstr "Medium"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8482
+#: scripts/scenario_37_unwanted_visitors.lua:8295
 msgctxt "scienceDB"
 msgid "Large"
 msgstr "Large"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8490
+#: scripts/scenario_37_unwanted_visitors.lua:8303
 msgctxt "scienceDB"
 msgid "Huge"
 msgstr "Huge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8498
+#: scripts/scenario_37_unwanted_visitors.lua:8311
 msgctxt "scienceDB"
 msgid "Size"
 msgstr "Size"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8526
-#: scripts/scenario_37_unwanted_visitors.lua:8537
-#: scripts/scenario_37_unwanted_visitors.lua:8548
-#: scripts/scenario_37_unwanted_visitors.lua:8568
-#: scripts/scenario_37_unwanted_visitors.lua:8592
+#: scripts/scenario_37_unwanted_visitors.lua:8339
+#: scripts/scenario_37_unwanted_visitors.lua:8350
+#: scripts/scenario_37_unwanted_visitors.lua:8361
+#: scripts/scenario_37_unwanted_visitors.lua:8381
+#: scripts/scenario_37_unwanted_visitors.lua:8405
 msgctxt "scienceDB"
 msgid "Faction"
 msgstr "Faction"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8528
-#: scripts/scenario_37_unwanted_visitors.lua:8539
+#: scripts/scenario_37_unwanted_visitors.lua:8341
+#: scripts/scenario_37_unwanted_visitors.lua:8352
 msgctxt "scienceDB"
 msgid "Orbit around"
 msgstr "Orbit around"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8532
+#: scripts/scenario_37_unwanted_visitors.lua:8345
 #, lua-format
 msgctxt "scienceDB"
 msgid "Star %s in inner asteroid belt"
 msgstr "Star %s in inner asteroid belt"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8543
+#: scripts/scenario_37_unwanted_visitors.lua:8356
 #, lua-format
 msgctxt "scienceDB"
 msgid "Star %s in outer asteroid belt"
 msgstr "Star %s in outer asteroid belt"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8550
-#: scripts/scenario_37_unwanted_visitors.lua:8570
-#: scripts/scenario_37_unwanted_visitors.lua:8594
+#: scripts/scenario_37_unwanted_visitors.lua:8363
+#: scripts/scenario_37_unwanted_visitors.lua:8383
+#: scripts/scenario_37_unwanted_visitors.lua:8407
 msgctxt "scienceDB"
 msgid "Primary orbit"
 msgstr "Primary orbit"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8554
-#: scripts/scenario_37_unwanted_visitors.lua:8574
-#: scripts/scenario_37_unwanted_visitors.lua:8598
+#: scripts/scenario_37_unwanted_visitors.lua:8367
+#: scripts/scenario_37_unwanted_visitors.lua:8387
+#: scripts/scenario_37_unwanted_visitors.lua:8411
 #, lua-format
 msgctxt "scienceDB"
 msgid "Around planet %s"
 msgstr "Around planet %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8558
-#: scripts/scenario_37_unwanted_visitors.lua:8578
-#: scripts/scenario_37_unwanted_visitors.lua:8602
+#: scripts/scenario_37_unwanted_visitors.lua:8371
+#: scripts/scenario_37_unwanted_visitors.lua:8391
+#: scripts/scenario_37_unwanted_visitors.lua:8415
 msgctxt "scienceDB"
 msgid "Secondary orbit"
 msgstr "Secondary orbit"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8562
-#: scripts/scenario_37_unwanted_visitors.lua:8582
-#: scripts/scenario_37_unwanted_visitors.lua:8606
+#: scripts/scenario_37_unwanted_visitors.lua:8375
+#: scripts/scenario_37_unwanted_visitors.lua:8395
+#: scripts/scenario_37_unwanted_visitors.lua:8419
 #, lua-format
 msgctxt "scienceDB"
 msgid "Planet %s orbits star %s"
 msgstr "Planet %s orbits star %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8612
+#: scripts/scenario_37_unwanted_visitors.lua:8425
 msgctxt "scienceDB"
 msgid "Location, Faction"
 msgstr "Location, Faction"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8616
+#: scripts/scenario_37_unwanted_visitors.lua:8429
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8626
+#: scripts/scenario_37_unwanted_visitors.lua:8439
 msgctxt "scienceDB"
 msgid "share energy"
 msgstr "share energy"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8631
+#: scripts/scenario_37_unwanted_visitors.lua:8444
 msgctxt "scienceDB"
 msgid "repair hull"
 msgstr "repair hull"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8634
+#: scripts/scenario_37_unwanted_visitors.lua:8447
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s, repair hull"
 msgstr "%s, repair hull"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8640
+#: scripts/scenario_37_unwanted_visitors.lua:8453
 msgctxt "scienceDB"
 msgid "replenish probes"
 msgstr "replenish probes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8643
+#: scripts/scenario_37_unwanted_visitors.lua:8456
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s, replenish probes"
 msgstr "%s, replenish probes"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8650
+#: scripts/scenario_37_unwanted_visitors.lua:8463
 msgctxt "scienceDB"
 msgid "Docking Services"
 msgstr "Docking Services"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8652
+#: scripts/scenario_37_unwanted_visitors.lua:8465
 msgctxt "scienceDB"
 msgid "Docking Service"
 msgstr "Docking Service"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8674
+#: scripts/scenario_37_unwanted_visitors.lua:8487
 msgctxt "scienceDB"
 msgid "Restock Homing"
 msgstr "Restock Homing"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8675
+#: scripts/scenario_37_unwanted_visitors.lua:8488
 msgctxt "scienceDB"
 msgid "Restock HVLI"
 msgstr "Restock HVLI"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8676
+#: scripts/scenario_37_unwanted_visitors.lua:8489
 msgctxt "scienceDB"
 msgid "Restock Mine"
 msgstr "Restock Mine"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8677
+#: scripts/scenario_37_unwanted_visitors.lua:8490
 msgctxt "scienceDB"
 msgid "Restock Nuke"
 msgstr "Restock Nuke"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8678
+#: scripts/scenario_37_unwanted_visitors.lua:8491
 msgctxt "scienceDB"
 msgid "Restock EMP"
 msgstr "Restock EMP"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8684
+#: scripts/scenario_37_unwanted_visitors.lua:8497
 #, lua-format
 msgctxt "scienceDB"
 msgid "%i reputation each"
 msgstr "%i reputation each"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8699
+#: scripts/scenario_37_unwanted_visitors.lua:8512
 msgctxt "scienceDB"
 msgid "Drop supplies"
 msgstr "Drop supplies"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8703
+#: scripts/scenario_37_unwanted_visitors.lua:8516
 msgctxt "scienceDB"
 msgid "Standard reinforcements"
 msgstr "Standard reinforcements"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8707
+#: scripts/scenario_37_unwanted_visitors.lua:8520
 msgctxt "scienceDB"
 msgid "Hornet reinforcements"
 msgstr "Hornet reinforcements"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8711
+#: scripts/scenario_37_unwanted_visitors.lua:8524
 msgctxt "scienceDB"
 msgid "Phobos reinforcements"
 msgstr "Phobos reinforcements"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8715
+#: scripts/scenario_37_unwanted_visitors.lua:8528
 msgctxt "scienceDB"
 msgid "Adder3 reinforcements"
 msgstr "Adder3 reinforcements"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8719
+#: scripts/scenario_37_unwanted_visitors.lua:8532
 msgctxt "scienceDB"
 msgid "Adder8 reinforcements"
 msgstr "Adder8 reinforcements"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8723
+#: scripts/scenario_37_unwanted_visitors.lua:8536
 msgctxt "scienceDB"
 msgid "Shield overcharge"
 msgstr "Shield overcharge"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8730
+#: scripts/scenario_37_unwanted_visitors.lua:8543
 #, lua-format
 msgctxt "scienceDB"
 msgid "%s reputation"
 msgstr "%s reputation"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8742
+#: scripts/scenario_37_unwanted_visitors.lua:8555
 #, lua-format
 msgctxt "scienceDB"
 msgid "Sells %s"
 msgstr "Sells %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8744
+#: scripts/scenario_37_unwanted_visitors.lua:8557
 #, lua-format
 msgctxt "scienceDB"
 msgid "for %s reputation each"
 msgstr "for %s reputation each"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8771
+#: scripts/scenario_37_unwanted_visitors.lua:8584
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
 msgstr "What do you want?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8773
+#: scripts/scenario_37_unwanted_visitors.lua:8586
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
 msgstr "Sir, how can we assist?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8775
-#: scripts/scenario_37_unwanted_visitors.lua:9104
+#: scripts/scenario_37_unwanted_visitors.lua:8588
+#: scripts/scenario_37_unwanted_visitors.lua:8917
 msgctxt "shipAssist-comms"
 msgid "Defend a waypoint"
 msgstr "Defend a waypoint"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8780
-#: scripts/scenario_37_unwanted_visitors.lua:9110
+#: scripts/scenario_37_unwanted_visitors.lua:8593
+#: scripts/scenario_37_unwanted_visitors.lua:8923
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
 msgstr "No waypoints set. Please set a waypoint first."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8786
-#: scripts/scenario_37_unwanted_visitors.lua:9118
+#: scripts/scenario_37_unwanted_visitors.lua:8599
+#: scripts/scenario_37_unwanted_visitors.lua:8931
 msgctxt "shipAssist-comms"
 msgid "Which waypoint should we defend?"
 msgstr "Which waypoint should we defend?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8791
-#: scripts/scenario_37_unwanted_visitors.lua:9126
+#: scripts/scenario_37_unwanted_visitors.lua:8604
+#: scripts/scenario_37_unwanted_visitors.lua:8939
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend waypoint %s"
 msgstr "Defend waypoint %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8802
-#: scripts/scenario_37_unwanted_visitors.lua:9149
+#: scripts/scenario_37_unwanted_visitors.lua:8615
+#: scripts/scenario_37_unwanted_visitors.lua:8962
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at waypoint %s."
 msgstr "We are heading to assist at waypoint %s."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8814
-#: scripts/scenario_37_unwanted_visitors.lua:9084
+#: scripts/scenario_37_unwanted_visitors.lua:8627
+#: scripts/scenario_37_unwanted_visitors.lua:8897
 msgctxt "shipAssist-comms"
 msgid "Assist me"
 msgstr "Assist me"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8816
+#: scripts/scenario_37_unwanted_visitors.lua:8629
 msgctxt "shipAssist-comms"
 msgid "Heading toward you to assist."
 msgstr "Heading toward you to assist."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8822
+#: scripts/scenario_37_unwanted_visitors.lua:8635
 msgctxt "shipAssist-comms"
 msgid "Report status"
 msgstr "Report status"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8824
+#: scripts/scenario_37_unwanted_visitors.lua:8637
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
 msgstr "Hull: %d%%\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8831
+#: scripts/scenario_37_unwanted_visitors.lua:8644
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield: %d%%\n"
 msgstr "Shield: %d%%\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8841
+#: scripts/scenario_37_unwanted_visitors.lua:8654
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front Shield: %d%%\n"
 msgstr "Front Shield: %d%%\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8850
+#: scripts/scenario_37_unwanted_visitors.lua:8663
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Rear Shield: %d%%\n"
 msgstr "Rear Shield: %d%%\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8861
+#: scripts/scenario_37_unwanted_visitors.lua:8674
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield %s: %d%%\n"
 msgstr "Shield %s: %d%%\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8876
+#: scripts/scenario_37_unwanted_visitors.lua:8689
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s Missiles: %d/%d\n"
 msgstr "%s Missiles: %d/%d\n"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8894
+#: scripts/scenario_37_unwanted_visitors.lua:8707
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
 msgstr "Dock at %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8900
+#: scripts/scenario_37_unwanted_visitors.lua:8713
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
 msgstr "Docking at %s."
 
-#: scripts/scenario_37_unwanted_visitors.lua:8913
+#: scripts/scenario_37_unwanted_visitors.lua:8726
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Direct %s"
 msgstr "Direct %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8921
+#: scripts/scenario_37_unwanted_visitors.lua:8734
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "What command should be given to %s?"
 msgstr "What command should be given to %s?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8927
+#: scripts/scenario_37_unwanted_visitors.lua:8740
 msgctxt "shipAssist-comms"
 msgid "Report hull and shield status"
 msgstr "Report hull and shield status"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8929
+#: scripts/scenario_37_unwanted_visitors.lua:8742
 msgctxt "shipAssist-comms"
 msgid "Fleet status:"
 msgstr "Fleet status:"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8938
-#: scripts/scenario_37_unwanted_visitors.lua:9035
+#: scripts/scenario_37_unwanted_visitors.lua:8751
+#: scripts/scenario_37_unwanted_visitors.lua:8848
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 " %s:"
-msgstr ""
-"\n"
-" %s:"
+msgstr "\n %s:"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8945
+#: scripts/scenario_37_unwanted_visitors.lua:8758
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "    Hull: %d%%"
-msgstr ""
-"\n"
-"    Hull: %d%%"
+msgstr "\n    Hull: %d%%"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8959
+#: scripts/scenario_37_unwanted_visitors.lua:8772
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "    Shield: %d%%"
-msgstr ""
-"\n"
-"    Shield: %d%%"
+msgstr "\n    Shield: %d%%"
 
-#: scripts/scenario_37_unwanted_visitors.lua:8971
+#: scripts/scenario_37_unwanted_visitors.lua:8784
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "    Shields: "
-msgstr ""
-"\n"
-"    Shields: "
+msgstr "\n    Shields: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:8978
+#: scripts/scenario_37_unwanted_visitors.lua:8791
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front: %d%% Rear: %d%%"
 msgstr "Front: %d%% Rear: %d%%"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9001
+#: scripts/scenario_37_unwanted_visitors.lua:8814
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid " %d:%d%%"
 msgstr " %d:%d%%"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9024
+#: scripts/scenario_37_unwanted_visitors.lua:8837
 msgctxt "shipAssist-comms"
 msgid "Report missile status"
 msgstr "Report missile status"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9026
+#: scripts/scenario_37_unwanted_visitors.lua:8839
 msgctxt "shipAssist-comms"
 msgid "Fleet missile status:"
 msgstr "Fleet missile status:"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9052
+#: scripts/scenario_37_unwanted_visitors.lua:8865
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "      %s: %d/%d"
-msgstr ""
-"\n"
-"      %s: %d/%d"
+msgstr "\n      %s: %d/%d"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9073
+#: scripts/scenario_37_unwanted_visitors.lua:8886
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "    Missiles: %s"
-msgstr ""
-"\n"
-"    Missiles: %s"
+msgstr "\n    Missiles: %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9096
+#: scripts/scenario_37_unwanted_visitors.lua:8909
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s heading toward you to assist"
 msgstr "%s heading toward you to assist"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9181
+#: scripts/scenario_37_unwanted_visitors.lua:8994
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
 msgstr "Trade luxury for %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9201
+#: scripts/scenario_37_unwanted_visitors.lua:9014
 #, lua-format
 msgctxt "trade-comms"
 msgid "Traded your luxury for %s from %s"
 msgstr "Traded your luxury for %s from %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9221
-#: scripts/scenario_37_unwanted_visitors.lua:9280
-#: scripts/scenario_37_unwanted_visitors.lua:9335
-#: scripts/scenario_37_unwanted_visitors.lua:9397
-#: scripts/scenario_37_unwanted_visitors.lua:9676
-#: scripts/scenario_37_unwanted_visitors.lua:9731
-#: scripts/scenario_37_unwanted_visitors.lua:9791
-#: scripts/scenario_37_unwanted_visitors.lua:9846
-#: scripts/scenario_37_unwanted_visitors.lua:9906
+#: scripts/scenario_37_unwanted_visitors.lua:9034
+#: scripts/scenario_37_unwanted_visitors.lua:9093
+#: scripts/scenario_37_unwanted_visitors.lua:9148
+#: scripts/scenario_37_unwanted_visitors.lua:9210
+#: scripts/scenario_37_unwanted_visitors.lua:9489
+#: scripts/scenario_37_unwanted_visitors.lua:9544
+#: scripts/scenario_37_unwanted_visitors.lua:9604
+#: scripts/scenario_37_unwanted_visitors.lua:9659
+#: scripts/scenario_37_unwanted_visitors.lua:9719
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
 msgstr "Buy one %s for %i reputation"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9248
-#: scripts/scenario_37_unwanted_visitors.lua:9309
-#: scripts/scenario_37_unwanted_visitors.lua:9364
-#: scripts/scenario_37_unwanted_visitors.lua:9426
-#: scripts/scenario_37_unwanted_visitors.lua:9705
-#: scripts/scenario_37_unwanted_visitors.lua:9760
-#: scripts/scenario_37_unwanted_visitors.lua:9820
-#: scripts/scenario_37_unwanted_visitors.lua:9875
-#: scripts/scenario_37_unwanted_visitors.lua:9935
+#: scripts/scenario_37_unwanted_visitors.lua:9061
+#: scripts/scenario_37_unwanted_visitors.lua:9122
+#: scripts/scenario_37_unwanted_visitors.lua:9177
+#: scripts/scenario_37_unwanted_visitors.lua:9239
+#: scripts/scenario_37_unwanted_visitors.lua:9518
+#: scripts/scenario_37_unwanted_visitors.lua:9573
+#: scripts/scenario_37_unwanted_visitors.lua:9633
+#: scripts/scenario_37_unwanted_visitors.lua:9688
+#: scripts/scenario_37_unwanted_visitors.lua:9748
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchased %s from %s"
 msgstr "Purchased %s from %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9258
-#: scripts/scenario_37_unwanted_visitors.lua:9319
-#: scripts/scenario_37_unwanted_visitors.lua:9374
-#: scripts/scenario_37_unwanted_visitors.lua:9436
+#: scripts/scenario_37_unwanted_visitors.lua:9071
+#: scripts/scenario_37_unwanted_visitors.lua:9132
+#: scripts/scenario_37_unwanted_visitors.lua:9187
+#: scripts/scenario_37_unwanted_visitors.lua:9249
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
 msgstr "Insufficient reputation for purchase"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9450
-#: scripts/scenario_37_unwanted_visitors.lua:9641
+#: scripts/scenario_37_unwanted_visitors.lua:9263
+#: scripts/scenario_37_unwanted_visitors.lua:9454
 msgctxt "trade-comms"
 msgid "Do you have cargo you might sell?"
 msgstr "Do you have cargo you might sell?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9453
-#: scripts/scenario_37_unwanted_visitors.lua:9644
+#: scripts/scenario_37_unwanted_visitors.lua:9266
+#: scripts/scenario_37_unwanted_visitors.lua:9457
 msgctxt "trade-comms"
 msgid "We've got "
 msgstr "We've got "
 
-#: scripts/scenario_37_unwanted_visitors.lua:9458
-#: scripts/scenario_37_unwanted_visitors.lua:9649
+#: scripts/scenario_37_unwanted_visitors.lua:9271
+#: scripts/scenario_37_unwanted_visitors.lua:9462
 msgctxt "trade-comms"
 msgid ", "
 msgstr ", "
 
-#: scripts/scenario_37_unwanted_visitors.lua:9467
-#: scripts/scenario_37_unwanted_visitors.lua:9658
+#: scripts/scenario_37_unwanted_visitors.lua:9280
+#: scripts/scenario_37_unwanted_visitors.lua:9471
 msgctxt "trade-comms"
 msgid "nothing"
 msgstr "nothing"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9483
+#: scripts/scenario_37_unwanted_visitors.lua:9296
 msgctxt "shipEnemy-comms"
 msgid ""
 "Ktzzzsss.\n"
 "You will DIEEee weaklingsss!"
-msgstr ""
-"Ktzzzsss.\n"
-"You will DIEEee weaklingsss!"
+msgstr "Ktzzzsss.\nYou will DIEEee weaklingsss!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9487
+#: scripts/scenario_37_unwanted_visitors.lua:9300
 msgctxt "shipEnemy-comms"
 msgid ""
 "We wish you no harm, but will harm you if we must.\n"
 "End of transmission."
-msgstr ""
-"We wish you no harm, but will harm you if we must.\n"
-"End of transmission."
+msgstr "We wish you no harm, but will harm you if we must.\nEnd of transmission."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9491
+#: scripts/scenario_37_unwanted_visitors.lua:9304
 msgctxt "shipEnemy-comms"
 msgid "Stay out of our way, or your death will amuse us extremely!"
 msgstr "Stay out of our way, or your death will amuse us extremely!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9495
+#: scripts/scenario_37_unwanted_visitors.lua:9308
 msgctxt "shipEnemy-comms"
 msgid ""
 "One zero one.\n"
@@ -3189,703 +2893,649 @@ msgid ""
 "Generating appropriate response for target from human language archives.\n"
 ":Do not cross us:\n"
 "Communication halted."
-msgstr ""
-"One zero one.\n"
-"No binary communication detected.\n"
-"Switching to universal speech.\n"
-"Generating appropriate response for target from human language archives.\n"
-":Do not cross us:\n"
-"Communication halted."
+msgstr "One zero one.\nNo binary communication detected.\nSwitching to universal speech.\nGenerating appropriate response for target from human language archives.\n:Do not cross us:\nCommunication halted."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9499
+#: scripts/scenario_37_unwanted_visitors.lua:9312
 msgctxt "shipEnemy-comms"
 msgid ""
 "The hive suffers no threats. Opposition to any of us is opposition to us "
 "all.\n"
 "Stand down or prepare to donate your corpses toward our nutrition."
-msgstr ""
-"The hive suffers no threats. Opposition to any of us is opposition to us "
-"all.\n"
-"Stand down or prepare to donate your corpses toward our nutrition."
+msgstr "The hive suffers no threats. Opposition to any of us is opposition to us all.\nStand down or prepare to donate your corpses toward our nutrition."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9501
+#: scripts/scenario_37_unwanted_visitors.lua:9314
 msgctxt "shipEnemy-comms"
 msgid "State your business"
 msgstr "State your business"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9504
+#: scripts/scenario_37_unwanted_visitors.lua:9317
 msgctxt "shipEnemy-comms"
 msgid "What do you want? (not that we care)"
 msgstr "What do you want? (not that we care)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9506
+#: scripts/scenario_37_unwanted_visitors.lua:9319
 msgctxt "shipEnemy-comms"
 msgid "Don't waste our time"
 msgstr "Don't waste our time"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9507
+#: scripts/scenario_37_unwanted_visitors.lua:9320
 msgctxt "shipEnemy-comms"
 msgid "Mind your own business!"
 msgstr "Mind your own business!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9517
+#: scripts/scenario_37_unwanted_visitors.lua:9330
 msgctxt "shipEnemy-comms"
 msgid "We will destroy you"
 msgstr "We will destroy you"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9520
+#: scripts/scenario_37_unwanted_visitors.lua:9333
 msgctxt "shipEnemy-comms"
 msgid "We think not. It is you who will experience destruction!"
 msgstr "We think not. It is you who will experience destruction!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9524
-#: scripts/scenario_37_unwanted_visitors.lua:9613
+#: scripts/scenario_37_unwanted_visitors.lua:9337
+#: scripts/scenario_37_unwanted_visitors.lua:9426
 msgctxt "shipEnemy-comms"
 msgid "Your feeble threats are meaningless."
 msgstr "Your feeble threats are meaningless."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9528
+#: scripts/scenario_37_unwanted_visitors.lua:9341
 msgctxt "shipEnemy-comms"
 msgid "You have no honor"
 msgstr "You have no honour"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9531
+#: scripts/scenario_37_unwanted_visitors.lua:9344
 msgctxt "shipEnemy-comms"
 msgid "Your insult has brought our wrath upon you. Prepare to die."
 msgstr "Your insult has brought our wrath upon you. Prepare to die."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9535
+#: scripts/scenario_37_unwanted_visitors.lua:9348
 msgctxt "shipEnemy-comms"
 msgid "Your comments about honor have no meaning to us"
 msgstr "Your comments about honour have no meaning to us"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9539
+#: scripts/scenario_37_unwanted_visitors.lua:9352
 msgctxt "shipEnemy-comms"
 msgid "We pity your pathetic race"
 msgstr "We pity your pathetic race"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9542
+#: scripts/scenario_37_unwanted_visitors.lua:9355
 msgctxt "shipEnemy-comms"
 msgid "Pathetic? You will regret your disparagement!"
 msgstr "Pathetic? You will regret your disparagement!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9546
+#: scripts/scenario_37_unwanted_visitors.lua:9359
 msgctxt "shipEnemy-comms"
 msgid "We don't care what you think of us"
 msgstr "We don't care what you think of us"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9552
+#: scripts/scenario_37_unwanted_visitors.lua:9365
 msgctxt "shipEnemy-comms"
 msgid "EXECUTE: SELFDESTRUCT"
 msgstr "EXECUTE: SELFDESTRUCT"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9555
+#: scripts/scenario_37_unwanted_visitors.lua:9368
 msgctxt "shipEnemy-comms"
 msgid "Rogue command received. Targeting source."
 msgstr "Rogue command received. Targeting source."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9557
+#: scripts/scenario_37_unwanted_visitors.lua:9370
 msgctxt "shipEnemy-comms"
 msgid "External command ignored."
 msgstr "External command ignored."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9560
+#: scripts/scenario_37_unwanted_visitors.lua:9373
 msgctxt "shipEnemy-comms"
 msgid "EXECUTE: AUTOSHUTDOWN"
 msgstr "EXECUTE: AUTOSHUTDOWN"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9563
+#: scripts/scenario_37_unwanted_visitors.lua:9376
 msgctxt "shipEnemy-comms"
 msgid "Target source of rogue command."
 msgstr "Target source of rogue command."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9567
+#: scripts/scenario_37_unwanted_visitors.lua:9380
 msgctxt "shipEnemy-comms"
 msgid "External command failed security check."
 msgstr "External command failed security check."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9575
+#: scripts/scenario_37_unwanted_visitors.lua:9388
 msgctxt "shipEnemy-comms"
 msgid "<Transmit 'The Itsy-Bitsy Spider' on all wavelengths>"
 msgstr "<Transmit 'The Itsy-Bitsy Spider' on all wavelengths>"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9579
+#: scripts/scenario_37_unwanted_visitors.lua:9392
 msgctxt "shipEnemy-comms"
 msgid "We do not need permission to pluck apart such an insignificant threat."
 msgstr "We do not need permission to pluck apart such an insignificant threat."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9583
+#: scripts/scenario_37_unwanted_visitors.lua:9396
 msgctxt "shipEnemy-comms"
 msgid "The hive has greater priorities than exterminating pests."
 msgstr "The hive has greater priorities than exterminating pests."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9589
+#: scripts/scenario_37_unwanted_visitors.lua:9402
 msgctxt "shipEnemy-comms"
 msgid "Your queen tastes like elderberries"
 msgstr "Your queen tastes like elderberries"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9593
+#: scripts/scenario_37_unwanted_visitors.lua:9406
 msgctxt "shipEnemy-comms"
 msgid "You will be destroyed for the honor of the hive."
 msgstr "You will be destroyed for the honour of the hive."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9597
+#: scripts/scenario_37_unwanted_visitors.lua:9410
 msgctxt "shipEnemy-comms"
 msgid "Maggots are beneath our notice."
 msgstr "Maggots are beneath our notice."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9605
+#: scripts/scenario_37_unwanted_visitors.lua:9418
 msgctxt "shipEnemy-comms"
 msgid "We will see to your destruction!"
 msgstr "We will see to your destruction!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9609
+#: scripts/scenario_37_unwanted_visitors.lua:9422
 msgctxt "shipEnemy-comms"
 msgid "Your bloodline will end here!"
 msgstr "Your bloodline will end here!"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9639
+#: scripts/scenario_37_unwanted_visitors.lua:9452
 msgctxt "trade-comms"
 msgid "Yes?"
 msgstr "Yes?"
 
-#: scripts/scenario_37_unwanted_visitors.lua:9963
+#: scripts/scenario_37_unwanted_visitors.lua:9776
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
-msgstr ""
-"Sorry, we have no time to chat with you.\n"
-"We are on an important mission."
+msgstr "Sorry, we have no time to chat with you.\nWe are on an important mission."
 
-#: scripts/scenario_37_unwanted_visitors.lua:9968
+#: scripts/scenario_37_unwanted_visitors.lua:9781
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
-msgstr ""
-"We have nothing for you.\n"
-"Good day."
+msgstr "We have nothing for you.\nGood day."
 
-#: scripts/scenario_37_unwanted_visitors.lua:10340
+#: scripts/scenario_37_unwanted_visitors.lua:10153
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr "Medical team has revived one of your repair crew"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10352
+#: scripts/scenario_37_unwanted_visitors.lua:10165
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr "Medical team has revived one of your repair crew"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10364
+#: scripts/scenario_37_unwanted_visitors.lua:10177
 msgctxt "repairCrew-msgDamageControl"
 msgid "Medical team has revived one of your repair crew"
 msgstr "Medical team has revived one of your repair crew"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10387
-#: scripts/scenario_37_unwanted_visitors.lua:10423
+#: scripts/scenario_37_unwanted_visitors.lua:10200
+#: scripts/scenario_37_unwanted_visitors.lua:10236
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr "One of your repair crew has perished"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10398
-#: scripts/scenario_37_unwanted_visitors.lua:10434
+#: scripts/scenario_37_unwanted_visitors.lua:10211
+#: scripts/scenario_37_unwanted_visitors.lua:10247
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr "One of your repair crew has perished"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10409
-#: scripts/scenario_37_unwanted_visitors.lua:10445
+#: scripts/scenario_37_unwanted_visitors.lua:10222
+#: scripts/scenario_37_unwanted_visitors.lua:10258
 msgctxt "repairCrew-msgDamageControl"
 msgid "One of your repair crew has perished"
 msgstr "One of your repair crew has perished"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10463
+#: scripts/scenario_37_unwanted_visitors.lua:10276
 msgctxt "coolant-msgEngineer"
 msgid "Damage has caused a loss of coolant"
 msgstr "Damage has caused a loss of coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10474
+#: scripts/scenario_37_unwanted_visitors.lua:10287
 msgctxt "coolant-msgEngineer+"
 msgid "Damage has caused a loss of coolant"
 msgstr "Damage has caused a loss of coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10485
+#: scripts/scenario_37_unwanted_visitors.lua:10298
 msgctxt "coolant-msgDamageControl"
 msgid "Damage has caused a loss of coolant"
 msgstr "Damage has caused a loss of coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10515
+#: scripts/scenario_37_unwanted_visitors.lua:10328
 msgctxt "coolant-buttonEngineer"
 msgid "Get Coolant"
 msgstr "Get Coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10526
+#: scripts/scenario_37_unwanted_visitors.lua:10339
 msgctxt "coolant-buttonEngineer+"
 msgid "Get Coolant"
 msgstr "Get Coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10537
+#: scripts/scenario_37_unwanted_visitors.lua:10350
 msgctxt "coolant-buttonDamageControl"
 msgid "Get Coolant"
 msgstr "Get Coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10573
+#: scripts/scenario_37_unwanted_visitors.lua:10386
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Configuring Collectors %i"
 msgstr "Configuring Collectors %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10581
+#: scripts/scenario_37_unwanted_visitors.lua:10394
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Deploying Collectors %i"
 msgstr "Deploying Collectors %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10586
+#: scripts/scenario_37_unwanted_visitors.lua:10399
 msgctxt "coolant-tabEngineer"
 msgid "Gathering Coolant"
 msgstr "Gathering Coolant"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10634
+#: scripts/scenario_37_unwanted_visitors.lua:10447
 #, lua-format
 msgctxt "marauders-shipLog"
 msgid ""
 "[%s orbiting %s currently in %s] We could use help taking care of nearby "
 "Exuari"
-msgstr ""
-"[%s orbiting %s currently in %s] We could use help taking care of nearby "
-"Exuari"
+msgstr "[%s orbiting %s currently in %s] We could use help taking care of nearby Exuari"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10645
+#: scripts/scenario_37_unwanted_visitors.lua:10458
 #, lua-format
 msgctxt "marauders-comms"
 msgid "Remove Exuari near %s"
 msgstr "Remove Exuari near %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10739
+#: scripts/scenario_37_unwanted_visitors.lua:10552
 #, lua-format
 msgctxt "DispatchOffice-shipLog"
 msgid ""
 "[%s] All station personnel thank you for your assistance. Dock with us for "
 "further orders"
-msgstr ""
-"[%s] All station personnel thank you for your assistance. Dock with us for "
-"further orders"
+msgstr "[%s] All station personnel thank you for your assistance. Dock with us for further orders"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10748
-#: scripts/scenario_37_unwanted_visitors.lua:11031
-#: scripts/scenario_37_unwanted_visitors.lua:11223
-#: scripts/scenario_37_unwanted_visitors.lua:11467
-#: scripts/scenario_37_unwanted_visitors.lua:11816
-#: scripts/scenario_37_unwanted_visitors.lua:11907
-#: scripts/scenario_37_unwanted_visitors.lua:12063
-#: scripts/scenario_37_unwanted_visitors.lua:12306
+#: scripts/scenario_37_unwanted_visitors.lua:10561
+#: scripts/scenario_37_unwanted_visitors.lua:10844
+#: scripts/scenario_37_unwanted_visitors.lua:11036
+#: scripts/scenario_37_unwanted_visitors.lua:11280
+#: scripts/scenario_37_unwanted_visitors.lua:11629
+#: scripts/scenario_37_unwanted_visitors.lua:11720
+#: scripts/scenario_37_unwanted_visitors.lua:11876
+#: scripts/scenario_37_unwanted_visitors.lua:12119
 #, lua-format
 msgctxt "orders-comms"
 msgid "Dock with %s"
 msgstr "Dock with %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10795
+#: scripts/scenario_37_unwanted_visitors.lua:10608
 msgctxt "Polly-buttonRelay"
 msgid "Polly Scan Time"
 msgstr "Polly Scan Time"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10804
+#: scripts/scenario_37_unwanted_visitors.lua:10617
 msgctxt "Polly-shipLog"
 msgid "Scan complete"
 msgstr "Scan complete"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10813
+#: scripts/scenario_37_unwanted_visitors.lua:10626
 #, lua-format
 msgctxt "Polly-shipLog"
 msgid "%.1f seconds remain to be scanned"
 msgstr "%.1f seconds remain to be scanned"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10824
+#: scripts/scenario_37_unwanted_visitors.lua:10637
 msgctxt "Polly-tabHelmTactical"
 msgid "Range"
 msgstr "Range"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10827
+#: scripts/scenario_37_unwanted_visitors.lua:10640
 #, lua-format
 msgctxt "Polly-tabHelmTactical"
 msgid "In %s"
 msgstr "In %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10836
+#: scripts/scenario_37_unwanted_visitors.lua:10649
 #, lua-format
 msgctxt "Polly-shipLog"
 msgid ""
 "[Polly Hobbs] We are in range for additional sensor readings. Gathering data "
 "now. We will need to stay in range for %s seconds to complete the sensor "
 "readings"
-msgstr ""
-"[Polly Hobbs] We are in range for additional sensor readings. Gathering data "
-"now. We will need to stay in range for %s seconds to complete the sensor "
-"readings"
+msgstr "[Polly Hobbs] We are in range for additional sensor readings. Gathering data now. We will need to stay in range for %s seconds to complete the sensor readings"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10851
+#: scripts/scenario_37_unwanted_visitors.lua:10664
 msgctxt "Polly-shipLog"
 msgid "[Polly Hobbs] The data gathering phase is complete. Analyzing data."
 msgstr "[Polly Hobbs] The data gathering phase is complete. Analyzing data."
 
-#: scripts/scenario_37_unwanted_visitors.lua:10862
+#: scripts/scenario_37_unwanted_visitors.lua:10675
 #, lua-format
 msgctxt "Polly-tabHelms&Tactical"
 msgid "Out of %s"
 msgstr "Out of %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10875
+#: scripts/scenario_37_unwanted_visitors.lua:10688
 #, lua-format
 msgctxt "Polly-shipLog"
 msgid "[Polly Hobbs] %.1f seconds remain to be scanned"
 msgstr "[Polly Hobbs] %.1f seconds remain to be scanned"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10886
+#: scripts/scenario_37_unwanted_visitors.lua:10699
 #, lua-format
 msgctxt "Polly-tabHelms&Tactical"
 msgid "%s: %i"
 msgstr "%s: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10934
+#: scripts/scenario_37_unwanted_visitors.lua:10747
 msgctxt "Polly-shipLog"
 msgid ""
 "[Polly Hobbs] Readings indicate that not only does this object not belong "
 "here physically, it seems to not belong here temporally either. Portions of "
 "it are phasing in and out of our time continuum"
-msgstr ""
-"[Polly Hobbs] Readings indicate that not only does this object not belong "
-"here physically, it seems to not belong here temporally either. Portions of "
-"it are phasing in and out of our time continuum"
+msgstr "[Polly Hobbs] Readings indicate that not only does this object not belong here physically, it seems to not belong here temporally either. Portions of it are phasing in and out of our time continuum"
 
-#: scripts/scenario_37_unwanted_visitors.lua:10997
+#: scripts/scenario_37_unwanted_visitors.lua:10810
 msgctxt "Polly-shipLog"
 msgid ""
 "[Polly Hobbs] There was a surge of chroniton particles from the artifact "
 "just before those Independent ships appeared. I think they were somehow "
 "released or transported by the artifact"
-msgstr ""
-"[Polly Hobbs] There was a surge of chroniton particles from the artifact "
-"just before those Independent ships appeared. I think they were somehow "
-"released or transported by the artifact"
+msgstr "[Polly Hobbs] There was a surge of chroniton particles from the artifact just before those Independent ships appeared. I think they were somehow released or transported by the artifact"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11018
+#: scripts/scenario_37_unwanted_visitors.lua:10831
 msgctxt "Polly-shipLog"
 msgid ""
 "[Polly Hobbs] Those ships show time signatures from history. I'm not sure "
 "why such old ships have suddenly appeared. I have gathered as much data as I "
 "can on this phenomenon. Thank you for your assistance"
-msgstr ""
-"[Polly Hobbs] Those ships show time signatures from history. I'm not sure "
-"why such old ships have suddenly appeared. I have gathered as much data as I "
-"can on this phenomenon. Thank you for your assistance"
+msgstr "[Polly Hobbs] Those ships show time signatures from history. I'm not sure why such old ships have suddenly appeared. I have gathered as much data as I can on this phenomenon. Thank you for your assistance"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11207
+#: scripts/scenario_37_unwanted_visitors.lua:11020
 #, lua-format
 msgctxt "planetologist-comms"
 msgid "Transport planetologist by docking with %s"
 msgstr "Transport planetologist by docking with %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11232
+#: scripts/scenario_37_unwanted_visitors.lua:11045
 msgctxt "planetologist-shipLog"
 msgid ""
 "Enrique Flogistan profusely thanked you as he dashed to his observation "
 "laboratory. He discussed his research on some unique properties of dilithium "
 "with your engineer before he left. Consequently, engineering has improved "
 "battery efficiency by ten percent"
-msgstr ""
-"Enrique Flogistan profusely thanked you as he dashed to his observation "
-"laboratory. He discussed his research on some unique properties of dilithium "
-"with your engineer before he left. Consequently, engineering has improved "
-"battery efficiency by ten percent"
+msgstr "Enrique Flogistan profusely thanked you as he dashed to his observation laboratory. He discussed his research on some unique properties of dilithium with your engineer before he left. Consequently, engineering has improved battery efficiency by ten percent"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11242
+#: scripts/scenario_37_unwanted_visitors.lua:11055
 msgctxt "planetologist-msgMainscreen"
 msgid "Planetologist perished"
 msgstr "Planetologist perished"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11448
+#: scripts/scenario_37_unwanted_visitors.lua:11261
 msgctxt "satellites-shipLog"
 msgid ""
 "[Engineering Technician] For helping to fix their satellites, the satellite "
 "station technicians have doubled our impulse engine's top speed"
-msgstr ""
-"[Engineering Technician] For helping to fix their satellites, the satellite "
-"station technicians have doubled our impulse engine's top speed"
+msgstr "[Engineering Technician] For helping to fix their satellites, the satellite station technicians have doubled our impulse engine's top speed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11454
-#: scripts/scenario_37_unwanted_visitors.lua:11803
+#: scripts/scenario_37_unwanted_visitors.lua:11267
+#: scripts/scenario_37_unwanted_visitors.lua:11616
 #, lua-format
 msgctxt "orders-shipLog"
 msgid "Dock with %s"
 msgstr "Dock with %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11559
+#: scripts/scenario_37_unwanted_visitors.lua:11372
 #, lua-format
 msgctxt "marauders-comms"
 msgid "Protect %s from marauding Exuari"
 msgstr "Protect %s from marauding Exuari"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11566
+#: scripts/scenario_37_unwanted_visitors.lua:11379
 #, lua-format
 msgctxt "marauders-comms"
 msgid "Protect %s in sector %s from marauding Exuari"
 msgstr "Protect %s in sector %s from marauding Exuari"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11589
-#: scripts/scenario_37_unwanted_visitors.lua:11626
-#: scripts/scenario_37_unwanted_visitors.lua:11726
-#: scripts/scenario_37_unwanted_visitors.lua:11751
-#: scripts/scenario_37_unwanted_visitors.lua:11823
+#: scripts/scenario_37_unwanted_visitors.lua:11402
+#: scripts/scenario_37_unwanted_visitors.lua:11439
+#: scripts/scenario_37_unwanted_visitors.lua:11539
+#: scripts/scenario_37_unwanted_visitors.lua:11564
+#: scripts/scenario_37_unwanted_visitors.lua:11636
 #, lua-format
 msgctxt "marauders-msgMainscreen"
 msgid "Station %s destroyed"
 msgstr "Station %s destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11651
-#: scripts/scenario_37_unwanted_visitors.lua:11684
+#: scripts/scenario_37_unwanted_visitors.lua:11464
+#: scripts/scenario_37_unwanted_visitors.lua:11497
 #, lua-format
 msgctxt "marauders-shipLog"
 msgid ""
 "[%s in %s] The Exuari are coming! We detected them on bearing %.1f from us."
-msgstr ""
-"[%s in %s] The Exuari are coming! We detected them on bearing %.1f from us."
+msgstr "[%s in %s] The Exuari are coming! We detected them on bearing %.1f from us."
 
-#: scripts/scenario_37_unwanted_visitors.lua:11795
+#: scripts/scenario_37_unwanted_visitors.lua:11608
 #, lua-format
 msgctxt "marauders-shipLog"
 msgid ""
 "[Engineering Technician] For helping against the Exuari marauders, %s has "
 "provided us details on improving our maneuvering speed."
-msgstr ""
-"[Engineering Technician] For helping against the Exuari marauders, %s has "
-"provided us details on improving our manoeuvring speed."
+msgstr "[Engineering Technician] For helping against the Exuari marauders, %s has provided us details on improving our manoeuvring speed."
 
-#: scripts/scenario_37_unwanted_visitors.lua:11849
+#: scripts/scenario_37_unwanted_visitors.lua:11662
 #, lua-format
 msgctxt "pirates-shipLog"
 msgid "%s in %s reports Exuari pirates threatening them."
 msgstr "%s in %s reports Exuari pirates threatening them."
 
-#: scripts/scenario_37_unwanted_visitors.lua:11860
+#: scripts/scenario_37_unwanted_visitors.lua:11673
 #, lua-format
 msgctxt "pirates-comms"
 msgid "Protect %s from Exuari pirates. Last reported in %s"
 msgstr "Protect %s from Exuari pirates. Last reported in %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11874
+#: scripts/scenario_37_unwanted_visitors.lua:11687
 msgctxt "pirates-msgMainscreen"
 msgid "Transport destroyed"
 msgstr "Transport destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11895
+#: scripts/scenario_37_unwanted_visitors.lua:11708
 #, lua-format
 msgctxt "pirates-shipLog"
 msgid "[%s] Thanks for dealing with those Exuari pirates"
 msgstr "[%s] Thanks for dealing with those Exuari pirates"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11944
+#: scripts/scenario_37_unwanted_visitors.lua:11757
 #, lua-format
 msgctxt "virus-shipLog"
 msgid "[%s medical quartermaster] Anti-virus loaded aboard your ship"
 msgstr "[%s medical quartermaster] Anti-virus loaded aboard your ship"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11958
+#: scripts/scenario_37_unwanted_visitors.lua:11771
 msgctxt "virus-buttonRelay"
 msgid "Virus status"
 msgstr "Virus status"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11969
+#: scripts/scenario_37_unwanted_visitors.lua:11782
 msgctxt "virus-buttonOperations"
 msgid "Virus status"
 msgstr "Virus status"
 
-#: scripts/scenario_37_unwanted_visitors.lua:11983
+#: scripts/scenario_37_unwanted_visitors.lua:11796
 #, lua-format
 msgctxt "virus-shipLog"
 msgid ""
 "[%s Medical Team] Received Anti-virus. Administering to station personnel. "
 "Thanks %s"
-msgstr ""
-"[%s Medical Team] Received Anti-virus. Administering to station personnel. "
-"Thanks %s"
+msgstr "[%s Medical Team] Received Anti-virus. Administering to station personnel. Thanks %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12003
+#: scripts/scenario_37_unwanted_visitors.lua:11816
 msgctxt "virus-msgMainscreen"
 msgid "Pandemic"
 msgstr "Pandemic"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12031
+#: scripts/scenario_37_unwanted_visitors.lua:11844
 msgctxt "virus-tabScience&Operations"
 msgid "Virus Fatality"
 msgstr "Virus Fatality"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12034
+#: scripts/scenario_37_unwanted_visitors.lua:11847
 #, lua-format
 msgctxt "virus-tabScience&Operations"
 msgid "%s: %i"
 msgstr "%s: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12040
+#: scripts/scenario_37_unwanted_visitors.lua:11853
 #, lua-format
 msgctxt "virus-tabScience&Operations"
 msgid "%s: %i:%.2i"
 msgstr "%s: %i:%.2i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12072
+#: scripts/scenario_37_unwanted_visitors.lua:11885
 #, lua-format
 msgctxt "virus-shipLog"
 msgid ""
 "Stations have been saved from the virus outbreak. Dock with %s for further "
 "orders"
-msgstr ""
-"Stations have been saved from the virus outbreak. Dock with %s for further "
-"orders"
+msgstr "Stations have been saved from the virus outbreak. Dock with %s for further orders"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12105
+#: scripts/scenario_37_unwanted_visitors.lua:11918
 msgctxt "virus-shipLog"
 msgid "First virus fatality in"
 msgstr "First virus fatality in"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12108
+#: scripts/scenario_37_unwanted_visitors.lua:11921
 #, lua-format
 msgctxt "virus-shipLog"
 msgid "%s %.f seconds."
 msgstr "%s %.f seconds."
 
-#: scripts/scenario_37_unwanted_visitors.lua:12114
+#: scripts/scenario_37_unwanted_visitors.lua:11927
 #, lua-format
 msgctxt "virus-shipLog"
 msgid "%s %i minutes."
 msgstr "%s %i minutes."
 
-#: scripts/scenario_37_unwanted_visitors.lua:12120
+#: scripts/scenario_37_unwanted_visitors.lua:11933
 msgctxt "virus-shipLog"
 msgid ". Stations needing anti-virus:"
 msgstr ". Stations needing anti-virus:"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12124
+#: scripts/scenario_37_unwanted_visitors.lua:11937
 #, lua-format
 msgctxt "virus-shipLog"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12161
+#: scripts/scenario_37_unwanted_visitors.lua:11974
 #, lua-format
 msgctxt "targetInt-comms"
 msgid "Dock with %s in %s for Exuari intelligence"
 msgstr "Dock with %s in %s for Exuari intelligence"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12170
+#: scripts/scenario_37_unwanted_visitors.lua:11983
 #, lua-format
 msgctxt "targetInt-shipLog"
 msgid "Dock with %s in %s for Exuari intelligence"
 msgstr "Dock with %s in %s for Exuari intelligence"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12181
-#: scripts/scenario_37_unwanted_visitors.lua:12199
+#: scripts/scenario_37_unwanted_visitors.lua:11994
+#: scripts/scenario_37_unwanted_visitors.lua:12012
 msgctxt "targetInt-msgMainscreen"
 msgid "Exuari destroyed station"
 msgstr "Exuari destroyed station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12210
+#: scripts/scenario_37_unwanted_visitors.lua:12023
 #, lua-format
 msgctxt "targetInt-shipLog"
 msgid ""
 "Intelligence report: the Exuari have chosen %s in %s as their next target "
 "for attack. Make sure they do not succeed"
-msgstr ""
-"Intelligence report: the Exuari have chosen %s in %s as their next target "
-"for attack. Make sure they do not succeed"
+msgstr "Intelligence report: the Exuari have chosen %s in %s as their next target for attack. Make sure they do not succeed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12224
+#: scripts/scenario_37_unwanted_visitors.lua:12037
 #, lua-format
 msgctxt "targetInt-shipLog"
 msgid "Added waypoint %i to your navigation system for %s"
 msgstr "Added waypoint %i to your navigation system for %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12299
+#: scripts/scenario_37_unwanted_visitors.lua:12112
 msgctxt "targetInt-shipLog"
 msgid "Looks like you thwarted that Exuari attack"
 msgstr "Looks like you thwarted that Exuari attack"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12317
+#: scripts/scenario_37_unwanted_visitors.lua:12130
 msgctxt "Exuari1-comms"
 msgid "Make a good showing for the Human Navy against the Exuari invasion"
 msgstr "Make a good showing for the Human Navy against the Exuari invasion"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12402
+#: scripts/scenario_37_unwanted_visitors.lua:12215
 msgctxt "Exuari2-comms"
 msgid ""
 "Find and eliminate the Exuari station that is sending all these ships after "
 "us"
-msgstr ""
-"Find and eliminate the Exuari station that is sending all these ships after "
-"us"
+msgstr "Find and eliminate the Exuari station that is sending all these ships after us"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12440
+#: scripts/scenario_37_unwanted_visitors.lua:12253
 msgctxt "Exuari2-msgMainscreen"
 msgid "Exuari stronghold destroyed"
 msgstr "Exuari stronghold destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12486
+#: scripts/scenario_37_unwanted_visitors.lua:12299
 msgctxt "Exuari3-comms"
 msgid "Survive until the game time runs out"
 msgstr "Survive until the game time runs out"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12511
+#: scripts/scenario_37_unwanted_visitors.lua:12324
 msgctxt "Exuari3-msgMainscreen"
 msgid "Survived Exuari Attacks"
 msgstr "Survived Exuari Attacks"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12564
+#: scripts/scenario_37_unwanted_visitors.lua:12377
 #, lua-format
 msgctxt "shipEnemy-incCall"
 msgid ""
 "In accordance to Exuari command directive 2257, we the Exuari Neutralization "
 "Division will eradicate %s providing maximum humor and entertainment for all "
 "observers. Live short and funny."
-msgstr ""
-"In accordance to Exuari command directive 2257, we the Exuari Neutralization "
-"Division will eradicate %s providing maximum humor and entertainment for all "
-"observers. Live short and funny."
+msgstr "In accordance to Exuari command directive 2257, we the Exuari Neutralization Division will eradicate %s providing maximum humor and entertainment for all observers. Live short and funny."
 
-#: scripts/scenario_37_unwanted_visitors.lua:12649
+#: scripts/scenario_37_unwanted_visitors.lua:12462
 #, lua-format
 msgctxt "satellites-comms"
 msgid ""
 "Satellite stations %s, %s and %s orbiting %s have been reporting periodic "
 "problems. See what you can do to help them out"
-msgstr ""
-"Satellite stations %s, %s and %s orbiting %s have been reporting periodic "
-"problems. See what you can do to help them out"
+msgstr "Satellite stations %s, %s and %s orbiting %s have been reporting periodic problems. See what you can do to help them out"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12657
+#: scripts/scenario_37_unwanted_visitors.lua:12470
 #, lua-format
 msgctxt "orders-comms"
 msgid "Fix satellites orbiting %s"
 msgstr "Fix satellites orbiting %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12667
+#: scripts/scenario_37_unwanted_visitors.lua:12480
 #, lua-format
 msgctxt "planetologist-comms"
 msgid ""
 "Planetologist Enrique Flogistan plans to study %s. However, his transport "
 "refuses to travel in the area due to increased Exuari activity. Dock with %s "
 "and transport the planetologist to %s"
-msgstr ""
-"Planetologist Enrique Flogistan plans to study %s. However, his transport "
-"refuses to travel in the area due to increased Exuari activity. Dock with %s "
-"and transport the planetologist to %s"
+msgstr "Planetologist Enrique Flogistan plans to study %s. However, his transport refuses to travel in the area due to increased Exuari activity. Dock with %s and transport the planetologist to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12674
+#: scripts/scenario_37_unwanted_visitors.lua:12487
 #, lua-format
 msgctxt "orders-comms"
 msgid "Transport planetologist from %s to %s"
 msgstr "Transport planetologist from %s to %s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12685
+#: scripts/scenario_37_unwanted_visitors.lua:12498
 #, lua-format
 msgctxt "Polly-comms"
 msgid ""
@@ -3893,172 +3543,149 @@ msgid ""
 "shows anomalous readings in this area. She lives on station %s according to "
 "her published research. Find her, get the source data and investigate. "
 "Solicit her assistance if she's willing"
-msgstr ""
-"Analysis of sightings and readings taken by civilian astronmer Polly Hobbs "
-"shows anomalous readings in this area. She lives on station %s according to "
-"her published research. Find her, get the source data and investigate. "
-"Solicit her assistance if she's willing"
+msgstr "Analysis of sightings and readings taken by civilian astronmer Polly Hobbs shows anomalous readings in this area. She lives on station %s according to her published research. Find her, get the source data and investigate. Solicit her assistance if she's willing"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12692
+#: scripts/scenario_37_unwanted_visitors.lua:12505
 #, lua-format
 msgctxt "orders-comms"
 msgid "Dock with %s to investigate astronomer's unusual data"
 msgstr "Dock with %s to investigate astronomer's unusual data"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12702
+#: scripts/scenario_37_unwanted_visitors.lua:12515
 msgctxt "marauders-comms"
 msgid ""
 "Intelligence indicates an imminent attack by the Exuari on a station in the "
 "area. Your mission is to protect the station"
-msgstr ""
-"Intelligence indicates an imminent attack by the Exuari on a station in the "
-"area. Your mission is to protect the station"
+msgstr "Intelligence indicates an imminent attack by the Exuari on a station in the area. Your mission is to protect the station"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12704
+#: scripts/scenario_37_unwanted_visitors.lua:12517
 msgctxt "orders-comms"
 msgid "Defend station from Exuari attack"
 msgstr "Defend station from Exuari attack"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12718
+#: scripts/scenario_37_unwanted_visitors.lua:12531
 msgctxt "pirates-comms"
 msgid "A transport reports Exuari pirates threatening them"
 msgstr "A transport reports Exuari pirates threatening them"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12720
+#: scripts/scenario_37_unwanted_visitors.lua:12533
 msgctxt "orders-comms"
 msgid "Protect transport from Exuari pirates"
 msgstr "Protect transport from Exuari pirates"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12728
+#: scripts/scenario_37_unwanted_visitors.lua:12541
 #, lua-format
 msgctxt "virus-comms"
 msgid ""
 "Stations %s, %s, %s, %s and %s all report outbreaks of a variant of "
 "Rathgar's space virus. %s has developed an effective anti-virus, but it "
 "needs to be delivered to all the stations quickly"
-msgstr ""
-"Stations %s, %s, %s, %s and %s all report outbreaks of a variant of "
-"Rathgar's space virus. %s has developed an effective anti-virus, but it "
-"needs to be delivered to all the stations quickly"
+msgstr "Stations %s, %s, %s, %s and %s all report outbreaks of a variant of Rathgar's space virus. %s has developed an effective anti-virus, but it needs to be delivered to all the stations quickly"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12738
+#: scripts/scenario_37_unwanted_visitors.lua:12551
 #, lua-format
 msgctxt "orders-comms"
 msgid "Dock with %s to pick up anti-virus"
 msgstr "Dock with %s to pick up anti-virus"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12747
+#: scripts/scenario_37_unwanted_visitors.lua:12560
 msgctxt "targetInt-comms"
 msgid ""
 "We've picked up intelligence on the next Exuari attack. Check your ship log "
 "for details. Protect the target station."
-msgstr ""
-"We've picked up intelligence on the next Exuari attack. Check your ship log "
-"for details. Protect the target station."
+msgstr "We've picked up intelligence on the next Exuari attack. Check your ship log for details. Protect the target station."
 
-#: scripts/scenario_37_unwanted_visitors.lua:12751
+#: scripts/scenario_37_unwanted_visitors.lua:12564
 msgctxt "orders-comms"
 msgid "Dock with designated station for Exuari intelligence"
 msgstr "Dock with designated station for Exuari intelligence"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12783
+#: scripts/scenario_37_unwanted_visitors.lua:12596
 msgctxt "msgMainscreen"
 msgid "Critical station destroyed"
 msgstr "Critical station destroyed"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12796
+#: scripts/scenario_37_unwanted_visitors.lua:12609
 msgctxt "msgMainscreen"
 msgid "Human stations destroyed: "
 msgstr "Human stations destroyed: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:12817
-#: scripts/scenario_37_unwanted_visitors.lua:12845
-#: scripts/scenario_37_unwanted_visitors.lua:12873
-#: scripts/scenario_37_unwanted_visitors.lua:12901
-#: scripts/scenario_37_unwanted_visitors.lua:12929
+#: scripts/scenario_37_unwanted_visitors.lua:12630
+#: scripts/scenario_37_unwanted_visitors.lua:12658
+#: scripts/scenario_37_unwanted_visitors.lua:12686
+#: scripts/scenario_37_unwanted_visitors.lua:12714
+#: scripts/scenario_37_unwanted_visitors.lua:12742
 #, lua-format
 msgctxt "msgMainscreen"
 msgid " (total strength: %i)"
 msgstr " (total strength: %i)"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12821
-#: scripts/scenario_37_unwanted_visitors.lua:12849
-#: scripts/scenario_37_unwanted_visitors.lua:12877
-#: scripts/scenario_37_unwanted_visitors.lua:12905
-#: scripts/scenario_37_unwanted_visitors.lua:12933
+#: scripts/scenario_37_unwanted_visitors.lua:12634
+#: scripts/scenario_37_unwanted_visitors.lua:12662
+#: scripts/scenario_37_unwanted_visitors.lua:12690
+#: scripts/scenario_37_unwanted_visitors.lua:12718
+#: scripts/scenario_37_unwanted_visitors.lua:12746
 msgctxt "msgMainscreen"
 msgid "none"
 msgstr "none"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12824
+#: scripts/scenario_37_unwanted_visitors.lua:12637
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Neutral stations destroyed: "
-msgstr ""
-"\n"
-"Neutral stations destroyed: "
+msgstr "\nNeutral stations destroyed: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:12852
+#: scripts/scenario_37_unwanted_visitors.lua:12665
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Kraylor vessels destroyed: "
-msgstr ""
-"\n"
-"Kraylor vessels destroyed: "
+msgstr "\nKraylor vessels destroyed: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:12880
+#: scripts/scenario_37_unwanted_visitors.lua:12693
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Exuari vessels destroyed: "
-msgstr ""
-"\n"
-"Exuari vessels destroyed: "
+msgstr "\nExuari vessels destroyed: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:12908
+#: scripts/scenario_37_unwanted_visitors.lua:12721
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Arlenian vessels destroyed: "
-msgstr ""
-"\n"
-"Arlenian vessels destroyed: "
+msgstr "\nArlenian vessels destroyed: "
 
-#: scripts/scenario_37_unwanted_visitors.lua:12937
+#: scripts/scenario_37_unwanted_visitors.lua:12750
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "\n"
 "Missions completed: %i"
-msgstr ""
-"\n"
-"Missions completed: %i"
+msgstr "\nMissions completed: %i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12946
+#: scripts/scenario_37_unwanted_visitors.lua:12759
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Optional missions completed: %s:%i"
 msgstr "Optional missions completed: %s:%i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12952
+#: scripts/scenario_37_unwanted_visitors.lua:12765
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s, %s:%i"
 msgstr "%s, %s:%i"
 
-#: scripts/scenario_37_unwanted_visitors.lua:12962
+#: scripts/scenario_37_unwanted_visitors.lua:12775
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "%s\n"
 "%s"
-msgstr ""
-"%s\n"
-"%s"
+msgstr "%s\n%s"
 
-#: scripts/scenario_37_unwanted_visitors.lua:13038
+#: scripts/scenario_37_unwanted_visitors.lua:12851
 msgctxt "centralcommand-incCall"
 msgid "Check with us or other friendly stations for mission orders."
 msgstr "Check with us or other friendly stations for mission orders."

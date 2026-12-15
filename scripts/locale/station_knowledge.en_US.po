@@ -1,24 +1,24 @@
-#: scripts/station_knowledge.lua:88
+#: scripts/station_knowledge.lua:90
 msgctxt "trade-comms"
 msgid " and will trade it for medicine"
 msgstr ""
 
-#: scripts/station_knowledge.lua:94
+#: scripts/station_knowledge.lua:96
 msgctxt "trade-comms"
 msgid " or food"
 msgstr ""
 
-#: scripts/station_knowledge.lua:99
+#: scripts/station_knowledge.lua:101
 msgctxt "trade-comms"
 msgid " and will trade it for food"
 msgstr ""
 
-#: scripts/station_knowledge.lua:107
+#: scripts/station_knowledge.lua:109
 msgctxt "trade-comms"
 msgid " or luxury"
 msgstr ""
 
-#: scripts/station_knowledge.lua:112
+#: scripts/station_knowledge.lua:114
 msgctxt "trade-comms"
 msgid " and will trade it for luxury"
 msgstr ""

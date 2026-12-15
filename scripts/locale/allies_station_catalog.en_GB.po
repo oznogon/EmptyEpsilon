@@ -1,13 +1,13 @@
 #: scripts/allies_station_catalog.lua:528
 msgctxt "scienceDescription-station"
 msgid "Optical Components"
-msgstr ""
+msgstr "Optical Components"
 
 #: scripts/allies_station_catalog.lua:535
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We make and supply optic components for various station and ship systems"
-msgstr ""
+msgstr "We make and supply optic components for various station and ship systems"
 
 #: scripts/allies_station_catalog.lua:539
 msgctxt "stationStory-comms"
@@ -15,19 +15,19 @@ msgid ""
 "This station continues the businesses from Earth based on the merging of "
 "several companies including Leica from Switzerland, the lens manufacturer "
 "and the Japanese advanced low carbon electronic and optic company"
-msgstr ""
+msgstr "This station continues the businesses from Earth based on the merging of several companies including Leica from Switzerland, the lens manufacturer and the Japanese advanced low carbon electronic and optic company"
 
 #: scripts/allies_station_catalog.lua:545
 msgctxt "scienceDescription-station"
 msgid "Battery and software engineering"
-msgstr ""
+msgstr "Battery and software engineering"
 
 #: scripts/allies_station_catalog.lua:552
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide high quality high capacity batteries and specialized software for "
 "all shipboard systems"
-msgstr ""
+msgstr "We provide high quality high capacity batteries and specialised software for all shipboard systems"
 
 #: scripts/allies_station_catalog.lua:556
 msgctxt "stationStory-comms"
@@ -35,34 +35,34 @@ msgid ""
 "The station is named after a fictional software engineer in a late 20th "
 "century movie depicting humanity unknowingly conquered by aliens and kept "
 "docile by software generated illusion"
-msgstr ""
+msgstr "The station is named after a fictional software engineer in a late 20th century movie depicting humanity unknowingly conquered by aliens and kept docile by software generated illusion"
 
 #: scripts/allies_station_catalog.lua:562
 msgctxt "scienceDescription-station"
 msgid "Shield and Armor Research"
-msgstr ""
+msgstr "Shield and Armour Research"
 
 #: scripts/allies_station_catalog.lua:571
 msgctxt "stationGeneralInfo-comms"
 msgid "The finest shield and armor manufacturer in the quadrant"
-msgstr ""
+msgstr "The finest shield and armour manufacturer in the quadrant"
 
 #: scripts/allies_station_catalog.lua:575
 msgctxt "stationStory-comms"
 msgid ""
 "We named this station for the pioneering spirit of the 22nd century "
 "Starfleet explorer, Captain Jonathan Archer"
-msgstr ""
+msgstr "We named this station for the pioneering spirit of the 22nd century Starfleet explorer, Captain Jonathan Archer"
 
 #: scripts/allies_station_catalog.lua:581
 msgctxt "scienceDescription-station"
 msgid "Energy and particle beam components"
-msgstr ""
+msgstr "Energy and particle beam components"
 
 #: scripts/allies_station_catalog.lua:590
 msgctxt "stationGeneralInfo-comms"
 msgid "We fabricate general and specialized components for ship beam systems"
-msgstr ""
+msgstr "We fabricate general and specialised components for ship beam systems"
 
 #: scripts/allies_station_catalog.lua:594
 msgctxt "stationStory-comms"
@@ -70,19 +70,19 @@ msgid ""
 "This station was named after Archimedes who, according to legend, used a "
 "series of adjustable focal length mirrors to focus sunlight on a Roman naval "
 "fleet invading Syracuse, setting fire to it"
-msgstr ""
+msgstr "This station was named after Archimedes who, according to legend, used a series of adjustable focal length mirrors to focus sunlight on a Roman naval fleet invading Syracuse, setting fire to it"
 
 #: scripts/allies_station_catalog.lua:600
 msgctxt "scienceDescription-station"
 msgid "Warp and Impulse engine manufacturing"
-msgstr ""
+msgstr "Warp and Impulse engine manufacturing"
 
 #: scripts/allies_station_catalog.lua:606
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We manufacture warp, impulse and jump engines for the human navy fleet as "
 "well as other independent clients on a contract basis"
-msgstr ""
+msgstr "We manufacture warp, impulse and jump engines for the human navy fleet as well as other independent clients on a contract basis"
 
 #: scripts/allies_station_catalog.lua:610
 msgctxt "stationStory-comms"
@@ -91,19 +91,19 @@ msgid ""
 "fictionlized stations that followed. The station initially constructed "
 "entire space worthy vessels. In time, it transitioned into specializeing in "
 "propulsion systems."
-msgstr ""
+msgstr "The station is named after the late 19th century astronaut as well as the fictionlized stations that followed. The station initially constructed entire space worthy vessels. In time, it transitioned into specializeing in propulsion systems."
 
 #: scripts/allies_station_catalog.lua:616
 msgctxt "scienceDescription-station"
 msgid "Training and Coordination"
-msgstr ""
+msgstr "Training and Coordination"
 
 #: scripts/allies_station_catalog.lua:622
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We train naval cadets in routine and specialized functions aboard space "
 "vessels and coordinate naval activity throughout the sector"
-msgstr ""
+msgstr "We train naval cadets in routine and specialised functions aboard space vessels and coordinate naval activity throughout the sector"
 
 #: scripts/allies_station_catalog.lua:626
 msgctxt "stationStory-comms"
@@ -113,19 +113,19 @@ msgid ""
 "later changed simply to Asimov. It started off as a stellar observatory, "
 "then became a supply stop and as it has grown has become an educational and "
 "coordination hub for the region"
-msgstr ""
+msgstr "The original station builders were fans of the late 20th century scientist and author Isaac Asimov. The station was initially named Foundation, but was later changed simply to Asimov. It started off as a stellar observatory, then became a supply stop and as it has grown has become an educational and coordination hub for the region"
 
 #: scripts/allies_station_catalog.lua:632
 msgctxt "scienceDescription-station"
 msgid "Communication components"
-msgstr ""
+msgstr "Communication components"
 
 #: scripts/allies_station_catalog.lua:640
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide a range of communication equipment and software for use aboard "
 "ships"
-msgstr ""
+msgstr "We provide a range of communication equipment and software for use aboard ships"
 
 #: scripts/allies_station_catalog.lua:644
 msgctxt "stationStory-comms"
@@ -134,17 +134,17 @@ msgid ""
 "transgalactic com link through the creative application of a quantum "
 "singularity. Station personnel often refer to the station as the Broccoli "
 "station"
-msgstr ""
+msgstr "The station is named after Reginald Barclay who established the first transgalactic com link through the creative application of a quantum singularity. Station personnel often refer to the station as the Broccoli station"
 
 #: scripts/allies_station_catalog.lua:648
 msgctxt "scienceDescription-station"
 msgid "Medical research"
-msgstr ""
+msgstr "Medical research"
 
 #: scripts/allies_station_catalog.lua:657
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and treat exotic medical conditions"
-msgstr ""
+msgstr "We research and treat exotic medical conditions"
 
 #: scripts/allies_station_catalog.lua:661
 msgctxt "stationStory-comms"
@@ -152,24 +152,24 @@ msgid ""
 "The station is named after the United States national medical research "
 "center based in Bethesda, Maryland on earth which was established in the mid "
 "20th century"
-msgstr ""
+msgstr "The station is named after the United States national medical research centre based in Bethesda, Maryland on earth which was established in the mid 20th century"
 
 #: scripts/allies_station_catalog.lua:665
 msgctxt "scienceDescription-station"
 msgid "Warp drive components"
-msgstr ""
+msgstr "Warp drive components"
 
 #: scripts/allies_station_catalog.lua:676
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide warp drive engines and components"
-msgstr ""
+msgstr "We provide warp drive engines and components"
 
 #: scripts/allies_station_catalog.lua:680
 msgctxt "stationStory-comms"
 msgid ""
 "This station is named after Chris Van Den Broeck who did some initial "
 "research into the possibility of warp drive in the late 20th century on Earth"
-msgstr ""
+msgstr "This station is named after Chris Van Den Broeck who did some initial research into the possibility of warp drive in the late 20th century on Earth"
 
 #: scripts/allies_station_catalog.lua:684
 #: scripts/allies_station_catalog.lua:1000
@@ -177,75 +177,75 @@ msgstr ""
 #: scripts/allies_station_catalog.lua:1499
 msgctxt "scienceDescription-station"
 msgid "Mining station"
-msgstr ""
+msgstr "Mining station"
 
 #: scripts/allies_station_catalog.lua:688
 msgctxt "scienceDescription-station"
 msgid "Robotic research"
-msgstr ""
+msgstr "Robotic research"
 
 #: scripts/allies_station_catalog.lua:695
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and provide robotic systems and components"
-msgstr ""
+msgstr "We research and provide robotic systems and components"
 
 #: scripts/allies_station_catalog.lua:699
 msgctxt "stationStory-comms"
 msgid ""
 "This station is named after Dr. Susan Calvin who pioneered robotic "
 "behavioral research and programming"
-msgstr ""
+msgstr "This station is named after Dr. Susan Calvin who pioneered robotic behavioural research and programming"
 
 #: scripts/allies_station_catalog.lua:705
 msgctxt "scienceDescription-station"
 msgid "Advanced Material components"
-msgstr ""
+msgstr "Advanced Material components"
 
 #: scripts/allies_station_catalog.lua:710
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We fabricate several different kinds of materials critical to various space "
 "industries like ship building, station construction and mineral extraction"
-msgstr ""
+msgstr "We fabricate several different kinds of materials critical to various space industries like ship building, station construction and mineral extraction"
 
 #: scripts/allies_station_catalog.lua:714
 msgctxt "stationStory-comms"
 msgid ""
 "We named our station after Dr. Cavor, the physicist that invented a barrier "
 "material for gravity waves - Cavorite"
-msgstr ""
+msgstr "We named our station after Dr. Cavor, the physicist that invented a barrier material for gravity waves - Cavorite"
 
 #: scripts/allies_station_catalog.lua:754
 #: scripts/allies_station_catalog.lua:1112
 msgctxt "scienceDescription-station"
 msgid "Trading station"
-msgstr ""
+msgstr "Trading station"
 
 #: scripts/allies_station_catalog.lua:759
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "Only the largest market and trading location in twenty sectors. You can find "
 "your heart's desire here"
-msgstr ""
+msgstr "Only the largest market and trading location in twenty sectors. You can find your heart's desire here"
 
 #: scripts/allies_station_catalog.lua:763
 msgctxt "stationStory-comms"
 msgid ""
 "Modeled after the early 21st century bazaar on Earth in Bangkok, Thailand. "
 "Designed and built with trade and commerce in mind"
-msgstr ""
+msgstr "Modelled after the early 21st century bazaar on Earth in Bangkok, Thailand. Designed and built with trade and commerce in mind"
 
 #: scripts/allies_station_catalog.lua:769
 msgctxt "scienceDescription-station"
 msgid "Shielded circuitry fabrication"
-msgstr ""
+msgstr "Shielded circuitry fabrication"
 
 #: scripts/allies_station_catalog.lua:781
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We make a large variety of circuits for numerous ship systems shielded from "
 "sensor detection and external control interference"
-msgstr ""
+msgstr "We make a large variety of circuits for numerous ship systems shielded from sensor detection and external control interference"
 
 #: scripts/allies_station_catalog.lua:785
 msgctxt "stationStory-comms"
@@ -253,56 +253,56 @@ msgid ""
 "Our station is named after the law which quantifies the amount of force with "
 "which stationary electrically charged particals repel or attact each other - "
 "a fundamental principle in the design of our circuits"
-msgstr ""
+msgstr "Our station is named after the law which quantifies the amount of force with which stationary electrically charged particals repel or attact each other - a fundamental principle in the design of our circuits"
 
 #: scripts/allies_station_catalog.lua:791
 #: scripts/allies_station_catalog.lua:1282
 msgctxt "scienceDescription-station"
 msgid "Impulse engine components"
-msgstr ""
+msgstr "Impulse engine components"
 
 #: scripts/allies_station_catalog.lua:803
 msgctxt "stationGeneralInfo-comms"
 msgid "We supply high quality impulse engines and parts for use aboard ships"
-msgstr ""
+msgstr "We supply high quality impulse engines and parts for use aboard ships"
 
 #: scripts/allies_station_catalog.lua:807
 msgctxt "stationStory-comms"
 msgid ""
 "This station was named after the fictional engineer, Cyrus Smith created by "
 "19th century author Jules Verne"
-msgstr ""
+msgstr "This station was named after the fictional engineer, Cyrus Smith created by 19th century author Jules Verne"
 
 #: scripts/allies_station_catalog.lua:811
 #: scripts/allies_station_catalog.lua:1125
 #: scripts/allies_station_catalog.lua:1318
 msgctxt "scienceDescription-station"
 msgid "Android components"
-msgstr ""
+msgstr "Android components"
 
 #: scripts/allies_station_catalog.lua:818
 msgctxt "stationGeneralInfo-comms"
 msgid "Supplier of android components, programming and service"
-msgstr ""
+msgstr "Supplier of android components, programming and service"
 
 #: scripts/allies_station_catalog.lua:822
 msgctxt "stationStory-comms"
 msgid ""
 "Named for Richard Deckard who inspired many of the sophisticated safety "
 "security algorithms now required for all androids"
-msgstr ""
+msgstr "Named for Richard Deckard who inspired many of the sophisticated safety security algorithms now required for all androids"
 
 #: scripts/allies_station_catalog.lua:828
 msgctxt "scienceDescription-station"
 msgid "Repulsor and Tractor Beam Components"
-msgstr ""
+msgstr "Repulsor and Tractor Beam Components"
 
 #: scripts/allies_station_catalog.lua:837
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We can meet all your pushing and pulling needs with specialized equipment "
 "custom made"
-msgstr ""
+msgstr "We can meet all your pushing and pulling needs with specialised equipment custom made"
 
 #: scripts/allies_station_catalog.lua:841
 msgctxt "stationStory-comms"
@@ -310,20 +310,20 @@ msgid ""
 "The station name comes from a short story by the 20th century author "
 "Clifford D. Simak as well as from the 19th century developer John Deere who "
 "inspired a company that makes the Earth bound equivalents of our products"
-msgstr ""
+msgstr "The station name comes from a short story by the 20th century author Clifford D. Simak as well as from the 19th century developer John Deere who inspired a company that makes the Earth bound equivalents of our products"
 
 #: scripts/allies_station_catalog.lua:845
 #: scripts/allies_station_catalog.lua:1140
 msgctxt "scienceDescription-station"
 msgid "Transporter components"
-msgstr ""
+msgstr "Transporter components"
 
 #: scripts/allies_station_catalog.lua:853
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide transporters used aboard ships as well as the components for "
 "repair and maintenance"
-msgstr ""
+msgstr "We provide transporters used aboard ships as well as the components for repair and maintenance"
 
 #: scripts/allies_station_catalog.lua:857
 msgctxt "stationStory-comms"
@@ -331,54 +331,54 @@ msgid ""
 "The station is named after the early 22nd century inventor of the "
 "transporter, Dr. Emory Erickson. This station is proud to have received the "
 "endorsement of Admiral Leonard McCoy"
-msgstr ""
+msgstr "The station is named after the early 22nd century inventor of the transporter, Dr. Emory Erickson. This station is proud to have received the endorsement of Admiral Leonard McCoy"
 
 #: scripts/allies_station_catalog.lua:861
 #: scripts/allies_station_catalog.lua:1018
 msgctxt "scienceDescription-station"
 msgid "Autodoc components"
-msgstr ""
+msgstr "Autodoc components"
 
 #: scripts/allies_station_catalog.lua:869
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide components for automated medical machinery"
-msgstr ""
+msgstr "We provide components for automated medical machinery"
 
 #: scripts/allies_station_catalog.lua:873
 msgctxt "stationStory-comms"
 msgid ""
 "The station is the evolution of the company that started automated "
 "pharmaceutical dispensing in the early 21st century on Earth in Finland"
-msgstr ""
+msgstr "The station is the evolution of the company that started automated pharmaceutical dispensing in the early 21st century on Earth in Finland"
 
 #: scripts/allies_station_catalog.lua:879
 msgctxt "scienceDescription-station"
 msgid "Nanotechnology research"
-msgstr ""
+msgstr "Nanotechnology research"
 
 #: scripts/allies_station_catalog.lua:887
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide nanites and software for a variety of ship-board systems"
-msgstr ""
+msgstr "We provide nanites and software for a variety of ship-board systems"
 
 #: scripts/allies_station_catalog.lua:891
 msgctxt "stationStory-comms"
 msgid ""
 "This station's name recognizes one of the first scientific researchers into "
 "nanotechnology, physicist Richard Feynman"
-msgstr ""
+msgstr "This station's name recognises one of the first scientific researchers into nanotechnology, physicist Richard Feynman"
 
 #: scripts/allies_station_catalog.lua:909
 #: scripts/allies_station_catalog.lua:968
 msgctxt "scienceDescription-station"
 msgid "Mining"
-msgstr ""
+msgstr "Mining"
 
 #: scripts/allies_station_catalog.lua:915
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We mine nearby asteroids for precious minerals and process them for sale"
-msgstr ""
+msgstr "We mine nearby asteroids for precious minerals and process them for sale"
 
 #: scripts/allies_station_catalog.lua:919
 msgctxt "stationStory-comms"
@@ -386,30 +386,30 @@ msgid ""
 "This station's name is inspired by a large gold mine on Earth in Indonesia. "
 "The station builders hoped to have a similar amount of minerals found "
 "amongst these asteroids"
-msgstr ""
+msgstr "This station's name is inspired by a large gold mine on Earth in Indonesia. The station builders hoped to have a similar amount of minerals found amongst these asteroids"
 
 #: scripts/allies_station_catalog.lua:925
 msgctxt "scienceDescription-station"
 msgid "Observatory and stellar mapping"
-msgstr ""
+msgstr "Observatory and stellar mapping"
 
 #: scripts/allies_station_catalog.lua:931
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We study the cosmos and map stellar phenomena. We also track moving "
 "asteroids. Look out! Just kidding"
-msgstr ""
+msgstr "We study the cosmos and map stellar phenomena. We also track moving asteroids. Look out! Just kidding"
 
 #: scripts/allies_station_catalog.lua:935
 #: scripts/allies_station_catalog.lua:1451
 msgctxt "scienceDescription-station"
 msgid "Sensor components"
-msgstr ""
+msgstr "Sensor components"
 
 #: scripts/allies_station_catalog.lua:941
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and manufacture sensor components and systems"
-msgstr ""
+msgstr "We research and manufacture sensor components and systems"
 
 #: scripts/allies_station_catalog.lua:945
 msgctxt "stationStory-comms"
@@ -417,41 +417,41 @@ msgid ""
 "The station is named after Tony Heyes the inventor of some of the earliest "
 "electromagnetic sensors in the mid 20th century on Earth in the United "
 "Kingdom to assist blind human mobility"
-msgstr ""
+msgstr "The station is named after Tony Heyes the inventor of some of the earliest electromagnetic sensors in the mid 20th century on Earth in the United Kingdom to assist blind human mobility"
 
 #: scripts/allies_station_catalog.lua:949
 msgctxt "scienceDescription-station"
 msgid "Nanite supplier"
-msgstr ""
+msgstr "Nanite supplier"
 
 #: scripts/allies_station_catalog.lua:960
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide nanites for various organic and non-organic systems"
-msgstr ""
+msgstr "We provide nanites for various organic and non-organic systems"
 
 #: scripts/allies_station_catalog.lua:964
 msgctxt "stationStory-comms"
 msgid ""
 "This station is named after the nanotechnologist Hossam Haick from the early "
 "21st century on Earth in Israel"
-msgstr ""
+msgstr "This station is named after the nanotechnologist Hossam Haick from the early 21st century on Earth in Israel"
 
 #: scripts/allies_station_catalog.lua:975
 msgctxt "stationGeneralInfo-comms"
 msgid "We mine nearby asteroids for precious minerals"
-msgstr ""
+msgstr "We mine nearby asteroids for precious minerals"
 
 #: scripts/allies_station_catalog.lua:981
 msgctxt "scienceDescription-station"
 msgid "Xenopsychology training"
-msgstr ""
+msgstr "Xenopsychology training"
 
 #: scripts/allies_station_catalog.lua:992
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We provide classes and simulation to help train diverse species in how to "
 "relate to each other"
-msgstr ""
+msgstr "We provide classes and simulation to help train diverse species in how to relate to each other"
 
 #: scripts/allies_station_catalog.lua:996
 msgctxt "stationStory-comms"
@@ -459,7 +459,7 @@ msgid ""
 "A continuation of the research initially conducted by Dr. Gennady Komov in "
 "the early 22nd century on Venus, supported by the application of these "
 "principles"
-msgstr ""
+msgstr "A continuation of the research initially conducted by Dr. Gennady Komov in the early 22nd century on Venus, supported by the application of these principles"
 
 #: scripts/allies_station_catalog.lua:1025
 msgctxt "stationGeneralInfo-comms"
@@ -467,7 +467,7 @@ msgid ""
 "We build and repair and provide components and upgrades for automated "
 "facilities designed for ships where a doctor cannot be a crew member "
 "(commonly called autodocs)"
-msgstr ""
+msgstr "We build and repair and provide components and upgrades for automated facilities designed for ships where a doctor cannot be a crew member (commonly called autodocs)"
 
 #: scripts/allies_station_catalog.lua:1029
 msgctxt "stationStory-comms"
@@ -475,17 +475,17 @@ msgid ""
 "The station is named after Dr. Lipkin who pioneered some of the research and "
 "application around robot assisted surgery in the area of partial nephrectomy "
 "for renal tumors in the early 21st century on Earth"
-msgstr ""
+msgstr "The station is named after Dr. Lipkin who pioneered some of the research and application around robot assisted surgery in the area of partial nephrectomy for renal tumors in the early 21st century on Earth"
 
 #: scripts/allies_station_catalog.lua:1035
 msgctxt "scienceDescription-station"
 msgid "Zero gravity sports and entertainment"
-msgstr ""
+msgstr "Zero gravity sports and entertainment"
 
 #: scripts/allies_station_catalog.lua:1043
 msgctxt "stationGeneralInfo-comms"
 msgid "Come take in a game or two or perhaps see a show"
-msgstr ""
+msgstr "Come take in a game or two or perhaps see a show"
 
 #: scripts/allies_station_catalog.lua:1047
 msgctxt "stationStory-comms"
@@ -493,34 +493,34 @@ msgid ""
 "Named after Madison Square Gardens from 21st century Earth, this station was "
 "designed to serve similar purposes in space - a venue for sports and "
 "entertainment"
-msgstr ""
+msgstr "Named after Madison Square Gardens from 21st century Earth, this station was designed to serve similar purposes in space - a venue for sports and entertainment"
 
 #: scripts/allies_station_catalog.lua:1051
 msgctxt "scienceDescription-station"
 msgid "Energy beam components"
-msgstr ""
+msgstr "Energy beam components"
 
 #: scripts/allies_station_catalog.lua:1058
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and manufacture energy beam components and systems"
-msgstr ""
+msgstr "We research and manufacture energy beam components and systems"
 
 #: scripts/allies_station_catalog.lua:1062
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Theodore Maiman who researched and built the "
 "first laser in the mid 20th centuryon Earth"
-msgstr ""
+msgstr "The station is named after Theodore Maiman who researched and built the first laser in the mid 20th centuryon Earth"
 
 #: scripts/allies_station_catalog.lua:1066
 msgctxt "scienceDescription-station"
 msgid "Energy Beam Components"
-msgstr ""
+msgstr "Energy Beam Components"
 
 #: scripts/allies_station_catalog.lua:1074
 msgctxt "stationGeneralInfo-comms"
 msgid "We manufacture energy beam components"
-msgstr ""
+msgstr "We manufacture energy beam components"
 
 #: scripts/allies_station_catalog.lua:1078
 msgctxt "stationStory-comms"
@@ -528,46 +528,46 @@ msgid ""
 "Station named after Guglielmo Marconi an Italian inventor from early 20th "
 "century Earth who, along with Nicolo Tesla, claimed to have invented a death "
 "ray or particle beam weapon"
-msgstr ""
+msgstr "Station named after Guglielmo Marconi an Italian inventor from early 20th century Earth who, along with Nicolo Tesla, claimed to have invented a death ray or particle beam weapon"
 
 #: scripts/allies_station_catalog.lua:1082
 msgctxt "scienceDescription-station"
 msgid "Medical Research"
-msgstr ""
+msgstr "Medical Research"
 
 #: scripts/allies_station_catalog.lua:1091
 msgctxt "stationGeneralInfo-comms"
 msgid "We research exotic diseases and other human medical conditions"
-msgstr ""
+msgstr "We research exotic diseases and other human medical conditions"
 
 #: scripts/allies_station_catalog.lua:1095
 msgctxt "stationStory-comms"
 msgid ""
 "We continue the medical work started by William Worrall Mayo in the late "
 "19th century on Earth"
-msgstr ""
+msgstr "We continue the medical work started by William Worrall Mayo in the late 19th century on Earth"
 
 #: scripts/allies_station_catalog.lua:1099
 msgctxt "scienceDescription-station"
 msgid "Exobiology research"
-msgstr ""
+msgstr "Exobiology research"
 
 #: scripts/allies_station_catalog.lua:1104
 msgctxt "stationGeneralInfo-comms"
 msgid "We study recently discovered life forms not native to Earth"
-msgstr ""
+msgstr "We study recently discovered life forms not native to Earth"
 
 #: scripts/allies_station_catalog.lua:1108
 msgctxt "stationStory-comms"
 msgid ""
 "This station was named after one the early exobiologists from mid 20th "
 "century Earth, Dr. Stanley Miller"
-msgstr ""
+msgstr "This station was named after one the early exobiologists from mid 20th century Earth, Dr. Stanley Miller"
 
 #: scripts/allies_station_catalog.lua:1117
 msgctxt "stationGeneralInfo-comms"
 msgid "Come to Muddvile for all your trade and commerce needs and desires"
-msgstr ""
+msgstr "Come to Muddvile for all your trade and commerce needs and desires"
 
 #: scripts/allies_station_catalog.lua:1121
 msgctxt "stationStory-comms"
@@ -575,47 +575,47 @@ msgid ""
 "Upon retirement, Harry Mudd started this commercial venture using his "
 "leftover inventory and extensive connections obtained while he traveled the "
 "stars as a salesman"
-msgstr ""
+msgstr "Upon retirement, Harry Mudd started this commercial venture using his leftover inventory and extensive connections obtained while he travelled the stars as a salesman"
 
 #: scripts/allies_station_catalog.lua:1132
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and manufacture android components and systems. Our design our "
 "androids to maximize their likeness to humans"
-msgstr ""
+msgstr "We research and manufacture android components and systems. Our design our androids to maximise their likeness to humans"
 
 #: scripts/allies_station_catalog.lua:1136
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after the ground breaking model of android produced by "
 "the Tyrell corporation"
-msgstr ""
+msgstr "The station is named after the ground breaking model of android produced by the Tyrell corporation"
 
 #: scripts/allies_station_catalog.lua:1152
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and fabricate high quality transporters and transporter "
 "components for use aboard ships"
-msgstr ""
+msgstr "We research and fabricate high quality transporters and transporter components for use aboard ships"
 
 #: scripts/allies_station_catalog.lua:1156
 msgctxt "stationStory-comms"
 msgid ""
 "Miles O'Brien started this business after his experience as a transporter "
 "chief"
-msgstr ""
+msgstr "Miles O'Brien started this business after his experience as a transporter chief"
 
 #: scripts/allies_station_catalog.lua:1160
 msgctxt "scienceDescription-station"
 msgid "Optical components"
-msgstr ""
+msgstr "Optical components"
 
 #: scripts/allies_station_catalog.lua:1167
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We fabricate optical lenses and related equipment as well as fiber optic "
 "cabling and components"
-msgstr ""
+msgstr "We fabricate optical lenses and related equipment as well as fibre optic cabling and components"
 
 #: scripts/allies_station_catalog.lua:1171
 msgctxt "stationStory-comms"
@@ -623,45 +623,45 @@ msgid ""
 "This station grew out of the Olympus company based on earth in the early "
 "21st century. It merged with Infinera, then bought several software "
 "comapnies before branching out into space based industry"
-msgstr ""
+msgstr "This station grew out of the Olympus company based on earth in the early 21st century. It merged with Infinera, then bought several software comapnies before branching out into space based industry"
 
 #: scripts/allies_station_catalog.lua:1175
 msgctxt "scienceDescription-station"
 msgid "Diplomatic training"
-msgstr ""
+msgstr "Diplomatic training"
 
 #: scripts/allies_station_catalog.lua:1180
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "The premeire academy for leadership and diplomacy training in the region"
-msgstr ""
+msgstr "The premeire academy for leadership and diplomacy training in the region"
 
 #: scripts/allies_station_catalog.lua:1184
 msgctxt "stationStory-comms"
 msgid ""
 "Established by the royal family so critical during the political upheaval era"
-msgstr ""
+msgstr "Established by the royal family so critical during the political upheaval era"
 
 #: scripts/allies_station_catalog.lua:1188
 msgctxt "scienceDescription-station"
 msgid "Mining and trade"
-msgstr ""
+msgstr "Mining and trade"
 
 #: scripts/allies_station_catalog.lua:1194
 msgctxt "scienceDescription-station"
 msgid "Mining and gambling"
-msgstr ""
+msgstr "Mining and gambling"
 
 #: scripts/allies_station_catalog.lua:1203
 #: scripts/allies_station_catalog.lua:1240
 msgctxt "scienceDescription-station"
 msgid "Load lifters and components"
-msgstr ""
+msgstr "Load lifters and components"
 
 #: scripts/allies_station_catalog.lua:1211
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide load lifters and components for various ship systems"
-msgstr ""
+msgstr "We provide load lifters and components for various ship systems"
 
 #: scripts/allies_station_catalog.lua:1215
 msgctxt "stationStory-comms"
@@ -671,46 +671,46 @@ msgid ""
 "expand into building and manufacturing the equipment adding innovations "
 "based on his years of experience using load lifters and their relative "
 "cousins, moisture vaporators"
-msgstr ""
+msgstr "The station is named after Lars Owen. After his extensive eperience with tempermental machinery on Tatooine, he used his subject matter expertise to expand into building and manufacturing the equipment adding innovations based on his years of experience using load lifters and their relative cousins, moisture vaporators"
 
 #: scripts/allies_station_catalog.lua:1219
 msgctxt "scienceDescription-station"
 msgid "Optic components"
-msgstr ""
+msgstr "Optic components"
 
 #: scripts/allies_station_catalog.lua:1230
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide optic components for various ship systems"
-msgstr ""
+msgstr "We provide optic components for various ship systems"
 
 #: scripts/allies_station_catalog.lua:1234
 msgctxt "stationStory-comms"
 msgid ""
 "This station is an outgrowth of the Panduit corporation started in the mid "
 "20th century on Earth in the United States"
-msgstr ""
+msgstr "This station is an outgrowth of the Panduit corporation started in the mid 20th century on Earth in the United States"
 
 #: scripts/allies_station_catalog.lua:1249
 msgctxt "stationGeneralInfo-comms"
 msgid "We provide load lifters and components"
-msgstr ""
+msgstr "We provide load lifters and components"
 
 #: scripts/allies_station_catalog.lua:1253
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Ellen Ripley who made creative and effective use "
 "of one of our load lifters when defending her ship"
-msgstr ""
+msgstr "The station is named after Ellen Ripley who made creative and effective use of one of our load lifters when defending her ship"
 
 #: scripts/allies_station_catalog.lua:1259
 msgctxt "scienceDescription-station"
 msgid "Shield components and research"
-msgstr ""
+msgstr "Shield components and research"
 
 #: scripts/allies_station_catalog.lua:1268
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and fabricate components for ship shield systems"
-msgstr ""
+msgstr "We research and fabricate components for ship shield systems"
 
 #: scripts/allies_station_catalog.lua:1272
 msgctxt "stationStory-comms"
@@ -719,36 +719,36 @@ msgid ""
 "Appleton Laboratory in the United Kingdom which conducted some preliminary "
 "research into the feasability of generating an energy shield in the late "
 "20th century"
-msgstr ""
+msgstr "This station was named after the national research institution Rutherford Appleton Laboratory in the United Kingdom which conducted some preliminary research into the feasability of generating an energy shield in the late 20th century"
 
 #: scripts/allies_station_catalog.lua:1276
 #: scripts/allies_station_catalog.lua:1633
 msgctxt "scienceDescription-station"
 msgid "Observatory"
-msgstr ""
+msgstr "Observatory"
 
 #: scripts/allies_station_catalog.lua:1291
 msgctxt "stationGeneralInfo-comms"
 msgid "We research and manufacture impulse engine components and systems"
-msgstr ""
+msgstr "We research and manufacture impulse engine components and systems"
 
 #: scripts/allies_station_catalog.lua:1295
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Roger Shawyer who built the first prototype "
 "impulse engine in the early 21st century"
-msgstr ""
+msgstr "The station is named after Roger Shawyer who built the first prototype impulse engine in the early 21st century"
 
 #: scripts/allies_station_catalog.lua:1301
 msgctxt "scienceDescription-station"
 msgid "Repulsor and tractor beam components"
-msgstr ""
+msgstr "Repulsor and tractor beam components"
 
 #: scripts/allies_station_catalog.lua:1310
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We make ship systems designed to push or pull other objects around in space"
-msgstr ""
+msgstr "We make ship systems designed to push or pull other objects around in space"
 
 #: scripts/allies_station_catalog.lua:1314
 msgctxt "stationStory-comms"
@@ -757,69 +757,69 @@ msgid ""
 "early 21st century on Earth in India. Tugboats serve a similar purpose for "
 "ocean-going vessels on earth as tractor and repulsor beams serve for space-"
 "going vessels today"
-msgstr ""
+msgstr "Our station is named Shree after one of many tugboat manufacturers in the early 21st century on Earth in India. Tugboats serve a similar purpose for ocean-going vessels on earth as tractor and repulsor beams serve for space-going vessels today"
 
 #: scripts/allies_station_catalog.lua:1325
 msgctxt "stationGeneralInfo-comms"
 msgid "We create androids and android components"
-msgstr ""
+msgstr "We create androids and android components"
 
 #: scripts/allies_station_catalog.lua:1329
 msgctxt "stationStory-comms"
 msgid ""
 "The station is named after Dr. Noonian Soong, the famous android researcher "
 "and builder"
-msgstr ""
+msgstr "The station is named after Dr. Noonian Soong, the famous android researcher and builder"
 
 #: scripts/allies_station_catalog.lua:1333
 msgctxt "scienceDescription-station"
 msgid "Logistics coordination"
-msgstr ""
+msgstr "Logistics coordination"
 
 #: scripts/allies_station_catalog.lua:1338
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We support the stations and ships in the area with planning and "
 "communication services"
-msgstr ""
+msgstr "We support the stations and ships in the area with planning and communication services"
 
 #: scripts/allies_station_catalog.lua:1342
 msgctxt "stationStory-comms"
 msgid ""
 "We recognize the influence of Starfleet Captain James Tiberius Kirk in the "
 "23rd century in our station name"
-msgstr ""
+msgstr "We recognise the influence of Starfleet Captain James Tiberius Kirk in the 23rd century in our station name"
 
 #: scripts/allies_station_catalog.lua:1348
 msgctxt "scienceDescription-station"
 msgid "Advanced material components"
-msgstr ""
+msgstr "Advanced material components"
 
 #: scripts/allies_station_catalog.lua:1353
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We create multiple types of advanced material components. Our most popular "
 "products are our filaments"
-msgstr ""
+msgstr "We create multiple types of advanced material components. Our most popular products are our filaments"
 
 #: scripts/allies_station_catalog.lua:1357
 msgctxt "stationStory-comms"
 msgid ""
 "We learned several of our critical industrial processes from the Tokra race, "
 "so we honor our fortune by naming the station after them"
-msgstr ""
+msgstr "We learned several of our critical industrial processes from the Tokra race, so we honour our fortune by naming the station after them"
 
 #: scripts/allies_station_catalog.lua:1406
 msgctxt "scienceDescription-station"
 msgid "Shield and armor components and research"
-msgstr ""
+msgstr "Shield and armour components and research"
 
 #: scripts/allies_station_catalog.lua:1415
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and make general and specialized components for ship shield and "
 "ship armor systems"
-msgstr ""
+msgstr "We research and make general and specialised components for ship shield and ship armour systems"
 
 #: scripts/allies_station_catalog.lua:1419
 msgctxt "stationStory-comms"
@@ -827,13 +827,13 @@ msgid ""
 "This station was named after one of the earliest researchers in shield "
 "technology, Alexander Toohie back when it was considered impractical to "
 "construct shields due to the physics involved."
-msgstr ""
+msgstr "This station was named after one of the earliest researchers in shield technology, Alexander Toohie back when it was considered impractical to construct shields due to the physics involved."
 
 #: scripts/allies_station_catalog.lua:1425
 #: scripts/allies_station_catalog.lua:1667
 msgctxt "scienceDescription-station"
 msgid "Ship building and maintenance facility"
-msgstr ""
+msgstr "Ship building and maintenance facility"
 
 #: scripts/allies_station_catalog.lua:1431
 msgctxt "stationGeneralInfo-comms"
@@ -842,33 +842,33 @@ msgid ""
 "naval models are researched, designed and built right here on this station. "
 "Our design goals seek to make the space faring experience as simple as "
 "possible given the tremendous capabilities of the modern naval vessel"
-msgstr ""
+msgstr "We work on all aspects of naval ship building and maintenance. Many of the naval models are researched, designed and built right here on this station. Our design goals seek to make the space faring experience as simple as possible given the tremendous capabilities of the modern naval vessel"
 
 #: scripts/allies_station_catalog.lua:1437
 msgctxt "scienceDescription-station"
 msgid "Shielded Circuitry Fabrication"
-msgstr ""
+msgstr "Shielded Circuitry Fabrication"
 
 #: scripts/allies_station_catalog.lua:1443
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We specialize in circuitry shielded from external hacking suitable for ship "
 "systems"
-msgstr ""
+msgstr "We specialise in circuitry shielded from external hacking suitable for ship systems"
 
 #: scripts/allies_station_catalog.lua:1447
 msgctxt "stationStory-comms"
 msgid ""
 "We started as an expansion from the lunar based chip manufacturer of Earth "
 "legacy Intel electronic chips"
-msgstr ""
+msgstr "We started as an expansion from the lunar based chip manufacturer of Earth legacy Intel electronic chips"
 
 #: scripts/allies_station_catalog.lua:1458
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and construct components for the most powerful and accurate "
 "sensors used aboard ships along with the software to make them easy to use"
-msgstr ""
+msgstr "We research and construct components for the most powerful and accurate sensors used aboard ships along with the software to make them easy to use"
 
 #: scripts/allies_station_catalog.lua:1462
 msgctxt "stationStory-comms"
@@ -879,61 +879,61 @@ msgid ""
 "include various sensors for space vehicles. Veloquan was the result of "
 "numerous mergers and acquisitions of several companies including Velodyne "
 "and Quanergy"
-msgstr ""
+msgstr "The Veloquan company has its roots in the manufacturing of LIDAR sensors in the early 21st century on Earth in the United States for autonomous ground-based vehicles. They expanded research and manufacturing operations to include various sensors for space vehicles. Veloquan was the result of numerous mergers and acquisitions of several companies including Velodyne and Quanergy"
 
 #: scripts/allies_station_catalog.lua:1466
 msgctxt "scienceDescription-station"
 msgid "Warp engine components"
-msgstr ""
+msgstr "Warp engine components"
 
 #: scripts/allies_station_catalog.lua:1477
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We specialize in the esoteric components necessary to make warp drives "
 "function properly"
-msgstr ""
+msgstr "We specialise in the esoteric components necessary to make warp drives function properly"
 
 #: scripts/allies_station_catalog.lua:1481
 msgctxt "stationStory-comms"
 msgid ""
 "Zefram Cochrane constructed the first warp drive in human history. We named "
 "our station after him because of the specialized warp systems work we do"
-msgstr ""
+msgstr "Zefram Cochrane constructed the first warp drive in human history. We named our station after him because of the specialised warp systems work we do"
 
 #: scripts/allies_station_catalog.lua:1486
 msgctxt "scienceDescription-station"
 msgid "Commerce and gambling"
-msgstr ""
+msgstr "Commerce and gambling"
 
 #: scripts/allies_station_catalog.lua:1495
 msgctxt "stationGeneralInfo-comms"
 msgid "Come play some games and shop. House take does not exceed 4 percent"
-msgstr ""
+msgstr "Come play some games and shop. House take does not exceed 4 percent"
 
 #: scripts/allies_station_catalog.lua:1508
 msgctxt "scienceDescription-station"
 msgid "Casino and Gambling"
-msgstr ""
+msgstr "Casino and Gambling"
 
 #: scripts/allies_station_catalog.lua:1516
 msgctxt "scienceDescription-station"
 msgid "Gambling and resupply"
-msgstr ""
+msgstr "Gambling and resupply"
 
 #: scripts/allies_station_catalog.lua:1525
 msgctxt "stationGeneralInfo-comms"
 msgid "Relax and meet some interesting players"
-msgstr ""
+msgstr "Relax and meet some interesting players"
 
 #: scripts/allies_station_catalog.lua:1531
 msgctxt "scienceDescription-station"
 msgid "Commerce and recreation"
-msgstr ""
+msgstr "Commerce and recreation"
 
 #: scripts/allies_station_catalog.lua:1538
 msgctxt "scienceDescription-station"
 msgid "Xenopsychology research"
-msgstr ""
+msgstr "Xenopsychology research"
 
 #: scripts/allies_station_catalog.lua:1547
 #: scripts/allies_station_catalog.lua:1558
@@ -941,49 +941,49 @@ msgstr ""
 #: scripts/allies_station_catalog.lua:1672
 msgctxt "scienceDescription-station"
 msgid "Resupply"
-msgstr ""
+msgstr "Resupply"
 
 #: scripts/allies_station_catalog.lua:1562
 msgctxt "scienceDescription-station"
 msgid "Textiles and fashion"
-msgstr ""
+msgstr "Textiles and fashion"
 
 #: scripts/allies_station_catalog.lua:1572
 msgctxt "scienceDescription-station"
 msgid "Stress Psychology Research"
-msgstr ""
+msgstr "Stress Psychology Research"
 
 #: scripts/allies_station_catalog.lua:1581
 msgctxt "scienceDescription-station"
 msgid "Low gravity research"
-msgstr ""
+msgstr "Low gravity research"
 
 #: scripts/allies_station_catalog.lua:1594
 msgctxt "stationGeneralInfo-comms"
 msgid "Get your energy here! Grab a drink before you go!"
-msgstr ""
+msgstr "Get your energy here! Grab a drink before you go!"
 
 #: scripts/allies_station_catalog.lua:1600
 msgctxt "scienceDescription-station"
 msgid "Research Lab and Observatory"
-msgstr ""
+msgstr "Research Lab and Observatory"
 
 #: scripts/allies_station_catalog.lua:1609
 msgctxt "scienceDescription-station"
 msgid "Biotech research"
-msgstr ""
+msgstr "Biotech research"
 
 #: scripts/allies_station_catalog.lua:1619
 msgctxt "scienceDescription-station"
 msgid "Routine maintenance and entertainment"
-msgstr ""
+msgstr "Routine maintenance and entertainment"
 
 #: scripts/allies_station_catalog.lua:1625
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "Stop by for repairs. Take in one of our juggling shows featuring the four-"
 "armed Skandars"
-msgstr ""
+msgstr "Stop by for repairs. Take in one of our juggling shows featuring the four-armed Skandars"
 
 #: scripts/allies_station_catalog.lua:1629
 msgctxt "stationStory-comms"
@@ -991,21 +991,21 @@ msgid ""
 "The nomadic Skandars have set up at this station to practice their "
 "entertainment and maintenance skills as well as build a community where "
 "Skandars can relax"
-msgstr ""
+msgstr "The nomadic Skandars have set up at this station to practice their entertainment and maintenance skills as well as build a community where Skandars can relax"
 
 #: scripts/allies_station_catalog.lua:1643
 msgctxt "scienceDescription-station"
 msgid "Automated weapons systems"
-msgstr ""
+msgstr "Automated weapons systems"
 
 #: scripts/allies_station_catalog.lua:1653
 msgctxt "stationGeneralInfo-comms"
 msgid ""
 "We research and create automated weapons systems to improve ship combat "
 "capability"
-msgstr ""
+msgstr "We research and create automated weapons systems to improve ship combat capability"
 
 #: scripts/allies_station_catalog.lua:1657
 msgctxt "scienceDescription-station"
 msgid "Biotechnology research"
-msgstr ""
+msgstr "Biotechnology research"

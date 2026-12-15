@@ -105,146 +105,146 @@ msgctxt "Enemies"
 msgid "Hard set of enemies"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:117
+#: scripts/scenario_38_allies_and_enemies.lua:118
 msgctxt "buttonGM"
 msgid "Mining"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:119
+#: scripts/scenario_38_allies_and_enemies.lua:120
 msgctxt "buttonGM"
 msgid "Admiral"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:121
+#: scripts/scenario_38_allies_and_enemies.lua:122
 msgctxt "buttonGM"
 msgid "Doomsday"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:123
+#: scripts/scenario_38_allies_and_enemies.lua:124
 msgctxt "buttonGM"
 msgid "+Spawn Ship(s)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1064
+#: scripts/scenario_38_allies_and_enemies.lua:858
 msgctxt "gossip-comms"
 msgid ""
 "I hear the head of operations has a thing for his administrative assistant"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1071
+#: scripts/scenario_38_allies_and_enemies.lua:865
 msgctxt "gossip-comms"
 msgid "My mining friends tell me Krak or Kruk is about to strike it rich"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1078
+#: scripts/scenario_38_allies_and_enemies.lua:872
 msgctxt "gossip-comms"
 msgid ""
 "Did you know you can usually hire replacement repair crew cheaper at "
 "friendly stations?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1085
+#: scripts/scenario_38_allies_and_enemies.lua:879
 msgctxt "gossip-comms"
 msgid ""
 "Under their uniforms, the Kraylors have an extra appendage. I wonder what "
 "they use it for"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1092
+#: scripts/scenario_38_allies_and_enemies.lua:886
 msgctxt "gossip-comms"
 msgid ""
 "The Kraylors may be human navy enemies, but they make some mighty fine BBQ "
 "Mynock"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1099
+#: scripts/scenario_38_allies_and_enemies.lua:893
 msgctxt "gossip-comms"
 msgid ""
 "The Kraylors and the Ktlitans may be nearing a cease fire from what I hear. "
 "That'd be bad news for us"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1106
+#: scripts/scenario_38_allies_and_enemies.lua:900
 msgctxt "gossip-comms"
 msgid ""
 "Docking bay 7 has interesting mind altering substances for sale, but they're "
 "monitored between 1900 and 2300"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1113
+#: scripts/scenario_38_allies_and_enemies.lua:907
 msgctxt "gossip-comms"
 msgid ""
 "Watch the sky tonight in quadrant J around 2243. It should be spectacular"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1120
+#: scripts/scenario_38_allies_and_enemies.lua:914
 msgctxt "gossip-comms"
 msgid ""
 "I think the shuttle pilot has a tame miniature Ktlitan caged in his "
 "quarters. Sometimes I hear it at night"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1127
+#: scripts/scenario_38_allies_and_enemies.lua:921
 msgctxt "gossip-comms"
 msgid ""
 "Did you hear the screaming chase in the corridors on level 4 last night? "
 "Three Kraylors were captured and put in the brig"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1134
+#: scripts/scenario_38_allies_and_enemies.lua:928
 msgctxt "gossip-comms"
 msgid ""
 "Rumor has it that the two Lichten brothers are on the verge of a new "
 "discovery. And it's not another wine flavor either"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1657
+#: scripts/scenario_38_allies_and_enemies.lua:1451
 msgctxt "ZoneLabelDescription-faction"
 msgid "Human"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1660
+#: scripts/scenario_38_allies_and_enemies.lua:1454
 msgctxt "ZoneLabelDescription-faction"
 msgid "Arlenian"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1663
+#: scripts/scenario_38_allies_and_enemies.lua:1457
 msgctxt "ZoneLabelDescription-faction"
 msgid "Kraylor"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:1666
+#: scripts/scenario_38_allies_and_enemies.lua:1460
 msgctxt "ZoneLabelDescription-faction"
 msgid "Exuari"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2342
-#: scripts/scenario_38_allies_and_enemies.lua:3574
+#: scripts/scenario_38_allies_and_enemies.lua:2136
+#: scripts/scenario_38_allies_and_enemies.lua:3368
 msgctxt "doomsday-comms"
 msgid "Tell me about Gregory Unruh"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2347
+#: scripts/scenario_38_allies_and_enemies.lua:2141
 msgctxt "doomsday-comms"
 msgid "He's a retired scientist here. He's on C deck if you'd like to visit"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2351
+#: scripts/scenario_38_allies_and_enemies.lua:2145
 msgctxt "doomsday-comms"
 msgid "Visit Gregory Unruh on C deck"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2356
+#: scripts/scenario_38_allies_and_enemies.lua:2150
 msgctxt "doomsday-comms"
 msgid "[Gregory Unruh] What can I do for you?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2362
+#: scripts/scenario_38_allies_and_enemies.lua:2156
 msgctxt "doomsday-comms"
 msgid "We need your plans for a doomsday device defense mechanism"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2368
+#: scripts/scenario_38_allies_and_enemies.lua:2162
 msgctxt "doomsday-comms"
 msgid ""
 "Ah, I see someone is taking my research seriously. Here is my incomplete "
@@ -252,81 +252,81 @@ msgid ""
 "still required."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2384
-#: scripts/scenario_38_allies_and_enemies.lua:3600
+#: scripts/scenario_38_allies_and_enemies.lua:2178
+#: scripts/scenario_38_allies_and_enemies.lua:3394
 msgctxt "doctor-comms"
 msgid "Tell me about Morrigan Thultris"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2387
+#: scripts/scenario_38_allies_and_enemies.lua:2181
 msgctxt "doctor-comms"
 msgid "She does medical research here"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2390
+#: scripts/scenario_38_allies_and_enemies.lua:2184
 msgctxt "doctor-comms"
 msgid "May I speak with her?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2395
+#: scripts/scenario_38_allies_and_enemies.lua:2189
 msgctxt "doctor-comms"
 msgid ""
 "She won't come to the communications nexus, but you may visit her in her "
 "quarters"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2399
+#: scripts/scenario_38_allies_and_enemies.lua:2193
 msgctxt "doctor-comms"
 msgid "Visit Dr. Thultris"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2404
+#: scripts/scenario_38_allies_and_enemies.lua:2198
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Who is it?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2411
+#: scripts/scenario_38_allies_and_enemies.lua:2205
 #, lua-format
 msgctxt "doctor-comms"
 msgid "I am an officer from the Human Navy ship, %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2419
+#: scripts/scenario_38_allies_and_enemies.lua:2213
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "What do you want?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2425
+#: scripts/scenario_38_allies_and_enemies.lua:2219
 msgctxt "doctor-comms"
 msgid "We need your help"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2436
+#: scripts/scenario_38_allies_and_enemies.lua:2230
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "With what?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2442
-#: scripts/scenario_38_allies_and_enemies.lua:2708
-#: scripts/scenario_38_allies_and_enemies.lua:2859
-#: scripts/scenario_38_allies_and_enemies.lua:2992
-#: scripts/scenario_38_allies_and_enemies.lua:3125
+#: scripts/scenario_38_allies_and_enemies.lua:2236
+#: scripts/scenario_38_allies_and_enemies.lua:2502
+#: scripts/scenario_38_allies_and_enemies.lua:2653
+#: scripts/scenario_38_allies_and_enemies.lua:2786
+#: scripts/scenario_38_allies_and_enemies.lua:2919
 msgctxt "doctor-comms"
 msgid "Grab Dr. Thultris"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2452
-#: scripts/scenario_38_allies_and_enemies.lua:2585
-#: scripts/scenario_38_allies_and_enemies.lua:2718
-#: scripts/scenario_38_allies_and_enemies.lua:2869
-#: scripts/scenario_38_allies_and_enemies.lua:3002
-#: scripts/scenario_38_allies_and_enemies.lua:3135
+#: scripts/scenario_38_allies_and_enemies.lua:2246
+#: scripts/scenario_38_allies_and_enemies.lua:2379
+#: scripts/scenario_38_allies_and_enemies.lua:2512
+#: scripts/scenario_38_allies_and_enemies.lua:2663
+#: scripts/scenario_38_allies_and_enemies.lua:2796
+#: scripts/scenario_38_allies_and_enemies.lua:2929
 msgctxt "doctor-comms"
 msgid ""
 "As you pull her down the corridor back to the ship, explaining why you've "
@@ -334,22 +334,22 @@ msgid ""
 "convinced of the urgency of the situation"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2463
-#: scripts/scenario_38_allies_and_enemies.lua:2596
-#: scripts/scenario_38_allies_and_enemies.lua:2729
-#: scripts/scenario_38_allies_and_enemies.lua:2880
-#: scripts/scenario_38_allies_and_enemies.lua:3013
-#: scripts/scenario_38_allies_and_enemies.lua:3146
+#: scripts/scenario_38_allies_and_enemies.lua:2257
+#: scripts/scenario_38_allies_and_enemies.lua:2390
+#: scripts/scenario_38_allies_and_enemies.lua:2523
+#: scripts/scenario_38_allies_and_enemies.lua:2674
+#: scripts/scenario_38_allies_and_enemies.lua:2807
+#: scripts/scenario_38_allies_and_enemies.lua:2940
 msgctxt "doctor-comms"
 msgid "She slams the door in your face as you reach for her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2474
+#: scripts/scenario_38_allies_and_enemies.lua:2268
 msgctxt "doctor-comms"
 msgid "A dying patient needs your expertise"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2488
+#: scripts/scenario_38_allies_and_enemies.lua:2282
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] Then let's get going to help the patient\n"
@@ -357,19 +357,19 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2499
+#: scripts/scenario_38_allies_and_enemies.lua:2293
 msgctxt "doctor-comms"
 msgid ""
 "People die all the time\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2510
+#: scripts/scenario_38_allies_and_enemies.lua:2304
 msgctxt "doctor-comms"
 msgid "An Arlenian Admiral shows symptoms like those you published"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2524
+#: scripts/scenario_38_allies_and_enemies.lua:2318
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] Take me to the admiral\n"
@@ -377,43 +377,43 @@ msgid ""
 "As you both return to the ship, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2535
+#: scripts/scenario_38_allies_and_enemies.lua:2329
 msgctxt "doctor-comms"
 msgid ""
 "An Arlenian Admiral? Who cares!\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2547
+#: scripts/scenario_38_allies_and_enemies.lua:2341
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Go away, I'm busy"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2558
+#: scripts/scenario_38_allies_and_enemies.lua:2352
 msgctxt "doctor-comms"
 msgid "Medical team suggested your research for a patient"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2569
+#: scripts/scenario_38_allies_and_enemies.lua:2363
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "How does my research apply to a patient?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2575
+#: scripts/scenario_38_allies_and_enemies.lua:2369
 msgctxt "Doctor-comms"
 msgid "Grab Dr. Thultris"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2607
+#: scripts/scenario_38_allies_and_enemies.lua:2401
 msgctxt "doctor-comms"
 msgid "The symptoms closely correlate to your research"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2621
+#: scripts/scenario_38_allies_and_enemies.lua:2415
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] I think I can help\n"
@@ -421,19 +421,19 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2632
+#: scripts/scenario_38_allies_and_enemies.lua:2426
 msgctxt "doctor-comms"
 msgid ""
 "Let me know what happens with the patient\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2643
+#: scripts/scenario_38_allies_and_enemies.lua:2437
 msgctxt "doctor-comms"
 msgid "Your research may save an Arlenian Admiral's life"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2657
+#: scripts/scenario_38_allies_and_enemies.lua:2451
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] I would love to apply my research\n"
@@ -441,38 +441,38 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2668
+#: scripts/scenario_38_allies_and_enemies.lua:2462
 msgctxt "doctor-comms"
 msgid ""
 "Diplomacy and military matters bore me\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2680
+#: scripts/scenario_38_allies_and_enemies.lua:2474
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "That's nice. Leave me alone"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2691
+#: scripts/scenario_38_allies_and_enemies.lua:2485
 msgctxt "doctor-comms"
 msgid "Arlenian with an unusual disease is near death"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2702
+#: scripts/scenario_38_allies_and_enemies.lua:2496
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "Why come to me?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2740
+#: scripts/scenario_38_allies_and_enemies.lua:2534
 msgctxt "doctor-comms"
 msgid "The Arlenian medical team referred us to you"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2754
+#: scripts/scenario_38_allies_and_enemies.lua:2548
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] Nice to be recognized outside of human space\n"
@@ -480,19 +480,19 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2765
+#: scripts/scenario_38_allies_and_enemies.lua:2559
 msgctxt "doctor-comms"
 msgid ""
 "What do the Arlenians know?\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2776
+#: scripts/scenario_38_allies_and_enemies.lua:2570
 msgctxt "doctor-comms"
 msgid "Your research accurately describes the symptoms"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2790
+#: scripts/scenario_38_allies_and_enemies.lua:2584
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] I would like to see the patient\n"
@@ -500,72 +500,72 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2801
+#: scripts/scenario_38_allies_and_enemies.lua:2595
 msgctxt "doctor-comms"
 msgid ""
 "Coincidental, I'm sure\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2813
+#: scripts/scenario_38_allies_and_enemies.lua:2607
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "My condolences. Goodbye"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2822
-#: scripts/scenario_38_allies_and_enemies.lua:3239
-#: scripts/scenario_38_allies_and_enemies.lua:3244
-#: scripts/scenario_38_allies_and_enemies.lua:3247
-#: scripts/scenario_38_allies_and_enemies.lua:3250
-#: scripts/scenario_38_allies_and_enemies.lua:3310
-#: scripts/scenario_38_allies_and_enemies.lua:3342
+#: scripts/scenario_38_allies_and_enemies.lua:2616
+#: scripts/scenario_38_allies_and_enemies.lua:3033
+#: scripts/scenario_38_allies_and_enemies.lua:3038
+#: scripts/scenario_38_allies_and_enemies.lua:3041
+#: scripts/scenario_38_allies_and_enemies.lua:3044
+#: scripts/scenario_38_allies_and_enemies.lua:3104
+#: scripts/scenario_38_allies_and_enemies.lua:3136
+#: scripts/scenario_38_allies_and_enemies.lua:3179
+#: scripts/scenario_38_allies_and_enemies.lua:3182
+#: scripts/scenario_38_allies_and_enemies.lua:3275
+#: scripts/scenario_38_allies_and_enemies.lua:3303
+#: scripts/scenario_38_allies_and_enemies.lua:3343
+#: scripts/scenario_38_allies_and_enemies.lua:3362
 #: scripts/scenario_38_allies_and_enemies.lua:3385
 #: scripts/scenario_38_allies_and_enemies.lua:3388
-#: scripts/scenario_38_allies_and_enemies.lua:3481
-#: scripts/scenario_38_allies_and_enemies.lua:3509
-#: scripts/scenario_38_allies_and_enemies.lua:3549
-#: scripts/scenario_38_allies_and_enemies.lua:3568
-#: scripts/scenario_38_allies_and_enemies.lua:3591
-#: scripts/scenario_38_allies_and_enemies.lua:3594
-#: scripts/scenario_38_allies_and_enemies.lua:3627
-#: scripts/scenario_38_allies_and_enemies.lua:3630
-#: scripts/scenario_38_allies_and_enemies.lua:3633
-#: scripts/scenario_38_allies_and_enemies.lua:3651
+#: scripts/scenario_38_allies_and_enemies.lua:3421
+#: scripts/scenario_38_allies_and_enemies.lua:3424
+#: scripts/scenario_38_allies_and_enemies.lua:3427
+#: scripts/scenario_38_allies_and_enemies.lua:3445
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2830
+#: scripts/scenario_38_allies_and_enemies.lua:2624
 msgctxt "doctor-comms"
 msgid "I am an admirer of your research and have questions"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2836
+#: scripts/scenario_38_allies_and_enemies.lua:2630
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Really? What is it about my research you admire?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2842
+#: scripts/scenario_38_allies_and_enemies.lua:2636
 msgctxt "doctor-comms"
 msgid "The depth of your most recent publication"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2853
+#: scripts/scenario_38_allies_and_enemies.lua:2647
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "Why does this research interest you?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2891
+#: scripts/scenario_38_allies_and_enemies.lua:2685
 msgctxt "doctor-comms"
 msgid "I know of a patient that might benefit"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2905
+#: scripts/scenario_38_allies_and_enemies.lua:2699
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] Those are rare. May I see the patient?\n"
@@ -573,19 +573,19 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2916
+#: scripts/scenario_38_allies_and_enemies.lua:2710
 msgctxt "doctor-comms"
 msgid ""
 "My research is unlikely to apply\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2927
+#: scripts/scenario_38_allies_and_enemies.lua:2721
 msgctxt "doctor-comms"
 msgid "Your research could help a sick Arlenian Admiral"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2941
+#: scripts/scenario_38_allies_and_enemies.lua:2735
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] I would like to see my research in the Arlenian context\n"
@@ -593,39 +593,39 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2952
+#: scripts/scenario_38_allies_and_enemies.lua:2746
 msgctxt "doctor-comms"
 msgid ""
 "I don't think it applies to Arlenians\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2964
+#: scripts/scenario_38_allies_and_enemies.lua:2758
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Publish a review and we'll talk"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2975
+#: scripts/scenario_38_allies_and_enemies.lua:2769
 msgctxt "doctor-comms"
 msgid "The breadth of knowledge you demonstrate"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:2986
+#: scripts/scenario_38_allies_and_enemies.lua:2780
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "I doubt that. Why are you *really* here?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3024
+#: scripts/scenario_38_allies_and_enemies.lua:2818
 msgctxt "doctor-comms"
 msgid "We need your help with a dying Arlenian Admiral"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3038
-#: scripts/scenario_38_allies_and_enemies.lua:3171
+#: scripts/scenario_38_allies_and_enemies.lua:2832
+#: scripts/scenario_38_allies_and_enemies.lua:2965
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] Why didn't you say so? Of course I'll help\n"
@@ -633,19 +633,19 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3049
+#: scripts/scenario_38_allies_and_enemies.lua:2843
 msgctxt "doctor-comms"
 msgid ""
 "Your first story was better\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3060
+#: scripts/scenario_38_allies_and_enemies.lua:2854
 msgctxt "doctor-comms"
 msgid "An Arlenian medical team thinks you can help a dying patient"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3074
+#: scripts/scenario_38_allies_and_enemies.lua:2868
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] That's reasonable. Let's go\n"
@@ -653,50 +653,50 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3085
+#: scripts/scenario_38_allies_and_enemies.lua:2879
 msgctxt "doctor-comms"
 msgid ""
 "I'm not concerned with Arlenian patients\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3097
+#: scripts/scenario_38_allies_and_enemies.lua:2891
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Faint praise insults me. Go away"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3108
+#: scripts/scenario_38_allies_and_enemies.lua:2902
 msgctxt "doctor-comms"
 msgid "Your superb publication presentation"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3119
+#: scripts/scenario_38_allies_and_enemies.lua:2913
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris opens her door]\n"
 "Ha! Is that why you're here?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3157
+#: scripts/scenario_38_allies_and_enemies.lua:2951
 msgctxt "doctor-comms"
 msgid "Not really. We need your help"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3182
+#: scripts/scenario_38_allies_and_enemies.lua:2976
 msgctxt "doctor-comms"
 msgid ""
 "I'm sorry, but I'm too busy right now\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3193
+#: scripts/scenario_38_allies_and_enemies.lua:2987
 msgctxt "doctor-comms"
 msgid "Of course! I've got a case study for you to examine"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3207
+#: scripts/scenario_38_allies_and_enemies.lua:3001
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris] An application for my research?! Goody Goody!\n"
@@ -704,81 +704,81 @@ msgid ""
 "As you both return, you explain the situation to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3218
+#: scripts/scenario_38_allies_and_enemies.lua:3012
 msgctxt "doctor-comms"
 msgid ""
 "Sounds interesting, but not right now, thanks\n"
 "[Dr. Thultris closes her door]"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3230
+#: scripts/scenario_38_allies_and_enemies.lua:3024
 msgctxt "doctor-comms"
 msgid ""
 "[Dr. Thultris behind closed quarters door]\n"
 "Get a writing advisor and get out of here"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3258
+#: scripts/scenario_38_allies_and_enemies.lua:3052
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "Tell me about %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3269
+#: scripts/scenario_38_allies_and_enemies.lua:3063
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "Never heard of %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3276
+#: scripts/scenario_38_allies_and_enemies.lua:3070
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "%s died last week. The funeral was yesterday"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3284
+#: scripts/scenario_38_allies_and_enemies.lua:3078
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "%s? Who's %s? There's nobody here named %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3294
+#: scripts/scenario_38_allies_and_enemies.lua:3088
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "We don't talk about %s. They are gone and good riddance"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3302
+#: scripts/scenario_38_allies_and_enemies.lua:3096
 #, lua-format
 msgctxt "characterInfo-comms"
 msgid "I think %s moved away"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3319
-#: scripts/scenario_38_allies_and_enemies.lua:3561
+#: scripts/scenario_38_allies_and_enemies.lua:3113
+#: scripts/scenario_38_allies_and_enemies.lua:3355
 msgctxt "path-comms"
 msgid "Where is Bespin?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3329
+#: scripts/scenario_38_allies_and_enemies.lua:3123
 #, lua-format
 msgctxt "path-comms"
 msgid "Bespin is in %s and enemies are within 30U of Cloud City"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3337
-#: scripts/scenario_38_allies_and_enemies.lua:3564
+#: scripts/scenario_38_allies_and_enemies.lua:3131
+#: scripts/scenario_38_allies_and_enemies.lua:3358
 #, lua-format
 msgctxt "path-comms"
 msgid "Bespin is in %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3352
+#: scripts/scenario_38_allies_and_enemies.lua:3146
 msgctxt "explainGoods-comms"
 msgid "No tutorial covered goods or cargo. Explain"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3358
+#: scripts/scenario_38_allies_and_enemies.lua:3152
 msgctxt "explainGoods-comms"
 msgid ""
 "Different types of cargo or goods may be obtained from stations, freighters "
@@ -789,27 +789,27 @@ msgid ""
 "(typically food, medicine or luxury)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3364
+#: scripts/scenario_38_allies_and_enemies.lua:3158
 msgctxt "explainGoodsComponent-comms"
 msgid "Explain the component goods"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3369
+#: scripts/scenario_38_allies_and_enemies.lua:3163
 msgctxt "explainGoodsMineral-comms"
 msgid "Explain the mineral goods"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3373
+#: scripts/scenario_38_allies_and_enemies.lua:3167
 msgctxt "explainGoodsTrade-comms"
 msgid "Explain the trade goods"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3377
+#: scripts/scenario_38_allies_and_enemies.lua:3171
 msgctxt "explainGoodsVapor-comms"
 msgid "Explain vapor goods"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3382
+#: scripts/scenario_38_allies_and_enemies.lua:3176
 msgctxt "explainGoodsVapor-comms"
 msgid ""
 "On rare occasions, the system cannot determine an appropriate good. In that "
@@ -821,49 +821,49 @@ msgid ""
 "satisfied in some other fashion."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3397
+#: scripts/scenario_38_allies_and_enemies.lua:3191
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians use impulse components to fix or enhance impulse engines or "
 "related impulse systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3401
+#: scripts/scenario_38_allies_and_enemies.lua:3195
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers use warp components to fix or enhance warp engines, warp cores and/"
 "or other related warp technology based systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3405
+#: scripts/scenario_38_allies_and_enemies.lua:3199
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians use shield components to enhance or fix shield capacitors, "
 "shield charging systems and other shield or energy field generation systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3409
+#: scripts/scenario_38_allies_and_enemies.lua:3203
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers and technicians use tractor components to repair or enhance "
 "systems designed to pull objects towards the ship."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3413
+#: scripts/scenario_38_allies_and_enemies.lua:3207
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians use repulsor components to repair or enhance systems designed to "
 "move objects away from the ship."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3417
+#: scripts/scenario_38_allies_and_enemies.lua:3211
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers and weapon systems repair specialists use beam components to fix, "
 "improve and/or tune beam weapons or related beam systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3421
+#: scripts/scenario_38_allies_and_enemies.lua:3215
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Repair crew use optic components in a variety of ship systems. Optic "
@@ -871,7 +871,7 @@ msgid ""
 "systems"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3425
+#: scripts/scenario_38_allies_and_enemies.lua:3219
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers often use robotic components to facilitate missile loading. Other "
@@ -879,14 +879,14 @@ msgid ""
 "preparation, automated repair systems, etc."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3429
+#: scripts/scenario_38_allies_and_enemies.lua:3223
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Some of the esoteric ship systems have specialized material requirements. "
 "These are typically satisfied with a filament component of some kind"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3433
+#: scripts/scenario_38_allies_and_enemies.lua:3227
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers use transporter components to fix systems designed to move objects "
@@ -894,7 +894,7 @@ msgid ""
 "rollers to atomic disassembly and reassembly."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3437
+#: scripts/scenario_38_allies_and_enemies.lua:3231
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Repair crew use sensor components to fix or repair those systems that "
@@ -902,7 +902,7 @@ msgid ""
 "around the ship."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3441
+#: scripts/scenario_38_allies_and_enemies.lua:3235
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians use communication components to fix the various systems used to "
@@ -910,7 +910,7 @@ msgid ""
 "console."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3445
+#: scripts/scenario_38_allies_and_enemies.lua:3239
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians use autodoc components to repair or maintain the automated "
@@ -918,7 +918,7 @@ msgid ""
 "medical staff."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3449
+#: scripts/scenario_38_allies_and_enemies.lua:3243
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers need lifter components for a variety of systems needing to "
@@ -926,14 +926,14 @@ msgid ""
 "acceleration or gravity aboard a ship."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3453
+#: scripts/scenario_38_allies_and_enemies.lua:3247
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Engineers use android components to build, repair and maintain androids that "
 "serve on ships. Repair crews on many ships consist largely of androids."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3457
+#: scripts/scenario_38_allies_and_enemies.lua:3251
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Technicians and engineers use nanites in a number of systems including "
@@ -942,21 +942,21 @@ msgid ""
 "hazardous to organic beings such as humans."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3461
+#: scripts/scenario_38_allies_and_enemies.lua:3255
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "With all the automated systems on a ship, technicians often need software "
 "components to upgrade or adjust systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3465
+#: scripts/scenario_38_allies_and_enemies.lua:3259
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Many systems have specialized circuits that need upgrading or replacing via "
 "one or more circuit components."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3469
+#: scripts/scenario_38_allies_and_enemies.lua:3263
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "Batteries on a ship range in size from the ones that provide most of the "
@@ -964,21 +964,21 @@ msgid ""
 "components help maintain and improve these systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3475
+#: scripts/scenario_38_allies_and_enemies.lua:3269
 msgctxt "explainGoodsComponent-comms"
 msgid ""
 "These are the typical component goods available. Which one would you like a "
 "greater explanation of?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3489
+#: scripts/scenario_38_allies_and_enemies.lua:3283
 msgctxt "explainGoodsTrade-comms"
 msgid ""
 "These are the typical trade goods available. Which one would you like a "
 "greater explanation of?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3495
+#: scripts/scenario_38_allies_and_enemies.lua:3289
 msgctxt "explainGoodsTrade-comms"
 msgid ""
 "Many people want or need food to sustain themselves or to enjoy. A good "
@@ -986,7 +986,7 @@ msgid ""
 "trade benefit. When offered for sale, it's usually very cheap."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3499
+#: scripts/scenario_38_allies_and_enemies.lua:3293
 msgctxt "explainGoodsTrade-comms"
 msgid ""
 "Many people need medicine to cure illness or symptoms associated with "
@@ -995,7 +995,7 @@ msgid ""
 "board for the potential trade benefit."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3503
+#: scripts/scenario_38_allies_and_enemies.lua:3297
 msgctxt "explainGoodsTrade-comms"
 msgid ""
 "A luxury good is anything someone considers valuable. Luxury types include "
@@ -1005,83 +1005,83 @@ msgid ""
 "can be used to trade for higher priced components or minerals."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3517
+#: scripts/scenario_38_allies_and_enemies.lua:3311
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "These are the typical mineral goods available. Which one would you like a "
 "greater explanation of?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3523
+#: scripts/scenario_38_allies_and_enemies.lua:3317
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Nickel is one of the most common metals found among asteroids. As such, it "
 "has become the defacto standard metal for most of the structure of ships."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3527
+#: scripts/scenario_38_allies_and_enemies.lua:3321
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Platinum has electronic, explosive and medical applications, so techniciams "
 "use it to repair and upgrade a variety of ship systems."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3531
+#: scripts/scenario_38_allies_and_enemies.lua:3325
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Civilians and military technicians value gold for a variety of reasons "
 "including use in jewelry and electronics."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3535
+#: scripts/scenario_38_allies_and_enemies.lua:3329
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Due to its high potential for energy storage, engineers value dilithium in "
 "ship engines and shields."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3539
+#: scripts/scenario_38_allies_and_enemies.lua:3333
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Designers and engineers use tritanium in many aspects of ship construction "
 "due to how it interacts with warp fields and jump mechanics."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3543
+#: scripts/scenario_38_allies_and_enemies.lua:3337
 msgctxt "explainGoodsMineral-comms"
 msgid ""
 "Engineers value cobalt due to its magnetic, alloy and energy storage "
 "applications."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3579
+#: scripts/scenario_38_allies_and_enemies.lua:3373
 msgctxt "doomsday-comms"
 msgid "He's got nice retirement quarters here"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3583
+#: scripts/scenario_38_allies_and_enemies.lua:3377
 msgctxt "doomsday-comms"
 msgid "May we speak with him?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3588
+#: scripts/scenario_38_allies_and_enemies.lua:3382
 msgctxt "doomsday-comms"
 msgid ""
 "He won't talk with anyone from the Human Navy. He's still bitter over early "
 "retirement. You'll need to visit in person"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3602
+#: scripts/scenario_38_allies_and_enemies.lua:3396
 msgctxt "doctor-comms"
 msgid "She does research here"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3606
+#: scripts/scenario_38_allies_and_enemies.lua:3400
 msgctxt "doctor-comms"
 msgid "We need her skills. May I speak with her?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3612
+#: scripts/scenario_38_allies_and_enemies.lua:3406
 msgctxt "doctor-comms"
 msgid ""
 "She refuses to come to the communications nexus except on her terms. This "
@@ -1090,12 +1090,12 @@ msgid ""
 "speak with her, you will need to dock and visit in person"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3618
+#: scripts/scenario_38_allies_and_enemies.lua:3412
 msgctxt "doctor-comms"
 msgid "The Arlenian Admiral is critically ill and she could help"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3624
+#: scripts/scenario_38_allies_and_enemies.lua:3418
 msgctxt "doctor-comms"
 msgid ""
 "There could be a deadly plague covering all of Human and Arlenian space and "
@@ -1105,195 +1105,195 @@ msgid ""
 "talk to her"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3642
+#: scripts/scenario_38_allies_and_enemies.lua:3436
 msgctxt "orders-comms"
 msgid "What are my current orders?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3755
+#: scripts/scenario_38_allies_and_enemies.lua:3549
 msgctxt "ammo-comms"
 msgid ""
 " The Kraylor threat to mineral resources has reduced ordnance availablilty"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3770
+#: scripts/scenario_38_allies_and_enemies.lua:3564
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3804
+#: scripts/scenario_38_allies_and_enemies.lua:3598
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Can you send a supply drop? (%d rep)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3806
-#: scripts/scenario_38_allies_and_enemies.lua:3825
-#: scripts/scenario_38_allies_and_enemies.lua:3840
-#: scripts/scenario_38_allies_and_enemies.lua:3855
+#: scripts/scenario_38_allies_and_enemies.lua:3600
+#: scripts/scenario_38_allies_and_enemies.lua:3619
+#: scripts/scenario_38_allies_and_enemies.lua:3634
+#: scripts/scenario_38_allies_and_enemies.lua:3649
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Waypoint %d"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3809
+#: scripts/scenario_38_allies_and_enemies.lua:3603
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched a supply ship toward waypoint %d"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3813
+#: scripts/scenario_38_allies_and_enemies.lua:3607
 msgctxt "stationAssist-comms"
 msgid "You need to set a waypoint before you can request supplies."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3823
+#: scripts/scenario_38_allies_and_enemies.lua:3617
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Adder MK5 reinforcements! (%d rep)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3828
-#: scripts/scenario_38_allies_and_enemies.lua:3843
-#: scripts/scenario_38_allies_and_enemies.lua:3858
+#: scripts/scenario_38_allies_and_enemies.lua:3622
+#: scripts/scenario_38_allies_and_enemies.lua:3637
+#: scripts/scenario_38_allies_and_enemies.lua:3652
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "We have dispatched %s to assist at waypoint %d"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3838
+#: scripts/scenario_38_allies_and_enemies.lua:3632
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Phobos T3 reinforcements! (%d rep)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3853
+#: scripts/scenario_38_allies_and_enemies.lua:3647
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send Stalker Q7 reinforcements! (%d rep)"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3904
+#: scripts/scenario_38_allies_and_enemies.lua:3698
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend waypoint %d"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3914
+#: scripts/scenario_38_allies_and_enemies.lua:3708
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at waypoint %d."
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3929
+#: scripts/scenario_38_allies_and_enemies.lua:3723
 msgctxt "trade-comms"
 msgid "Purchased"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:3932
+#: scripts/scenario_38_allies_and_enemies.lua:3726
 msgctxt "trade-comms"
 msgid "Traded"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4093
+#: scripts/scenario_38_allies_and_enemies.lua:3887
 msgctxt "inventory-buttonRelay"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4105
+#: scripts/scenario_38_allies_and_enemies.lua:3899
 msgctxt "inventory-buttonOperations"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4119
-#: scripts/scenario_38_allies_and_enemies.lua:4154
-#: scripts/scenario_38_allies_and_enemies.lua:4189
-#: scripts/scenario_38_allies_and_enemies.lua:4224
-#: scripts/scenario_38_allies_and_enemies.lua:4259
-#: scripts/scenario_38_allies_and_enemies.lua:4294
-#: scripts/scenario_38_allies_and_enemies.lua:4329
-#: scripts/scenario_38_allies_and_enemies.lua:4364
+#: scripts/scenario_38_allies_and_enemies.lua:3913
+#: scripts/scenario_38_allies_and_enemies.lua:3948
+#: scripts/scenario_38_allies_and_enemies.lua:3983
+#: scripts/scenario_38_allies_and_enemies.lua:4018
+#: scripts/scenario_38_allies_and_enemies.lua:4053
+#: scripts/scenario_38_allies_and_enemies.lua:4088
+#: scripts/scenario_38_allies_and_enemies.lua:4123
+#: scripts/scenario_38_allies_and_enemies.lua:4158
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "%s Current cargo:"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4132
-#: scripts/scenario_38_allies_and_enemies.lua:4167
-#: scripts/scenario_38_allies_and_enemies.lua:4202
-#: scripts/scenario_38_allies_and_enemies.lua:4237
-#: scripts/scenario_38_allies_and_enemies.lua:4272
-#: scripts/scenario_38_allies_and_enemies.lua:4307
-#: scripts/scenario_38_allies_and_enemies.lua:4342
-#: scripts/scenario_38_allies_and_enemies.lua:4377
+#: scripts/scenario_38_allies_and_enemies.lua:3926
+#: scripts/scenario_38_allies_and_enemies.lua:3961
+#: scripts/scenario_38_allies_and_enemies.lua:3996
+#: scripts/scenario_38_allies_and_enemies.lua:4031
+#: scripts/scenario_38_allies_and_enemies.lua:4066
+#: scripts/scenario_38_allies_and_enemies.lua:4101
+#: scripts/scenario_38_allies_and_enemies.lua:4136
+#: scripts/scenario_38_allies_and_enemies.lua:4171
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "     %s: %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4143
-#: scripts/scenario_38_allies_and_enemies.lua:4178
-#: scripts/scenario_38_allies_and_enemies.lua:4213
-#: scripts/scenario_38_allies_and_enemies.lua:4248
-#: scripts/scenario_38_allies_and_enemies.lua:4283
-#: scripts/scenario_38_allies_and_enemies.lua:4318
-#: scripts/scenario_38_allies_and_enemies.lua:4353
-#: scripts/scenario_38_allies_and_enemies.lua:4388
+#: scripts/scenario_38_allies_and_enemies.lua:3937
+#: scripts/scenario_38_allies_and_enemies.lua:3972
+#: scripts/scenario_38_allies_and_enemies.lua:4007
+#: scripts/scenario_38_allies_and_enemies.lua:4042
+#: scripts/scenario_38_allies_and_enemies.lua:4077
+#: scripts/scenario_38_allies_and_enemies.lua:4112
+#: scripts/scenario_38_allies_and_enemies.lua:4147
+#: scripts/scenario_38_allies_and_enemies.lua:4182
 msgctxt "inventory-shipLog"
 msgid "     Empty\n"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4146
-#: scripts/scenario_38_allies_and_enemies.lua:4181
-#: scripts/scenario_38_allies_and_enemies.lua:4216
-#: scripts/scenario_38_allies_and_enemies.lua:4251
-#: scripts/scenario_38_allies_and_enemies.lua:4286
-#: scripts/scenario_38_allies_and_enemies.lua:4321
-#: scripts/scenario_38_allies_and_enemies.lua:4356
-#: scripts/scenario_38_allies_and_enemies.lua:4391
+#: scripts/scenario_38_allies_and_enemies.lua:3940
+#: scripts/scenario_38_allies_and_enemies.lua:3975
+#: scripts/scenario_38_allies_and_enemies.lua:4010
+#: scripts/scenario_38_allies_and_enemies.lua:4045
+#: scripts/scenario_38_allies_and_enemies.lua:4080
+#: scripts/scenario_38_allies_and_enemies.lua:4115
+#: scripts/scenario_38_allies_and_enemies.lua:4150
+#: scripts/scenario_38_allies_and_enemies.lua:4185
 #, lua-format
 msgctxt "inventory-shipLog"
 msgid "Available space: %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4423
+#: scripts/scenario_38_allies_and_enemies.lua:4217
 msgctxt "coolant-buttonEngineer"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4433
+#: scripts/scenario_38_allies_and_enemies.lua:4227
 msgctxt "coolant-buttonEngineer+"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4477
+#: scripts/scenario_38_allies_and_enemies.lua:4271
 msgctxt "coolant-tabEngineer"
 msgid "Gathering Coolant"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4481
+#: scripts/scenario_38_allies_and_enemies.lua:4275
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Deploying Collectors %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4487
+#: scripts/scenario_38_allies_and_enemies.lua:4281
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Configuring Collectors %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4527
+#: scripts/scenario_38_allies_and_enemies.lua:4321
 msgctxt "msgMainscreen"
 msgid "Single selected mission completed"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4539
+#: scripts/scenario_38_allies_and_enemies.lua:4333
 msgctxt "msgMainscreen"
 msgid "All missions completed"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4577
+#: scripts/scenario_38_allies_and_enemies.lua:4371
 msgctxt "doomsdayGoal-shipLog"
 msgid ""
 "Intelligence tells us the Exuari have nearly completed a 'doomsday' device. "
@@ -1302,18 +1302,18 @@ msgid ""
 "mechanism. Find professor Unruh and get the plans for his defense mechanism"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4585
+#: scripts/scenario_38_allies_and_enemies.lua:4379
 msgctxt "doomsdayOrders-comms"
 msgid "Find professor Unruh for doomsday defense mechanism plans"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4626
+#: scripts/scenario_38_allies_and_enemies.lua:4420
 #, lua-format
 msgctxt "doomsday-comms"
 msgid "Gregory Unruh resides on station %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4719
+#: scripts/scenario_38_allies_and_enemies.lua:4513
 #, lua-format
 msgctxt "doomsday-shipLog"
 msgid ""
@@ -1321,19 +1321,19 @@ msgid ""
 "doomsday device. Exuari and Kraylors both seem to be on a pillaging rampage"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4734
+#: scripts/scenario_38_allies_and_enemies.lua:4528
 #, lua-format
 msgctxt "doomsdayOrders-comms"
 msgid "Get %s, %s and %s to build doomsday defense mechanism"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4749
+#: scripts/scenario_38_allies_and_enemies.lua:4543
 #, lua-format
 msgctxt "doomsday-shipLog"
 msgid "The instructions list %s, %s and %s as necessary components"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4770
+#: scripts/scenario_38_allies_and_enemies.lua:4564
 #, lua-format
 msgctxt "doomsday-shipLog"
 msgid ""
@@ -1341,42 +1341,42 @@ msgid ""
 "on %s, %s on %s, %s on %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4818
+#: scripts/scenario_38_allies_and_enemies.lua:4612
 msgctxt "doomsday-shipLog"
 msgid ""
 "With all three components obtained, Engineering and Science quickly complete "
 "and deploy the doomsday device defense mechanism"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4882
-#: scripts/scenario_38_allies_and_enemies.lua:4890
+#: scripts/scenario_38_allies_and_enemies.lua:4676
+#: scripts/scenario_38_allies_and_enemies.lua:4684
 msgctxt "doomsday-tabEngineer&Engineer+"
 msgid "Doomsday Device:"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4885
+#: scripts/scenario_38_allies_and_enemies.lua:4679
 msgctxt "doomsday-tabEngineer&Engineer+"
 msgid "Doomsday Device Built"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4893
+#: scripts/scenario_38_allies_and_enemies.lua:4687
 #, lua-format
 msgctxt "doomsday-tabEngineer&Engineer+"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4899
+#: scripts/scenario_38_allies_and_enemies.lua:4693
 #, lua-format
 msgctxt "doomsday-tabEngineer&Engineer+"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:4944
+#: scripts/scenario_38_allies_and_enemies.lua:4738
 msgctxt "doomsday-msgMainscreen"
 msgid "All human stations destroyed"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5070
+#: scripts/scenario_38_allies_and_enemies.lua:4864
 msgctxt "doctorGoal-shipLog"
 msgid ""
 "Our allies, the Arlenians tell us that Admiral Koshenz has contracted a "
@@ -1392,23 +1392,23 @@ msgid ""
 "long to live"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5078
+#: scripts/scenario_38_allies_and_enemies.lua:4872
 msgctxt "doctorOrders-comms"
 msgid "Find Dr. Thultris for help with Arlenian Admiral Koshenz"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5117
+#: scripts/scenario_38_allies_and_enemies.lua:4911
 #, lua-format
 msgctxt "doctor-comms"
 msgid "Dr. Thultris resides on station %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5138
+#: scripts/scenario_38_allies_and_enemies.lua:4932
 msgctxt "doctor-msgMainscreen"
 msgid "Arlenian Admiral Koshenz dies"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5146
+#: scripts/scenario_38_allies_and_enemies.lua:4940
 #, lua-format
 msgctxt "doctor-msgMainscreen"
 msgid ""
@@ -1416,14 +1416,14 @@ msgid ""
 "station %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5162
+#: scripts/scenario_38_allies_and_enemies.lua:4956
 msgctxt "doctor-shipLog"
 msgid ""
 "The Arlenians say that they think the admiral has less than three minutes to "
 "live"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5191
+#: scripts/scenario_38_allies_and_enemies.lua:4985
 #, lua-format
 msgctxt "doctor-shipLog"
 msgid ""
@@ -1431,41 +1431,41 @@ msgid ""
 "detect Kraylor ships en route to %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5218
+#: scripts/scenario_38_allies_and_enemies.lua:5012
 #, lua-format
 msgctxt "doctor-shipLog"
 msgid "Admiral Koshenz is on %s in %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5228
+#: scripts/scenario_38_allies_and_enemies.lua:5022
 #, lua-format
 msgctxt "doctorOrders-comms"
 msgid "Take Dr. Thultris to %s in %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5241
+#: scripts/scenario_38_allies_and_enemies.lua:5035
 msgctxt "doctor-shipLog"
 msgid "Dr. Thultris applied her knowledge and Admiral Koshenz is improving"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5262
+#: scripts/scenario_38_allies_and_enemies.lua:5056
 msgctxt "doctor-tabScience&Operations"
 msgid "Koshenz Death:"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5265
+#: scripts/scenario_38_allies_and_enemies.lua:5059
 #, lua-format
 msgctxt "doctor-tabScience&Operations"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5271
+#: scripts/scenario_38_allies_and_enemies.lua:5065
 #, lua-format
 msgctxt "doctor-tabScience&Operations"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5307
+#: scripts/scenario_38_allies_and_enemies.lua:5101
 msgctxt "BespinGoal-shipLog"
 msgid ""
 "Our allies, the Arlenians tell us that the Kraylors are attacking the mining "
@@ -1474,164 +1474,164 @@ msgid ""
 "assistance"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5315
+#: scripts/scenario_38_allies_and_enemies.lua:5109
 msgctxt "BespinOrders-comms"
 msgid "Contact Arlenians and render assistance with Kraylor attack"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5330
+#: scripts/scenario_38_allies_and_enemies.lua:5124
 msgctxt "scienceDescription-planet"
 msgid "Gas giant suitable for mining"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5340
+#: scripts/scenario_38_allies_and_enemies.lua:5134
 msgctxt "scienceDescription-station"
 msgid "Bespin Gas Mining"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5442
+#: scripts/scenario_38_allies_and_enemies.lua:5236
 msgctxt "Bespin-shipLog"
 msgid ""
 "Looks like the Exuari are taking advantage of the Kraylor mining incident by "
 "sending forces against us and the Arlenians"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5464
+#: scripts/scenario_38_allies_and_enemies.lua:5258
 msgctxt "Bespin-shipLog"
 msgid ""
 "The Arlenians thanked us for the help with the Kraylors around Cloud City"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5476
+#: scripts/scenario_38_allies_and_enemies.lua:5270
 msgctxt "Bespin-msgMainscreen"
 msgid "Mining station Cloud City destroyed"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5634
+#: scripts/scenario_38_allies_and_enemies.lua:5428
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:5645
+#: scripts/scenario_38_allies_and_enemies.lua:5439
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6025
+#: scripts/scenario_38_allies_and_enemies.lua:5819
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Human stations: survived:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6032
-#: scripts/scenario_38_allies_and_enemies.lua:6053
-#: scripts/scenario_38_allies_and_enemies.lua:6074
-#: scripts/scenario_38_allies_and_enemies.lua:6095
-#: scripts/scenario_38_allies_and_enemies.lua:6116
+#: scripts/scenario_38_allies_and_enemies.lua:5826
+#: scripts/scenario_38_allies_and_enemies.lua:5847
+#: scripts/scenario_38_allies_and_enemies.lua:5868
+#: scripts/scenario_38_allies_and_enemies.lua:5889
+#: scripts/scenario_38_allies_and_enemies.lua:5910
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s, strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6038
+#: scripts/scenario_38_allies_and_enemies.lua:5832
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Human stations: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6046
+#: scripts/scenario_38_allies_and_enemies.lua:5840
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Arlenian stations: survived:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6059
+#: scripts/scenario_38_allies_and_enemies.lua:5853
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Arlenian stations: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6067
+#: scripts/scenario_38_allies_and_enemies.lua:5861
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Kraylor stations: survived:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6080
+#: scripts/scenario_38_allies_and_enemies.lua:5874
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Kraylor stations: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6088
+#: scripts/scenario_38_allies_and_enemies.lua:5882
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Exuari stations: survived:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6101
+#: scripts/scenario_38_allies_and_enemies.lua:5895
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Exuari stations: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6109
+#: scripts/scenario_38_allies_and_enemies.lua:5903
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Neutral stations: survived:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6122
+#: scripts/scenario_38_allies_and_enemies.lua:5916
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Neutral stations: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6130
+#: scripts/scenario_38_allies_and_enemies.lua:5924
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Human ships: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6137
+#: scripts/scenario_38_allies_and_enemies.lua:5931
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Arlenian ships: strength:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6153
+#: scripts/scenario_38_allies_and_enemies.lua:5947
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Mission ended because %s"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6158
+#: scripts/scenario_38_allies_and_enemies.lua:5952
 msgctxt "msgMainscreen"
 msgid "Ensign"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6160
+#: scripts/scenario_38_allies_and_enemies.lua:5954
 msgctxt "msgMainscreen"
 msgid "Lieutenant"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6165
+#: scripts/scenario_38_allies_and_enemies.lua:5959
 msgctxt "msgMainscreen"
 msgid "Commander"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6170
+#: scripts/scenario_38_allies_and_enemies.lua:5964
 msgctxt "msgMainscreen"
 msgid "Captain"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6174
+#: scripts/scenario_38_allies_and_enemies.lua:5968
 msgctxt "msgMainscreen"
 msgid "Admiral"
 msgstr ""
 
-#: scripts/scenario_38_allies_and_enemies.lua:6181
-#: scripts/scenario_38_allies_and_enemies.lua:6189
+#: scripts/scenario_38_allies_and_enemies.lua:5975
+#: scripts/scenario_38_allies_and_enemies.lua:5983
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Earned rank: %s"
