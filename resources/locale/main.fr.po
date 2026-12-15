@@ -1481,7 +1481,7 @@ msgstr "Afficher comme route"
 #: src/screens/crew4/operationsScreen.cpp:135
 #: src/screens/crew6/relayScreen.cpp:242
 #: src/screens/crew1/singlePilotScreen.cpp:149
-msgctxt "comms-button"
+msgctxt "comms_controls"
 msgid "Open comms"
 msgstr "Ouvrir comm."
 
@@ -1832,7 +1832,7 @@ msgstr "Annuler"
 
 #: src/screenComponents/openCommsButton.cpp:31
 #: src/screens/crew6/relayScreen.cpp:242
-msgctxt "comms-button"
+msgctxt "comms_controls"
 msgid "Link to comms"
 msgstr "Lier aux communications"
 
@@ -6795,12 +6795,12 @@ msgid "{faction} wins"
 msgstr "{faction} gagne"
 
 #: src/screenComponents/openCommsButton.cpp:33
-msgctxt "comms-button"
+msgctxt "comms_controls"
 msgid "No comms target"
 msgstr "Aucune cible de communication"
 
 #: src/screenComponents/openCommsButton.cpp:35
-msgctxt "comms-button"
+msgctxt "comms_controls"
 msgid "Transmitting..."
 msgstr "Transmission en cours..."
 

@@ -28,11 +28,11 @@ void GuiOpenCommsButton::onDraw(sp::RenderTarget& renderer)
             if (target.hasComponent<CommsReceiver>() || target.hasComponent<CommsTransmitter>())
             {
                 enable();
-                setText(allow_comms ? tr("comms-button", "Open comms") : tr("comms-button", "Link to comms"));
+                setText(allow_comms ? tr("comms_controls", "Open comms") : tr("comms_controls", "Link to comms"));
             }
-            else setText(tr("comms-button", "No comms target"));
+            else setText(tr("comms_controls", "No comms target"));
         }
-        else setText(tr("comms-button", "Transmitting..."));
+        else setText(tr("comms_controls", "Transmitting..."));
     }
 
     GuiButton::onDraw(renderer);

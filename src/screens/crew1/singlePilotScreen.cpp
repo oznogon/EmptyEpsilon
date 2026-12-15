@@ -145,10 +145,18 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
     jump_controls = (new GuiJumpControls(engine_layout, "JUMP"))->setSize(100, GuiElement::GuiSizeMax);
 
     // Docking, comms, and shields buttons across top.
-    (new GuiDockingButton(this, "DOCKING"))->setPosition(20, 20, sp::Alignment::TopLeft)->setSize(250, 50);
-    (new GuiOpenCommsButton(this, "OPEN_COMMS_BUTTON", tr("comms-button", "Open comms"), &targets))->setPosition(270, 20, sp::Alignment::TopLeft)->setSize(250, 50);
-    (new GuiCommsOverlay(this))->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
-    (new GuiShieldsEnableButton(this, "SHIELDS_ENABLE"))->setPosition(520, 20, sp::Alignment::TopLeft)->setSize(250, 50);
+    // Docking, comms, and shields buttons across top.
+    (new GuiDockingButton(this, "DOCKING"))
+        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
+    (new GuiOpenCommsButton(this, "OPEN_COMMS_BUTTON", tr("comms_controls", "Open comms"), &targets))
+        ->setPosition(270.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
+    (new GuiCommsOverlay(this))
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+    (new GuiShieldsEnableButton(this, "SHIELDS_ENABLE"))
+        ->setPosition(520.0f, 20.0f, sp::Alignment::TopLeft)
+        ->setSize(250.0f, GuiElement::GuiSizeRow);
 
     // Missile lock button near top right of left panel.
     lock_aim = new AimLockButton(this, "LOCK_AIM", tube_controls, missile_aim);
