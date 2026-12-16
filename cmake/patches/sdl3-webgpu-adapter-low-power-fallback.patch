@@ -1,0 +1,30 @@
+diff --git a/src/gpu/webgpu/SDL_gpu_webgpu.c b/src/gpu/webgpu/SDL_gpu_webgpu.c
+index bb0a5cf80..3cdf08642 100644
+--- a/src/gpu/webgpu/SDL_gpu_webgpu.c
++++ b/src/gpu/webgpu/SDL_gpu_webgpu.c
+@@ -5921,7 +5921,11 @@ static bool WEBGPU_PrepareDriver(SDL_VideoDevice *this, SDL_PropertiesID props)
+ 
+     WEBGPU_INTERNAL_RequestAdapter(instance, &adapter, false);
+     if (!adapter) {
+-        goto fail;
++        SDL_LogWarn(SDL_LOG_CATEGORY_GPU, "WebGPU high-performance adapter unavailable, retrying with low-power preference");
++        WEBGPU_INTERNAL_RequestAdapter(instance, &adapter, true);
++        if (!adapter) {
++            goto fail;
++        }
+     }
+ 
+     if (!WEBGPU_INTERNAL_GetSupportedFeatures(adapter, NULL, NULL, clipDistances, debugMode)) {
+@@ -5977,6 +5981,12 @@ static SDL_GPUDevice *WEBGPU_CreateDevice(bool debugMode, bool preferLowPower, S
+ 
+     WEBGPU_INTERNAL_RequestAdapter(renderer->instance, &renderer->adapter, renderer->preferLowPower);
+ 
++    if (!renderer->adapter && !renderer->preferLowPower) {
++        SDL_LogWarn(SDL_LOG_CATEGORY_GPU, "WebGPU high-performance adapter unavailable, retrying with low-power preference");
++        renderer->preferLowPower = true;
++        WEBGPU_INTERNAL_RequestAdapter(renderer->instance, &renderer->adapter, true);
++    }
++
+     if (!renderer->adapter) {
+         wgpuInstanceRelease(renderer->instance);
+ 
