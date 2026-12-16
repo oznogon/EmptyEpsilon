@@ -257,4 +257,6 @@ fix-init-order-warnings XXXXXXXX -- unnecessary
 3001-validate-turret-direction 20261209 -- adapt to Mounts
 aBlueShadow:patch-11 XXXXXXXX -- implemented differently in GM tweaks refactor
 
-patch-french 20261209 -- adapt upstream 2629
+patch-french 20261215 -- adapt upstream 2629
+3037-target-move-conflict 20261215 -- adapt to refactored crew screens, hotkeys
+3039-split-main-screen-controls 20261215 -- adapt to refactored crew screens, hotkeys

@@ -340,6 +340,13 @@ Keys::Keys() :
     station_science("STATION_SCIENCE", "F5"),
     station_relay("STATION_RELAY", "F6"),
 
+    // Split main screen binds
+    splitview_forward("SPLITVIEW_FORWARD"),
+    splitview_left("SPLITVIEW_LEFT"),
+    splitview_right("SPLITVIEW_RIGHT"),
+    splitview_back("SPLITVIEW_BACK"),
+    splitview_target("SPLITVIEW_TARGET"),
+
     // Main screen
     mainscreen_forward("MAINSCREEN_FORWARD", "Up"),
     mainscreen_left("MAINSCREEN_LEFT", "Left"),
@@ -456,6 +463,7 @@ Keys::Keys() :
     weapons_enemy_prev_target("WEAPONS_TARGET_PREV_ENEMY"),
     weapons_next_target("WEAPONS_TARGET_NEXT", "Z"),
     weapons_prev_target("WEAPONS_TARGET_PREV"),
+    weapons_clear_target("WEAPONS_TARGET_CLEAR"),
     weapons_toggle_shields("WEAPONS_SHIELDS_TOGGLE", "S"),
     weapons_enable_shields("WEAPONS_SHIELDS_ENABLE"),
     weapons_disable_shields("WEAPONS_SHIELDS_DISABLE"),
@@ -728,6 +736,16 @@ void Keys::init()
     station_science.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
     station_relay.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Switch to relay screen"));
     station_relay.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
+    splitview_forward.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Local split view forward"));
+    splitview_forward.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
+    splitview_left.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Local split view left"));
+    splitview_left.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
+    splitview_right.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Local split view right"));
+    splitview_right.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
+    splitview_back.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Local split view backward"));
+    splitview_back.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
+    splitview_target.setLabel(tr("hotkey_menu", "Crew screens"), tr("hotkey_CrewScreen", "Lock split view on weapons target"));
+    splitview_target.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
 
     // Main screen
     mainscreen_forward.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "View forward"));
@@ -740,11 +758,11 @@ void Keys::init()
     mainscreen_back.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
     mainscreen_target.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "Lock view on weapons target"));
     mainscreen_target.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
-    mainscreen_tactical_radar.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "View tactical radar"));
+    mainscreen_tactical_radar.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "Tactical radar (main screen)"));
     mainscreen_tactical_radar.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
-    mainscreen_long_range_radar.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "View long-range radar"));
+    mainscreen_long_range_radar.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "Long-range radar (main screen)"));
     mainscreen_long_range_radar.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
-    mainscreen_strategic_map.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "View strategic map"));
+    mainscreen_strategic_map.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "Strategic map (main screen)"));
     mainscreen_strategic_map.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
     mainscreen_first_person.setLabel(tr("hotkey_menu", "Main screen"), tr("hotkey_MainScreen", "Toggle first-person view"));
     mainscreen_first_person.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
@@ -981,6 +999,8 @@ void Keys::init()
         sp::io::Keybinding::Interaction::Repeating
     );
     weapons_prev_target.setDefaultInteraction(sp::io::Keybinding::Interaction::Repeating);
+    weapons_clear_target.setLabel(tr("hotkey_menu", "Weapons"), tr("hotkey_Weapons", "Clear selected target"));
+    weapons_clear_target.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
     weapons_toggle_shields.setLabel(tr("hotkey_menu", "Weapons"), tr("hotkey_Weapons", "Toggle shields"));
     weapons_toggle_shields.setSupportedInteractions(sp::io::Keybinding::Interaction::Discrete);
     weapons_enable_shields.setLabel(tr("hotkey_menu", "Weapons"), tr("hotkey_Weapons", "Enable shields"));

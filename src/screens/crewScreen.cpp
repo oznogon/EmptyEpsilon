@@ -24,14 +24,22 @@
 #include "gui/gui2_togglebutton.h"
 #include "gui/joystickConfig.h"
 
-CrewScreen::CrewScreen(RenderLayer* render_layer, bool with_main_screen)
+CrewScreen::CrewScreen(RenderLayer* render_layer, bool with_3d_viewport)
 : GuiCanvas(render_layer)
 {
-    if (with_main_screen)
+    if (with_3d_viewport)
     {
-        // Create a 3D viewport behind everything, to serve as the right-side
-        // panel if the aspect ratio is wide enough.
-        viewport = new GuiViewportMainScreen(this, "3D_VIEW");
+        // The split camera view follows the replicated main screen setting
+        // unless the split_view_sync preference is set to "0",
+        // in which case it has its own local-only controls independent of
+        // the main screen controls.
+        split_view_sync = PreferencesManager::get("split_view_sync", "1") != "0";
+        auto split_sync_state = split_view_sync
+            ? GuiViewportMainScreen::SyncState::Synchronized
+            : GuiViewportMainScreen::SyncState::NotSynchronized;
+
+        // Create a 3D viewport behind everything, to serve as the split camera view.
+        viewport = new GuiViewportMainScreen(this, "3D_VIEW", split_sync_state);
         viewport
             ->showCallsigns()
             ->showHeadings()
@@ -39,6 +47,71 @@ CrewScreen::CrewScreen(RenderLayer* render_layer, bool with_main_screen)
             ->setPosition(1200.0f, 0.0f, sp::Alignment::TopLeft)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
             ->hide();
+
+        // Local controls for the split camera view, shown only if they aren't
+        // being synchronized with the main screen.
+        if (!split_view_sync)
+        {
+            split_view_controls = new GuiElement(this, "SPLIT_VIEW_CONTROLS");
+            split_view_controls
+                ->setPosition(-20.0f, 20.0f, sp::Alignment::TopRight)
+                ->setSize(250.0f, GuiElement::GuiSizeMax);
+
+            split_view_strip = new GuiPanel(split_view_controls, "SPLIT_VIEW_CONTROLS_STRIP");
+            split_view_strip
+                ->setSize(GuiElement::GuiSizeMax, 0.0f)
+                ->hide()
+                ->setAttribute("layout", "vertical");
+
+            split_view_open_button = new GuiToggleButton(split_view_controls, "SPLIT_VIEW_CONTROLS_SHOW", tr("mainscreen", "Camera controls"),
+                [this](bool value)
+                {
+                    if (value) syncSplitViewButtons();
+                    split_view_strip
+                        ->setVisible(value)
+                        ->moveToFront();
+                }
+            );
+            split_view_open_button->setValue(false)->setSize(GuiElement::GuiSizeMax, 50.0f);
+
+            // Same UI pattern as main screen controls, without radar/comms options.
+            auto makeFacingButton = [this](string text, GuiViewportMainScreen::CameraFacing facing)
+            {
+                return new GuiToggleButton(split_view_strip, "", text,
+                    [this, facing](bool)
+                    {
+                        if (viewport) viewport->setCameraFacing(facing);
+                        closeSplitViewPopup();
+                    }
+                );
+            };
+            split_front_button = makeFacingButton(
+                tr("mainscreen", "Front"),
+                GuiViewportMainScreen::CameraFacing::Front
+            );
+            split_back_button = makeFacingButton(
+                tr("mainscreen", "Back"),
+                GuiViewportMainScreen::CameraFacing::Back
+            );
+            split_left_button = makeFacingButton(
+                tr("mainscreen", "Left"),
+                GuiViewportMainScreen::CameraFacing::Left
+            );
+            split_right_button = makeFacingButton(
+                tr("mainscreen", "Right"),
+                GuiViewportMainScreen::CameraFacing::Right
+            );
+            split_target_button = makeFacingButton(
+                tr("mainscreen", "Target lock"),
+                GuiViewportMainScreen::CameraFacing::Target
+            );
+
+            split_view_strip->setSize(GuiElement::GuiSizeMax, 250.0f);
+            for (auto* button : {split_front_button, split_back_button, split_left_button, split_right_button, split_target_button})
+                button->setSize(GuiElement::GuiSizeMax, 50.0f);
+
+            split_view_controls->hide();
+        }
     }
 
     main_panel = new GuiElement(this, "MAIN");
@@ -234,14 +307,15 @@ void CrewScreen::finishCreation()
     if (tabs.size() < 2 && PreferencesManager::get("touchscreen").toInt() != 1)
         select_crew_screen_button->hide();
 
+    // Move split view controls up if present.
+    if (split_view_controls) split_view_controls->moveToFront();
+
     keyboard_help->moveToFront();
 }
 
 void CrewScreen::update(float delta)
 {
-    // Native screen flow: destroy this screen and return to the owner. For the
-    // browser client, returnToMainMenu() shows the reconnect status owner and
-    // restores the appropriate screen after reconnecting.
+    // Destroy screen on disconnect.
     if (game_client && game_client->getStatus() == GameClient::Disconnected)
     {
         destroy();
@@ -276,14 +350,16 @@ void CrewScreen::update(float delta)
     // Responsively show the 3D viewport if the aspect ratio is wide enough.
     if (viewport)
     {
-        if (getRect().size.x < 1250)
+        if (getRect().size.x < 1250.0f)
         {
             viewport->hide();
+            if (split_view_controls) split_view_controls->hide();
             main_panel->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
         }
         else
         {
             viewport->show();
+            if (split_view_controls) split_view_controls->show();
             tileViewport();
         }
     }
@@ -310,7 +386,41 @@ void CrewScreen::update(float delta)
     if (my_spaceship) impulse_sound->update(delta);
     else impulse_sound->stop();
 
+    // Update the utility beam sound.
     utility_beam_sound->update(delta);
+
+    // Local-only split viewport facing hotkeys.
+    if (viewport && !split_view_sync && viewport->isVisible())
+    {
+        using CameraFacing = GuiViewportMainScreen::CameraFacing;
+        bool facing_changed = false;
+        if (keys.splitview_forward.getDown())
+        {
+            viewport->setCameraFacing(CameraFacing::Front);
+            facing_changed = true;
+        }
+        if (keys.splitview_left.getDown())
+        {
+            viewport->setCameraFacing(CameraFacing::Left);
+            facing_changed = true;
+        }
+        if (keys.splitview_right.getDown())
+        {
+            viewport->setCameraFacing(CameraFacing::Right);
+            facing_changed = true;
+        }
+        if (keys.splitview_back.getDown())
+        {
+            viewport->setCameraFacing(CameraFacing::Back);
+            facing_changed = true;
+        }
+        if (keys.splitview_target.getDown())
+        {
+            viewport->setCameraFacing(CameraFacing::Target);
+            facing_changed = true;
+        }
+        if (facing_changed) syncSplitViewButtons();
+    }
 
     // Navigate between stations via keybinds.
     if (keys.next_station.getDown())
@@ -400,6 +510,88 @@ void CrewScreen::tileViewport()
         main_panel->setSize(1200.0f, GuiElement::GuiSizeMax);
         main_panel->getLayout().fill_width = false;
         viewport->setPosition(1200.0f, 0.0f, sp::Alignment::TopLeft);
+    }
+}
+
+bool CrewScreen::onPointerDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id)
+{
+    // Pass through most taps/clicks.
+    if (GuiCanvas::onPointerDown(button, position, id)) return true;
+
+    // Discard 3D viewport clicks unless we can handle them.
+    if (!viewport || split_view_sync || !viewport->isVisible())
+        return false;
+    if (!viewport->getRect().contains(position))
+        return false;
+
+    // Rotate split view if we're handling the tap/click, same pattern as
+    // standalone main screen.
+    rotateSplitView(position.x < viewport->getCenterPoint().x);
+    return true;
+}
+
+void CrewScreen::rotateSplitView(bool left)
+{
+    // If no viewport, don't bother.
+    if (!viewport) return;
+
+    GuiViewportMainScreen::CameraFacing next;
+    switch (viewport->getCameraFacing())
+    {
+    case GuiViewportMainScreen::CameraFacing::Front:
+        next = left
+            ? GuiViewportMainScreen::CameraFacing::Left
+            : GuiViewportMainScreen::CameraFacing::Right;
+        break;
+    case GuiViewportMainScreen::CameraFacing::Left:
+        next = left
+            ? GuiViewportMainScreen::CameraFacing::Back
+            : GuiViewportMainScreen::CameraFacing::Front;
+        break;
+    case GuiViewportMainScreen::CameraFacing::Back:
+        next = left
+            ? GuiViewportMainScreen::CameraFacing::Right
+            : GuiViewportMainScreen::CameraFacing::Left;
+        break;
+    case GuiViewportMainScreen::CameraFacing::Right:
+        next = left
+            ? GuiViewportMainScreen::CameraFacing::Front
+            : GuiViewportMainScreen::CameraFacing::Back;
+        break;
+    default:
+        next = GuiViewportMainScreen::CameraFacing::Front;
+        break;
+    }
+    viewport->setCameraFacing(next);
+    syncSplitViewButtons();
+}
+
+void CrewScreen::syncSplitViewButtons()
+{
+    if (!viewport) return;
+
+    auto facing = viewport->getCameraFacing();
+    if (split_front_button)
+        split_front_button->setValue(facing == GuiViewportMainScreen::CameraFacing::Front);
+    if (split_back_button)
+        split_back_button->setValue(facing == GuiViewportMainScreen::CameraFacing::Back);
+    if (split_left_button)
+        split_left_button->setValue(facing == GuiViewportMainScreen::CameraFacing::Left);
+    if (split_right_button)
+        split_right_button->setValue(facing == GuiViewportMainScreen::CameraFacing::Right);
+    if (split_target_button)
+        split_target_button->setValue(facing == GuiViewportMainScreen::CameraFacing::Target);
+}
+
+void CrewScreen::closeSplitViewPopup()
+{
+    if (split_view_strip) split_view_strip->hide();
+
+    if (split_view_open_button)
+    {
+        split_view_open_button
+            ->setValue(false)
+            ->show();
     }
 }
 

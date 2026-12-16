@@ -6,11 +6,13 @@
 
 class AimLock;
 class AimLockButton;
+class GuiCombatManeuver;
+class GuiCombatManeuver;
+class GuiCustomShipFunctions;
 class GuiMissileTubeControls;
 class GuiRadarView;
-class GuiCombatManeuver;
 class GuiSelector;
-class GuiCustomShipFunctions;
+class GuiToggleButton;
 class GuiUtilityBeamControls;
 class GuiUtilityBeamRotationDial;
 
@@ -25,6 +27,7 @@ private:
     GuiRadarView* radar;
     AimLock* missile_aim;
     AimLockButton* lock_aim;
+    GuiToggleButton* clear_target;
     GuiMissileTubeControls* tube_controls;
     GuiElement* beam_info_box;
     GuiSelector* sidebar_selector;

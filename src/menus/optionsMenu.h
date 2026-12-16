@@ -30,6 +30,7 @@ private:
     GuiToggleButton* science_radar_lock_toggle;
     GuiBasicSlider* camera_sensitivity_slider;
     GuiLabel* camera_sensitivity_overlay_label;
+    GuiToggleButton* split_view_sync_toggle;
     GuiSlider* sound_volume_slider;
     GuiSlider* music_volume_slider;
     GuiSlider* impulse_volume_slider;

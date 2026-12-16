@@ -47,6 +47,13 @@ public:
     sp::io::Keybinding station_science;
     sp::io::Keybinding station_relay;
 
+    // Split main screen binds
+    sp::io::Keybinding splitview_forward;
+    sp::io::Keybinding splitview_left;
+    sp::io::Keybinding splitview_right;
+    sp::io::Keybinding splitview_back;
+    sp::io::Keybinding splitview_target;
+
     // Main screen binds
     sp::io::Keybinding mainscreen_forward;
     sp::io::Keybinding mainscreen_left;
@@ -112,6 +119,7 @@ public:
     sp::io::Keybinding weapons_enemy_prev_target;
     sp::io::Keybinding weapons_next_target;
     sp::io::Keybinding weapons_prev_target;
+    sp::io::Keybinding weapons_clear_target;
     sp::io::Keybinding weapons_toggle_shields;
     sp::io::Keybinding weapons_enable_shields;
     sp::io::Keybinding weapons_disable_shields;

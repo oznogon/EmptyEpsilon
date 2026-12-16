@@ -432,6 +432,9 @@ void WeaponsScreen::onUpdate()
             my_player_info->commandSetMissileTarget(targets.get());
         }
     }
+    // Clear selected target.
+    if (keys.weapons_clear_target.getDown())
+        my_player_info->commandSetTarget(sp::ecs::Entity());
 
     const Mount* ub_mount = nullptr;
     if (auto mounts_comp = my_spaceship.getComponent<Mounts>())
