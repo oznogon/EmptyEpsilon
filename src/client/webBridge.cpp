@@ -1046,7 +1046,7 @@ json build_state()
             {"delay", jump->delay},
             {"min_distance", jump->min_distance},
             {"max_distance", jump->max_distance},
-            {"seconds_to_jump", jump->get_seconds_to_jump()},
+            {"seconds_to_jump", jump->getSecondsToJump()},
         };
     }
     else
