@@ -497,20 +497,10 @@ void CrewScreen::tileViewport()
     if (!viewport) return;
 
     // Render the 3D viewport on the right side. The controls should use at most
-    // 1,200 virtual px (1,000 on SinglePilot or DroneOperations), the viewport
-    // takes the rest.
-    if (current_position == CrewPosition::singlePilot || current_position == CrewPosition::droneOperations)
-    {
-        main_panel->setSize(1000.0f, GuiElement::GuiSizeMax);
-        main_panel->getLayout().fill_width = false;
-        viewport->setPosition(1000.0f, 0.0f, sp::Alignment::TopLeft);
-    }
-    else
-    {
-        main_panel->setSize(1200.0f, GuiElement::GuiSizeMax);
-        main_panel->getLayout().fill_width = false;
-        viewport->setPosition(1200.0f, 0.0f, sp::Alignment::TopLeft);
-    }
+    // 1,200 virtual px, the viewport takes the rest.
+    main_panel->setSize(1200.0f, GuiElement::GuiSizeMax);
+    main_panel->getLayout().fill_width = false;
+    viewport->setPosition(1200.0f, 0.0f, sp::Alignment::TopLeft);
 }
 
 bool CrewScreen::onPointerDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id)
