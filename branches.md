@@ -240,7 +240,8 @@ dj803:pr/49-allies-colon-calls 20261206 -- addressed in scenario refactoring
 
 gm-tweak-scroll XXXXXXXX -- GuiScrollContainer instead
 gm-tweaks-rewrite 20261207 -- tweaks, controls that weren't already added adapted to refactored panel
-3030-tagged-gm-tweaks -- upstreaming of gm-tweaks-rewrite, component groups
+3030-tagged-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
+3029-filtered-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
 2997-themable-minesweeper-flag 20261207 -- adapted to refactored minigame, themeing
 fix-missile-planet-collisions 20261207 -- addressed through Lua instead
 
@@ -256,7 +257,10 @@ fix-init-order-warnings XXXXXXXX -- unnecessary
 
 3001-validate-turret-direction 20261209 -- adapt to Mounts
 aBlueShadow:patch-11 XXXXXXXX -- implemented differently in GM tweaks refactor
+fix-aicontroller-type XXXXXXXX -- fixed during tweaks refactor
+chained-shiptemplates XXXXXXXX -- fixed during shiptemplates refactor
 
-patch-french 20261215 -- adapt upstream 2629
+patch-french 20261215 -- adapt upstream 3040, 2956
 3037-target-move-conflict 20261215 -- adapt to refactored crew screens, hotkeys
 3039-split-main-screen-controls 20261215 -- adapt to refactored crew screens, hotkeys
+3023-always-show-jump-sec-on-eng 20261215 -- adapt to refactored crew screens

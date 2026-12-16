@@ -626,13 +626,19 @@ void EngineeringScreen::onDraw(sp::RenderTarget& renderer)
                     {
                         if (auto jump = my_spaceship.getComponent<JumpDrive>())
                         {
-                            if (jump->get_seconds_to_jump() == std::numeric_limits<int>::max())
+                            const auto seconds_to_jump = jump->getSecondsToJump();
+
+                            // Show seconds to jump. Use active value if in progress
+                            // or estimate from activation_delay if not.
+                            if (seconds_to_jump == std::numeric_limits<int>::max())
+                                addSystemEffect(tr("Time to jump activation"), tr("jumpcontrol_seconds_to_jump", "∞ sec."));
+                            else if (seconds_to_jump > 0)
                             {
-                                addSystemEffect(tr("Time to jump activation"), tr("jumpcontrol", "{delay} sec.").format({
-                                    {"delay", (jump->get_seconds_to_jump() == std::numeric_limits<int>::max()) ? "∞" : string(jump->get_seconds_to_jump())}
+                                addSystemEffect(tr("Time to jump activation"), tr("jumpcontrol_seconds_to_jump", "{delay} sec.").format({
+                                    {"delay", string(seconds_to_jump)}
                                 }));
                             }
-                            addSystemEffect(tr("Jump drive recharge rate"), toNearbyIntString(jump->get_recharge_rate() * 100.0f) + "%");
+                            addSystemEffect(tr("Jump drive recharge rate"), toNearbyIntString(jump->getRechargeRate() * 100.0f) + "%");
                         }
                     }
                     break;

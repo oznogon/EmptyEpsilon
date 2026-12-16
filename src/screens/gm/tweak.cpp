@@ -1522,7 +1522,7 @@ public:
     {
         auto v = entity.getComponent<JumpDrive>();
         if (v && v->delay > 0.0f)
-            setText(" " + string(v->get_seconds_to_jump()));
+            setText(" " + string(v->getSecondsToJump()));
         else
             setText(" ---");
 
