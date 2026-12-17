@@ -6584,6 +6584,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud density:"), NebulaRenderer, cloud_density);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "In-nebula visibility distance:"), NebulaRenderer, visibility_distance);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Seed (0=default):"), NebulaRenderer, seed);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Render irregular volumetric shape"), NebulaRenderer, volumetric);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Volumetric height (0=auto):"), NebulaRenderer, volumetric_height);
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row->setSize(GuiElement::GuiSizeMax, 210.0f)->setAttribute("layout", "horizontal");

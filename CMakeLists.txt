@@ -363,6 +363,8 @@ set(MAIN_SOURCES
     src/cosmeticShaders.h
     src/gpuRender3D.cpp
     src/gpuRender3D.h
+    src/nebulaVolumeRenderer.cpp
+    src/nebulaVolumeRenderer.h
     src/stdinLuaConsole.h
     src/stdinLuaConsole.cpp
     src/menus/joinServerMenu.cpp

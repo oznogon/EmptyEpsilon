@@ -6,6 +6,7 @@
 #include "graphics/texture.h"
 #include "mesh.h"
 #include "shaderRegistry.h"
+#include "nebulaVolumeRenderer.h"
 
 struct SDL_GPUBuffer;
 
@@ -67,6 +68,8 @@ public:
     struct Cloud
     {
         glm::vec2 offset{0, 0};
+        // Height above the gameplay plane for 3D volumetric cloud placement.
+        float offset_z = 0.0f;
         TextureRef texture;
         float size = 512.0f;
         // Billboard rotation in degrees. Negative values fall back to a
@@ -97,6 +100,11 @@ public:
     std::vector<Cloud> clouds;
     bool clouds_dirty = false;
 
+    // Enables 3D cloud placement instead of a flat cloud plane.
+    bool volumetric = false;
+    // Vertical half-extent of the 3D cloud volume. Values <= 0 derive it from radius.
+    float volumetric_height = 0.0f;
+
     void generateCloudsFromSeed()
     {
         if (seed == 0 || seed == last_generated_seed) return;
@@ -106,17 +114,38 @@ public:
         std::mt19937_64 rng(seed);
         clouds.resize(500); // more than this and we get slowdown, especially on Metal
 
-        for (auto& cloud : clouds)
+        for (int index = 0; index < static_cast<int>(clouds.size()); index++)
         {
+            auto& cloud = clouds[index];
             const float size = std::uniform_real_distribution<float>(256.0f, 2048.0f)(rng);
             const float angle_deg = std::uniform_real_distribution<float>(0.0f, 360.0f)(rng);
             const float sqrt_factor = std::sqrt(std::uniform_real_distribution<float>(0.0f, 1.0f)(rng));
             const int tex_idx = std::uniform_int_distribution<>(1, 3)(rng);
             cloud.size = size;
             cloud.texture.name = "Nebula" + std::to_string(tex_idx) + ".png";
-            const float angle_rad = angle_deg / 180.0f * glm::pi<float>();
-            const float dist = sqrt_factor * (radius - size * 0.75f);
-            cloud.offset = glm::vec2(std::cos(angle_rad) * dist, std::sin(angle_rad) * dist);
+            cloud.offset_z = 0.0f;
+            if (volumetric)
+            {
+                const float height = volumetric_height > 0.0f ? volumetric_height : radius * 0.35f;
+                glm::vec3 local{};
+                if (NebulaVolumeRenderer::sampleCloudPosition(seed, index, radius, height, local))
+                {
+                    cloud.offset = glm::vec2{local.x, local.y};
+                    cloud.offset_z = local.z;
+                }
+                else
+                {
+                    const float angle_rad = angle_deg / 180.0f * glm::pi<float>();
+                    const float dist = sqrt_factor * (radius - size * 0.75f);
+                    cloud.offset = glm::vec2(std::cos(angle_rad) * dist, std::sin(angle_rad) * dist);
+                }
+            }
+            else
+            {
+                const float angle_rad = angle_deg / 180.0f * glm::pi<float>();
+                const float dist = sqrt_factor * (radius - size * 0.75f);
+                cloud.offset = glm::vec2(std::cos(angle_rad) * dist, std::sin(angle_rad) * dist);
+            }
             cloud.rotation = std::uniform_real_distribution<float>(0.0f, 360.0f)(rng);
         }
     }

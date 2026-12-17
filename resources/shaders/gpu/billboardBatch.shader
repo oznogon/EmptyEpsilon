@@ -15,6 +15,7 @@ layout(location = 0) in vec3 a_center;
 layout(location = 1) in vec2 a_corner;
 layout(location = 2) in vec2 a_texcoords;
 layout(location = 3) in vec4 a_params;
+layout(location = 4) in vec2 a_proximityFade;
 
 layout(location = 0) out vec2 v_texcoords;
 layout(location = 1) out vec4 v_data;
@@ -27,8 +28,8 @@ void main()
     float size = a_params.x;
     float light = a_params.w;
     float near_fade;
-    if (u_proximityFade.y > 0.0)
-        near_fade = clamp((dist - u_proximityFade.x) / max(u_proximityFade.y - u_proximityFade.x, 1.0), 0.0, 1.0);
+    if (a_proximityFade.y > 0.0)
+        near_fade = clamp((dist - a_proximityFade.x) / max(a_proximityFade.y - a_proximityFade.x, 1.0), 0.0, 1.0);
     else
         near_fade = clamp(dist / 400.0, 0.0, 1.0);
     float fog_factor = 1.0;

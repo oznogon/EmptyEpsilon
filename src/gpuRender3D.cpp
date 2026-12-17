@@ -111,8 +111,8 @@ namespace Gpu3D
             buffer_descs[b].input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX;
             buffer_descs[b].instance_step_rate = 0;
         }
-        SDL_GPUVertexAttribute attributes[4];
-        for (unsigned int n = 0; n < layout->attribute_count && n < 4; n++)
+        SDL_GPUVertexAttribute attributes[5];
+        for (unsigned int n = 0; n < layout->attribute_count && n < 5; n++)
         {
             attributes[n].location = layout->locations[n];
             attributes[n].buffer_slot = layout->buffer_slots[n];
@@ -434,17 +434,18 @@ namespace Gpu3D
     // tanks.
     const VertexInputLayout& nebulaLayout()
     {
-        static const unsigned int locations[] = {0, 1, 2, 3};
-        static const unsigned int slots[] = {0, 0, 0, 0};
-        static const unsigned int offsets[] = {0, 12, 20, 28};
+        static const unsigned int locations[] = {0, 1, 2, 3, 4};
+        static const unsigned int slots[] = {0, 0, 0, 0, 0};
+        static const unsigned int offsets[] = {0, 12, 20, 28, 44};
         static const unsigned int formats[] = {
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
         };
-        static const unsigned int strides[] = {44};
-        static const VertexInputLayout layout{4, locations, slots, offsets, formats, 1, strides};
+        static const unsigned int strides[] = {52};
+        static const VertexInputLayout layout{5, locations, slots, offsets, formats, 1, strides};
         return layout;
     }
 

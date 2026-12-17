@@ -925,8 +925,11 @@ void initComponentScriptBindings()
     BIND_MEMBER(NebulaRenderer, cloud_density);
     BIND_MEMBER(NebulaRenderer, visibility_distance);
     BIND_MEMBER(NebulaRenderer, seed);
+    BIND_MEMBER(NebulaRenderer, volumetric);
+    BIND_MEMBER(NebulaRenderer, volumetric_height);
     BIND_ARRAY_DIRTY_FLAG(NebulaRenderer, clouds, clouds_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER(NebulaRenderer, clouds, offset, clouds_dirty);
+    BIND_ARRAY_DIRTY_FLAG_MEMBER(NebulaRenderer, clouds, offset_z, clouds_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER_NAMED(NebulaRenderer, clouds, "texture", texture.name, clouds_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER(NebulaRenderer, clouds, size, clouds_dirty);
 
