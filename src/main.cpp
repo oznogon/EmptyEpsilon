@@ -154,6 +154,14 @@ int main(int argc, char** argv)
 
     LOG(Info, "[main] Starting EmptyEpsilon...");
     auto configuration_path = initConfiguration(argc, argv);
+    const float screenshot_interval = PreferencesManager::get("screenshot_interval", "0").toFloat();
+    if (screenshot_interval > 0.0f)
+    {
+        Window::setAutoScreenshot(
+            screenshot_interval,
+            PreferencesManager::get("screenshot_prefix", "screenshot")
+        );
+    }
 
     new Engine();
     engine->setFrameLimit(PreferencesManager::get("frame_limit", "0").toInt());
