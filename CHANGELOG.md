@@ -17,6 +17,9 @@
 - New theming options
   - Minesweeper and lights out hacking minigames can now be themed
   - GuiButton/GuiToggleButton icon_color can now be themed across all states
+- Automated screenshot capture
+  - `screenshot_interval` and `screenshot_prefix` preferences periodically save screenshots automatically
+  - Server-side Lua `takeScreenshot(filename)` saves the current window frame to a PNG path
 
 ### Changes
 
@@ -52,6 +55,8 @@
 - Beam turret direction is now clamped to the beam arc (upstream 3001)
 - Default impulse engine sound restored
 - Resizing the window on macOS should log an error about 0-sized windows or prevent a crash to desktop
+- Hacking dialog now refreshes its hackable systems list while open, closes when no hackable systems remain, and stops hacking and clears the board if the selected system can no longer be hacked (upstream #3025)
+- Failed scenario and mesh loading now logs debug messages when the resource stream cannot be opened, aiding diagnosis (#3026)
 
 ## [2026-11]
 
