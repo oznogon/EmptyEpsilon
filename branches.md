@@ -264,3 +264,12 @@ patch-french 20261215 -- adapt upstream 3040, 2956
 3037-target-move-conflict 20261215 -- adapt to refactored crew screens, hotkeys
 3039-split-main-screen-controls 20261215 -- adapt to refactored crew screens, hotkeys
 3023-always-show-jump-sec-on-eng 20261215 -- adapt to refactored crew screens
+
+3015-update-guislidertweak XXXXXXXX -- upstreamed
+3025-close-ineligible-hacking XXXXXXXX -- upstreamed, fork updated to match
+3051a1-self-destruct-tweak XXXXXXXX -- upstreamed from this fork's tweaks refactor
+3053-18-placeholder-if-no-trace XXXXXXXX -- upstreamed, fork uniquely has zoom-scaled transparency
+3051a2-small-crew-self-destruct XXXXXXXX -- upstreamed, but with different priorities upstream
+3051-close-tweak-panel-on-entity-destruction XXXXXXXX -- upstreamed from this fork's tweaks refactor
+
+3026-escape-directoryresourceprovider 20261218
