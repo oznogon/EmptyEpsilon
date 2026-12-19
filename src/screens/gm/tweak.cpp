@@ -143,7 +143,7 @@ private:
 class GuiValueMaxTweak : public GuiElement
 {
 public:
-    GuiValueMaxTweak(GuiContainer* owner) : GuiElement(owner, "")
+    GuiValueMaxTweak(GuiContainer* owner, bool is_slider = false, float min_value = 0.0f) : GuiElement(owner, ""), min_value(min_value)
     {
         setSize(GuiElement::GuiSizeMax, 30.0f);
         setAttribute("layout", "horizontal");
@@ -154,13 +154,33 @@ public:
             ->callback(
                 [this](string text)
                 {
-                    if (val_callback) val_callback(text.toFloat());
+                    changeValue(text.toFloat());
                 }
             )
-            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+            ->hide();
 
-        (new GuiLabel(this, "", "/", 20.0f))
-            ->setSize(20.0f, GuiElement::GuiSizeMax);
+        val_slider = new GuiSlider(this, "", min_value, 0.0f, 0.0f,
+            [this](float value)
+            {
+                changeValue(value);
+            }
+        );
+        val_slider
+            ->addOverlay(display_precision, 20.0f)
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+            ->hide();
+
+        if (is_slider) val_slider->show();
+        else
+        {
+            val_input->show();
+            (new GuiLabel(this, "", "/", 20.0f))
+                ->setSize(20.0f, GuiElement::GuiSizeMax);
+        }
+
+        (new GuiLabel(this, "", tr("tweak-menu", "Max:"), 20.0f))
+            ->setSize(40.0f, GuiElement::GuiSizeMax);
 
         max_input = new GuiTextEntry(this, "", "");
         max_input
@@ -168,26 +188,27 @@ public:
             ->callback(
                 [this](string text)
                 {
-                    if (max_callback) max_callback(text.toFloat());
+                    changeMax(text.toFloat());
                 }
             )
-            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
+            ->setSize(80.0f, GuiElement::GuiSizeMax);
     }
 
     virtual void onDraw(sp::RenderTarget& target) override
     {
+        const float max = max_update_func ? max_update_func() : max_input->getText().toFloat();
+        if (max_update_func && !max_input->hasFocus() && max_input->getText().toFloat() != max)
+            max_input->setText(string(max, display_precision));
+        val_slider->setRange(min_value, max);
+
         if (val_update_func)
         {
-            float val = val_update_func();
-            if (val_input->getText().toFloat() != val)
+            const float val = val_update_func();
+            if (!val_input->hasFocus() && val_input->getText().toFloat() != val)
                 val_input->setText(string(val, display_precision));
+            val_slider->setValue(val);
         }
-        if (max_update_func)
-        {
-            float max = max_update_func();
-            if (max_input->getText().toFloat() != max)
-                max_input->setText(string(max, display_precision));
-        }
+
         GuiElement::onDraw(target);
     }
 
@@ -201,11 +222,38 @@ public:
     std::function<float()> max_update_func;
     std::function<void(float)> val_callback;
     std::function<void(float)> max_callback;
+    float min_value;
     GuiTextEntry* val_input;
+    GuiSlider* val_slider;
     GuiTextEntry* max_input;
 private:
+    float getMaxValue() const
+    {
+        return max_update_func ? max_update_func() : max_input->getText().toFloat();
+    }
+
+    void changeValue(float value)
+    {
+        value = std::max(value, min_value);
+        const float max = getMaxValue();
+        if (value > max) value = max;
+        if (val_callback) val_callback(value);
+    }
+
+    void changeMax(float value)
+    {
+        if (max_callback) max_callback(value);
+        if (val_update_func && val_callback)
+        {
+            const float current = val_update_func();
+            const float max = getMaxValue();
+            if (current > max) changeValue(max);
+        }
+    }
+
     int display_precision = 1;
 };
+
 class GuiSliderTweak : public GuiSlider {
 public:
     GuiSliderTweak(GuiContainer* owner, const string& label, float min_value, float max_value, float start_value, GuiSlider::func_t callback)
@@ -530,6 +578,17 @@ private:
         ui->val_callback = [this](float val) { if (auto v = entity.getComponent<COMPONENT>()) { val = std::min(val, static_cast<float>(v->MAX_VALUE)); v->VALUE = static_cast<std::remove_reference_t<decltype(v->VALUE)>>(val); } }; \
         ui->max_callback = [this](float val) { if (auto v = entity.getComponent<COMPONENT>()) v->MAX_VALUE = static_cast<std::remove_reference_t<decltype(v->MAX_VALUE)>>(val); }; \
     } while(0)
+#define ADD_VALUE_MAX_SLIDER_TWEAK(LABEL, COMPONENT, MIN_VALUE, MAX_VALUE, VALUE, PRECISION) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiValueMaxTweak(row, true, MIN_VALUE); \
+        ui->setDisplayPrecision(PRECISION); \
+        ui->val_update_func = [this, ui]() -> float { if (auto v = entity.getComponent<COMPONENT>()) return static_cast<float>(v->VALUE); return ui->val_input->getText().toFloat(); }; \
+        ui->max_update_func = [this, ui]() -> float { if (auto v = entity.getComponent<COMPONENT>()) return static_cast<float>(v->MAX_VALUE); return ui->max_input->getText().toFloat(); }; \
+        ui->val_callback = [this](float val) { if (auto v = entity.getComponent<COMPONENT>()) { val = std::min(val, static_cast<float>(v->MAX_VALUE)); v->VALUE = static_cast<std::remove_reference_t<decltype(v->VALUE)>>(val); } }; \
+        ui->max_callback = [this](float val) { if (auto v = entity.getComponent<COMPONENT>()) v->MAX_VALUE = static_cast<std::remove_reference_t<decltype(v->MAX_VALUE)>>(val); }; \
+    } while(0)
 #define ADD_VECTOR(LABEL, COMPONENT, VECTOR) do { \
         auto row = new GuiElement(new_page->tweaks, ""); \
         row->setSize(GuiElement::GuiSizeMax, 30)->setAttribute("layout", "horizontal"); \
@@ -787,7 +846,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_BOOL_TWEAK(tr("tweak-text", "Auto levels:"), Coolant, auto_levels);
 
     ADD_PAGE(tr("tweak-tab", "Hull"), Hull);
-    ADD_VALUE_MAX_TWEAK(tr("tweak-text", "Hull (current/max):"), Hull, current, max, 1);
+    // ADD_VALUE_MAX_TWEAK(tr("tweak-text", "Hull (current/max):"), Hull, current, max, 1);
+    ADD_VALUE_MAX_SLIDER_TWEAK(tr("tweak-text", "Hull (current/max):"), Hull, 0.0f, current, max, 1);
     ADD_BOOL_TWEAK(tr("tweak-text", "Allow destruction:"), Hull, allow_destruction);
     ADD_NUM_BAR_TWEAK(tr("tweak-text", "Damage indicator:"), Hull, 0.0f, 1.5f, damage_indicator);
 
