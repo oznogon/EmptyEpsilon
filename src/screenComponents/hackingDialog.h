@@ -41,4 +41,6 @@ private:
     GuiScrollFormattedText* target_help;
 
     void getNewGame();
+    // Clear the game board.
+    void clearGame();
 };
