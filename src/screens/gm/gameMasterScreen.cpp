@@ -1093,26 +1093,30 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
     message_frame = new GuiPanel(this, "");
     message_frame
         ->setPosition(0.0f, 0.0f, sp::Alignment::TopCenter)
-        ->setSize(900.0f, 230.0f)
-        ->hide();
+        ->setSize(900.0f, 240.0f)
+        ->hide()
+        ->setAttribute("padding", "20");
+    message_frame
+        ->setAttribute("layout", "vertical");
 
     message_text = new GuiScrollFormattedText(message_frame, "", "");
     message_text
         ->setTextSize(20.0f)
-        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
-        ->setSize(860 /* 900 - 40 */, 160 /* 200 - 40 */);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("margin", "0, 20, 0, 0");
 
     message_close_button = new GuiButton(message_frame, "", tr("button", "Close"),
-        []()
+        [this]()
         {
             if (!gameGlobalInfo->gm_messages.empty())
                 gameGlobalInfo->gm_messages.pop_front();
+            message_text->scrollToFraction(0.0f);
         }
     );
     message_close_button
         ->setTextSize(30.0f)
-        ->setPosition(-20.0f, -20.0f, sp::Alignment::BottomRight)
-        ->setSize(300.0f, 30.0f);
+        ->setPosition(0.0f, 0.0f, sp::Alignment::BottomRight)
+        ->setSize(150.0f, 50.0f);
 
     keyboard_help = new GuiHotkeyHelpOverlay(this, {
         tr("hotkey_menu", "General"),

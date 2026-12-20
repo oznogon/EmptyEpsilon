@@ -62,6 +62,12 @@ GuiScrollFormattedText* GuiScrollFormattedText::setAlignment(sp::Alignment align
     return this;
 }
 
+GuiScrollFormattedText* GuiScrollFormattedText::scrollToFraction(float fraction)
+{
+    scroll_container->scrollToFraction(fraction);
+    return this;
+}
+
 void GuiScrollFormattedText::updateLayout(const sp::Rect& bounds)
 {
     this->rect = bounds;
