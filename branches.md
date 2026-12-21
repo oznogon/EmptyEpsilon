@@ -275,8 +275,9 @@ patch-french 20261215 -- adapt upstream 3040, 2956
 3026-escape-directoryresourceprovider 20261218
 
 3001a-beam-arc-preview 20261221 -- adapted to drawArc changes
-3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
-3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
 set-guibutton-icon-color 20261221 -- adapted to GuiListbox, theming refactors
 refactor-gmmessage 20261221
 actually-empty-scenario 20261221
+gm-tweak-title-bar 20261221
+3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
+3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
