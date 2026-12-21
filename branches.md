@@ -242,7 +242,7 @@ gm-tweak-scroll XXXXXXXX -- GuiScrollContainer instead
 gm-tweaks-rewrite 20261207 -- tweaks, controls that weren't already added adapted to refactored panel
 3030-tagged-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
 3029-filtered-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
-2997-themable-minesweeper-flag 20261207 -- adapted to refactored minigame, themeing
+2997-themable-hacking-minigames 20261207 -- adapted to refactored minigame, themeing
 fix-missile-planet-collisions 20261207 -- addressed through Lua instead
 
 set-size 20261208
@@ -273,3 +273,10 @@ patch-french 20261215 -- adapt upstream 3040, 2956
 3051-close-tweak-panel-on-entity-destruction XXXXXXXX -- upstreamed from this fork's tweaks refactor
 
 3026-escape-directoryresourceprovider 20261218
+
+3001a-beam-arc-preview 20261221 -- adapted to drawArc changes
+3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
+3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
+set-guibutton-icon-color 20261221 -- adapted to GuiListbox, theming refactors
+refactor-gmmessage 20261221
+actually-empty-scenario 20261221
