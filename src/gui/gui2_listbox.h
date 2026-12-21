@@ -60,7 +60,9 @@ public:
     virtual void clear() override;
     virtual void setEntryName(int index, string name) override;
     virtual void setEntryValue(int index, string value) override;
+    virtual void setEntryColor(int index, glm::u8vec4 color) override;
     virtual void setEntryIcon(int index, string icon_name) override;
+    virtual void setEntryIconColor(int index, glm::u8vec4 color) override;
     virtual void setEntry(int index, string name, string value) override;
     virtual void removeEntry(int index) override;
 

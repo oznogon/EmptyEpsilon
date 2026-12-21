@@ -54,9 +54,7 @@ GuiListbox* GuiListbox::addSearch(search_func_t callback)
     search_callback = callback;
     if (!search_callback)
     {
-        all_entries = {};
-        for (int i = 0; i < entryCount(); i++)
-            all_entries.emplace_back(getEntryName(i), getEntryValue(i), getEntryIcon(i));
+        all_entries = entries;
     }
 
     // Build search entry field.
@@ -146,6 +144,23 @@ void GuiListbox::setEntryValue(int index, string value)
     GuiEntryList::setEntryValue(index, value);
 }
 
+void GuiListbox::setEntryColor(int index, glm::u8vec4 color)
+{
+    if (search_entry && !search_filtering && !search_callback && index >= 0)
+    {
+        string val = getEntryValue(index);
+        for (auto& e : all_entries)
+        {
+            if (e.value == val)
+            {
+                e.color = color;
+                break;
+            }
+        }
+    }
+    GuiEntryList::setEntryColor(index, color);
+}
+
 void GuiListbox::setEntryIcon(int index, string icon_name)
 {
     if (search_entry && !search_filtering && !search_callback && index >= 0)
@@ -161,6 +176,23 @@ void GuiListbox::setEntryIcon(int index, string icon_name)
         }
     }
     GuiEntryList::setEntryIcon(index, icon_name);
+}
+
+void GuiListbox::setEntryIconColor(int index, glm::u8vec4 color)
+{
+    if (search_entry && !search_filtering && !search_callback && index >= 0)
+    {
+        string val = getEntryValue(index);
+        for (auto& e : all_entries)
+        {
+            if (e.value == val)
+            {
+                e.icon_color = color;
+                break;
+            }
+        }
+    }
+    GuiEntryList::setEntryIconColor(index, color);
 }
 
 void GuiListbox::setEntry(int index, string name, string value)
@@ -218,6 +250,8 @@ void GuiListbox::applyFilter()
         {
             int idx = GuiEntryList::addEntry(e.name, e.value);
             GuiEntryList::setEntryIcon(idx, e.icon_name);
+            GuiEntryList::setEntryColor(idx, e.color);
+            GuiEntryList::setEntryIconColor(idx, e.icon_color);
         }
     }
 
@@ -243,7 +277,10 @@ void GuiListbox::entriesChanged()
             ->setStyle("listbox") // Use listbox-specific theme styles.
             ->setTextSize(text_size)
             ->setIconSize(icon_size)
+            ->setColor(entries[n].color)
+            ->setIconColor(entries[n].icon_color)
             ->setSize(GuiElement::GuiSizeMax, button_height);
+
         buttons.push_back(btn);
     }
 
@@ -261,6 +298,8 @@ void GuiListbox::updateButtonStates()
                 ->setValue(static_cast<int>(n) == selection_index)
                 ->setText(entries[n].name)
                 ->setIcon(entries[n].icon_name)
+                ->setColor(entries[n].color)
+                ->setIconColor(entries[n].icon_color)
                 ->show();
         }
         else buttons[n]->hide();
