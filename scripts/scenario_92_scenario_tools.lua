@@ -3,7 +3,7 @@
 -- Type: Development
 
 --- Scenario
--- @script scenario_11_scenario_tools
+-- @script scenario_92_scenario_tools
 
 require("utils.lua")
 require("ee.lua")
