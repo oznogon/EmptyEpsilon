@@ -43,6 +43,9 @@ logs
 *.log
 build*/
 _build*/
+_legacy*/
+assets/
+tools/
 cmake/_win32/
 cmake/android/
 script_docs/__pycache__/
