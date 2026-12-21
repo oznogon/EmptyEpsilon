@@ -32,32 +32,42 @@ GuiEntryList* GuiEntryList::setOptions(const std::vector<string>& options, const
 
 void GuiEntryList::setEntryName(int index, string name)
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return;
-
+    if (!isValidIndex(index)) return;
     entries[index].name = name;
     entriesChanged();
 }
 
 void GuiEntryList::setEntryValue(int index, string value)
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return;
-
+    if (!isValidIndex(index)) return;
     entries[index].value = value;
+    entriesChanged();
+}
+
+void GuiEntryList::setEntryColor(int index, glm::u8vec4 color)
+{
+    if (!isValidIndex(index)) return;
+    entries[index].color = color;
     entriesChanged();
 }
 
 void GuiEntryList::setEntryIcon(int index, string icon_name)
 {
-    if (index < 0 || index >= (int)entries.size())
-        return;
+    if (!isValidIndex(index)) return;
     entries[index].icon_name = icon_name;
+    entriesChanged();
+}
+
+void GuiEntryList::setEntryIconColor(int index, glm::u8vec4 color)
+{
+    if (!isValidIndex(index)) return;
+    entries[index].icon_color = color;
     entriesChanged();
 }
 
 void GuiEntryList::setEntry(int index, string name, string value)
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return;
-
+    if (!isValidIndex(index)) return;
     entries[index].value = value;
     entries[index].name = name;
     entriesChanged();
@@ -90,8 +100,7 @@ int GuiEntryList::indexByValue(string value) const
 
 void GuiEntryList::removeEntry(int index)
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return;
-
+    if (!isValidIndex(index)) return;
     entries.erase(entries.begin() + index);
 
     if (selection_index == index) setSelectionIndex(-1);
@@ -114,19 +123,19 @@ int GuiEntryList::entryCount() const
 
 string GuiEntryList::getEntryName(int index) const
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return "";
+    if (!isValidIndex(index)) return "";
     return entries[index].name;
 }
 
 string GuiEntryList::getEntryValue(int index) const
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return "";
+    if (!isValidIndex(index)) return "";
     return entries[index].value;
 }
 
 string GuiEntryList::getEntryIcon(int index) const
 {
-    if (index < 0 || index >= static_cast<int>(entries.size())) return "";
+    if (!isValidIndex(index)) return "";
     return entries[index].icon_name;
 }
 
@@ -142,9 +151,14 @@ GuiEntryList* GuiEntryList::setSelectionIndex(int index)
     return this;
 }
 
+bool GuiEntryList::isValidIndex(int index) const
+{
+    return index >= 0 && index < static_cast<int>(entries.size());
+}
+
 string GuiEntryList::getSelectionValue() const
 {
-    if (selection_index < 0 || selection_index >= static_cast<int>(entries.size())) return "";
+    if (!isValidIndex(selection_index)) return "";
     return entries[selection_index].value;
 }
 
@@ -176,7 +190,7 @@ void GuiEntryList::callback()
     if (func)
     {
         func_t f = func;
-        if (selection_index >= 0 && selection_index < static_cast<int>(entries.size()))
+        if (isValidIndex(selection_index))
             f(selection_index, entries[selection_index].value);
         else f(selection_index, "");
     }
