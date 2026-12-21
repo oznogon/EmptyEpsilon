@@ -5,6 +5,7 @@
 #include <vector>
 
 class GuiButton;
+class GuiLabel;
 class GuiListbox;
 class GuiScrollContainer;
 class GuiScrollFormattedText;
@@ -66,6 +67,7 @@ public:
     GuiEntityTweak(GuiContainer* owner);
 
     void open(sp::ecs::Entity target, string select_component = "");
+    virtual void onDraw(sp::RenderTarget& target) override;
 
 private:
     // Show top-level tweak page groups.
@@ -79,6 +81,8 @@ private:
 
     // Entity selected for tweaking.
     sp::ecs::Entity entity;
+    GuiElement* title_bar;
+    GuiLabel* title;
     GuiElement* content;
     // All tweak pages.
     std::vector<GuiTweakPage*> pages;
