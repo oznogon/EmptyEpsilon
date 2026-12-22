@@ -277,7 +277,10 @@ patch-french 20261215 -- adapt upstream 3040, 2956
 3001a-beam-arc-preview 20261221 -- adapted to drawArc changes
 set-guibutton-icon-color 20261221 -- adapted to GuiListbox, theming refactors
 refactor-gmmessage 20261221
+actually-empty-scenario 20261221 -- rename scenario file to fork naming conventions
 actually-empty-scenario 20261221
 gm-tweak-title-bar 20261221
+3020-3027-refactor-warp 20261221 -- adapt to refactored tweak, warp component
 3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
 3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
+3021-warp-jammer-tweak XXXXXXXX -- already addressed in tweaks refactor
