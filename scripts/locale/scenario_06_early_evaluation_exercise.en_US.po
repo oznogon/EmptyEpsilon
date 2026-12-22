@@ -584,7 +584,6 @@ msgid "-Evaluations"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:2692
-#: scripts/scenario_06_early_evaluation_exercise.lua:7424
 msgctxt "evaluation-comms"
 msgid ""
 "Posthumous evaluations are intended for those times when you want the "
@@ -605,7 +604,7 @@ msgid ""
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:2700
-#: scripts/scenario_06_early_evaluation_exercise.lua:7432
+#: scripts/scenario_06_early_evaluation_exercise.lua:7636
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
@@ -614,7 +613,6 @@ msgid ""
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:2713
-#: scripts/scenario_06_early_evaluation_exercise.lua:7446
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
@@ -981,7 +979,6 @@ msgstr ""
 #: scripts/scenario_06_early_evaluation_exercise.lua:5318
 #: scripts/scenario_06_early_evaluation_exercise.lua:5491
 #: scripts/scenario_06_early_evaluation_exercise.lua:5530
-#: scripts/scenario_06_early_evaluation_exercise.lua:7457
 msgctxt "station-comms"
 msgid "View docking task evalutation"
 msgstr ""
@@ -1083,23 +1080,23 @@ msgstr ""
 #: scripts/scenario_06_early_evaluation_exercise.lua:6177
 #: scripts/scenario_06_early_evaluation_exercise.lua:6221
 #: scripts/scenario_06_early_evaluation_exercise.lua:6236
-#: scripts/scenario_06_early_evaluation_exercise.lua:6278
-#: scripts/scenario_06_early_evaluation_exercise.lua:6483
-#: scripts/scenario_06_early_evaluation_exercise.lua:6640
-#: scripts/scenario_06_early_evaluation_exercise.lua:6741
-#: scripts/scenario_06_early_evaluation_exercise.lua:7127
-#: scripts/scenario_06_early_evaluation_exercise.lua:7310
-#: scripts/scenario_06_early_evaluation_exercise.lua:7439
-#: scripts/scenario_06_early_evaluation_exercise.lua:7460
-#: scripts/scenario_06_early_evaluation_exercise.lua:7467
-#: scripts/scenario_06_early_evaluation_exercise.lua:7476
-#: scripts/scenario_06_early_evaluation_exercise.lua:7485
-#: scripts/scenario_06_early_evaluation_exercise.lua:7494
-#: scripts/scenario_06_early_evaluation_exercise.lua:7497
-#: scripts/scenario_06_early_evaluation_exercise.lua:7499
-#: scripts/scenario_06_early_evaluation_exercise.lua:7546
-#: scripts/scenario_06_early_evaluation_exercise.lua:7549
-#: scripts/scenario_06_early_evaluation_exercise.lua:7552
+#: scripts/scenario_06_early_evaluation_exercise.lua:6282
+#: scripts/scenario_06_early_evaluation_exercise.lua:6513
+#: scripts/scenario_06_early_evaluation_exercise.lua:6681
+#: scripts/scenario_06_early_evaluation_exercise.lua:6800
+#: scripts/scenario_06_early_evaluation_exercise.lua:7279
+#: scripts/scenario_06_early_evaluation_exercise.lua:7481
+#: scripts/scenario_06_early_evaluation_exercise.lua:7644
+#: scripts/scenario_06_early_evaluation_exercise.lua:7673
+#: scripts/scenario_06_early_evaluation_exercise.lua:7683
+#: scripts/scenario_06_early_evaluation_exercise.lua:7695
+#: scripts/scenario_06_early_evaluation_exercise.lua:7707
+#: scripts/scenario_06_early_evaluation_exercise.lua:7719
+#: scripts/scenario_06_early_evaluation_exercise.lua:7722
+#: scripts/scenario_06_early_evaluation_exercise.lua:7724
+#: scripts/scenario_06_early_evaluation_exercise.lua:7777
+#: scripts/scenario_06_early_evaluation_exercise.lua:7780
+#: scripts/scenario_06_early_evaluation_exercise.lua:7783
 msgid "Back"
 msgstr ""
 
@@ -1213,35 +1210,31 @@ msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5271
 #: scripts/scenario_06_early_evaluation_exercise.lua:5487
-#: scripts/scenario_06_early_evaluation_exercise.lua:7454
+#: scripts/scenario_06_early_evaluation_exercise.lua:7663
 msgctxt "station-comms"
 msgid "Which task evaluation would you like to view?"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5279
 #: scripts/scenario_06_early_evaluation_exercise.lua:5495
-#: scripts/scenario_06_early_evaluation_exercise.lua:7464
 msgctxt "station-comms"
 msgid "View scanning task evalutation"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5286
 #: scripts/scenario_06_early_evaluation_exercise.lua:5502
-#: scripts/scenario_06_early_evaluation_exercise.lua:7471
 msgctxt "station-comms"
 msgid "View destroy freighter task evalutation"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5295
 #: scripts/scenario_06_early_evaluation_exercise.lua:5511
-#: scripts/scenario_06_early_evaluation_exercise.lua:7480
 msgctxt "station-comms"
 msgid "View assist freighter task evalutation"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5302
 #: scripts/scenario_06_early_evaluation_exercise.lua:5518
-#: scripts/scenario_06_early_evaluation_exercise.lua:7489
 msgctxt "station-comms"
 msgid "View research task evalutation"
 msgstr ""
@@ -1517,61 +1510,61 @@ msgid "What type of ship is %s?"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5898
-#: scripts/scenario_06_early_evaluation_exercise.lua:8514
+#: scripts/scenario_06_early_evaluation_exercise.lua:8804
 msgctxt "station-comms"
 msgid "Personnel Freighter 5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5902
-#: scripts/scenario_06_early_evaluation_exercise.lua:8515
+#: scripts/scenario_06_early_evaluation_exercise.lua:8805
 msgctxt "station-comms"
 msgid "Goods Freighter 5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5906
-#: scripts/scenario_06_early_evaluation_exercise.lua:8516
+#: scripts/scenario_06_early_evaluation_exercise.lua:8806
 msgctxt "station-comms"
 msgid "Garbage Freighter 5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5910
-#: scripts/scenario_06_early_evaluation_exercise.lua:8517
+#: scripts/scenario_06_early_evaluation_exercise.lua:8807
 msgctxt "station-comms"
 msgid "Equipment Freighter 5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5914
-#: scripts/scenario_06_early_evaluation_exercise.lua:8518
+#: scripts/scenario_06_early_evaluation_exercise.lua:8808
 msgctxt "station-comms"
 msgid "Fuel Freighter 5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5918
-#: scripts/scenario_06_early_evaluation_exercise.lua:8519
+#: scripts/scenario_06_early_evaluation_exercise.lua:8809
 msgctxt "station-comms"
 msgid "Transport1x5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5922
-#: scripts/scenario_06_early_evaluation_exercise.lua:8520
+#: scripts/scenario_06_early_evaluation_exercise.lua:8810
 msgctxt "station-comms"
 msgid "Transport2x5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5926
-#: scripts/scenario_06_early_evaluation_exercise.lua:8521
+#: scripts/scenario_06_early_evaluation_exercise.lua:8811
 msgctxt "station-comms"
 msgid "Transport3x5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5930
-#: scripts/scenario_06_early_evaluation_exercise.lua:8522
+#: scripts/scenario_06_early_evaluation_exercise.lua:8812
 msgctxt "station-comms"
 msgid "Transport4x5"
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:5934
-#: scripts/scenario_06_early_evaluation_exercise.lua:8523
+#: scripts/scenario_06_early_evaluation_exercise.lua:8813
 msgctxt "station-comms"
 msgid "Transport5x5"
 msgstr ""
@@ -1687,376 +1680,384 @@ msgid ""
 msgstr ""
 
 #: scripts/scenario_06_early_evaluation_exercise.lua:6273
+#: scripts/scenario_06_early_evaluation_exercise.lua:6504
+#: scripts/scenario_06_early_evaluation_exercise.lua:6672
+#: scripts/scenario_06_early_evaluation_exercise.lua:7270
+#: scripts/scenario_06_early_evaluation_exercise.lua:7472
+msgctxt "evaluation-comms"
+msgid ""
+"We have only objective evaluation data. Subjective evaluation must come from "
+"a different source. The entire crew contributes to the success of a task. "
+"Certain members are measured on part of the task."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6276
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
-"We only have objective evaluation data. Subjective evaluation must come from "
-"a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- First Task: Dock -----\n"
+"----- First task: Docking -----\n"
 "%s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6297
-#: scripts/scenario_06_early_evaluation_exercise.lua:6318
-#: scripts/scenario_06_early_evaluation_exercise.lua:6341
-#: scripts/scenario_06_early_evaluation_exercise.lua:6362
-#: scripts/scenario_06_early_evaluation_exercise.lua:6385
-#: scripts/scenario_06_early_evaluation_exercise.lua:6414
-#: scripts/scenario_06_early_evaluation_exercise.lua:6763
-#: scripts/scenario_06_early_evaluation_exercise.lua:6787
-#: scripts/scenario_06_early_evaluation_exercise.lua:6821
-#: scripts/scenario_06_early_evaluation_exercise.lua:6862
-#: scripts/scenario_06_early_evaluation_exercise.lua:6899
-#: scripts/scenario_06_early_evaluation_exercise.lua:6939
-#: scripts/scenario_06_early_evaluation_exercise.lua:6972
-#: scripts/scenario_06_early_evaluation_exercise.lua:7041
-#: scripts/scenario_06_early_evaluation_exercise.lua:7156
-#: scripts/scenario_06_early_evaluation_exercise.lua:7194
-#: scripts/scenario_06_early_evaluation_exercise.lua:7219
-#: scripts/scenario_06_early_evaluation_exercise.lua:7221
-#: scripts/scenario_06_early_evaluation_exercise.lua:7235
+#: scripts/scenario_06_early_evaluation_exercise.lua:6301
+#: scripts/scenario_06_early_evaluation_exercise.lua:6325
+#: scripts/scenario_06_early_evaluation_exercise.lua:6349
+#: scripts/scenario_06_early_evaluation_exercise.lua:6374
+#: scripts/scenario_06_early_evaluation_exercise.lua:6401
+#: scripts/scenario_06_early_evaluation_exercise.lua:6431
+#: scripts/scenario_06_early_evaluation_exercise.lua:6822
+#: scripts/scenario_06_early_evaluation_exercise.lua:6846
+#: scripts/scenario_06_early_evaluation_exercise.lua:6893
+#: scripts/scenario_06_early_evaluation_exercise.lua:6942
+#: scripts/scenario_06_early_evaluation_exercise.lua:6986
+#: scripts/scenario_06_early_evaluation_exercise.lua:7038
+#: scripts/scenario_06_early_evaluation_exercise.lua:7084
+#: scripts/scenario_06_early_evaluation_exercise.lua:7172
+#: scripts/scenario_06_early_evaluation_exercise.lua:7308
+#: scripts/scenario_06_early_evaluation_exercise.lua:7346
+#: scripts/scenario_06_early_evaluation_exercise.lua:7376
+#: scripts/scenario_06_early_evaluation_exercise.lua:7378
+#: scripts/scenario_06_early_evaluation_exercise.lua:7392
 msgctxt "evaluation-comms"
 msgid "N"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6301
-#: scripts/scenario_06_early_evaluation_exercise.lua:6321
-#: scripts/scenario_06_early_evaluation_exercise.lua:6345
-#: scripts/scenario_06_early_evaluation_exercise.lua:6368
-#: scripts/scenario_06_early_evaluation_exercise.lua:6394
-#: scripts/scenario_06_early_evaluation_exercise.lua:6417
-#: scripts/scenario_06_early_evaluation_exercise.lua:6766
-#: scripts/scenario_06_early_evaluation_exercise.lua:6794
-#: scripts/scenario_06_early_evaluation_exercise.lua:6829
-#: scripts/scenario_06_early_evaluation_exercise.lua:6870
-#: scripts/scenario_06_early_evaluation_exercise.lua:6906
-#: scripts/scenario_06_early_evaluation_exercise.lua:6945
-#: scripts/scenario_06_early_evaluation_exercise.lua:6979
-#: scripts/scenario_06_early_evaluation_exercise.lua:7043
-#: scripts/scenario_06_early_evaluation_exercise.lua:7159
-#: scripts/scenario_06_early_evaluation_exercise.lua:7197
-#: scripts/scenario_06_early_evaluation_exercise.lua:7223
-#: scripts/scenario_06_early_evaluation_exercise.lua:7238
+#: scripts/scenario_06_early_evaluation_exercise.lua:6305
+#: scripts/scenario_06_early_evaluation_exercise.lua:6328
+#: scripts/scenario_06_early_evaluation_exercise.lua:6353
+#: scripts/scenario_06_early_evaluation_exercise.lua:6380
+#: scripts/scenario_06_early_evaluation_exercise.lua:6410
+#: scripts/scenario_06_early_evaluation_exercise.lua:6434
+#: scripts/scenario_06_early_evaluation_exercise.lua:6825
+#: scripts/scenario_06_early_evaluation_exercise.lua:6853
+#: scripts/scenario_06_early_evaluation_exercise.lua:6901
+#: scripts/scenario_06_early_evaluation_exercise.lua:6950
+#: scripts/scenario_06_early_evaluation_exercise.lua:6993
+#: scripts/scenario_06_early_evaluation_exercise.lua:7044
+#: scripts/scenario_06_early_evaluation_exercise.lua:7091
+#: scripts/scenario_06_early_evaluation_exercise.lua:7174
+#: scripts/scenario_06_early_evaluation_exercise.lua:7311
+#: scripts/scenario_06_early_evaluation_exercise.lua:7349
+#: scripts/scenario_06_early_evaluation_exercise.lua:7380
+#: scripts/scenario_06_early_evaluation_exercise.lua:7395
 msgctxt "evaluation-comms"
 msgid "S"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6304
-#: scripts/scenario_06_early_evaluation_exercise.lua:6324
-#: scripts/scenario_06_early_evaluation_exercise.lua:6348
-#: scripts/scenario_06_early_evaluation_exercise.lua:6371
-#: scripts/scenario_06_early_evaluation_exercise.lua:6397
-#: scripts/scenario_06_early_evaluation_exercise.lua:6420
-#: scripts/scenario_06_early_evaluation_exercise.lua:6769
-#: scripts/scenario_06_early_evaluation_exercise.lua:6797
-#: scripts/scenario_06_early_evaluation_exercise.lua:6832
-#: scripts/scenario_06_early_evaluation_exercise.lua:6873
-#: scripts/scenario_06_early_evaluation_exercise.lua:6909
-#: scripts/scenario_06_early_evaluation_exercise.lua:6948
-#: scripts/scenario_06_early_evaluation_exercise.lua:6982
-#: scripts/scenario_06_early_evaluation_exercise.lua:7045
-#: scripts/scenario_06_early_evaluation_exercise.lua:7162
-#: scripts/scenario_06_early_evaluation_exercise.lua:7200
-#: scripts/scenario_06_early_evaluation_exercise.lua:7226
-#: scripts/scenario_06_early_evaluation_exercise.lua:7241
+#: scripts/scenario_06_early_evaluation_exercise.lua:6308
+#: scripts/scenario_06_early_evaluation_exercise.lua:6331
+#: scripts/scenario_06_early_evaluation_exercise.lua:6356
+#: scripts/scenario_06_early_evaluation_exercise.lua:6383
+#: scripts/scenario_06_early_evaluation_exercise.lua:6413
+#: scripts/scenario_06_early_evaluation_exercise.lua:6437
+#: scripts/scenario_06_early_evaluation_exercise.lua:6828
+#: scripts/scenario_06_early_evaluation_exercise.lua:6856
+#: scripts/scenario_06_early_evaluation_exercise.lua:6904
+#: scripts/scenario_06_early_evaluation_exercise.lua:6953
+#: scripts/scenario_06_early_evaluation_exercise.lua:6996
+#: scripts/scenario_06_early_evaluation_exercise.lua:7047
+#: scripts/scenario_06_early_evaluation_exercise.lua:7094
+#: scripts/scenario_06_early_evaluation_exercise.lua:7176
+#: scripts/scenario_06_early_evaluation_exercise.lua:7314
+#: scripts/scenario_06_early_evaluation_exercise.lua:7352
+#: scripts/scenario_06_early_evaluation_exercise.lua:7383
+#: scripts/scenario_06_early_evaluation_exercise.lua:7398
 msgctxt "evaluation-comms"
 msgid "E"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6307
-#: scripts/scenario_06_early_evaluation_exercise.lua:6327
-#: scripts/scenario_06_early_evaluation_exercise.lua:6351
-#: scripts/scenario_06_early_evaluation_exercise.lua:6374
-#: scripts/scenario_06_early_evaluation_exercise.lua:6400
-#: scripts/scenario_06_early_evaluation_exercise.lua:6423
-#: scripts/scenario_06_early_evaluation_exercise.lua:6772
-#: scripts/scenario_06_early_evaluation_exercise.lua:6800
-#: scripts/scenario_06_early_evaluation_exercise.lua:6835
-#: scripts/scenario_06_early_evaluation_exercise.lua:6876
-#: scripts/scenario_06_early_evaluation_exercise.lua:6912
-#: scripts/scenario_06_early_evaluation_exercise.lua:6951
-#: scripts/scenario_06_early_evaluation_exercise.lua:6985
-#: scripts/scenario_06_early_evaluation_exercise.lua:7047
-#: scripts/scenario_06_early_evaluation_exercise.lua:7165
-#: scripts/scenario_06_early_evaluation_exercise.lua:7203
-#: scripts/scenario_06_early_evaluation_exercise.lua:7229
-#: scripts/scenario_06_early_evaluation_exercise.lua:7244
+#: scripts/scenario_06_early_evaluation_exercise.lua:6311
+#: scripts/scenario_06_early_evaluation_exercise.lua:6334
+#: scripts/scenario_06_early_evaluation_exercise.lua:6359
+#: scripts/scenario_06_early_evaluation_exercise.lua:6386
+#: scripts/scenario_06_early_evaluation_exercise.lua:6416
+#: scripts/scenario_06_early_evaluation_exercise.lua:6440
+#: scripts/scenario_06_early_evaluation_exercise.lua:6831
+#: scripts/scenario_06_early_evaluation_exercise.lua:6859
+#: scripts/scenario_06_early_evaluation_exercise.lua:6907
+#: scripts/scenario_06_early_evaluation_exercise.lua:6956
+#: scripts/scenario_06_early_evaluation_exercise.lua:6999
+#: scripts/scenario_06_early_evaluation_exercise.lua:7050
+#: scripts/scenario_06_early_evaluation_exercise.lua:7097
+#: scripts/scenario_06_early_evaluation_exercise.lua:7178
+#: scripts/scenario_06_early_evaluation_exercise.lua:7317
+#: scripts/scenario_06_early_evaluation_exercise.lua:7355
+#: scripts/scenario_06_early_evaluation_exercise.lua:7386
+#: scripts/scenario_06_early_evaluation_exercise.lua:7401
 msgctxt "evaluation-comms"
 msgid "C"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6311
-#: scripts/scenario_06_early_evaluation_exercise.lua:6512
-#: scripts/scenario_06_early_evaluation_exercise.lua:6669
-#: scripts/scenario_06_early_evaluation_exercise.lua:6776
-#: scripts/scenario_06_early_evaluation_exercise.lua:7169
+#: scripts/scenario_06_early_evaluation_exercise.lua:6317
+#: scripts/scenario_06_early_evaluation_exercise.lua:6712
+#, lua-format
+msgctxt "evaluation-comms"
+msgid "- Overall time to complete the task: %s"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6340
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Relay time taken to request dock protocol: %s sec."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6365
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Weapons time taken to calibrate beams: %s sec."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6392
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Weapons time taken to calibrate shields: %s sec."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6422
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Engineering time taken to power down missile system: %s sec."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6446
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Helm/Engineering maximum velocity: %.1f units/min."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6455
+#: scripts/scenario_06_early_evaluation_exercise.lua:6530
+#: scripts/scenario_06_early_evaluation_exercise.lua:6623
+#: scripts/scenario_06_early_evaluation_exercise.lua:6698
+#: scripts/scenario_06_early_evaluation_exercise.lua:6728
+#: scripts/scenario_06_early_evaluation_exercise.lua:6742
+#: scripts/scenario_06_early_evaluation_exercise.lua:7221
+#: scripts/scenario_06_early_evaluation_exercise.lua:7423
+msgctxt "evaluation-comms"
+msgid "Needs improvement"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6457
+#: scripts/scenario_06_early_evaluation_exercise.lua:6625
+#: scripts/scenario_06_early_evaluation_exercise.lua:6744
+#: scripts/scenario_06_early_evaluation_exercise.lua:7223
+#: scripts/scenario_06_early_evaluation_exercise.lua:7425
+msgctxt "evaluation-comms"
+msgid "Perfect"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6459
+#: scripts/scenario_06_early_evaluation_exercise.lua:6532
+#: scripts/scenario_06_early_evaluation_exercise.lua:6627
+#: scripts/scenario_06_early_evaluation_exercise.lua:6700
+#: scripts/scenario_06_early_evaluation_exercise.lua:6730
+#: scripts/scenario_06_early_evaluation_exercise.lua:6746
+#: scripts/scenario_06_early_evaluation_exercise.lua:7225
+#: scripts/scenario_06_early_evaluation_exercise.lua:7427
+msgctxt "evaluation-comms"
+msgid "Superior"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6461
+#: scripts/scenario_06_early_evaluation_exercise.lua:6535
+#: scripts/scenario_06_early_evaluation_exercise.lua:6629
+#: scripts/scenario_06_early_evaluation_exercise.lua:6703
+#: scripts/scenario_06_early_evaluation_exercise.lua:6733
+#: scripts/scenario_06_early_evaluation_exercise.lua:6748
+#: scripts/scenario_06_early_evaluation_exercise.lua:7227
+#: scripts/scenario_06_early_evaluation_exercise.lua:7429
+msgctxt "evaluation-comms"
+msgid "Exceeds expectations"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6463
+#: scripts/scenario_06_early_evaluation_exercise.lua:6538
+#: scripts/scenario_06_early_evaluation_exercise.lua:6631
+#: scripts/scenario_06_early_evaluation_exercise.lua:6706
+#: scripts/scenario_06_early_evaluation_exercise.lua:6736
+#: scripts/scenario_06_early_evaluation_exercise.lua:6750
+#: scripts/scenario_06_early_evaluation_exercise.lua:7229
+#: scripts/scenario_06_early_evaluation_exercise.lua:7431
+msgctxt "evaluation-comms"
+msgid "Competent"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6469
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"\n"
+"With a score of %i points out of 18, the system's rating for this task is %s."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6480
+#: scripts/scenario_06_early_evaluation_exercise.lua:6648
+#: scripts/scenario_06_early_evaluation_exercise.lua:6767
+#: scripts/scenario_06_early_evaluation_exercise.lua:7246
+#: scripts/scenario_06_early_evaluation_exercise.lua:7448
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"\n"
+"For each subtask, the single-letter evaluation grades are:\n"
+"- N = Needs improvement\n"
+"- C = Competent\n"
+"- E = Exceeds expectations\n"
+"- S = Superior"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6507
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"----- Second task: Scanning -----\n"
+"%s"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6542
+#: scripts/scenario_06_early_evaluation_exercise.lua:6835
+#: scripts/scenario_06_early_evaluation_exercise.lua:7321
 #, lua-format
 msgctxt "evaluation-comms"
 msgid "Overall time to complete the task: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6333
-#, lua-format
+#: scripts/scenario_06_early_evaluation_exercise.lua:6574
+#: scripts/scenario_06_early_evaluation_exercise.lua:6588
 msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Relay time taken to request dock protocol: %s"
+msgid "(incorrect)"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6355
-#, lua-format
+#: scripts/scenario_06_early_evaluation_exercise.lua:6577
+#: scripts/scenario_06_early_evaluation_exercise.lua:6590
 msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Weapons time taken to calibrate beams: %s"
+msgid "(correct)"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6378
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Weapons time taken to calibrate shields: %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6406
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Engineering time taken to power down missile system: %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6429
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Helm/Engineering maximum velocity reached: %.1f units per minute"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6437
-#: scripts/scenario_06_early_evaluation_exercise.lua:6500
 #: scripts/scenario_06_early_evaluation_exercise.lua:6594
-#: scripts/scenario_06_early_evaluation_exercise.lua:6657
-#: scripts/scenario_06_early_evaluation_exercise.lua:6681
-#: scripts/scenario_06_early_evaluation_exercise.lua:6695
-#: scripts/scenario_06_early_evaluation_exercise.lua:7081
-#: scripts/scenario_06_early_evaluation_exercise.lua:7264
+#, lua-format
 msgctxt "evaluation-comms"
-msgid "Needs improvement"
+msgid ""
+"%s\n"
+"----\n"
+"%s ship %s\n"
+"- Time to simple scan: %s sec.\n"
+"- Time to deep scan: %s sec.\n"
+"- Time to type report: %s sec. %s\n"
+"- Time to frequency report: %s sec. %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6439
-#: scripts/scenario_06_early_evaluation_exercise.lua:6596
-#: scripts/scenario_06_early_evaluation_exercise.lua:6697
-#: scripts/scenario_06_early_evaluation_exercise.lua:7083
-#: scripts/scenario_06_early_evaluation_exercise.lua:7266
-msgctxt "evaluation-comms"
-msgid "Perfect"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6441
-#: scripts/scenario_06_early_evaluation_exercise.lua:6502
-#: scripts/scenario_06_early_evaluation_exercise.lua:6598
-#: scripts/scenario_06_early_evaluation_exercise.lua:6659
-#: scripts/scenario_06_early_evaluation_exercise.lua:6683
-#: scripts/scenario_06_early_evaluation_exercise.lua:6699
-#: scripts/scenario_06_early_evaluation_exercise.lua:7085
-#: scripts/scenario_06_early_evaluation_exercise.lua:7268
-msgctxt "evaluation-comms"
-msgid "Superior"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6443
-#: scripts/scenario_06_early_evaluation_exercise.lua:6505
-#: scripts/scenario_06_early_evaluation_exercise.lua:6600
-#: scripts/scenario_06_early_evaluation_exercise.lua:6662
-#: scripts/scenario_06_early_evaluation_exercise.lua:6686
-#: scripts/scenario_06_early_evaluation_exercise.lua:6701
-#: scripts/scenario_06_early_evaluation_exercise.lua:7087
-#: scripts/scenario_06_early_evaluation_exercise.lua:7270
-msgctxt "evaluation-comms"
-msgid "Exceeds expectations"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6445
-#: scripts/scenario_06_early_evaluation_exercise.lua:6508
-#: scripts/scenario_06_early_evaluation_exercise.lua:6602
-#: scripts/scenario_06_early_evaluation_exercise.lua:6665
-#: scripts/scenario_06_early_evaluation_exercise.lua:6689
-#: scripts/scenario_06_early_evaluation_exercise.lua:6703
-#: scripts/scenario_06_early_evaluation_exercise.lua:7089
-#: scripts/scenario_06_early_evaluation_exercise.lua:7272
-msgctxt "evaluation-comms"
-msgid "Competent"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6451
+#: scripts/scenario_06_early_evaluation_exercise.lua:6637
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
 "\n"
-"With a score of %i points out of 18, the system gives a rating of %s"
+"With a score of %i points out of 54, the system's rating for this task is %s."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6460
-#: scripts/scenario_06_early_evaluation_exercise.lua:6617
-#: scripts/scenario_06_early_evaluation_exercise.lua:6718
-#: scripts/scenario_06_early_evaluation_exercise.lua:7104
-#: scripts/scenario_06_early_evaluation_exercise.lua:7287
+#: scripts/scenario_06_early_evaluation_exercise.lua:6675
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"----- Third task: Destroy hostile freighter -----\n"
+"%s"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6722
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"- Helm/Weapons HVLI in storage: %i"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6756
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
 "\n"
-"For each subtask, the single letter evaluations are:\n"
-"    N = Needs improvement\n"
-"    C = Competent\n"
-"    E = Exceeds expectations\n"
-"    S = Superior"
+"With a score of %i points out of 6, the system's rating for this task is %s."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6478
-#, lua-format
+#: scripts/scenario_06_early_evaluation_exercise.lua:6791
 msgctxt "evaluation-comms"
 msgid ""
 "We only have objective evaluation data. Subjective evaluation must come from "
 "a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- Second Task: Scan -----\n"
+"Certain members are measured on part of the task."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:6794
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"----- Fourth task: Assist freighter -----\n"
 "%s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6521
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Report line per scan ship: faction name: SS = Simple Scan time in seconds, "
-"DS = Deep Scan time in seconds, RT = Reported Type time in seconds (yes/no), "
-"RF = Reported Frequency time in seconds (yes/no)"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6551
-#: scripts/scenario_06_early_evaluation_exercise.lua:6565
-msgctxt "evaluation-comms"
-msgid "(no)"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6554
-#: scripts/scenario_06_early_evaluation_exercise.lua:6567
-msgctxt "evaluation-comms"
-msgid "(yes)"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6571
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"%s %s: SS:%s, DS:%s, RT:%s %s, RF:%s %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6608
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"\n"
-"With a score of %i points out of 54, the system gives a rating of %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6635
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"We only have objective evaluation data. Subjective evaluation must come from "
-"a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- Third Task: Destroy Freighter -----\n"
-"%s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6676
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"Helm/Weapons HVLI in storage: %i"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6709
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"\n"
-"With a score of %i points out of 6, the system gives a rating of %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6736
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"We only have objective evaluation data. Subjective evaluation must come from "
-"a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- Fourth Task: Assist Freighter -----\n"
-"%s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:6782
+#: scripts/scenario_06_early_evaluation_exercise.lua:6841
 msgctxt "evaluation-comms"
 msgid "Arlenian freighter"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6804
+#: scripts/scenario_06_early_evaluation_exercise.lua:6865
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Relay time taken to contact %s: %s"
+"- Relay time taken to contact %s: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6814
+#: scripts/scenario_06_early_evaluation_exercise.lua:6878
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to contact Arlenian freighter"
+"- Failed to contact Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6818
-#: scripts/scenario_06_early_evaluation_exercise.lua:6859
-#: scripts/scenario_06_early_evaluation_exercise.lua:6896
+#: scripts/scenario_06_early_evaluation_exercise.lua:6887
 #: scripts/scenario_06_early_evaluation_exercise.lua:6936
-#: scripts/scenario_06_early_evaluation_exercise.lua:6969
-#: scripts/scenario_06_early_evaluation_exercise.lua:7003
+#: scripts/scenario_06_early_evaluation_exercise.lua:6980
+#: scripts/scenario_06_early_evaluation_exercise.lua:7032
+#: scripts/scenario_06_early_evaluation_exercise.lua:7078
+#: scripts/scenario_06_early_evaluation_exercise.lua:7130
 #, lua-format
 msgctxt "evaluation-comms"
 msgid "%s N"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6841
+#: scripts/scenario_06_early_evaluation_exercise.lua:6913
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Relay time taken to report damage to %s's engines: %s"
+"- Relay time taken to report damage to %s's engines: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6854
+#: scripts/scenario_06_early_evaluation_exercise.lua:6927
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to report damage to Arlenian freighter"
+"- Failed to report damage to Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6880
+#: scripts/scenario_06_early_evaluation_exercise.lua:6960
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
@@ -2064,163 +2065,157 @@ msgid ""
 "Helm/Relay time taken to get parts: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6891
+#: scripts/scenario_06_early_evaluation_exercise.lua:6971
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to get parts for Arlenian freighter"
+"Failed to get parts for Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6918
+#: scripts/scenario_06_early_evaluation_exercise.lua:7005
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Helm/Relay time taken to provide parts for %s: %s"
+"- Helm/Relay time taken to provide parts for %s: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6931
+#: scripts/scenario_06_early_evaluation_exercise.lua:7023
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to provide parts to Arlenian freighter"
+"Failed to provide parts to Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6955
+#: scripts/scenario_06_early_evaluation_exercise.lua:7056
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Science time taken to scan %s: %s"
+"- Science time taken to scan %s: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6965
+#: scripts/scenario_06_early_evaluation_exercise.lua:7070
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to scan Arlenian freighter"
+"- Failed to scan Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6989
+#: scripts/scenario_06_early_evaluation_exercise.lua:7103
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Science time taken to fully scan %s: %s"
+"- Science time taken to fully scan %s: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:6999
+#: scripts/scenario_06_early_evaluation_exercise.lua:7121
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Failed to deep scan Arlenian freighter"
+"- Failed to deep scan Arlenian freighter."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7009
+#: scripts/scenario_06_early_evaluation_exercise.lua:7139
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Weapons/Helm/Engineering time to destroy each marauder in seconds:\n"
+"- Weapons/Helm/Engineering time to destroy each Marauder in seconds: "
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7059
+#: scripts/scenario_06_early_evaluation_exercise.lua:7192
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Task status: complete"
+"Task status: SUCCESS"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7069
+#: scripts/scenario_06_early_evaluation_exercise.lua:7204
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Task status: failed (partial success in providing repair parts)"
+"- Task status: PARTIAL FAILURE (provided repair parts)"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7076
+#: scripts/scenario_06_early_evaluation_exercise.lua:7214
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"Task status: failed"
+"- Task status: FAILURE"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7095
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"%s\n"
-"\n"
-"With a score of %i points out of 43, the system gives a rating of %s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:7122
-#, lua-format
-msgctxt "evaluation-comms"
-msgid ""
-"We only have objective evaluation data. Subjective evaluation must come from "
-"a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- Fifth Task: Research -----\n"
-"%s"
-msgstr ""
-
-#: scripts/scenario_06_early_evaluation_exercise.lua:7278
+#: scripts/scenario_06_early_evaluation_exercise.lua:7235
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
 "\n"
-"With a score of %i points out of 48, the system gives a rating of %s"
+"With a score of %i points out of 43, the system's rating for this task is %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7305
+#: scripts/scenario_06_early_evaluation_exercise.lua:7273
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
-"We only have objective evaluation data. Subjective evaluation must come from "
-"a different source. The entire crew contributes to the success of a task. "
-"Certain members are measured on part of the task.\n"
-"----- Bonus Task -----\n"
+"----- Fifth task: Research -----\n"
 "%s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7329
+#: scripts/scenario_06_early_evaluation_exercise.lua:7437
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"\n"
+"With a score of %i points out of 48, the system's rating for this task is %s"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7475
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"----- Bonus task -----\n"
+"%s"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7500
 msgctxt "evaluation-comms"
 msgid "complete"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7330
+#: scripts/scenario_06_early_evaluation_exercise.lua:7501
 msgctxt "evaluation-comms"
 msgid "incomplete"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7331
+#: scripts/scenario_06_early_evaluation_exercise.lua:7502
 msgctxt "evaluation-comms"
 msgid "partially complete"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7343
+#: scripts/scenario_06_early_evaluation_exercise.lua:7516
 #, lua-format
 msgctxt "evaluation-comms"
 msgid "%s time: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7351
+#: scripts/scenario_06_early_evaluation_exercise.lua:7527
 #, lua-format
 msgctxt "evaluation-comms"
 msgid "Bonus task length: %s     Status: %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7356
-#: scripts/scenario_06_early_evaluation_exercise.lua:7390
+#: scripts/scenario_06_early_evaluation_exercise.lua:7535
+#: scripts/scenario_06_early_evaluation_exercise.lua:7578
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
@@ -2228,254 +2223,359 @@ msgid ""
 "Station %s %s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7364
-#: scripts/scenario_06_early_evaluation_exercise.lua:7398
+#: scripts/scenario_06_early_evaluation_exercise.lua:7545
+#: scripts/scenario_06_early_evaluation_exercise.lua:7588
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"     Ships spawned: count: %i, strength: %.1f"
+"Ships spawned: count: %i, strength: %.1f"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7373
-#: scripts/scenario_06_early_evaluation_exercise.lua:7407
+#: scripts/scenario_06_early_evaluation_exercise.lua:7555
+#: scripts/scenario_06_early_evaluation_exercise.lua:7598
 #, lua-format
 msgctxt "evaluation-comms"
 msgid ""
 "%s\n"
-"     Ships destroyed: count: %i, strength: %.1f"
+"Ships destroyed: count: %i, strength: %.1f"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7385
+#: scripts/scenario_06_early_evaluation_exercise.lua:7570
 msgctxt "evaluation-comms"
 msgid "(destroyed)"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7452
+#: scripts/scenario_06_early_evaluation_exercise.lua:7616
 msgctxt "evaluation-comms"
-msgid "Current Evaluations"
+msgid ""
+"Posthumous evaluations are intended for when you want the evaluation "
+"information, but the player ship has been destroyed. The evaluation is "
+"copied to the posthumous list when a task is completed, so a player ship's "
+"presence on the posthumous list doesn't mean it's been destroyed.\n"
+"\n"
+"Only the first instance of a task is recorded. If the player ship completes "
+"a task again, the posthumous table keeps only their first attempt. If "
+"they're destroyed a second time, no new record is made of any tasks they "
+"completed the first time.\n"
+"\n"
+"If the player survives, their current evaluation information is attached to "
+"their ship and thus is available.\n"
+"\n"
+"Single-letter evaluation grades:\n"
+"- N = Needs improvement\n"
+"- C = Competent\n"
+"- E = Exceeds expectations\n"
+"- S = Superior"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7509
+#: scripts/scenario_06_early_evaluation_exercise.lua:7651
+#, lua-format
+msgctxt "evaluation-comms"
+msgid ""
+"%s\n"
+"\n"
+"No tasks completed, so no tasks recorded in the posthumous table."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7659
+msgctxt "evaluation-comms"
+msgid "Current evaluations"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7669
+msgctxt "station-comms"
+msgid "1: View docking task evalutation"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7679
+msgctxt "station-comms"
+msgid "2: View scanning task evalutation"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7689
+msgctxt "station-comms"
+msgid "3: View destroy freighter task evalutation"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7701
+msgctxt "station-comms"
+msgid "4: View assist freighter task evalutation"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7713
+msgctxt "station-comms"
+msgid "5: View research task evalutation"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:7736
 msgctxt "ship-comms"
 msgid "We are in need of some assistance."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7511
+#: scripts/scenario_06_early_evaluation_exercise.lua:7741
 msgctxt "ship-comms"
 msgid "What kind of assistance do you need?"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7519
+#: scripts/scenario_06_early_evaluation_exercise.lua:7750
 msgctxt "ship-comms"
-msgid "We're not exactly sure. We just know our engines are not working"
+msgid "We're not exactly sure. We just know our engines aren't working."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7523
+#: scripts/scenario_06_early_evaluation_exercise.lua:7754
 msgctxt "ship-comms"
 msgid "May we scan your ship?"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7528
+#: scripts/scenario_06_early_evaluation_exercise.lua:7759
 msgctxt "ship-comms"
 msgid ""
-"If that helps you figure out what's wrong with the engines, go right ahead"
+"If that helps you figure out what's wrong with the engines, go right ahead."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7535
+#: scripts/scenario_06_early_evaluation_exercise.lua:7766
 #, lua-format
 msgctxt "ship-comms"
-msgid "We'll provide %s with your ship data and get back to you"
+msgid "We'll provide %s with your ship data and get back to you."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7543
+#: scripts/scenario_06_early_evaluation_exercise.lua:7774
 msgctxt "ship-comms"
 msgid ""
 "We'll be here. We're not going enywhere. We are worried about Kraylor in the "
-"area, so don't take too long"
+"area, so don't take too long."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7557
+#: scripts/scenario_06_early_evaluation_exercise.lua:7788
 msgctxt "ship-comms"
 msgid "Deliver repair parts"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7565
+#: scripts/scenario_06_early_evaluation_exercise.lua:7796
 msgctxt "ship-comms"
 msgid ""
-"These match exactly what we need. We will fully restore our engines shortly"
+"These are exactly the parts we need. We'll fully restore our engines shortly."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7575
+#: scripts/scenario_06_early_evaluation_exercise.lua:7806
 msgctxt "ship-comms"
 msgid ""
-"These parts don't look like they solve our problem. You may want to double "
-"check the information you provided to the parts supplier"
+"These parts don't look like they solve our problem. You might want to double-"
+"check the information you provided to the parts supplier."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7829
+#: scripts/scenario_06_early_evaluation_exercise.lua:8060
 #, lua-format
 msgctxt "tabRelay"
 msgid "Disruption %i"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7891
+#: scripts/scenario_06_early_evaluation_exercise.lua:8122
 #, lua-format
 msgctxt "msgHelms"
 msgid ""
 "The most direct route to dock with station %s is to put the ship in full "
-"reverse impulse. The engines start at minimal power, so you may have to ask "
-"engineering to put more power in the impulse engines. You get a better "
-"evaluation score the higher your speed. You won't be able to dock until the "
-"docking protocols are satisfied."
+"reverse impulse. The engines start at minimal power, so you might need to "
+"request that engineering increase power to the impulse engines.\n"
+"\n"
+"Completing the task quickly and achieving a high speed improves your "
+"evaluation score. You won't be able to dock until the docking protocols are "
+"satisfied."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7905
+#: scripts/scenario_06_early_evaluation_exercise.lua:8138
 #, lua-format
 msgctxt "msgWeapons"
 msgid ""
-"Get the docking protocol shield and beam frequency from %s. Calibrate the "
-"shields by adjusting the frequency in the lower right of your console then "
-"click the calibrate button. Set the beam weapons frequency by adjusting the "
-"frequency above the shield frequency in the lower right of your console."
+"Acquire the docking protocol shield and beam frequencies by communicating "
+"with %s.\n"
+"\n"
+"Calibrate the shield frequency by selecting the docking frequency from the "
+"frequency selector next to the Calibrate button at the bottom right of your "
+"screen. The current frequency is listed on the Shields toggle button.\n"
+"\n"
+"Calibrate the beam weapons frequency by selecting the docking frequency from "
+"the frequency selector next to the Beams label at the bottom center of your "
+"screen. Unlike Shields, this immediately recalibrates the beam frequency."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7919
+#: scripts/scenario_06_early_evaluation_exercise.lua:8156
 #, lua-format
 msgctxt "msgTactical"
 msgid ""
-"%s Get the docking protocol beam frequency from %s. Calibrate the beams "
-"using the frequency shown along the bottom edge of your console in the "
-"middle of your console."
+"%s\n"
+"\n"
+"Acquire the docking protocol beam frequency by communicating with %s.\n"
+"\n"
+"Calibrate the beam weapons frequency by selecting the docking frequency from "
+"the frequency selector next to the Beams label at the bottom center of your "
+"screen. Unlike Shields, this immediately recalibrates the beam frequency."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7934
+#: scripts/scenario_06_early_evaluation_exercise.lua:8175
 #, lua-format
 msgctxt "msgEngineer"
 msgid ""
-"All systems start at a low power level. You'll want to put power in the "
-"impulse engines based on the first task requirement. Be prepared to run the "
-"impulse engines up to 300%% with max coolant at Helm's request until you "
-"reach the station. You'll hear from %s that the docking protocol calls for "
-"zero power in the missile systems, so take the power all the way out of "
-"missile systems."
+"All systems start at a low power level. Increase power to the impulse "
+"engines for the first task requirement. Be prepared to run the impulse "
+"engines up to 300%% with maximum coolant at Helm's request until you reach "
+"the station.\n"
+"\n"
+"You'll hear from %s that the docking protocol calls for zero power in the "
+"missile weapons system, so reduce that system's power to 0%%."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7948
+#: scripts/scenario_06_early_evaluation_exercise.lua:8191
 #, lua-format
 msgctxt "msgEngineer+"
 msgid ""
-"%s The docking protocol also calls for shield calibration. Listen for the "
-"shield frequency. Adjust the shield frequency with the frequency selector "
-"along the left edge of your console in the middle. Click the Calibrate "
-"button after you have set the frequency."
+"%s\n"
+"\n"
+"The docking protocol also calls for shield calibration. Calibrate the shield "
+"frequency by selecting the docking frequency from the frequency selector "
+"next to the Calibrate button at the left edge of your screen. The current "
+"frequency is listed on the Shields toggle button."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7962
+#: scripts/scenario_06_early_evaluation_exercise.lua:8207
 #, lua-format
 msgctxt "msgRelay"
 msgid ""
-"To contact station %s for the docking protocol, click %s then click the Open "
-"Comms button in the upper left of your console. Once communications are "
-"open, click the Check with docking port authority button to determine the "
-"docking protocol. Report the protocol to your crew."
+"To contact station %s for the docking protocol, click %s, then click the "
+"Open Comms button in the upper left of your console.\n"
+"\n"
+"Once communications are open, respond with \"Check with docking port "
+"authority\" to determine the docking protocol. Report the protocol to your "
+"crew."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7977
+#: scripts/scenario_06_early_evaluation_exercise.lua:8224
 #, lua-format
 msgctxt "msgOperations"
 msgid ""
-"To contact station %s for the docking protocol, click %s then click the Open "
-"Comms button along the bottom edge of your console to the right. Once "
-"communications are open, click the Check with docking port authority button "
-"to determine the docking protocol. Report the protocol to your crew."
+"To contact station %s for the docking protocol, click %s, then click the "
+"Open Comms button along the bottom edge of your console to the right.\n"
+"\n"
+"Once communications are open, respond with \"Check with docking port "
+"authority\" to determine the docking protocol. Report the protocol to your "
+"crew."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:7994
+#: scripts/scenario_06_early_evaluation_exercise.lua:8243
 msgctxt "msgHelms"
 msgid ""
-"You might be asked to jump into the nearby nebula so that a freighter can be "
-"scanned."
+"You might be asked to jump into the nearby nebula to scan a freighter that "
+"isn't visible on your long-range scanners."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8015
+#: scripts/scenario_06_early_evaluation_exercise.lua:8264
 #, lua-format
 msgctxt "msgScience"
 msgid ""
-"Start scanning the target at bearing %.1f right away. Report the type of "
-"ship as soon as you finish the simple scan. Then start the deep scan. The "
-"default keyboard shortcut is S to start the scan. After completing the deep "
-"scan, get the scanned ship's strongest shield deflection frequency by "
-"hovering over the lowest, reddest point on the bar graph. Report that "
+"Scan the target at bearing %.1f. There are likely more targets in the "
+"nebula, so you should ask Helms or Tactical to move your ship closer to the "
+"nebula, or Relay to launch a probe into it.\n"
+"\n"
+"Report the type of ship as soon as you finish the first simple scan, then "
+"start the second deep scan.\n"
+"\n"
+"After completing the deep scan, click the sidebar selector on the right edge "
+"of the screen, then select Tactical. Identify the scanned ship's strongest "
+"shield deflection frequency by hovering over the lowest, reddest point on "
+"the bar graph, then reading the text at the top of the graph. Report that "
 "frequency."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8024
+#: scripts/scenario_06_early_evaluation_exercise.lua:8277
 msgctxt "msgRelay"
 msgid ""
-"Send a probe to the middle of the nearest nebula: click the launch probe "
-"button, then click the middle of the nebula. Once it's there, link it to "
-"science. Be ready to report the ship type and the frequency as soon as "
+"Send a probe to the middle of the nearest nebula. Click the launch probe "
+"button, then click the middle of the nebula. Click the probe, then click "
+"Link to Science to allow your crewmate to scan targets near the probe.\n"
+"\n"
+"Be ready to report the ship type and frequency to the station as soon as "
 "Science completes each scan."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8032
+#: scripts/scenario_06_early_evaluation_exercise.lua:8287
 #, lua-format
 msgctxt "msgOperations"
 msgid ""
-"Start scanning the target at bearing %.1f right away. There are likely more "
-"targets in the nebula, so you should request that helm or tactical take you "
-"closer to the nebula. Report the type of ship as soon as you finish the "
-"simple scan. Then start the deep scan. The default keyboard shortcut is S to "
-"start the scan. After completing the deep scan, get the scanned ship's "
-"strongest shield deflection frequency by hovering over the lowest, reddest "
-"point on the bar graph. Report that frequency. Once you scan the other "
-"targets that are likely in the nebula, you will need to exit the nebula to "
-"report their characteristics to %s."
+"Scan the target at bearing %.1f. There are likely more targets in the "
+"nebula, so you should ask Helms or Tactical to move your ship closer to the "
+"nebula, or Relay to launch a probe into it.\n"
+"\n"
+"Report the type of ship as soon as you finish the first simple scan, then "
+"start the second deep scan.\n"
+"\n"
+"After completing the deep scan, click the sidebar selector on the right edge "
+"of the screen, then select Tactical. Identify the scanned ship's strongest "
+"shield deflection frequency by hovering over the lowest, reddest point on "
+"the bar graph, then reading the text at the top of the graph. Report that "
+"frequency."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8047
+#: scripts/scenario_06_early_evaluation_exercise.lua:8305
 msgctxt "msgHelms"
 msgid ""
-"Jump to the enemy freighter if it's farther than 5 units away. Get the "
-"bearing and distance from Science or Operations, subtract 2 units to place "
-"you in optimal firing range. Once you're near, rotate to point the left or "
-"right tube to the enemy. He'll try to run away, so be ready to angle the "
-"tube to lead the HVLIs in front of the enemy freighter."
+"Jump to the hostile freighter if it's more than 5U away from your ship. "
+"Request the bearing and distance from Science or Operations, then subtract "
+"2U to determine the optimal jump distance to place your ship in firing "
+"range.\n"
+"\n"
+"After the jump, you should see the hostile freighter. Rotate your ship to "
+"point either the left or right weapons tube to the enemy, indicated by a "
+"white line extending from the side of your ship.\n"
+"\n"
+"The freighter will try to escape. Be ready to rotate your ship in order to "
+"aim the HVLIs in front of the hostile freighter's path. Otherwise, the "
+"target might move out of the path of your shots."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8058
+#: scripts/scenario_06_early_evaluation_exercise.lua:8320
 msgctxt "msgWeapons"
 msgid ""
-"Load up HVLIs on both sides. You may have to ask Engineering for power to "
-"missile systems."
+"Load HVLIs into weapon tubes on both sides of your ship. You might have to "
+"ask Engineering to restore power to the missile weapons system if it was "
+"powered down for docking.\n"
+"\n"
+"HVLIs are unguided, so you must coordinate your firing angle and timing with "
+"the Helms officer."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8081
+#: scripts/scenario_06_early_evaluation_exercise.lua:8345
 msgctxt "msgEngineer"
 msgid ""
-"Raise power to missile systems to 100%. Put even more in along with coolant "
-"to make them load faster. Be ready to add power to impulse and/or "
-"maneuvering as requested."
+"Increase the missile weapons system's power to at least 100%. Overpowering "
+"the system decreases missile reloading time but generates heat, so also "
+"distribute coolant to the system.\n"
+"\n"
+"Also, be prepared to increase power to impulse and maneuvering systems as "
+"requested by Helms. Monitor the heat in both systems and assign coolant to "
+"them if necessary."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8100
+#: scripts/scenario_06_early_evaluation_exercise.lua:8366
 msgctxt "msgScience"
 msgid ""
-"Select the enemy freighter. Use radar or probe view as applicable. Provide "
-"bearing and distance to freighter to crew. You can find it along the right "
-"of your console screen."
+"Select the hostile freighter by clicking it. Use your radar or probe view as "
+"applicable.\n"
+"\n"
+"Once selected, the info display at the top right provides the freighter's "
+"bearing and distance. Provide this information to your crew."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8111
+#: scripts/scenario_06_early_evaluation_exercise.lua:8379
 msgctxt "msgOperations"
 msgid ""
-"Provide bearing and range to enemy freighter. If nebula obscures your view, "
-"estimate based on recent scans, otherwise click the enemy freighter and read "
-"the bearing and distance from your console."
+"Provide the hostile freighter's bearing and range to your crew. If a nebula "
+"obscures your view, estimate it based on recent scans. Otherwise, click the "
+"hostile freighter and read the bearing and distance from the top right of "
+"your screen."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8122
+#: scripts/scenario_06_early_evaluation_exercise.lua:8390
 msgctxt "msgRelay"
 msgid ""
 "Hack enemy ships once they are in range either via probe or your ship. "
@@ -2483,105 +2583,146 @@ msgid ""
 "easier to shoot them down."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8134
+#: scripts/scenario_06_early_evaluation_exercise.lua:8402
 msgctxt "msgHelms"
 msgid ""
-"You will have to go to the distressed freighter to help defend it against "
-"Kraylor and to help repair it. You may have to pick up parts from your home "
-"station. Deciding which to do first will be up to your commanding officer or "
-"CO. Be thinking about both options."
+"Travel to the distressed freighter to help identify what's wrong with it, "
+"repair it, and defend it against hostile Kraylor ships. The crew might also "
+"ask you to return to your home station to pick up parts.\n"
+"\n"
+"Deciding which task to complete first will be up to your commanding officer "
+"(CO). Be prepared for both options."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8145
+#: scripts/scenario_06_early_evaluation_exercise.lua:8415
 msgctxt "msgWeapons"
 msgid ""
-"Your beams are fully functional. Your missiles have been returned to you. "
-"Load up your tubes in preparation for combat. Homing missiles are "
-"recommended. Even homing missiles can be dodged by the enemy. Try for as "
-"straight a shot as possible."
+"Your beam weapons are fully functional, and your full missile complement has "
+"been restored.\n"
+"\n"
+"Prepare for combat by loading your weapon tubes. Homing missiles are your "
+"best option, but even they can be dodged by hostile targets. Closer ranges "
+"and straighter angles to your target provide the best chances for landing a "
+"hit."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8168
+#: scripts/scenario_06_early_evaluation_exercise.lua:8440
 msgctxt "msgEngineer"
 msgid ""
-"Pay careful attention to what systems are used and give them additional "
-"power when needed (along with coolant). Remember the docking/undocking "
-"protocol (no missile energy)"
+"Pay careful attention to what systems are in use by the crew, and manage "
+"their power and coolant as needed. Beam weapons and combat maneuvers "
+"generate heat particularly quickly.\n"
+"\n"
+"If a system becomes damaged, begin repairs by clicking a repair crew, then "
+"clicking the corresponding part of your ship.\n"
+"\n"
+"Remember that the docking/undocking protocol for your home station requires "
+"you to shut down your missile weapons system.\n"
+"\n"
+"If your ship is running low on energy (as displayed at the top left of your "
+"screen), the best way to recharge is to dock with your home station."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8187
+#: scripts/scenario_06_early_evaluation_exercise.lua:8465
 msgctxt "msgScience"
 msgid ""
-"Scan the distressed Arlenian freighter as soon as you can (twice). After the "
-"second scan, get the impulse engine damage percentage by clicking the "
-"Tactical widget and selecting Systems. Report it to Relay who will report it "
-"to the home station."
+"Perform a deep scan (two successfully completed scans) on the distressed "
+"Arlenian freighter as soon as possible. After the second scan, identify its "
+"impulse engine damage percentage by clicking the sidebar selector and "
+"selecting Systems, then report it to your crew."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8198
+#: scripts/scenario_06_early_evaluation_exercise.lua:8476
 msgctxt "msgRelay"
 msgid ""
 "Launch probes to cover the sector where the distressed Arlenian freighter is "
-"located. Link the probe that finds the freighter to science. Contact the "
-"freighter. Report Science's scan results to your home station."
+"located. Link the probe that finds the freighter to Science so they can scan "
+"it. Open communications with the freighter to get more information about "
+"their predicament.\n"
+"\n"
+"Once Science has scanned the freighter, report their scan results to your "
+"home station."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8209
+#: scripts/scenario_06_early_evaluation_exercise.lua:8489
 msgctxt "msgOperations"
 msgid ""
-"Contact the distressed Arlenian freighter, then scan the freighter as soon "
-"as you can (twice). After the second scan, get the impulse engine damage "
-"percentage by clicking the Tactical widget and selecting Systems. Report it "
-"to the home station."
+"Contact the distressed Arlenian freighter, then perform a deep scan (two "
+"successfully completed scans) on it as soon as possible. After the second "
+"scan, identify its impulse engine damage percentage by clicking the sidebar "
+"selector and selecting Systems. Report that information to your home station."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8221
+#: scripts/scenario_06_early_evaluation_exercise.lua:8501
 msgctxt "msgHelms"
 msgid ""
-"Use warp to approach but not intersect the planets and moons in motion. "
-"Intersetion will damage and quickly destroy your ship. Use guidance from "
-"Relay/Science/Operations for good approach vectors. Warn Engineering when "
-"you use warp, especially anything above warp one."
+"Use your warp drive to approach, but not collide with, the planets and moons "
+"in motion. Colliding with celestial bodies will damage and quickly destroy "
+"your ship.\n"
+"\n"
+"Coordinate with Relay/Science/Operations for a safe approach vector. Warn "
+"Engineering when you engage the warp drive, which consumes power and "
+"generates potentially damaging heat very quickly."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8232
+#: scripts/scenario_06_early_evaluation_exercise.lua:8514
 msgctxt "msgWeapons"
 msgid ""
-"Watch for enemy targets of opportunity. The planets and moons are far more "
-"dangerous, but if you leave the enemies alone, eventually, they will start "
-"attacking your home station."
+"Watch for hostile targets of opportunity. The planets and moons are far more "
+"hazardous, but if you don't reduce hostile threats in the area, they'll "
+"eventually attack your home station."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:8255
+#: scripts/scenario_06_early_evaluation_exercise.lua:8537
 msgctxt "msgEngineer"
 msgid ""
-"Suggested default settings: 50% coolant in warp, 50% coolant in maneuvering, "
-"150% power in maneuvering, remaining systems: 100%, remainig coolant: 0. "
-"Watch energy carefully and let the commanding officer know when you get "
-"below 200 so you can dock and get more. The reactor will help, but charging "
-"at a station is more efficient."
+"Your Helms officer will generate considerable heat when using the warp drive "
+"and maneuvering thrusters. Try distributing coolant evenly and only to the "
+"warp drive and maneuvering systems, increase maneuvering power to 150%, and "
+"leave your remaining systems at 100% power/0 coolant.\n"
+"\n"
+"Watch your ship's energy carefully, and notify the commanding officer when "
+"your stored energy reaches 200 or less. In a crisis, you can overpower your "
+"reactor and cut power to nonessential systems to generate more energy. "
+"However, charging at a station is much more efficient."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9143
+#: scripts/scenario_06_early_evaluation_exercise.lua:9436
 #, lua-format
 msgctxt "human-incCall"
-msgid "You completed the research task. Destroy any Kraylor headed for %s"
+msgid "You completed the research task. Destroy any Kraylor headed for %s."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9152
+#: scripts/scenario_06_early_evaluation_exercise.lua:9445
 msgctxt "goal-shipLog"
 msgid ""
 "You completed the research task. Destroy any Kraylor that were headed for "
-"your home base"
+"your home base."
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9345
+#: scripts/scenario_06_early_evaluation_exercise.lua:9505
+#: scripts/scenario_06_early_evaluation_exercise.lua:9517
+#, lua-format
+msgctxt "human-incCall"
+msgid ""
+"The Kraylor gunning for %s have been eliminated. Take the fight to the "
+"Kraylor by finding and destroying the station that sent fighters after that "
+"defenseless Arlenian freighter.\n"
+"\n"
+"Be careful. I'm sure the Kraylor won't give up their station easily."
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:9521
+msgid "your home station"
+msgstr ""
+
+#: scripts/scenario_06_early_evaluation_exercise.lua:9651
 #, lua-format
 msgctxt "msgRelay&Operations"
 msgid "%s   Scan started at %.1f"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9359
+#: scripts/scenario_06_early_evaluation_exercise.lua:9665
 #, lua-format
 msgctxt "msgRelay&Operations"
 msgid ""
@@ -2590,18 +2731,18 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9367
+#: scripts/scenario_06_early_evaluation_exercise.lua:9673
 msgctxt "msgRelay&Operations"
 msgid "Enemy ships hunting"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9370
+#: scripts/scenario_06_early_evaluation_exercise.lua:9676
 #, lua-format
 msgctxt "msgRelay&Operations"
 msgid "%s for %s:"
 msgstr ""
 
-#: scripts/scenario_06_early_evaluation_exercise.lua:9380
+#: scripts/scenario_06_early_evaluation_exercise.lua:9686
 #, lua-format
 msgctxt "msgRelay&Operations"
 msgid ""

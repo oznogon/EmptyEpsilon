@@ -1093,26 +1093,30 @@ GameMasterScreen::GameMasterScreen(RenderLayer* render_layer)
     message_frame = new GuiPanel(this, "");
     message_frame
         ->setPosition(0.0f, 0.0f, sp::Alignment::TopCenter)
-        ->setSize(900.0f, 230.0f)
-        ->hide();
+        ->setSize(900.0f, 240.0f)
+        ->hide()
+        ->setAttribute("padding", "20");
+    message_frame
+        ->setAttribute("layout", "vertical");
 
     message_text = new GuiScrollFormattedText(message_frame, "", "");
     message_text
         ->setTextSize(20.0f)
-        ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
-        ->setSize(860 /* 900 - 40 */, 160 /* 200 - 40 */);
+        ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
+        ->setAttribute("margin", "0, 20, 0, 0");
 
     message_close_button = new GuiButton(message_frame, "", tr("button", "Close"),
-        []()
+        [this]()
         {
             if (!gameGlobalInfo->gm_messages.empty())
                 gameGlobalInfo->gm_messages.pop_front();
+            message_text->scrollToFraction(0.0f);
         }
     );
     message_close_button
         ->setTextSize(30.0f)
-        ->setPosition(-20.0f, -20.0f, sp::Alignment::BottomRight)
-        ->setSize(300.0f, 30.0f);
+        ->setPosition(0.0f, 0.0f, sp::Alignment::BottomRight)
+        ->setSize(150.0f, 50.0f);
 
     keyboard_help = new GuiHotkeyHelpOverlay(this, {
         tr("hotkey_menu", "General"),
@@ -1982,6 +1986,27 @@ void GameMasterScreen::onMouseUp(glm::vec2 position)
 
 void GameMasterScreen::onMouseWheel(float value, glm::vec2 position)
 {
+    // Get the world coordinates under the pointer before zooming.
+    const glm::vec2 world_position_before_zoom = main_radar->screenToWorld(position);
+
+    // Update zoom level.
+    modifyZoomBy(value);
+
+    // Adjust the radar's view position to keep the world coordinates
+    // under the pointer consistent.
+    main_radar->setViewPosition(main_radar->getViewPosition() + world_position_before_zoom - main_radar->screenToWorld(position));
+}
+
+void GameMasterScreen::moveMapTo(glm::vec2 position, glm::vec2 screen_mod)
+{
+    // Place the world position at the screen center offset by screen_mod.
+    const glm::vec2 target_screen_position = main_radar->getRect().center() + screen_mod;
+    const glm::vec2 world_offset = position - main_radar->screenToWorld(target_screen_position);
+    main_radar->setViewPosition(main_radar->getViewPosition() + world_offset);
+}
+
+void GameMasterScreen::modifyZoomBy(float value)
+{
     // Calculate the new zoom level.
     const float view_distance = std::clamp(
         main_radar->getDistance() * (1.0f - value * 0.1f),
@@ -1989,18 +2014,11 @@ void GameMasterScreen::onMouseWheel(float value, glm::vec2 position)
         MAX_ZOOM_DISTANCE
     );
 
-    // Get the world coordinates under the pointer before zooming.
-    const glm::vec2 world_position_before_zoom = main_radar->screenToWorld(position);
-
-    // Set the new zoom level.
     main_radar->setDistance(view_distance);
     zoom_slider->setValue(view_distance);
+
     if (view_distance <= SHORT_RANGE_DISTANCE) main_radar->shortRange();
     else main_radar->longRange();
-
-    // Adjust the radar's view position to keep the world coordinates
-    // under the pointer consistent.
-    main_radar->setViewPosition(main_radar->getViewPosition() + world_position_before_zoom - main_radar->screenToWorld(position));
 }
 
 std::vector<sp::ecs::Entity> GameMasterScreen::getSelection()

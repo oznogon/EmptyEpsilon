@@ -435,6 +435,38 @@ void OptionsMenu::setupInterfaceOptions(OptionsMenu::ReturnTo return_to)
         (new GuiTextTooltip(lua_console_popup_toggle, "LUA_CONSOLE_POPUP_TIP", tr("tooltips", "Show a popup overlay when Lua log messages are printed. Disable to reduce on-screen distractions.")))->setWidth();
     }
 
+    // Toggle split main screen synchronisation with standalone main screen.
+    // If off, show local controls for the split view.
+    {
+        (new GuiLabel(interface_page, "SPLIT_VIEW_SYNC_OPTIONS_LABEL", tr("Split camera view"), 30.0f))
+            ->addBackground()
+            ->setSize(GuiElement::GuiSizeMax, 50.0f);
+
+        GuiElement* split_view_row = new GuiElement(interface_page, "SPLIT_VIEW_SYNC_ROW");
+        split_view_row
+            ->setSize(GuiElement::GuiSizeMax, 50.0f)
+            ->setAttribute("layout", "horizontal");
+
+        split_view_sync_toggle = new GuiToggleButton(split_view_row, "SPLIT_VIEW_SYNC", tr("Main screen controls split view"),
+            [this](bool value)
+            {
+                PreferencesManager::set("split_view_sync", value ? "1" : "0");
+                split_view_sync_toggle->setText(value
+                    ? tr("Main screen controls split view")
+                    : tr("Player controls split view")
+                );
+            }
+        );
+        split_view_sync_toggle
+            ->setValue(PreferencesManager::get("split_view_sync", "1") != "0")
+            ->setText(split_view_sync_toggle->getValue()
+                ? tr("Main screen controls split view")
+                : tr("Player controls split view")
+            )
+            ->setSize(GuiElement::GuiSizeMax, 50.0f)
+            ->setAttribute("margin", "0, 0, 0, 20");
+    }
+    
     // Control configuration
     {
         (new GuiLabel(interface_page, "CONTROL_OPTIONS_LABEL", tr("options_section", "Control options")))

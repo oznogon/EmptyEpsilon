@@ -11,8 +11,7 @@
 #include "io/json.h"
 #include "audio/sound.h"
 #include "math/centerOfMass.h"
-
-#include <algorithm>
+#include "windowManager.h"
 
 #include "script/component.h"
 #include "script/crewPosition.h"
@@ -32,13 +31,14 @@
 #include "components/impulse.h"
 #include "components/internalrooms.h"
 #include "components/maneuveringthrusters.h"
+#include "components/mounts.h"
+#include "components/pickup.h"
 #include "components/radar.h"
 #include "components/selfdestruct.h"
 #include "components/shields.h"
 #include "components/shiplog.h"
 #include "components/target.h"
 #include "components/utilityBeam.h"
-#include "components/mounts.h"
 #include "components/warpdrive.h"
 #include "components/zone.h"
 
@@ -47,7 +47,6 @@
 #include "systems/docking.h"
 #include "systems/jumpsystem.h"
 #include "systems/missilesystem.h"
-#include "components/pickup.h"
 #include "systems/probe.h"
 #include "systems/radarblock.h"
 #include "systems/selfdestruct.h"
@@ -1000,6 +999,11 @@ static float luaGetScenarioTime()
 static float luaGetWallTime()
 {
     return gameGlobalInfo->wall_time.get();
+}
+
+static bool luaTakeScreenshot(string filename)
+{
+    return Window::saveScreenshotToFile(filename);
 }
 
 static int luaGetAllObjects(lua_State* L)
@@ -2827,6 +2831,11 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// This timer does *not* stop when the game is paused.
     /// Example: getWallTime() -- after 1 minute of the game being paused and 2 minutes of the game running, returns 180.0 (3 minutes)
     env.setGlobal("getWallTime", &luaGetWallTime);
+    /// bool takeScreenshot(string filename)
+    /// Saves the current window frame to the given PNG path. Intended for
+    /// development scenarios and deterministic visual captures of the server only.
+    /// Example: takeScreenshot("screenshot.png") -- captures the current window frame to screenshot.png
+    env.setGlobal("takeScreenshot", &luaTakeScreenshot);
 
     /// std::vector<sp::ecs::Entity> getAllObjects()
     /// Returns a list of all objects that have a position in the world.

@@ -287,142 +287,142 @@ msgid ""
 "rescanned after drop"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1689
-#: scripts/scenario_60_capture_the_flag.lua:2624
-#: scripts/scenario_60_capture_the_flag.lua:2634
-#: scripts/scenario_60_capture_the_flag.lua:3892
-#: scripts/scenario_60_capture_the_flag.lua:8453
+#: scripts/scenario_60_capture_the_flag.lua:1690
+#: scripts/scenario_60_capture_the_flag.lua:2625
+#: scripts/scenario_60_capture_the_flag.lua:2635
+#: scripts/scenario_60_capture_the_flag.lua:3893
+#: scripts/scenario_60_capture_the_flag.lua:8315
 msgctxt "setting-callsign"
 msgid "squad-num of size"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1723
+#: scripts/scenario_60_capture_the_flag.lua:1724
 msgctxt "scienceDescription-station"
 msgid "Referee"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1731
-#: scripts/scenario_60_capture_the_flag.lua:2078
+#: scripts/scenario_60_capture_the_flag.lua:1732
 #: scripts/scenario_60_capture_the_flag.lua:2079
-#: scripts/scenario_60_capture_the_flag.lua:2293
-#: scripts/scenario_60_capture_the_flag.lua:2358
-#: scripts/scenario_60_capture_the_flag.lua:2414
-#: scripts/scenario_60_capture_the_flag.lua:10915
+#: scripts/scenario_60_capture_the_flag.lua:2080
+#: scripts/scenario_60_capture_the_flag.lua:2294
+#: scripts/scenario_60_capture_the_flag.lua:2359
+#: scripts/scenario_60_capture_the_flag.lua:2415
+#: scripts/scenario_60_capture_the_flag.lua:10777
 msgctxt "setting-marker"
 msgid "buoys"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1742
+#: scripts/scenario_60_capture_the_flag.lua:1743
 msgctxt "buttonGM"
 msgid "None"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1748
+#: scripts/scenario_60_capture_the_flag.lua:1749
 msgctxt "buttonGM"
 msgid "Easy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1754
+#: scripts/scenario_60_capture_the_flag.lua:1755
 msgctxt "buttonGM"
 msgid "Normal"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1760
+#: scripts/scenario_60_capture_the_flag.lua:1761
 msgctxt "buttonGM"
 msgid "Hard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1766
+#: scripts/scenario_60_capture_the_flag.lua:1767
 msgctxt "buttonGM"
 msgid "Extreme"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1772
+#: scripts/scenario_60_capture_the_flag.lua:1773
 msgctxt "buttonGM"
 msgid "Quixotic"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1791
-#: scripts/scenario_60_capture_the_flag.lua:1853
-#: scripts/scenario_60_capture_the_flag.lua:1887
+#: scripts/scenario_60_capture_the_flag.lua:1792
+#: scripts/scenario_60_capture_the_flag.lua:1854
+#: scripts/scenario_60_capture_the_flag.lua:1888
 msgctxt "buttonGM"
 msgid "easy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1798
-#: scripts/scenario_60_capture_the_flag.lua:1847
-#: scripts/scenario_60_capture_the_flag.lua:1879
+#: scripts/scenario_60_capture_the_flag.lua:1799
+#: scripts/scenario_60_capture_the_flag.lua:1848
+#: scripts/scenario_60_capture_the_flag.lua:1880
 msgctxt "buttonGM"
 msgid "normal"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1805
-#: scripts/scenario_60_capture_the_flag.lua:1859
-#: scripts/scenario_60_capture_the_flag.lua:1895
+#: scripts/scenario_60_capture_the_flag.lua:1806
+#: scripts/scenario_60_capture_the_flag.lua:1860
+#: scripts/scenario_60_capture_the_flag.lua:1896
 msgctxt "buttonGM"
 msgid "hard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1829
-#: scripts/scenario_60_capture_the_flag.lua:2173
-#: scripts/scenario_60_capture_the_flag.lua:2180
+#: scripts/scenario_60_capture_the_flag.lua:1830
+#: scripts/scenario_60_capture_the_flag.lua:2174
+#: scripts/scenario_60_capture_the_flag.lua:2181
 msgctxt "buttonGM"
 msgid "medium"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1830
-#: scripts/scenario_60_capture_the_flag.lua:2177
-#: scripts/scenario_60_capture_the_flag.lua:2179
+#: scripts/scenario_60_capture_the_flag.lua:1831
+#: scripts/scenario_60_capture_the_flag.lua:2178
+#: scripts/scenario_60_capture_the_flag.lua:2180
 msgctxt "buttonGM"
 msgid "small"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1831
-#: scripts/scenario_60_capture_the_flag.lua:2174
-#: scripts/scenario_60_capture_the_flag.lua:2176
+#: scripts/scenario_60_capture_the_flag.lua:1832
+#: scripts/scenario_60_capture_the_flag.lua:2175
+#: scripts/scenario_60_capture_the_flag.lua:2177
 msgctxt "buttonGM"
 msgid "large"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1903
+#: scripts/scenario_60_capture_the_flag.lua:1904
 msgctxt "buttonGM"
 msgid "secret"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1922
+#: scripts/scenario_60_capture_the_flag.lua:1923
 msgctxt "buttonGM"
 msgid "empty"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1927
+#: scripts/scenario_60_capture_the_flag.lua:1928
 msgctxt "buttonGM"
 msgid "default"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1932
+#: scripts/scenario_60_capture_the_flag.lua:1933
 msgctxt "buttonGM"
 msgid "passing"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1937
+#: scripts/scenario_60_capture_the_flag.lua:1938
 msgctxt "buttonGM"
 msgid "symmetric"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1942
+#: scripts/scenario_60_capture_the_flag.lua:1943
 msgctxt "buttonGM"
 msgid "rabbit"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1962
-#: scripts/scenario_60_capture_the_flag.lua:3098
+#: scripts/scenario_60_capture_the_flag.lua:1963
+#: scripts/scenario_60_capture_the_flag.lua:3099
 #, lua-format
 msgctxt "buttonGM"
 msgid "Version %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1965
-#: scripts/scenario_60_capture_the_flag.lua:3101
+#: scripts/scenario_60_capture_the_flag.lua:1966
+#: scripts/scenario_60_capture_the_flag.lua:3102
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -430,323 +430,485 @@ msgid ""
 " LUA version %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1973
-#: scripts/scenario_60_capture_the_flag.lua:3125
+#: scripts/scenario_60_capture_the_flag.lua:1974
+#: scripts/scenario_60_capture_the_flag.lua:3126
 msgctxt "buttonGM"
 msgid "Turn on Diagnostic"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1975
-#: scripts/scenario_60_capture_the_flag.lua:3127
+#: scripts/scenario_60_capture_the_flag.lua:1976
+#: scripts/scenario_60_capture_the_flag.lua:3128
 msgctxt "buttonGM"
 msgid "Turn off Diagnostic"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1986
+#: scripts/scenario_60_capture_the_flag.lua:1987
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Terrain: %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1989
+#: scripts/scenario_60_capture_the_flag.lua:1990
 msgctxt "buttonGM"
 msgid "+Player Config"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:1993
+#: scripts/scenario_60_capture_the_flag.lua:1994
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Times G%i H%i E%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2003
+#: scripts/scenario_60_capture_the_flag.lua:2004
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Times G%i H%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2011
+#: scripts/scenario_60_capture_the_flag.lua:2012
 #, lua-format
 msgctxt "buttonGM"
 msgid "Enemies: %s ->Next"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2026
+#: scripts/scenario_60_capture_the_flag.lua:2027
 #, lua-format
 msgctxt "buttonGM"
 msgid "Flag scan: %s ->Next"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2044
+#: scripts/scenario_60_capture_the_flag.lua:2045
 #, lua-format
 msgctxt "buttonGM"
 msgid "Flag track: %s ->Next"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2062
+#: scripts/scenario_60_capture_the_flag.lua:2063
 msgctxt "buttonGM"
 msgid "Destroy = end off"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2064
+#: scripts/scenario_60_capture_the_flag.lua:2065
 msgctxt "buttonGM"
 msgid "Destroy = end on"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2075
+#: scripts/scenario_60_capture_the_flag.lua:2076
 #, lua-format
 msgctxt "buttonGM"
 msgid "Marker: %s ->Next"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2077
-#: scripts/scenario_60_capture_the_flag.lua:2082
-#: scripts/scenario_60_capture_the_flag.lua:2236
-#: scripts/scenario_60_capture_the_flag.lua:2357
-#: scripts/scenario_60_capture_the_flag.lua:2407
+#: scripts/scenario_60_capture_the_flag.lua:2078
+#: scripts/scenario_60_capture_the_flag.lua:2083
+#: scripts/scenario_60_capture_the_flag.lua:2237
+#: scripts/scenario_60_capture_the_flag.lua:2358
+#: scripts/scenario_60_capture_the_flag.lua:2408
 msgctxt "setting-marker"
 msgid "stars"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2080
 #: scripts/scenario_60_capture_the_flag.lua:2081
+#: scripts/scenario_60_capture_the_flag.lua:2082
 msgctxt "setting-marker"
 msgid "none"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2090
+#: scripts/scenario_60_capture_the_flag.lua:2091
 msgctxt "buttonGM"
 msgid "Player Prefs"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2091
+#: scripts/scenario_60_capture_the_flag.lua:2092
 msgctxt "msgGM"
 msgid "Remaining player preferences:"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2095
+#: scripts/scenario_60_capture_the_flag.lua:2096
 #, lua-format
 msgctxt "msgGM"
 msgid "XO:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2097
-#: scripts/scenario_60_capture_the_flag.lua:2104
-#: scripts/scenario_60_capture_the_flag.lua:2112
-#: scripts/scenario_60_capture_the_flag.lua:2120
-#: scripts/scenario_60_capture_the_flag.lua:2128
-#: scripts/scenario_60_capture_the_flag.lua:2136
-#: scripts/scenario_60_capture_the_flag.lua:2144
-#: scripts/scenario_60_capture_the_flag.lua:2152
-#: scripts/scenario_60_capture_the_flag.lua:2160
+#: scripts/scenario_60_capture_the_flag.lua:2098
+#: scripts/scenario_60_capture_the_flag.lua:2105
+#: scripts/scenario_60_capture_the_flag.lua:2113
+#: scripts/scenario_60_capture_the_flag.lua:2121
+#: scripts/scenario_60_capture_the_flag.lua:2129
+#: scripts/scenario_60_capture_the_flag.lua:2137
+#: scripts/scenario_60_capture_the_flag.lua:2145
+#: scripts/scenario_60_capture_the_flag.lua:2153
+#: scripts/scenario_60_capture_the_flag.lua:2161
 msgctxt "msgGM"
 msgid "\n"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2100
+#: scripts/scenario_60_capture_the_flag.lua:2101
 #, lua-format
 msgctxt "msgGM"
 msgid "    Faction:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2108
+#: scripts/scenario_60_capture_the_flag.lua:2109
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship name:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2116
+#: scripts/scenario_60_capture_the_flag.lua:2117
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 1:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2124
+#: scripts/scenario_60_capture_the_flag.lua:2125
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 2:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2132
+#: scripts/scenario_60_capture_the_flag.lua:2133
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 3:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2140
+#: scripts/scenario_60_capture_the_flag.lua:2141
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 4:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2148
+#: scripts/scenario_60_capture_the_flag.lua:2149
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 5:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2156
+#: scripts/scenario_60_capture_the_flag.lua:2157
 #, lua-format
 msgctxt "msgGM"
 msgid "    Ship preference 6:%s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2169
+#: scripts/scenario_60_capture_the_flag.lua:2170
 msgctxt "buttonGM"
 msgid "-from Terrain"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2171
+#: scripts/scenario_60_capture_the_flag.lua:2172
 #, lua-format
 msgctxt "buttonGM"
 msgid "Size: %s -> Next"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2202
+#: scripts/scenario_60_capture_the_flag.lua:2203
 msgctxt "buttonGM"
 msgid "*"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2310
-#: scripts/scenario_60_capture_the_flag.lua:2332
+#: scripts/scenario_60_capture_the_flag.lua:2311
+#: scripts/scenario_60_capture_the_flag.lua:2333
 msgctxt "scienceDescription-buoy"
 msgid "Territory boundary marker"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2314
-#: scripts/scenario_60_capture_the_flag.lua:2336
+#: scripts/scenario_60_capture_the_flag.lua:2315
+#: scripts/scenario_60_capture_the_flag.lua:2337
 msgctxt "scienceDescription-buoy"
 msgid ""
 "A buoy placed on the line marking the boundary between Human and Kraylor "
 "territory"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2424
+#: scripts/scenario_60_capture_the_flag.lua:2425
 msgctxt "scienceDescription-flag"
 msgid "Flag hiding territory boundary marker"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2428
+#: scripts/scenario_60_capture_the_flag.lua:2429
 msgctxt "scienceDescription-flag"
 msgid ""
 "A temporary buoy placed on the edge of the territory where a flag or decoy "
 "may be hidden"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2439
+#: scripts/scenario_60_capture_the_flag.lua:2440
 msgctxt "buttonGM"
 msgid "-from Player Config"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2440
-#: scripts/scenario_60_capture_the_flag.lua:3109
-msgctxt "buttonGM"
-msgid "Show control codes"
 msgstr ""
 
 #: scripts/scenario_60_capture_the_flag.lua:2441
 #: scripts/scenario_60_capture_the_flag.lua:3110
 msgctxt "buttonGM"
-msgid "Show Kraylor codes"
+msgid "Show control codes"
 msgstr ""
 
 #: scripts/scenario_60_capture_the_flag.lua:2442
-#: scripts/scenario_60_capture_the_flag.lua:3112
+#: scripts/scenario_60_capture_the_flag.lua:3111
+msgctxt "buttonGM"
+msgid "Show Kraylor codes"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2443
+#: scripts/scenario_60_capture_the_flag.lua:3113
 msgctxt "buttonGM"
 msgid "Show Human codes"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2443
+#: scripts/scenario_60_capture_the_flag.lua:2444
 msgctxt "buttonGM"
 msgid "Wing Names Off"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2445
+#: scripts/scenario_60_capture_the_flag.lua:2446
 msgctxt "buttonGM"
 msgid "Wing Names On"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2454
+#: scripts/scenario_60_capture_the_flag.lua:2455
 msgctxt "msgGM"
 msgid ""
 "Cannot disable wing names now that player ships have been spawned.\n"
 "Close the server and restart if you *really* don't want the wing names"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2467
+#: scripts/scenario_60_capture_the_flag.lua:2468
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Tags %.2f, %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2473
+#: scripts/scenario_60_capture_the_flag.lua:2474
 msgctxt "buttonGM"
 msgid "+Drones Off"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2475
+#: scripts/scenario_60_capture_the_flag.lua:2476
 msgctxt "buttonGM"
 msgid "+Drones On"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2487
+#: scripts/scenario_60_capture_the_flag.lua:2488
 msgctxt "buttonGM"
 msgid "-Main from times"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2490
+#: scripts/scenario_60_capture_the_flag.lua:2491
 #, lua-format
 msgctxt "buttonGM"
 msgid "Game %i Add 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2503
+#: scripts/scenario_60_capture_the_flag.lua:2504
 #, lua-format
 msgctxt "buttonGM"
 msgid "Game %i Del 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2517
+#: scripts/scenario_60_capture_the_flag.lua:2518
 #, lua-format
 msgctxt "buttonGM"
 msgid "Hide Flag %i Add 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2530
+#: scripts/scenario_60_capture_the_flag.lua:2531
 #, lua-format
 msgctxt "buttonGM"
 msgid "Hide Flag %i Del 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2542
+#: scripts/scenario_60_capture_the_flag.lua:2543
 #, lua-format
 msgctxt "buttonGM"
 msgid "Hide Flag %i Del 4 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2556
+#: scripts/scenario_60_capture_the_flag.lua:2557
 #, lua-format
 msgctxt "buttonGM"
 msgid "Enemy %i Add 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2570
+#: scripts/scenario_60_capture_the_flag.lua:2571
 #, lua-format
 msgctxt "buttonGM"
 msgid "Enemy %i Del 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2585
-#: scripts/scenario_60_capture_the_flag.lua:2733
-#: scripts/scenario_60_capture_the_flag.lua:2765
+#: scripts/scenario_60_capture_the_flag.lua:2586
+#: scripts/scenario_60_capture_the_flag.lua:2734
+#: scripts/scenario_60_capture_the_flag.lua:2766
 msgctxt "buttonGM"
 msgid "-Main from Tag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2586
+#: scripts/scenario_60_capture_the_flag.lua:2587
+#: scripts/scenario_60_capture_the_flag.lua:2692
+#: scripts/scenario_60_capture_the_flag.lua:2735
+#: scripts/scenario_60_capture_the_flag.lua:2767
+#: scripts/scenario_60_capture_the_flag.lua:2800
+#: scripts/scenario_60_capture_the_flag.lua:2834
+#: scripts/scenario_60_capture_the_flag.lua:2892
+#: scripts/scenario_60_capture_the_flag.lua:2950
+#: scripts/scenario_60_capture_the_flag.lua:2982
+#: scripts/scenario_60_capture_the_flag.lua:3014
+msgctxt "buttonGM"
+msgid "-Player Config"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2589
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Tag distance %.1fU"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2593
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Tag damage %.2f"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2599
+msgctxt "buttonGM"
+msgid "-From Drones"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2600
+msgctxt "buttonGM"
+msgid "Drones Off"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2602
+msgctxt "buttonGM"
+msgid "Drones On"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2615
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Capacity %i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2621
+#, lua-format
+msgctxt "buttonGM"
+msgid "Name %s"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2627
+#: scripts/scenario_60_capture_the_flag.lua:2628
+msgctxt "setting-callsign"
+msgid "default"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2629
+#: scripts/scenario_60_capture_the_flag.lua:2631
+#: scripts/scenario_60_capture_the_flag.lua:3881
+#: scripts/scenario_60_capture_the_flag.lua:8305
+msgctxt "setting-callsign"
+msgid "squad-num/size"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2633
+#: scripts/scenario_60_capture_the_flag.lua:2634
+#: scripts/scenario_60_capture_the_flag.lua:3903
+#: scripts/scenario_60_capture_the_flag.lua:8325
+msgctxt "setting-callsign"
+msgid "short"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2642
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Flag I%i M%i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2650
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Distance F%.1fU S%.1fU"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2656
+msgctxt "buttonGM"
+msgid "Template Mod Off"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2658
+msgctxt "buttonGM"
+msgid "Template Mod On"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2670
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Hull %i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2674
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Impulse %i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2679
+#, lua-format
+msgctxt "buttonGM"
+msgid "+Beam R%.1fU D%.1f C%.1f"
+msgstr ""
+
 #: scripts/scenario_60_capture_the_flag.lua:2691
-#: scripts/scenario_60_capture_the_flag.lua:2734
-#: scripts/scenario_60_capture_the_flag.lua:2766
+msgctxt "buttonGM"
+msgid "-Main from Probes"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2696
+#, lua-format
+msgctxt "buttonGM"
+msgid "Probes %i Add 1 -> %i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2715
+#, lua-format
+msgctxt "buttonGM"
+msgid "Probes %i Del 1 -> %i"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2736
+msgctxt "buttonGM"
+msgid "-From Tag Distance"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2740
+#, lua-format
+msgctxt "buttonGM"
+msgid "%.1fU Add .1 -> %.1fU"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2753
+#, lua-format
+msgctxt "buttonGM"
+msgid "%.1fU Del .1 -> %.1fU"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2768
+msgctxt "buttonGM"
+msgid "-From Tag Dmg"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2772
+#, lua-format
+msgctxt "buttonGM"
+msgid "%.2f Add .25 -> %.2f"
+msgstr ""
+
+#: scripts/scenario_60_capture_the_flag.lua:2785
+#, lua-format
+msgctxt "buttonGM"
+msgid "%.2f Del .25 -> %.2f"
+msgstr ""
+
 #: scripts/scenario_60_capture_the_flag.lua:2799
 #: scripts/scenario_60_capture_the_flag.lua:2833
 #: scripts/scenario_60_capture_the_flag.lua:2891
@@ -754,342 +916,180 @@ msgstr ""
 #: scripts/scenario_60_capture_the_flag.lua:2981
 #: scripts/scenario_60_capture_the_flag.lua:3013
 msgctxt "buttonGM"
-msgid "-Player Config"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2588
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Tag distance %.1fU"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2592
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Tag damage %.2f"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2598
-msgctxt "buttonGM"
-msgid "-From Drones"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2599
-msgctxt "buttonGM"
-msgid "Drones Off"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2601
-msgctxt "buttonGM"
-msgid "Drones On"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2614
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Capacity %i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2620
-#, lua-format
-msgctxt "buttonGM"
-msgid "Name %s"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2626
-#: scripts/scenario_60_capture_the_flag.lua:2627
-msgctxt "setting-callsign"
-msgid "default"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2628
-#: scripts/scenario_60_capture_the_flag.lua:2630
-#: scripts/scenario_60_capture_the_flag.lua:3880
-#: scripts/scenario_60_capture_the_flag.lua:8443
-msgctxt "setting-callsign"
-msgid "squad-num/size"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2632
-#: scripts/scenario_60_capture_the_flag.lua:2633
-#: scripts/scenario_60_capture_the_flag.lua:3902
-#: scripts/scenario_60_capture_the_flag.lua:8463
-msgctxt "setting-callsign"
-msgid "short"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2641
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Flag I%i M%i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2649
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Distance F%.1fU S%.1fU"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2655
-msgctxt "buttonGM"
-msgid "Template Mod Off"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2657
-msgctxt "buttonGM"
-msgid "Template Mod On"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2669
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Hull %i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2673
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Impulse %i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2678
-#, lua-format
-msgctxt "buttonGM"
-msgid "+Beam R%.1fU D%.1f C%.1f"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2690
-msgctxt "buttonGM"
-msgid "-Main from Probes"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2695
-#, lua-format
-msgctxt "buttonGM"
-msgid "Probes %i Add 1 -> %i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2714
-#, lua-format
-msgctxt "buttonGM"
-msgid "Probes %i Del 1 -> %i"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2735
-msgctxt "buttonGM"
-msgid "-From Tag Distance"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2739
-#, lua-format
-msgctxt "buttonGM"
-msgid "%.1fU Add .1 -> %.1fU"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2752
-#, lua-format
-msgctxt "buttonGM"
-msgid "%.1fU Del .1 -> %.1fU"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2767
-msgctxt "buttonGM"
-msgid "-From Tag Dmg"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2771
-#, lua-format
-msgctxt "buttonGM"
-msgid "%.2f Add .25 -> %.2f"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2784
-#, lua-format
-msgctxt "buttonGM"
-msgid "%.2f Del .25 -> %.2f"
-msgstr ""
-
-#: scripts/scenario_60_capture_the_flag.lua:2798
-#: scripts/scenario_60_capture_the_flag.lua:2832
-#: scripts/scenario_60_capture_the_flag.lua:2890
-#: scripts/scenario_60_capture_the_flag.lua:2948
-#: scripts/scenario_60_capture_the_flag.lua:2980
-#: scripts/scenario_60_capture_the_flag.lua:3012
-msgctxt "buttonGM"
 msgid "-Main"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2800
+#: scripts/scenario_60_capture_the_flag.lua:2801
 msgctxt "buttonGM"
 msgid "-From Capacity"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2804
-#: scripts/scenario_60_capture_the_flag.lua:2954
+#: scripts/scenario_60_capture_the_flag.lua:2805
+#: scripts/scenario_60_capture_the_flag.lua:2955
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Add 10 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2818
-#: scripts/scenario_60_capture_the_flag.lua:2967
+#: scripts/scenario_60_capture_the_flag.lua:2819
+#: scripts/scenario_60_capture_the_flag.lua:2968
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Del 10 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2834
+#: scripts/scenario_60_capture_the_flag.lua:2835
 msgctxt "buttonGM"
 msgid "-From Drone Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2838
+#: scripts/scenario_60_capture_the_flag.lua:2839
 #, lua-format
 msgctxt "buttonGM"
 msgid "Interval %i Add 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2851
+#: scripts/scenario_60_capture_the_flag.lua:2852
 #, lua-format
 msgctxt "buttonGM"
 msgid "Interval %i Del 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2864
+#: scripts/scenario_60_capture_the_flag.lua:2865
 #, lua-format
 msgctxt "buttonGM"
 msgid "Msg Reset %i Add 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2877
+#: scripts/scenario_60_capture_the_flag.lua:2878
 #, lua-format
 msgctxt "buttonGM"
 msgid "Msg Reset %i Del 1 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2892
+#: scripts/scenario_60_capture_the_flag.lua:2893
 msgctxt "buttonGM"
 msgid "-From Drone Distance"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2896
+#: scripts/scenario_60_capture_the_flag.lua:2897
 #, lua-format
 msgctxt "buttonGM"
 msgid "Form %.1fU Add .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2909
+#: scripts/scenario_60_capture_the_flag.lua:2910
 #, lua-format
 msgctxt "buttonGM"
 msgid "Form %.1fU Del .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2922
+#: scripts/scenario_60_capture_the_flag.lua:2923
 #, lua-format
 msgctxt "buttonGM"
 msgid "Scan %.1fU Add .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2935
+#: scripts/scenario_60_capture_the_flag.lua:2936
 #, lua-format
 msgctxt "buttonGM"
 msgid "Scan %.1fU Del .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2950
+#: scripts/scenario_60_capture_the_flag.lua:2951
 msgctxt "buttonGM"
 msgid "-From Drone Hull"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2982
+#: scripts/scenario_60_capture_the_flag.lua:2983
 msgctxt "buttonGM"
 msgid "-From Drone Impulse"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2986
+#: scripts/scenario_60_capture_the_flag.lua:2987
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Add 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:2999
+#: scripts/scenario_60_capture_the_flag.lua:3000
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i Del 5 -> %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3014
+#: scripts/scenario_60_capture_the_flag.lua:3015
 msgctxt "buttonGM"
 msgid "-From Drone Beam"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3018
+#: scripts/scenario_60_capture_the_flag.lua:3019
 #, lua-format
 msgctxt "buttonGM"
 msgid "Rng %.1fU Add .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3031
+#: scripts/scenario_60_capture_the_flag.lua:3032
 #, lua-format
 msgctxt "buttonGM"
 msgid "Rng %.1fU Del .1 -> %.1fU"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3044
+#: scripts/scenario_60_capture_the_flag.lua:3045
 #, lua-format
 msgctxt "buttonGM"
 msgid "Dmg %.1f Add .5 -> %.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3057
+#: scripts/scenario_60_capture_the_flag.lua:3058
 #, lua-format
 msgctxt "buttonGM"
 msgid "Dmg %.1f Del .5 -> %.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3070
+#: scripts/scenario_60_capture_the_flag.lua:3071
 #, lua-format
 msgctxt "buttonGM"
 msgid "Cycle %.1f Add .5 -> %.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3083
+#: scripts/scenario_60_capture_the_flag.lua:3084
 #, lua-format
 msgctxt "buttonGM"
 msgid "Cycle %.1f Del .5 -> %.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3111
+#: scripts/scenario_60_capture_the_flag.lua:3112
 msgctxt "buttonGM"
 msgid "Show Ktlitan codes"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3113
+#: scripts/scenario_60_capture_the_flag.lua:3114
 msgctxt "buttonGM"
 msgid "Enable Auto-Enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3115
+#: scripts/scenario_60_capture_the_flag.lua:3116
 msgctxt "buttonGM"
 msgid "Disable Auto-Enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3137
+#: scripts/scenario_60_capture_the_flag.lua:3138
 msgctxt "buttonGM"
 msgid "Current Stats"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3140
+#: scripts/scenario_60_capture_the_flag.lua:3141
 msgctxt "buttonGM"
 msgid "Detailed Drone Report"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3145
+#: scripts/scenario_60_capture_the_flag.lua:3146
 msgctxt "buttonGM"
 msgid "Intelligent Bugger"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3193
+#: scripts/scenario_60_capture_the_flag.lua:3194
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -1097,153 +1097,153 @@ msgid ""
 "Control code: %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3548
+#: scripts/scenario_60_capture_the_flag.lua:3549
 msgctxt "msgGM"
 msgid "Human:"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3550
-#: scripts/scenario_60_capture_the_flag.lua:3565
+#: scripts/scenario_60_capture_the_flag.lua:3551
+#: scripts/scenario_60_capture_the_flag.lua:3566
 msgctxt "msgGM"
 msgid ""
 "\n"
 "   Number of active ships: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3553
-#: scripts/scenario_60_capture_the_flag.lua:3568
+#: scripts/scenario_60_capture_the_flag.lua:3554
+#: scripts/scenario_60_capture_the_flag.lua:3569
 msgctxt "msgGM"
 msgid ""
 "\n"
 "   Number of destroyed ships: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3557
-#: scripts/scenario_60_capture_the_flag.lua:3572
+#: scripts/scenario_60_capture_the_flag.lua:3558
+#: scripts/scenario_60_capture_the_flag.lua:3573
 msgctxt "msgGM"
 msgid ""
 "\n"
 "   Total number of active drones: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3560
-#: scripts/scenario_60_capture_the_flag.lua:3575
+#: scripts/scenario_60_capture_the_flag.lua:3561
+#: scripts/scenario_60_capture_the_flag.lua:3576
 msgctxt "msgGM"
 msgid ""
 "\n"
 "   Total number of destroyed drones: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3563
+#: scripts/scenario_60_capture_the_flag.lua:3564
 msgctxt "msgGM"
 msgid ""
 "\n"
 "Kraylor:"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3580
+#: scripts/scenario_60_capture_the_flag.lua:3581
 msgctxt "msgGM"
 msgid ""
 "\n"
 "Active buggers: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3867
-#: scripts/scenario_60_capture_the_flag.lua:8431
+#: scripts/scenario_60_capture_the_flag.lua:3868
+#: scripts/scenario_60_capture_the_flag.lua:8293
 #, lua-format
 msgctxt "callsign-squad"
 msgid "%s-Sq%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3884
-#: scripts/scenario_60_capture_the_flag.lua:8446
+#: scripts/scenario_60_capture_the_flag.lua:3885
+#: scripts/scenario_60_capture_the_flag.lua:8308
 #, lua-format
 msgctxt "callsign-drone"
 msgid "%s-#%i/%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3896
-#: scripts/scenario_60_capture_the_flag.lua:8457
+#: scripts/scenario_60_capture_the_flag.lua:3897
+#: scripts/scenario_60_capture_the_flag.lua:8319
 #, lua-format
 msgctxt "callsign-drone"
 msgid "%s-%i of %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3920
-#: scripts/scenario_60_capture_the_flag.lua:8476
+#: scripts/scenario_60_capture_the_flag.lua:3921
+#: scripts/scenario_60_capture_the_flag.lua:8338
 #, lua-format
 msgctxt "callsign-drone"
 msgid "%s%i/%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3957
-#: scripts/scenario_60_capture_the_flag.lua:8513
+#: scripts/scenario_60_capture_the_flag.lua:3958
+#: scripts/scenario_60_capture_the_flag.lua:8375
 #, lua-format
 msgctxt "drones-msgWeapons"
 msgid "%i drones launched"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3966
-#: scripts/scenario_60_capture_the_flag.lua:8522
+#: scripts/scenario_60_capture_the_flag.lua:3967
+#: scripts/scenario_60_capture_the_flag.lua:8384
 #, lua-format
 msgctxt "drones-msgWeapons"
 msgid "%i drone launched"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3978
-#: scripts/scenario_60_capture_the_flag.lua:8534
+#: scripts/scenario_60_capture_the_flag.lua:3979
+#: scripts/scenario_60_capture_the_flag.lua:8396
 #, lua-format
 msgctxt "drones-msgTactical"
 msgid "%i drones launched"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3987
-#: scripts/scenario_60_capture_the_flag.lua:8543
+#: scripts/scenario_60_capture_the_flag.lua:3988
+#: scripts/scenario_60_capture_the_flag.lua:8405
 #, lua-format
 msgctxt "drones-msgTactical"
 msgid "%i drone launched"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:3996
-#: scripts/scenario_60_capture_the_flag.lua:8552
+#: scripts/scenario_60_capture_the_flag.lua:3997
+#: scripts/scenario_60_capture_the_flag.lua:8414
 #, lua-format
 msgctxt "drones-shipLog"
 msgid "Deployed %i drones as squadron %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4005
-#: scripts/scenario_60_capture_the_flag.lua:8561
+#: scripts/scenario_60_capture_the_flag.lua:4006
+#: scripts/scenario_60_capture_the_flag.lua:8423
 #, lua-format
 msgctxt "drones-shipLog"
 msgid "Deployed %i drone as squadron %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4021
+#: scripts/scenario_60_capture_the_flag.lua:4022
 #, lua-format
 msgctxt "drones-msgWeapons"
 msgid "You have %i drones to deploy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4030
+#: scripts/scenario_60_capture_the_flag.lua:4031
 #, lua-format
 msgctxt "drones-msgTactical"
 msgid "You have %i drones to deploy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4039
+#: scripts/scenario_60_capture_the_flag.lua:4040
 msgctxt "drones-"
 msgid "> > > > > > > > Drone Hull Status Report: < < < < < < < <"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4048
-#: scripts/scenario_60_capture_the_flag.lua:4130
+#: scripts/scenario_60_capture_the_flag.lua:4049
+#: scripts/scenario_60_capture_the_flag.lua:4131
 msgctxt "drones-"
 msgid ""
 "\n"
 "        Drone Squad: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4059
+#: scripts/scenario_60_capture_the_flag.lua:4060
 #, lua-format
 msgctxt "drones-"
 msgid ""
@@ -1251,8 +1251,8 @@ msgid ""
 "            Drone %i (%s) Hull: %i/%i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4074
-#: scripts/scenario_60_capture_the_flag.lua:4158
+#: scripts/scenario_60_capture_the_flag.lua:4075
+#: scripts/scenario_60_capture_the_flag.lua:4159
 #, lua-format
 msgctxt "drones-"
 msgid ""
@@ -1260,32 +1260,32 @@ msgid ""
 "            Drone %i --Destroyed--"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4085
-#: scripts/scenario_60_capture_the_flag.lua:4169
+#: scripts/scenario_60_capture_the_flag.lua:4086
+#: scripts/scenario_60_capture_the_flag.lua:4170
 msgctxt "drones-"
 msgid " --Destroyed--"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4092
+#: scripts/scenario_60_capture_the_flag.lua:4093
 msgctxt "drones-msgEngineer&Engineer+"
 msgid ""
 "\n"
 "    Number of deployed drone squadrons: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4098
+#: scripts/scenario_60_capture_the_flag.lua:4099
 msgctxt "drones-msgEngineer&Engineer+"
 msgid ""
 "\n"
 "    Current number of live deployed drones: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4121
+#: scripts/scenario_60_capture_the_flag.lua:4122
 msgctxt "drones-"
 msgid "> > > > > > > > Drone Location Report: < < < < < < < <"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4142
+#: scripts/scenario_60_capture_the_flag.lua:4143
 #, lua-format
 msgctxt "drones-"
 msgid ""
@@ -1293,775 +1293,775 @@ msgid ""
 "            Drone %i (%s) Sector %s, X: %7.0f, Y: %7.0f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4176
+#: scripts/scenario_60_capture_the_flag.lua:4177
 msgctxt "drones-msgHelms&Tactical"
 msgid ""
 "\n"
 "    Number of deployed drone squadrons: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4182
+#: scripts/scenario_60_capture_the_flag.lua:4183
 msgctxt "drones-msgHelms&Tactical"
 msgid ""
 "\n"
 "    Current number of live deployed drones: "
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4209
+#: scripts/scenario_60_capture_the_flag.lua:4210
 msgctxt "drones-buttonWeapons"
 msgid "5 Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4218
+#: scripts/scenario_60_capture_the_flag.lua:4219
 msgctxt "drones-buttonTactical"
 msgid "5 Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4227
+#: scripts/scenario_60_capture_the_flag.lua:4228
 msgctxt "drones-buttonWeapons"
 msgid "10 Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4236
+#: scripts/scenario_60_capture_the_flag.lua:4237
 msgctxt "drones-buttonTactical"
 msgid "10 Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4245
+#: scripts/scenario_60_capture_the_flag.lua:4246
 msgctxt "drones-buttonWeapons"
 msgid "Count Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4254
+#: scripts/scenario_60_capture_the_flag.lua:4255
 msgctxt "drones-buttonTactical"
 msgid "Count Drones"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4263
+#: scripts/scenario_60_capture_the_flag.lua:4264
 msgctxt "drones-buttonEngineer"
 msgid "Drone Hulls"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4272
+#: scripts/scenario_60_capture_the_flag.lua:4273
 msgctxt "drones-buttonEngineer+"
 msgid "Drone Hulls"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4281
+#: scripts/scenario_60_capture_the_flag.lua:4282
 msgctxt "drones-buttonHelms"
 msgid "Drone Locations"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4290
+#: scripts/scenario_60_capture_the_flag.lua:4291
 msgctxt "drones-buttonTactical"
 msgid "Drone Locations"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4327
-#: scripts/scenario_60_capture_the_flag.lua:4367
-#: scripts/scenario_60_capture_the_flag.lua:9496
-#: scripts/scenario_60_capture_the_flag.lua:9544
-#: scripts/scenario_60_capture_the_flag.lua:9583
-#: scripts/scenario_60_capture_the_flag.lua:9617
-#: scripts/scenario_60_capture_the_flag.lua:9651
-#: scripts/scenario_60_capture_the_flag.lua:9685
-#: scripts/scenario_60_capture_the_flag.lua:9719
-#: scripts/scenario_60_capture_the_flag.lua:9753
-#: scripts/scenario_60_capture_the_flag.lua:10001
-#: scripts/scenario_60_capture_the_flag.lua:10293
+#: scripts/scenario_60_capture_the_flag.lua:4328
+#: scripts/scenario_60_capture_the_flag.lua:4368
+#: scripts/scenario_60_capture_the_flag.lua:9358
+#: scripts/scenario_60_capture_the_flag.lua:9406
+#: scripts/scenario_60_capture_the_flag.lua:9445
+#: scripts/scenario_60_capture_the_flag.lua:9479
+#: scripts/scenario_60_capture_the_flag.lua:9513
+#: scripts/scenario_60_capture_the_flag.lua:9547
+#: scripts/scenario_60_capture_the_flag.lua:9581
+#: scripts/scenario_60_capture_the_flag.lua:9615
+#: scripts/scenario_60_capture_the_flag.lua:9863
+#: scripts/scenario_60_capture_the_flag.lua:10155
 msgctxt "scienceDescription-flag"
 msgid "Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4328
-#: scripts/scenario_60_capture_the_flag.lua:9497
-#: scripts/scenario_60_capture_the_flag.lua:10005
+#: scripts/scenario_60_capture_the_flag.lua:4329
+#: scripts/scenario_60_capture_the_flag.lua:9359
+#: scripts/scenario_60_capture_the_flag.lua:9867
 msgctxt "scienceDescription-flag"
 msgid "Human Navy Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4339
+#: scripts/scenario_60_capture_the_flag.lua:4340
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "%s dropped Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4348
-#: scripts/scenario_60_capture_the_flag.lua:10090
-#: scripts/scenario_60_capture_the_flag.lua:10382
+#: scripts/scenario_60_capture_the_flag.lua:4349
+#: scripts/scenario_60_capture_the_flag.lua:9952
+#: scripts/scenario_60_capture_the_flag.lua:10244
 msgctxt "flag-msgMainscreen"
 msgid "Human Navy flag dropped"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4353
-#: scripts/scenario_60_capture_the_flag.lua:4390
-#: scripts/scenario_60_capture_the_flag.lua:10098
-#: scripts/scenario_60_capture_the_flag.lua:10390
+#: scripts/scenario_60_capture_the_flag.lua:4354
+#: scripts/scenario_60_capture_the_flag.lua:4391
+#: scripts/scenario_60_capture_the_flag.lua:9960
+#: scripts/scenario_60_capture_the_flag.lua:10252
 msgctxt "flag-msgMainscreen"
 msgid "Flag dropped"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4368
-#: scripts/scenario_60_capture_the_flag.lua:9545
-#: scripts/scenario_60_capture_the_flag.lua:10297
+#: scripts/scenario_60_capture_the_flag.lua:4369
+#: scripts/scenario_60_capture_the_flag.lua:9407
+#: scripts/scenario_60_capture_the_flag.lua:10159
 msgctxt "scienceDescription-flag"
 msgid "Kraylor Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4379
+#: scripts/scenario_60_capture_the_flag.lua:4380
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "%s dropped Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4386
+#: scripts/scenario_60_capture_the_flag.lua:4387
 msgctxt "flag-msgMainscreen"
 msgid "Kraylor flag dropped"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4565
+#: scripts/scenario_60_capture_the_flag.lua:4566
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:4577
+#: scripts/scenario_60_capture_the_flag.lua:4578
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:5710
+#: scripts/scenario_60_capture_the_flag.lua:5711
 msgctxt "buttonGM"
 msgid "Orbit Toggle"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:5718
+#: scripts/scenario_60_capture_the_flag.lua:5719
 msgctxt "buttonGM"
 msgid "Move Toggle"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:5930
+#: scripts/scenario_60_capture_the_flag.lua:5931
 msgctxt "wormhole-msgHelms"
 msgid ""
 "Worm hole teleportation destination will change after the flag hiding time "
 "expires"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:5942
+#: scripts/scenario_60_capture_the_flag.lua:5943
 msgctxt "wormhole-msgTactical"
 msgid ""
 "Worm hole teleportation destination will change after the flag hiding time "
 "expires"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7659
+#: scripts/scenario_60_capture_the_flag.lua:7521
 msgctxt "station-comms"
 msgid "Greetings"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7686
-#: scripts/scenario_60_capture_the_flag.lua:7701
+#: scripts/scenario_60_capture_the_flag.lua:7548
+#: scripts/scenario_60_capture_the_flag.lua:7563
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s%d rep each)"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7714
+#: scripts/scenario_60_capture_the_flag.lua:7576
 msgctxt "station-comms"
 msgid "Dock, please"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7721
+#: scripts/scenario_60_capture_the_flag.lua:7583
 msgctxt "station-comms"
 msgid "You need to stay docked for that action."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7730
+#: scripts/scenario_60_capture_the_flag.lua:7592
 msgctxt "ammo-comms"
 msgid "We do not deal in weapons of mass destruction."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7735
+#: scripts/scenario_60_capture_the_flag.lua:7597
 msgctxt "ammo-comms"
 msgid "We do not deal in weapons of mass disruption."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7738
+#: scripts/scenario_60_capture_the_flag.lua:7600
 msgctxt "ammo-comms"
 msgid "We do not deal in those weapons."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7752
+#: scripts/scenario_60_capture_the_flag.lua:7614
 msgctxt "ammo-comms"
 msgid "All nukes are charged and primed for destruction."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7759
+#: scripts/scenario_60_capture_the_flag.lua:7621
 msgctxt "ammo-comms"
 msgid "Sorry, sir, but you are as fully stocked as I can allow."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7763
-#: scripts/scenario_60_capture_the_flag.lua:7793
-#: scripts/scenario_60_capture_the_flag.lua:7815
+#: scripts/scenario_60_capture_the_flag.lua:7625
+#: scripts/scenario_60_capture_the_flag.lua:7655
+#: scripts/scenario_60_capture_the_flag.lua:7677
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7768
+#: scripts/scenario_60_capture_the_flag.lua:7630
 msgctxt "needRep-comms"
 msgid "Not enough reputation."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7782
+#: scripts/scenario_60_capture_the_flag.lua:7644
 msgctxt "ammo-comms"
 msgid "You are fully loaded and ready to explode things."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7789
+#: scripts/scenario_60_capture_the_flag.lua:7651
 msgctxt "ammo-comms"
 msgid ""
 "We generously resupplied you with some weapon charges.\n"
 "Put them to good use."
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7886
+#: scripts/scenario_60_capture_the_flag.lua:7748
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7924
-#: scripts/scenario_60_capture_the_flag.lua:7950
+#: scripts/scenario_60_capture_the_flag.lua:7786
+#: scripts/scenario_60_capture_the_flag.lua:7812
 msgctxt "flag-buttonWeapons"
 msgid "Drop flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7931
-#: scripts/scenario_60_capture_the_flag.lua:7957
+#: scripts/scenario_60_capture_the_flag.lua:7793
+#: scripts/scenario_60_capture_the_flag.lua:7819
 msgctxt "flag-buttonTactical"
 msgid "Drop flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7982
-#: scripts/scenario_60_capture_the_flag.lua:8009
+#: scripts/scenario_60_capture_the_flag.lua:7844
+#: scripts/scenario_60_capture_the_flag.lua:7871
 msgctxt "flag-msgWeapons"
 msgid ""
 "Flag position recorded. Flag will be placed here when preparation period "
 "complete"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:7993
-#: scripts/scenario_60_capture_the_flag.lua:8020
+#: scripts/scenario_60_capture_the_flag.lua:7855
+#: scripts/scenario_60_capture_the_flag.lua:7882
 msgctxt "flag-msgTactical"
 msgid ""
 "Flag position recorded. Flag will be placed here when preparation period "
 "complete"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8163
+#: scripts/scenario_60_capture_the_flag.lua:8025
 msgctxt "decoy-msgWeapons"
 msgid ""
 "Decoy position recorded. Decoy will be placed here when preparation period "
 "complete"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8178
+#: scripts/scenario_60_capture_the_flag.lua:8040
 msgctxt "decoy-msgTactical"
 msgid ""
 "Decoy position recorded. Decoy will be placed here when preparation period "
 "complete"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8210
+#: scripts/scenario_60_capture_the_flag.lua:8072
 #, lua-format
 msgctxt "decoy-buttonWeapons"
 msgid "Drop Decoy %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8225
+#: scripts/scenario_60_capture_the_flag.lua:8087
 #, lua-format
 msgctxt "decoy-buttonTactical"
 msgid "Drop Decoy %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8352
+#: scripts/scenario_60_capture_the_flag.lua:8214
 #, lua-format
 msgctxt "drones-msgWeapons"
 msgid "You do not have %i drones to deploy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8361
+#: scripts/scenario_60_capture_the_flag.lua:8223
 #, lua-format
 msgctxt "drones-msgTactical"
 msgid "You do not have %i drones to deploy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8370
-#: scripts/scenario_60_capture_the_flag.lua:8403
+#: scripts/scenario_60_capture_the_flag.lua:8232
+#: scripts/scenario_60_capture_the_flag.lua:8265
 #, lua-format
 msgctxt "drones-tabWeapons&Tactical"
 msgid "Drones Available: %i"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8577
+#: scripts/scenario_60_capture_the_flag.lua:8439
 #, lua-format
 msgctxt "drones-"
 msgid "  WHACK!  Drone %s in squadron %s has been destroyed by %s!"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8623
+#: scripts/scenario_60_capture_the_flag.lua:8485
 msgctxt "drones-msgEngineer&Engineer+"
 msgid ""
 "%s! Telemetry from %s in squad % stopped abruptly indicating destruction. "
 "Probable instigator: %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8634
+#: scripts/scenario_60_capture_the_flag.lua:8496
 #, lua-format
 msgctxt "drones-msgEngineer&Engineer+"
 msgid "*%s* Another drone bites the dust: %s in squad %s destroyed by %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8645
+#: scripts/scenario_60_capture_the_flag.lua:8507
 #, lua-format
 msgctxt "drones-msgEngineer&Engineer+"
 msgid "--%s-- Drone %s in squad %s just disappeared. %s was nearby"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8656
+#: scripts/scenario_60_capture_the_flag.lua:8518
 #, lua-format
 msgctxt "drones-msgEngineer&Engineer+"
 msgid "%s! %s just took out Drone %s in squad %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8667
+#: scripts/scenario_60_capture_the_flag.lua:8529
 #, lua-format
 msgctxt "drones-msgEngineer&Engineer+"
 msgid "%s! Drone %s in squad %s was destroyed by %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8720
+#: scripts/scenario_60_capture_the_flag.lua:8582
 msgctxt "shipAssist-comms"
 msgid "Go attack enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8721
-#: scripts/scenario_60_capture_the_flag.lua:8845
+#: scripts/scenario_60_capture_the_flag.lua:8583
+#: scripts/scenario_60_capture_the_flag.lua:8707
 msgctxt "shipAssist-comms"
 msgid "Go to waypoint. Attack enemies en route"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8722
-#: scripts/scenario_60_capture_the_flag.lua:8847
+#: scripts/scenario_60_capture_the_flag.lua:8584
+#: scripts/scenario_60_capture_the_flag.lua:8709
 msgctxt "shipAssist-comms"
 msgid "Go to waypoint. Ignore enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8723
+#: scripts/scenario_60_capture_the_flag.lua:8585
 msgctxt "shipAssist-comms"
 msgid "Stop and defend your current position"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8724
+#: scripts/scenario_60_capture_the_flag.lua:8586
 msgctxt "shipAssist-comms"
 msgid "Stop. Do nothing"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8727
+#: scripts/scenario_60_capture_the_flag.lua:8589
 msgctxt "shipAssist-comms"
 msgid "Going roaming and attacking"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8730
+#: scripts/scenario_60_capture_the_flag.lua:8592
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Going to WP%d, watching for enemies en route"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8732
+#: scripts/scenario_60_capture_the_flag.lua:8594
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Going to WP%d, ignoring enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8733
+#: scripts/scenario_60_capture_the_flag.lua:8595
 msgctxt "shipAssist-comms"
 msgid "Stopping and defending"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8736
-#: scripts/scenario_60_capture_the_flag.lua:8892
+#: scripts/scenario_60_capture_the_flag.lua:8598
+#: scripts/scenario_60_capture_the_flag.lua:8754
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP%d"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8737
-#: scripts/scenario_60_capture_the_flag.lua:8738
-#: scripts/scenario_60_capture_the_flag.lua:8893
-#: scripts/scenario_60_capture_the_flag.lua:8894
+#: scripts/scenario_60_capture_the_flag.lua:8599
+#: scripts/scenario_60_capture_the_flag.lua:8600
+#: scripts/scenario_60_capture_the_flag.lua:8755
+#: scripts/scenario_60_capture_the_flag.lua:8756
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Go to WP%d"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8743
+#: scripts/scenario_60_capture_the_flag.lua:8605
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except routine system maintenance"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8747
+#: scripts/scenario_60_capture_the_flag.lua:8609
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except idle drone gossip"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8751
+#: scripts/scenario_60_capture_the_flag.lua:8613
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except exterior paint touch-up"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8755
+#: scripts/scenario_60_capture_the_flag.lua:8617
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except cyber exercise for continued fitness"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8759
+#: scripts/scenario_60_capture_the_flag.lua:8621
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except algorithmic meditation therapy"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8763
+#: scripts/scenario_60_capture_the_flag.lua:8625
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except internal simulated flight routines"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8767
+#: scripts/scenario_60_capture_the_flag.lua:8629
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except digital dreamscape construction"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8771
+#: scripts/scenario_60_capture_the_flag.lua:8633
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except catching up on reading the latest drone drama "
 "novel"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8775
+#: scripts/scenario_60_capture_the_flag.lua:8637
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except writing up results of bifurcated drone "
 "personality research"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8779
+#: scripts/scenario_60_capture_the_flag.lua:8641
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except categorizing nearby miniscule space particles"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8783
+#: scripts/scenario_60_capture_the_flag.lua:8645
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except continuing the count of visible stars from "
 "this region"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8787
+#: scripts/scenario_60_capture_the_flag.lua:8649
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except internal systems diagnostics"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8791
+#: scripts/scenario_60_capture_the_flag.lua:8653
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except composing amorous communications to my "
 "favorite drone"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8795
+#: scripts/scenario_60_capture_the_flag.lua:8657
 msgctxt "shipAssist-comms"
 msgid ""
 "Stopping. Doing nothing except repairing experimental vocalization circuits"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8797
+#: scripts/scenario_60_capture_the_flag.lua:8659
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8808
+#: scripts/scenario_60_capture_the_flag.lua:8670
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Direct %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8814
+#: scripts/scenario_60_capture_the_flag.lua:8676
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "What command should I give to %s?"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8848
+#: scripts/scenario_60_capture_the_flag.lua:8710
 msgctxt "shipAssist-comms"
 msgid "Go and swarm enemies"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8851
+#: scripts/scenario_60_capture_the_flag.lua:8713
 msgctxt "shipAssist-comms"
 msgid "Stop and defend your current positions"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8853
+#: scripts/scenario_60_capture_the_flag.lua:8715
 msgctxt "shipAssist-comms"
 msgid "Stop. Do Nothing"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8856
+#: scripts/scenario_60_capture_the_flag.lua:8718
 msgctxt "shipAssist-comms"
 msgid "Other drones in squad form up on me"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8862
+#: scripts/scenario_60_capture_the_flag.lua:8724
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s heading toward you to assist"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8868
+#: scripts/scenario_60_capture_the_flag.lua:8730
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s roaming and attacking"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8874
+#: scripts/scenario_60_capture_the_flag.lua:8736
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s standing ground"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8880
+#: scripts/scenario_60_capture_the_flag.lua:8742
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s standing down"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:8886
+#: scripts/scenario_60_capture_the_flag.lua:8748
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s is forming up on me"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9199
+#: scripts/scenario_60_capture_the_flag.lua:9061
 #, lua-format
 msgctxt "callsign-station"
 msgid "Hide flag %i:%.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9455
+#: scripts/scenario_60_capture_the_flag.lua:9317
 msgctxt "callsign-station"
 msgid "Transition"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9584
-#: scripts/scenario_60_capture_the_flag.lua:9652
-#: scripts/scenario_60_capture_the_flag.lua:9720
+#: scripts/scenario_60_capture_the_flag.lua:9446
+#: scripts/scenario_60_capture_the_flag.lua:9514
+#: scripts/scenario_60_capture_the_flag.lua:9582
 msgctxt "scienceDescription-flag"
 msgid "Human Navy Decoy Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9618
-#: scripts/scenario_60_capture_the_flag.lua:9686
-#: scripts/scenario_60_capture_the_flag.lua:9754
+#: scripts/scenario_60_capture_the_flag.lua:9480
+#: scripts/scenario_60_capture_the_flag.lua:9548
+#: scripts/scenario_60_capture_the_flag.lua:9616
 msgctxt "scienceDescription-flag"
 msgid "Kraylor Decoy Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9813
+#: scripts/scenario_60_capture_the_flag.lua:9675
 #, lua-format
 msgctxt "callsign-station"
 msgid "Hunt flag %i:%.1f"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9842
+#: scripts/scenario_60_capture_the_flag.lua:9704
 msgctxt "flag-tabHelms"
 msgid "Human Flag Aboard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9852
+#: scripts/scenario_60_capture_the_flag.lua:9714
 msgctxt "flag-tabTactical"
 msgid "Human Flag Aboard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9861
+#: scripts/scenario_60_capture_the_flag.lua:9723
 msgctxt "flag-shipLog"
 msgid "You picked up the Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9877
+#: scripts/scenario_60_capture_the_flag.lua:9739
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "Kraylor ship %s picked up your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9887
+#: scripts/scenario_60_capture_the_flag.lua:9749
 msgctxt "flag-shipLog"
 msgid "The Kraylor picked up your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9900
+#: scripts/scenario_60_capture_the_flag.lua:9762
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "%s picked up the Human Navy Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9910
+#: scripts/scenario_60_capture_the_flag.lua:9772
 msgctxt "flag-shipLog"
 msgid "Your team picked up the Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9923
+#: scripts/scenario_60_capture_the_flag.lua:9785
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "Kraylor ship %s obtained Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9932
+#: scripts/scenario_60_capture_the_flag.lua:9794
 msgctxt "flag-msgMainscreen"
 msgid "Kraylor obtained Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:9938
-#: scripts/scenario_60_capture_the_flag.lua:10230
+#: scripts/scenario_60_capture_the_flag.lua:9800
+#: scripts/scenario_60_capture_the_flag.lua:10092
 msgctxt "flag-msgMainscreen"
 msgid "Flag obtained"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10032
+#: scripts/scenario_60_capture_the_flag.lua:9894
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "Kraylor ship %s dropped your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10042
+#: scripts/scenario_60_capture_the_flag.lua:9904
 msgctxt "flag-shipLog"
 msgid "The Kraylor dropped your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10058
+#: scripts/scenario_60_capture_the_flag.lua:9920
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "%s dropped the Human Navy Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10068
+#: scripts/scenario_60_capture_the_flag.lua:9930
 msgctxt "flag-shipLog"
 msgid "Your team dropped the Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10081
+#: scripts/scenario_60_capture_the_flag.lua:9943
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "Kraylor ship %s dropped Human Navy flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10135
+#: scripts/scenario_60_capture_the_flag.lua:9997
 msgctxt "flag-tabHelms"
 msgid "Kraylor Flag Aboard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10146
+#: scripts/scenario_60_capture_the_flag.lua:10008
 msgctxt "flag-tabTactical"
 msgid "Kraylor Flag Aboard"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10155
+#: scripts/scenario_60_capture_the_flag.lua:10017
 msgctxt "flag-shipLog"
 msgid "You picked up the Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10169
+#: scripts/scenario_60_capture_the_flag.lua:10031
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "Human Navy ship %s picked up your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10179
+#: scripts/scenario_60_capture_the_flag.lua:10041
 msgctxt "flag-shipLog"
 msgid "The Human Navy picked up your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10192
+#: scripts/scenario_60_capture_the_flag.lua:10054
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "%s picked up the Kraylor Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10202
+#: scripts/scenario_60_capture_the_flag.lua:10064
 msgctxt "flag-shipLog"
 msgid "Your team picked up the Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10215
+#: scripts/scenario_60_capture_the_flag.lua:10077
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "Human Navy ship %s obtained Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10224
+#: scripts/scenario_60_capture_the_flag.lua:10086
 msgctxt "flag-msgMainscreen"
 msgid "Human Navy obtained Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10324
+#: scripts/scenario_60_capture_the_flag.lua:10186
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "Human Navy ship %s dropped your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10334
+#: scripts/scenario_60_capture_the_flag.lua:10196
 msgctxt "flag-shipLog"
 msgid "The Human Navy dropped your flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10350
+#: scripts/scenario_60_capture_the_flag.lua:10212
 #, lua-format
 msgctxt "flag-shipLog"
 msgid "%s dropped the Kraylor Flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10360
+#: scripts/scenario_60_capture_the_flag.lua:10222
 msgctxt "flag-shipLog"
 msgid "Your team dropped the Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10373
+#: scripts/scenario_60_capture_the_flag.lua:10235
 #, lua-format
 msgctxt "flag-msgMainscreen"
 msgid "Human Navy %s dropped Kraylor flag"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10475
-#: scripts/scenario_60_capture_the_flag.lua:10537
-#: scripts/scenario_60_capture_the_flag.lua:10601
-#: scripts/scenario_60_capture_the_flag.lua:10686
-#: scripts/scenario_60_capture_the_flag.lua:10748
-#: scripts/scenario_60_capture_the_flag.lua:10813
+#: scripts/scenario_60_capture_the_flag.lua:10337
+#: scripts/scenario_60_capture_the_flag.lua:10399
+#: scripts/scenario_60_capture_the_flag.lua:10463
+#: scripts/scenario_60_capture_the_flag.lua:10548
+#: scripts/scenario_60_capture_the_flag.lua:10610
+#: scripts/scenario_60_capture_the_flag.lua:10675
 #, lua-format
 msgctxt "drones-msgScience"
 msgid "Drone %s in sector %s reports possible flag in sector %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10500
-#: scripts/scenario_60_capture_the_flag.lua:10562
-#: scripts/scenario_60_capture_the_flag.lua:10626
-#: scripts/scenario_60_capture_the_flag.lua:10711
-#: scripts/scenario_60_capture_the_flag.lua:10773
-#: scripts/scenario_60_capture_the_flag.lua:10838
+#: scripts/scenario_60_capture_the_flag.lua:10362
+#: scripts/scenario_60_capture_the_flag.lua:10424
+#: scripts/scenario_60_capture_the_flag.lua:10488
+#: scripts/scenario_60_capture_the_flag.lua:10573
+#: scripts/scenario_60_capture_the_flag.lua:10635
+#: scripts/scenario_60_capture_the_flag.lua:10700
 #, lua-format
 msgctxt "drones-msgOperations"
 msgid "Drone %s in sector %s reports possible flag in sector %s"
 msgstr ""
 
-#: scripts/scenario_60_capture_the_flag.lua:10953
+#: scripts/scenario_60_capture_the_flag.lua:10815
 #, lua-format
 msgctxt "-tabHelms&Tactical&Singlepilot"
 msgid "%s in %s"

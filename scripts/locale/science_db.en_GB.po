@@ -631,6 +631,13 @@ msgctxt "database"
 msgid "Move speed"
 msgstr "Move speed"
 
+#: scripts/science_db.lua:579 scripts/science_db.lua:588
+#: scripts/science_db.lua:608
+#, lua-format
+msgctxt "database"
+msgid "%.1f u/min."
+msgstr "%.1f u/min."
+
 #: scripts/science_db.lua:586
 msgctxt "database"
 msgid "Reverse move speed"
@@ -641,6 +648,12 @@ msgctxt "database"
 msgid "Turn speed"
 msgstr "Turn speed"
 
+#: scripts/science_db.lua:599
+#, lua-format
+msgctxt "database"
+msgid "%.1f deg./sec."
+msgstr "%.1f deg./sec."
+
 #: scripts/science_db.lua:606
 msgctxt "database"
 msgid "Warp speed"
@@ -650,6 +663,12 @@ msgstr "Warp speed"
 msgctxt "database"
 msgid "Jump range"
 msgstr "Jump range"
+
+#: scripts/science_db.lua:617
+#, lua-format
+msgctxt "database"
+msgid "%.0f - %.0fu"
+msgstr "%.0f - %.0fu"
 
 #: scripts/science_db.lua:629
 #, lua-format

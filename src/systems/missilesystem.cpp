@@ -39,6 +39,13 @@ void MissileSystem::update(float delta)
         {
             if (tube.type != MountType::MissileWeapon) continue;
 
+            if (tube.fired_delay > 0.0f)
+            {
+                tube.fired_delay -= delta;
+                if (tube.fired_delay < 0.0f)
+                    tube.fired_delay = 0.0f;
+            }
+
             // Turreted missile tubes rotate their direction toward a target
             // within the turret arc, and return to their default direction when
             // there is no target or the target is outside of the turret arc.
@@ -104,6 +111,7 @@ void MissileSystem::update(float delta)
                         if (missile && tube.on_mount_fire)
                             LuaConsole::checkResult(tube.on_mount_fire.call<void>(entity, missile));
 
+                        tube.fired_delay = 0.1f;
                         tube.fire_count -= 1;
                         if (tube.fire_count > 0) tube.delay = 1.5f;
                         else
@@ -311,6 +319,7 @@ void MissileSystem::fire(sp::ecs::Entity source, Mount& tube, float target_angle
         auto missile = spawnProjectile(source, tube, target_angle, target);
         if (missile && tube.on_mount_fire)
             LuaConsole::checkResult(tube.on_mount_fire.call<void>(source, missile));
+        tube.fired_delay = 0.1f;
         tube.state = MountState::Empty;
         tube.type_loaded = MW_None;
     }

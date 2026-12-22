@@ -85,132 +85,132 @@ msgctxt "buttonGM"
 msgid "Turn On Diagnostic"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:488 scripts/scenario_39_escape.lua:505
-#: scripts/scenario_39_escape.lua:522
+#: scripts/scenario_39_escape.lua:335 scripts/scenario_39_escape.lua:352
+#: scripts/scenario_39_escape.lua:369
 msgctxt "scienceDescription-debris"
 msgid "Debris"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:491
+#: scripts/scenario_39_escape.lua:338
 msgctxt "scienceDescription-debris"
 msgid ""
 "Debris: Various broken ship components. Possibly useful for engine or "
 "weapons systems repair"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:508
+#: scripts/scenario_39_escape.lua:355
 msgctxt "scienceDescription-debris"
 msgid ""
 "Debris: Various broken ship components. Possibly useful for shield or beam "
 "systems repair"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:525
+#: scripts/scenario_39_escape.lua:372
 msgctxt "scienceDescription-debris"
 msgid ""
 "Debris: Various broken ship components. Possibly useful for hull or reactor "
 "systems repair"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:552 scripts/scenario_39_escape.lua:565
-#: scripts/scenario_39_escape.lua:578
+#: scripts/scenario_39_escape.lua:399 scripts/scenario_39_escape.lua:412
+#: scripts/scenario_39_escape.lua:425
 msgctxt "scienceDescription-buoy"
 msgid "Space Message Buoy"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:555
+#: scripts/scenario_39_escape.lua:402
 msgctxt "scienceDescription-buoy"
 msgid ""
 "Space Message Buoy reading 'Welcome to the Boris Junk Yard and Emporium' in "
 "the Kraylor language"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:568
+#: scripts/scenario_39_escape.lua:415
 msgctxt "scienceDescription-buoy"
 msgid ""
 "Space Message Buoy reading 'Boris Junk Yard: Browse for parts, take home an "
 "asteroid for the kids' in the Kraylor language"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:581
+#: scripts/scenario_39_escape.lua:428
 msgctxt "scienceDescription-buoy"
 msgid ""
 "Space Message Buoy reading 'Boris Junk Yard: Best prices in 20 sectors' in "
 "the Kraylor language"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:592
+#: scripts/scenario_39_escape.lua:439
 msgctxt "repair-msgEngineer&+"
 msgid "Reached maximum repair on reactor"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:600
+#: scripts/scenario_39_escape.lua:447
 msgctxt "repair-msgEngineer&+"
 msgid "Reached maximum repair on beam weapons"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:608
+#: scripts/scenario_39_escape.lua:455
 msgctxt "repair-msgEngineer&+"
 msgid "Reached maximum repair on maneuver"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:617
+#: scripts/scenario_39_escape.lua:464
 msgctxt "repair-msgEngineer&+"
 msgid "Reached maximum repair on impulse engines"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:627
+#: scripts/scenario_39_escape.lua:474
 msgctxt "repair-msgEngineer&+"
 msgid "Reached maximum repair on shields"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:648 scripts/scenario_39_escape.lua:3270
-#: scripts/scenario_39_escape.lua:3300
+#: scripts/scenario_39_escape.lua:495 scripts/scenario_39_escape.lua:3117
+#: scripts/scenario_39_escape.lua:3147
 msgctxt "defeat-msgMainscreen"
 msgid "You were destroyed. The Human Navy did not receive your Kraylor intel."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:830
+#: scripts/scenario_39_escape.lua:677
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on reactor"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:836
+#: scripts/scenario_39_escape.lua:683
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on beam weapons"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:844
+#: scripts/scenario_39_escape.lua:691
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on missile weapons"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:851
+#: scripts/scenario_39_escape.lua:698
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on impulse engines"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:858
+#: scripts/scenario_39_escape.lua:705
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on warp drive"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:865
+#: scripts/scenario_39_escape.lua:712
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on jump drive"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:872
+#: scripts/scenario_39_escape.lua:719
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on front shields"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:879
+#: scripts/scenario_39_escape.lua:726
 msgctxt "repair-msgEngineer"
 msgid "Reached maximum repair on rear shield"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:898
+#: scripts/scenario_39_escape.lua:745
 #, lua-format
 msgctxt "goal-shipLog"
 msgid ""
@@ -221,42 +221,42 @@ msgid ""
 "space station"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:942
+#: scripts/scenario_39_escape.lua:789
 msgctxt "scienceDB"
 msgid "Stations"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:944
+#: scripts/scenario_39_escape.lua:791
 msgctxt "scienceDB"
 msgid "Class"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:945
+#: scripts/scenario_39_escape.lua:792
 msgctxt "scienceDB"
 msgid "Size"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:946
+#: scripts/scenario_39_escape.lua:793
 msgctxt "scienceDB"
 msgid "Shield"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:947
+#: scripts/scenario_39_escape.lua:794
 msgctxt "scienceDB"
 msgid "Hull"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:997
+#: scripts/scenario_39_escape.lua:844
 msgctxt "scienceDB"
 msgid "Ships"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:999
+#: scripts/scenario_39_escape.lua:846
 msgctxt "scienceDB"
 msgid "Starfighter"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1005
+#: scripts/scenario_39_escape.lua:852
 msgctxt "scienceDB"
 msgid ""
 "Starfighters are single to 3 person small ships. These are most commonly "
@@ -276,12 +276,12 @@ msgid ""
 "known to deliver nukes."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1009
+#: scripts/scenario_39_escape.lua:856
 msgctxt "scienceDB"
 msgid "Frigate"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1015 scripts/scenario_39_escape.lua:1082
+#: scripts/scenario_39_escape.lua:862 scripts/scenario_39_escape.lua:929
 msgctxt "scienceDB"
 msgid ""
 "Frigates are one size up from starfighters. They require a crew from 3 to 20 "
@@ -305,12 +305,12 @@ msgid ""
 "vessels."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1019
+#: scripts/scenario_39_escape.lua:866
 msgctxt "scienceDB"
 msgid "Corvette"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1025
+#: scripts/scenario_39_escape.lua:872
 msgctxt "scienceDB"
 msgid ""
 "Corvettes are the common large ships. Larger then a frigate, smaller then a "
@@ -330,12 +330,12 @@ msgid ""
 "amounts of cargo."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1029
+#: scripts/scenario_39_escape.lua:876
 msgctxt "scienceDB"
 msgid "Dreadnought"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1035
+#: scripts/scenario_39_escape.lua:882
 msgctxt "scienceDB"
 msgid ""
 "Dreadnoughts are the largest ships.\n"
@@ -347,32 +347,32 @@ msgid ""
 "Think: Stardestroyer."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1042
+#: scripts/scenario_39_escape.lua:889
 msgctxt "scienceDB"
 msgid "Cruiser"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1044
+#: scripts/scenario_39_escape.lua:891
 msgctxt "scienceDB"
 msgid "Sub-class"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1045
+#: scripts/scenario_39_escape.lua:892
 msgctxt "scienceDB"
 msgid "Move speed"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1046
+#: scripts/scenario_39_escape.lua:893
 msgctxt "scienceDB"
 msgid "Turn speed"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1068
+#: scripts/scenario_39_escape.lua:915
 msgctxt "scienceDB"
 msgid "Mainstream"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1074
+#: scripts/scenario_39_escape.lua:921
 msgctxt "scienceDB"
 msgid ""
 "Mainstream ships are those ship types that are commonly available to CUF "
@@ -380,12 +380,12 @@ msgid ""
 "protection of the Human Navy more generally."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1086
+#: scripts/scenario_39_escape.lua:933
 msgctxt "scienceDB"
 msgid "Repulse"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1097
+#: scripts/scenario_39_escape.lua:944
 msgctxt "scienceDB"
 msgid ""
 "A Flavia P. Falcon with better hull and shields, a jump drive, two turreted "
@@ -393,112 +393,112 @@ msgid ""
 "are gone"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1103
+#: scripts/scenario_39_escape.lua:950
 msgctxt "scienceDB"
 msgid "Cruiser: Armored Transport"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1108
+#: scripts/scenario_39_escape.lua:955
 msgctxt "scienceDB"
 msgid "Repair Crew"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1110
+#: scripts/scenario_39_escape.lua:957
 msgctxt "scienceDB"
 msgid "Jump Range"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1111
+#: scripts/scenario_39_escape.lua:958
 msgctxt "scienceDB"
 msgid "5 - 50 U"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1114
+#: scripts/scenario_39_escape.lua:961
 msgctxt "scienceDB"
 msgid "Sensor Ranges"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1115
+#: scripts/scenario_39_escape.lua:962
 msgctxt "scienceDB"
 msgid "Long: 38 U / Short: 5 U"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1117
+#: scripts/scenario_39_escape.lua:964
 msgctxt "scienceDB"
 msgid "3.3 U/min"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1118
+#: scripts/scenario_39_escape.lua:965
 msgctxt "scienceDB"
 msgid "9 deg/sec"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1120
+#: scripts/scenario_39_escape.lua:967
 msgctxt "scienceDB"
 msgid "Beam weapon 90:200"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1121 scripts/scenario_39_escape.lua:1125
+#: scripts/scenario_39_escape.lua:968 scripts/scenario_39_escape.lua:972
 msgctxt "scienceDB"
 msgid "Rng:1.2 Dmg:5 Cyc:6"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1124
+#: scripts/scenario_39_escape.lua:971
 msgctxt "scienceDB"
 msgid "Beam weapon 270:200"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1127
+#: scripts/scenario_39_escape.lua:974
 msgctxt "scienceDB"
 msgid "Tube 0"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1127 scripts/scenario_39_escape.lua:1128
+#: scripts/scenario_39_escape.lua:974 scripts/scenario_39_escape.lua:975
 msgctxt "scienceDB"
 msgid "20 sec"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1128
+#: scripts/scenario_39_escape.lua:975
 msgctxt "scienceDB"
 msgid "Tube 180"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1129
+#: scripts/scenario_39_escape.lua:976
 msgctxt "scienceDB"
 msgid "Storage Homing"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1130
+#: scripts/scenario_39_escape.lua:977
 msgctxt "scienceDB"
 msgid "Storage HVLI"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1229
+#: scripts/scenario_39_escape.lua:1076
 msgctxt "scienceDescription-planet"
 msgid "Mining and heavy industry"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1237
+#: scripts/scenario_39_escape.lua:1084
 msgctxt "scienceDescription-station"
 msgid "Baldwin Observatory"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1280
+#: scripts/scenario_39_escape.lua:1127
 msgctxt "scienceDescription-planet"
 msgid "M class planet"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1291
+#: scripts/scenario_39_escape.lua:1138
 msgctxt "scienceDescription-station"
 msgid "Malastare communications network hub"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1733
+#: scripts/scenario_39_escape.lua:1580
 msgctxt "crewFriends-comms"
 msgid "Talk to Kent's brother"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1738
+#: scripts/scenario_39_escape.lua:1585
 msgctxt "crewFriends-comms"
 msgid ""
 "Kent? You made it out of the Kraylor base? We thought you were going to "
@@ -506,135 +506,135 @@ msgid ""
 "out of there."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1744
+#: scripts/scenario_39_escape.lua:1591
 msgctxt "crewFriends-comms"
 msgid "Can you help us with beam weapon repair?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1750
+#: scripts/scenario_39_escape.lua:1597
 msgctxt "crewFriends-comms"
 msgid ""
 "For the Repulse class? Absolutely. I used to work on those all the time."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1765 scripts/scenario_39_escape.lua:1835
-#: scripts/scenario_39_escape.lua:2322 scripts/scenario_39_escape.lua:2406
-#: scripts/scenario_39_escape.lua:2486
+#: scripts/scenario_39_escape.lua:1612 scripts/scenario_39_escape.lua:1682
+#: scripts/scenario_39_escape.lua:2169 scripts/scenario_39_escape.lua:2253
+#: scripts/scenario_39_escape.lua:2333
 msgctxt "crewFriends-comms"
 msgid "Thanks"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1770
+#: scripts/scenario_39_escape.lua:1617
 msgctxt "crewFriends-comms"
 msgid ""
 "You're quite welcome. While I was in there, I fixed up your beams so they "
 "could function at maximum potential."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1780
+#: scripts/scenario_39_escape.lua:1627
 msgctxt "crewFriends-comms"
 msgid "Then double thanks!"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1789
+#: scripts/scenario_39_escape.lua:1636
 msgctxt "crewFriends-comms"
 msgid "Thank *you* for getting my brother out of that Kraylor prison."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1793 scripts/scenario_39_escape.lua:1798
-#: scripts/scenario_39_escape.lua:1801 scripts/scenario_39_escape.lua:1804
-#: scripts/scenario_39_escape.lua:1844 scripts/scenario_39_escape.lua:1847
-#: scripts/scenario_39_escape.lua:1850 scripts/scenario_39_escape.lua:1942
-#: scripts/scenario_39_escape.lua:1972 scripts/scenario_39_escape.lua:1976
-#: scripts/scenario_39_escape.lua:1979 scripts/scenario_39_escape.lua:2081
-#: scripts/scenario_39_escape.lua:2116 scripts/scenario_39_escape.lua:2120
-#: scripts/scenario_39_escape.lua:2123 scripts/scenario_39_escape.lua:2166
-#: scripts/scenario_39_escape.lua:2169 scripts/scenario_39_escape.lua:2172
-#: scripts/scenario_39_escape.lua:2334 scripts/scenario_39_escape.lua:2339
-#: scripts/scenario_39_escape.lua:2351 scripts/scenario_39_escape.lua:2354
-#: scripts/scenario_39_escape.lua:2357 scripts/scenario_39_escape.lua:2463
-#: scripts/scenario_39_escape.lua:2468 scripts/scenario_39_escape.lua:2543
-#: scripts/scenario_39_escape.lua:2548 scripts/scenario_39_escape.lua:2551
-#: scripts/scenario_39_escape.lua:2554 scripts/scenario_39_escape.lua:2620
-#: scripts/scenario_39_escape.lua:2633 scripts/scenario_39_escape.lua:2637
-#: scripts/scenario_39_escape.lua:2821
+#: scripts/scenario_39_escape.lua:1640 scripts/scenario_39_escape.lua:1645
+#: scripts/scenario_39_escape.lua:1648 scripts/scenario_39_escape.lua:1651
+#: scripts/scenario_39_escape.lua:1691 scripts/scenario_39_escape.lua:1694
+#: scripts/scenario_39_escape.lua:1697 scripts/scenario_39_escape.lua:1789
+#: scripts/scenario_39_escape.lua:1819 scripts/scenario_39_escape.lua:1823
+#: scripts/scenario_39_escape.lua:1826 scripts/scenario_39_escape.lua:1928
+#: scripts/scenario_39_escape.lua:1963 scripts/scenario_39_escape.lua:1967
+#: scripts/scenario_39_escape.lua:1970 scripts/scenario_39_escape.lua:2013
+#: scripts/scenario_39_escape.lua:2016 scripts/scenario_39_escape.lua:2019
+#: scripts/scenario_39_escape.lua:2181 scripts/scenario_39_escape.lua:2186
+#: scripts/scenario_39_escape.lua:2198 scripts/scenario_39_escape.lua:2201
+#: scripts/scenario_39_escape.lua:2204 scripts/scenario_39_escape.lua:2310
+#: scripts/scenario_39_escape.lua:2315 scripts/scenario_39_escape.lua:2390
+#: scripts/scenario_39_escape.lua:2395 scripts/scenario_39_escape.lua:2398
+#: scripts/scenario_39_escape.lua:2401 scripts/scenario_39_escape.lua:2467
+#: scripts/scenario_39_escape.lua:2480 scripts/scenario_39_escape.lua:2484
+#: scripts/scenario_39_escape.lua:2668
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1812
+#: scripts/scenario_39_escape.lua:1659
 msgctxt "crewFriends-comms"
 msgid "Talk to Edwina's father"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1817
+#: scripts/scenario_39_escape.lua:1664
 msgctxt "crewFriends-comms"
 msgid ""
 "I am glad to hear that Edwina escaped that prison. We were worried about her."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1823
+#: scripts/scenario_39_escape.lua:1670
 msgctxt "crewFriends-comms"
 msgid "Edwina says you do missile systems repair work"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1829
+#: scripts/scenario_39_escape.lua:1676
 msgctxt "crewFriends-comms"
 msgid "Should be easy enough. I'm grateful to you for helping Edwina escape."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1840
+#: scripts/scenario_39_escape.lua:1687
 msgctxt "crewFriends-comms"
 msgid "You're quite welcome."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1857
+#: scripts/scenario_39_escape.lua:1704
 msgctxt "crewFriends-comms"
 msgid "Talk to Johnny"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1861
+#: scripts/scenario_39_escape.lua:1708
 msgctxt "crewFriends-comms"
 msgid "Mom? Wow, I thought you were toast. Good to hear your voice."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1867
+#: scripts/scenario_39_escape.lua:1714
 msgctxt "crewFriends-comms"
 msgid "Can you get our impulse drive working better?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1922
+#: scripts/scenario_39_escape.lua:1769
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid "Piece of cake. Thanks for the %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1933 scripts/scenario_39_escape.lua:1963
+#: scripts/scenario_39_escape.lua:1780 scripts/scenario_39_escape.lua:1810
 msgctxt "crewFriends-comms"
 msgid "Thank you"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1938 scripts/scenario_39_escape.lua:1968
+#: scripts/scenario_39_escape.lua:1785 scripts/scenario_39_escape.lua:1815
 msgctxt "crewFriends-comms"
 msgid "Sure, Mom. I'll see you at Christmas."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1950
+#: scripts/scenario_39_escape.lua:1797
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid "Piece of cake, but I'll need %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1958
+#: scripts/scenario_39_escape.lua:1805
 msgctxt "crewFriends-comms"
 msgid "Piece of cake."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1986
+#: scripts/scenario_39_escape.lua:1833
 msgctxt "crewFriends-comms"
 msgid "Talk to Nancy's brother"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1991
+#: scripts/scenario_39_escape.lua:1838
 msgctxt "crewFriends-comms"
 msgid ""
 "Nancy! Last I heard, your ship had been captured by Kraylors and you were "
@@ -642,12 +642,12 @@ msgid ""
 "here?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:1997
+#: scripts/scenario_39_escape.lua:1844
 msgctxt "crewFriends-comms"
 msgid "Our jump drive needs some tuning"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2055
+#: scripts/scenario_39_escape.lua:1902
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid ""
@@ -655,18 +655,18 @@ msgid ""
 "for bringing %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2069 scripts/scenario_39_escape.lua:2107
+#: scripts/scenario_39_escape.lua:1916 scripts/scenario_39_escape.lua:1954
 msgctxt "crewFriends-comms"
 msgid "Thanks, bro"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2074 scripts/scenario_39_escape.lua:2112
+#: scripts/scenario_39_escape.lua:1921 scripts/scenario_39_escape.lua:1959
 msgctxt "crewFriends-comms"
 msgid ""
 "No problem. Treat your jump drive right and it'll always bring you home."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2091
+#: scripts/scenario_39_escape.lua:1938
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid ""
@@ -674,127 +674,127 @@ msgid ""
 "I'll need some %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2101
+#: scripts/scenario_39_escape.lua:1948
 msgctxt "crewFriends-comms"
 msgid "That should not be hard to do. I could probably do that in my sleep."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2131
+#: scripts/scenario_39_escape.lua:1978
 msgctxt "crewFriends-comms"
 msgid "Talk to Manuel's cousin"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2136
+#: scripts/scenario_39_escape.lua:1983
 msgctxt "crewFriends-comms"
 msgid ""
 "Yo Manuel, why you want to scare us by getting captured, man? At least you "
 "escaped. Why you here?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2142
+#: scripts/scenario_39_escape.lua:1989
 msgctxt "crewFriends-comms"
 msgid "The reactor is weak... real weak"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2148
+#: scripts/scenario_39_escape.lua:1995
 msgctxt "crewFriends-comms"
 msgid "Lemme see if I can get it to charge up right."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2156
+#: scripts/scenario_39_escape.lua:2003
 msgctxt "crewFriends-comms"
 msgid "The captain would appreciate it"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2162
+#: scripts/scenario_39_escape.lua:2009
 msgctxt "crewFriends-comms"
 msgid ""
 "You're all set. Don't overheat the reactor or you'll get a nasty surprise."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2180
+#: scripts/scenario_39_escape.lua:2027
 msgctxt "crewFriends-comms"
 msgid "Talk to Fred's wife"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2185
+#: scripts/scenario_39_escape.lua:2032
 msgctxt "crewFriends-comms"
 msgid "Fred! You escaped! We were worried sick."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2191
+#: scripts/scenario_39_escape.lua:2038
 msgctxt "crewFriends-comms"
 msgid "We need to connect to the Human Navy network"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2197
+#: scripts/scenario_39_escape.lua:2044
 msgctxt "crewFriends-comms"
 msgid ""
 "I can do that for you. However, that means you'll go from being Independent "
 "to being in the Human Navy."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2203
+#: scripts/scenario_39_escape.lua:2050
 msgctxt "crewFriends-comms"
 msgid "I understand the consequences. Please proceed"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2318
+#: scripts/scenario_39_escape.lua:2165
 msgctxt "crewFriends-comms"
 msgid "You're all fixed up."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2327
+#: scripts/scenario_39_escape.lua:2174
 msgctxt "crewFriends-comms"
 msgid "You're welcome. Fred, honey, I'll see you after you get off work."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2345
+#: scripts/scenario_39_escape.lua:2192
 msgctxt "crewFriends-comms"
 msgid "I'll check with the captain and get back to you"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2349
+#: scripts/scenario_39_escape.lua:2196
 msgctxt "crewFriends-comms"
 msgid "OK."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2368 scripts/scenario_39_escape.lua:2562
+#: scripts/scenario_39_escape.lua:2215 scripts/scenario_39_escape.lua:2409
 msgctxt "crewFriends-comms"
 msgid "Talk to Amir's sister"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2374
+#: scripts/scenario_39_escape.lua:2221
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid "Welcome to %s! Any friend of Amir's is a friend of mine."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2382
+#: scripts/scenario_39_escape.lua:2229
 msgctxt "crewFriends-comms"
 msgid "Can you help us with our shields?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2388
+#: scripts/scenario_39_escape.lua:2235
 msgctxt "crewFriends-comms"
 msgid ""
 "Yes, I can. However, I can only help with one: front or rear. I need more "
 "parts to do both."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2392
+#: scripts/scenario_39_escape.lua:2239
 msgctxt "crewFriends-comms"
 msgid "Repair front shield"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2397
+#: scripts/scenario_39_escape.lua:2244
 msgctxt "crewFriends-comms"
 msgid ""
 "Your front shields are now fully operational. Your repair crew can finish "
 "the rest."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2453
+#: scripts/scenario_39_escape.lua:2300
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid ""
@@ -802,19 +802,19 @@ msgid ""
 "at %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2472
+#: scripts/scenario_39_escape.lua:2319
 msgctxt "crewFriends-comms"
 msgid "Repair rear shield"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2477
+#: scripts/scenario_39_escape.lua:2324
 msgctxt "crewFriends-comms"
 msgid ""
 "Your rear shields are now fully operational. Your repair crew can finish the "
 "rest."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2533
+#: scripts/scenario_39_escape.lua:2380
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid ""
@@ -822,52 +822,52 @@ msgid ""
 "at %s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2568
+#: scripts/scenario_39_escape.lua:2415
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid ""
 "Welcome back. Did you bring some %s for me to finish fixing up your shields?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2586
+#: scripts/scenario_39_escape.lua:2433
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid "Yes, please take the %s and fix the shields"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2603
+#: scripts/scenario_39_escape.lua:2450
 msgctxt "crewFriends-comms"
 msgid "Front shield fully functional."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2615
+#: scripts/scenario_39_escape.lua:2462
 msgctxt "crewFriends-comms"
 msgid "Rear shield fully functional."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2626
+#: scripts/scenario_39_escape.lua:2473
 #, lua-format
 msgctxt "crewFriends-comms"
 msgid "Oops, no %s aboard"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2631
+#: scripts/scenario_39_escape.lua:2478
 msgctxt "crewFriends-comms"
 msgid "OK, good luck."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2645
+#: scripts/scenario_39_escape.lua:2492
 msgctxt "stationAssist-comms"
 msgid "Report status"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2647
+#: scripts/scenario_39_escape.lua:2494
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Hull:%s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2653
+#: scripts/scenario_39_escape.lua:2500
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid ""
@@ -875,7 +875,7 @@ msgid ""
 "Shield:%s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2664
+#: scripts/scenario_39_escape.lua:2511
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid ""
@@ -883,7 +883,7 @@ msgid ""
 "Shield %s:%s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2680
+#: scripts/scenario_39_escape.lua:2527
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
@@ -891,25 +891,25 @@ msgid ""
 "Replenish scan probes: nominal."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2689
+#: scripts/scenario_39_escape.lua:2536
 msgctxt "stationServices-comms"
 msgid "Cannot replenish scan probes due to fabrication unit failure."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2693
+#: scripts/scenario_39_escape.lua:2540
 msgctxt "stationServices-comms"
 msgid "Parts shortage prevents scan probe replenishment."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2697
+#: scripts/scenario_39_escape.lua:2544
 msgctxt "stationServices-comms"
 msgid ""
 "Station management has curtailed scan probe replenishment for cost cutting "
 "reasons."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2704 scripts/scenario_39_escape.lua:2735
-#: scripts/scenario_39_escape.lua:2769
+#: scripts/scenario_39_escape.lua:2551 scripts/scenario_39_escape.lua:2582
+#: scripts/scenario_39_escape.lua:2616
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
@@ -917,7 +917,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2712
+#: scripts/scenario_39_escape.lua:2559
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
@@ -925,22 +925,22 @@ msgid ""
 "Repair ship hull: nominal."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2720
+#: scripts/scenario_39_escape.lua:2567
 msgctxt "stationServices-comms"
 msgid "We're out of the necessary materials and supplies for hull repair."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2724
+#: scripts/scenario_39_escape.lua:2571
 msgctxt "stationServices-comms"
 msgid "Hull repair automation unavailable while it is undergoing maintenance."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2728
+#: scripts/scenario_39_escape.lua:2575
 msgctxt "stationServices-comms"
 msgid "All hull repair technicians quarantined to quarters due to illness."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2745
+#: scripts/scenario_39_escape.lua:2592
 #, lua-format
 msgctxt "stationServices-comms"
 msgid ""
@@ -948,69 +948,69 @@ msgid ""
 "Recharge ship energy stores: nominal."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2754
+#: scripts/scenario_39_escape.lua:2601
 msgctxt "stationServices-comms"
 msgid ""
 "A recent reactor failure has put us on auxiliary power, so we cannot "
 "recharge ships."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2758
+#: scripts/scenario_39_escape.lua:2605
 msgctxt "stationServices-comms"
 msgid "A damaged power coupling makes it too dangerous to recharge ships."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2762
+#: scripts/scenario_39_escape.lua:2609
 msgctxt "stationServices-comms"
 msgid ""
 "An asteroid strike damaged our solar cells and we are short on power, so we "
 "can't recharge ships right now."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2776 scripts/scenario_39_escape.lua:2788
-#: scripts/scenario_39_escape.lua:2808
+#: scripts/scenario_39_escape.lua:2623 scripts/scenario_39_escape.lua:2635
+#: scripts/scenario_39_escape.lua:2655
 msgctxt "ammo-comms"
 msgid "Ordnance available:"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2778
+#: scripts/scenario_39_escape.lua:2625
 msgctxt "ammo-comms"
 msgid "nukes"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2779
+#: scripts/scenario_39_escape.lua:2626
 msgctxt "ammo-comms"
 msgid "EMPs"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2780
+#: scripts/scenario_39_escape.lua:2627
 msgctxt "ammo-comms"
 msgid "homings"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2781
+#: scripts/scenario_39_escape.lua:2628
 msgctxt "ammo-comms"
 msgid "mines"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2782
+#: scripts/scenario_39_escape.lua:2629
 msgctxt "ammo-comms"
 msgid "HVLIs"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2791
+#: scripts/scenario_39_escape.lua:2638
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s %s@%i rep"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2798
+#: scripts/scenario_39_escape.lua:2645
 #, lua-format
 msgctxt "ammo-comms"
 msgid "%s, %s@%i rep"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2810
+#: scripts/scenario_39_escape.lua:2657
 #, lua-format
 msgctxt "ammo-comms"
 msgid ""
@@ -1018,7 +1018,7 @@ msgid ""
 "No ordnance available."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2815
+#: scripts/scenario_39_escape.lua:2662
 #, lua-format
 msgctxt "ammo-comms"
 msgid ""
@@ -1026,22 +1026,22 @@ msgid ""
 "%s."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2860
+#: scripts/scenario_39_escape.lua:2707
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2932
+#: scripts/scenario_39_escape.lua:2779
 msgctxt "trade-comms"
 msgid "Insufficient cargo space"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:2956
+#: scripts/scenario_39_escape.lua:2803
 msgctxt "trade-comms"
 msgid "Traded"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3010
+#: scripts/scenario_39_escape.lua:2857
 #, lua-format
 msgctxt "air-msgEngineer"
 msgid ""
@@ -1049,7 +1049,7 @@ msgid ""
 "the science officer to scan it again to check the state of its engines."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3024
+#: scripts/scenario_39_escape.lua:2871
 #, lua-format
 msgctxt "air-msgEngineer+"
 msgid ""
@@ -1057,54 +1057,54 @@ msgid ""
 "the science officer to scan it again to check the state of its engines."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3034
+#: scripts/scenario_39_escape.lua:2881
 msgctxt "airTimer-tabScience&Eng&Eng+&Ops"
 msgid "Suffocation"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3039
+#: scripts/scenario_39_escape.lua:2886
 #, lua-format
 msgctxt "airTimer-tabScience&Eng&Eng+&Ops"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3045
+#: scripts/scenario_39_escape.lua:2892
 #, lua-format
 msgctxt "airTimer-tabScience&Eng&Eng+&Ops"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3059
+#: scripts/scenario_39_escape.lua:2906
 msgctxt "air-msgEngineer"
 msgid "Environmental systems show limited air remaining"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3079
+#: scripts/scenario_39_escape.lua:2926
 msgctxt "air-msgEngineer+"
 msgid "Environmental systems show limited air remaining"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3100
+#: scripts/scenario_39_escape.lua:2947
 msgctxt "air-msgDamageControl"
 msgid "Environmental systems show limited air remaining"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3121
+#: scripts/scenario_39_escape.lua:2968
 msgctxt "air-msgScience"
 msgid "Environmental systems show limited air remaining"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3142
+#: scripts/scenario_39_escape.lua:2989
 msgctxt "air-msgOperations"
 msgid "Environmental systems show limited air remaining"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3157
+#: scripts/scenario_39_escape.lua:3004
 msgctxt "defeat-msgMainscreen"
 msgid "You suffocated while aboard the fighter hulk"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3205
+#: scripts/scenario_39_escape.lua:3052
 #, lua-format
 msgctxt "transfer-msgEngineer"
 msgid ""
@@ -1114,7 +1114,7 @@ msgid ""
 "remaining in the transporters."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3220
+#: scripts/scenario_39_escape.lua:3067
 #, lua-format
 msgctxt "transfer-msgEngineer+"
 msgid ""
@@ -1124,29 +1124,29 @@ msgid ""
 "remaining in the transporters."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3242
+#: scripts/scenario_39_escape.lua:3089
 msgctxt "crewTransfer-buttonEngineer"
 msgid "Transfer to Repulse"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3251
+#: scripts/scenario_39_escape.lua:3098
 msgctxt "crewTransfer-buttonEngineer+"
 msgid "Transfer to Repulse"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3260
+#: scripts/scenario_39_escape.lua:3107
 msgctxt "crewTransfer-buttonDamageControl"
 msgid "Transfer to Repulse"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3359
+#: scripts/scenario_39_escape.lua:3206
 msgctxt "transfer-shipLog"
 msgid ""
 "Welcome aboard the Repulse class ship, rechristened HMS Plunder, currently "
 "registered as Independent"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3374
+#: scripts/scenario_39_escape.lua:3221
 msgctxt "crewImport-incCall"
 msgid ""
 "Need a repair crew? We used to be posted on that ship. We would be happy to "
@@ -1155,24 +1155,24 @@ msgid ""
 "You should find an activation switch at the weapons console"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3384
+#: scripts/scenario_39_escape.lua:3231
 msgctxt "crewTransfer-buttonWeapons"
 msgid "Return Transport"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3395
+#: scripts/scenario_39_escape.lua:3242
 msgctxt "crewTransfer-buttonTactical"
 msgid "Return Transport"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3423
+#: scripts/scenario_39_escape.lua:3270
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew reports that the port beam weapon emplacement is currently non-"
 "functional. No applicable spare parts found aboard"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3440
+#: scripts/scenario_39_escape.lua:3287
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew reports the jump drive not operational. However, they may be "
@@ -1180,28 +1180,28 @@ msgid ""
 "replacement parts. They are starting the fabrication process now"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3450
+#: scripts/scenario_39_escape.lua:3297
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew reports the jump drive inoperative. Additional parts are "
 "necessary"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3467
+#: scripts/scenario_39_escape.lua:3314
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew says the missle weapons systems are not repairable with "
 "available components"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3484
+#: scripts/scenario_39_escape.lua:3331
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew applied some of the parts picked up to make some repairs on the "
 "hull"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3515
+#: scripts/scenario_39_escape.lua:3362
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew reports they have repaired as much as they can. Additional parts "
@@ -1210,7 +1210,7 @@ msgid ""
 "Human Navy stations."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3546
+#: scripts/scenario_39_escape.lua:3393
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1218,7 +1218,7 @@ msgid ""
 "years of experience. He's on %s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3576
+#: scripts/scenario_39_escape.lua:3423
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1226,7 +1226,7 @@ msgid ""
 "easily get our shields working. She works at a shop on %s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3607
+#: scripts/scenario_39_escape.lua:3454
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1235,7 +1235,7 @@ msgid ""
 "full capacity"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3639
+#: scripts/scenario_39_escape.lua:3486
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1244,7 +1244,7 @@ msgid ""
 "back up to the Human Navy communication network"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3672
+#: scripts/scenario_39_escape.lua:3519
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1252,7 +1252,7 @@ msgid ""
 "fixes jump drives and he could get ours working"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3706
+#: scripts/scenario_39_escape.lua:3553
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1260,58 +1260,58 @@ msgid ""
 "can fix us up. He does work on reactors on %s"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3719
+#: scripts/scenario_39_escape.lua:3566
 msgctxt "crewRepairStatut-buttonRelay"
 msgid "crew fixers"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3732
+#: scripts/scenario_39_escape.lua:3579
 msgctxt "crewRepairStatut-buttonOperations"
 msgid "crew fixers"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3784
+#: scripts/scenario_39_escape.lua:3631
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Missiles:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3792
+#: scripts/scenario_39_escape.lua:3639
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Shields:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3800
+#: scripts/scenario_39_escape.lua:3647
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Impulse:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3810
+#: scripts/scenario_39_escape.lua:3657
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Communications:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3819
+#: scripts/scenario_39_escape.lua:3666
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Jump:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3827
+#: scripts/scenario_39_escape.lua:3674
 #, lua-format
 msgctxt "crewRepairStatut-msgRelay&Operations"
 msgid " Reactor:%s(%s) "
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3843
+#: scripts/scenario_39_escape.lua:3690
 msgctxt "crewRepair-shipLog"
 msgid "Repair crew suggested locations for ship fixes:"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3878
+#: scripts/scenario_39_escape.lua:3725
 #, lua-format
 msgctxt "crewFriends-shipLog"
 msgid ""
@@ -1319,7 +1319,7 @@ msgid ""
 "beam weapon"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3940
+#: scripts/scenario_39_escape.lua:3787
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid ""
@@ -1327,90 +1327,90 @@ msgid ""
 "us."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3951
+#: scripts/scenario_39_escape.lua:3798
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[Engineering tech] With our hull at %i, we better hope our shields hold"
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3974
+#: scripts/scenario_39_escape.lua:3821
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] You won't get away so easily."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3978
+#: scripts/scenario_39_escape.lua:3825
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] You can run, but you can't hide."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3980
+#: scripts/scenario_39_escape.lua:3827
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] I will get you yet."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3983
+#: scripts/scenario_39_escape.lua:3830
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] I will hunt you down and destroy you like vermin."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:3987
+#: scripts/scenario_39_escape.lua:3834
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] Slow down, I promise not to destroy you immediately."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4027
+#: scripts/scenario_39_escape.lua:3874
 msgctxt "Boris-incCall"
 msgid ""
 "You don't steal from Boris Junk Yard without consequences. I'm coming for "
 "you."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4031
+#: scripts/scenario_39_escape.lua:3878
 msgctxt "Boris-incCall"
 msgid "I saw you steal that ship. You'll rue the day."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4035
+#: scripts/scenario_39_escape.lua:3882
 msgctxt "Boris-incCall"
 msgid "Stealing a ship, eh? We'll just see about that."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4039
+#: scripts/scenario_39_escape.lua:3886
 msgctxt "Boris-incCall"
 msgid ""
 "You must pay for the ship you stole from Boris Junk Yard... with your life."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4056
+#: scripts/scenario_39_escape.lua:3903
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] You can't get rid of me that easily."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4057
+#: scripts/scenario_39_escape.lua:3904
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] I'll be back."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4058
+#: scripts/scenario_39_escape.lua:3905
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] I've got plenty of ships."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4059
+#: scripts/scenario_39_escape.lua:3906
 #, lua-format
 msgctxt "Boris-shipLog"
 msgid "[%s] This is merely a temporary setback."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4084
+#: scripts/scenario_39_escape.lua:3931
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew thinks they can use the space debris recently acquired to make "
@@ -1418,21 +1418,21 @@ msgid ""
 "now."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4099
+#: scripts/scenario_39_escape.lua:3946
 msgctxt "crewRepair-shipLog"
 msgid ""
 "Repair crew finished jump drive part fabrication. They believe the jump "
 "drive should be functional soon."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4119
+#: scripts/scenario_39_escape.lua:3966
 msgctxt "victory-msgMainscreen"
 msgid ""
 "Congratulations! You escaped the Kraylor clutches and returned all your "
 "gathered data on the Kraylor to the Human Navy."
 msgstr ""
 
-#: scripts/scenario_39_escape.lua:4509
+#: scripts/scenario_39_escape.lua:4356
 msgctxt "ZoneLabelDescription-junk"
 msgid "Boris Junk Yard"
 msgstr ""

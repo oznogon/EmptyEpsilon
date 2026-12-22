@@ -279,7 +279,11 @@ Mesh* Mesh::getMesh(const string& filename)
     if (ret) return ret;
 
     P<ResourceStream> stream = getResourceStream(filename);
-    if (!stream) return NULL;
+    if (!stream)
+    {
+        LOG(Debug, "[mesh] Failed to load mesh at path '", string(filename), "' as a resource stream.");
+        return NULL;
+    }
 
     std::vector<MeshVertex> mesh_vertices;
     if (filename.endswith(".obj"))
@@ -409,7 +413,7 @@ Mesh* Mesh::getMesh(const string& filename)
             mesh_vertices[idx].uv[1] = model_data_vertices[idx].uv[1];
         }
     }
-    else LOG(Error, "[mesh] Unknown mesh format: ", filename);
+    else LOG(Error, "[mesh] Unknown format: ", filename);
 
     if (!mesh_vertices.empty())
     {

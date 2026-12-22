@@ -4,35 +4,35 @@ msgctxt "orders-comms"
 msgid ""
 "\n"
 "   %i Minutes remain in game"
-msgstr ""
+msgstr "\n   %i Minutes remain in game"
 
 #: scripts/comms_mission_menu.lua:37
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Optional:"
-msgstr ""
+msgstr "\nOptional:"
 
 #: scripts/comms_mission_menu.lua:38
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Optional orders:"
-msgstr ""
+msgstr "\nOptional orders:"
 
 #: scripts/comms_mission_menu.lua:39
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "These orders are optional:"
-msgstr ""
+msgstr "\nThese orders are optional:"
 
 #: scripts/comms_mission_menu.lua:40
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "Not required:"
-msgstr ""
+msgstr "\nNot required:"
 
 #: scripts/comms_mission_menu.lua:50
 #, lua-format
@@ -40,7 +40,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Transport %s to %s station %s in %s"
-msgstr ""
+msgstr "%s\nTransport %s to %s station %s in %s"
 
 #: scripts/comms_mission_menu.lua:59
 #, lua-format
@@ -48,7 +48,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Transport %s to station %s (defunct)"
-msgstr ""
+msgstr "%s\nTransport %s to station %s (defunct)"
 
 #: scripts/comms_mission_menu.lua:75
 #, lua-format
@@ -56,7 +56,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Deliver cargo for %s to station %s in %s"
-msgstr ""
+msgstr "%s\nDeliver cargo for %s to station %s in %s"
 
 #: scripts/comms_mission_menu.lua:86
 #, lua-format
@@ -64,7 +64,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Deliver cargo for %s to station %s (defunct)"
-msgstr ""
+msgstr "%s\nDeliver cargo for %s to station %s (defunct)"
 
 #: scripts/comms_mission_menu.lua:101
 #, lua-format
@@ -72,7 +72,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Pick up cargo for %s at station %s in %s"
-msgstr ""
+msgstr "%s\nPick up cargo for %s at station %s in %s"
 
 #: scripts/comms_mission_menu.lua:112
 #, lua-format
@@ -80,7 +80,7 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "Pick up cargo for %s at station %s (defunct)"
-msgstr ""
+msgstr "%s\nPick up cargo for %s at station %s (defunct)"
 
 #: scripts/comms_mission_menu.lua:134 scripts/comms_mission_menu.lua:151
 #, lua-format
@@ -88,67 +88,67 @@ msgctxt "orders-comms"
 msgid ""
 "%s\n"
 "%s (defunct)"
-msgstr ""
+msgstr "%s\n%s (defunct)"
 
 #: scripts/comms_mission_menu.lua:202
 msgctxt "station-comms"
 msgid "Connect to warp jammer"
-msgstr ""
+msgstr "Connect to warp jammer"
 
 #: scripts/comms_mission_menu.lua:204
 msgctxt "station-comms"
 msgid "Which one would you like to connect to?"
-msgstr ""
+msgstr "Which one would you like to connect to?"
 
 #: scripts/comms_mission_menu.lua:251
 #, lua-format
 msgctxt "station-comms"
 msgid "(%i reputation)"
-msgstr ""
+msgstr "(%i reputation)"
 
 #: scripts/comms_mission_menu.lua:263
 #, lua-format
 msgctxt "station-comms"
 msgid "%s Automated warp jammer access menu"
-msgstr ""
+msgstr "%s Automated warp jammer access menu"
 
 #: scripts/comms_mission_menu.lua:271
 msgctxt "station-comms"
 msgid "Reduce range to 1 unit for 1 minute"
-msgstr ""
+msgstr "Reduce range to 1 unit for 1 minute"
 
 #: scripts/comms_mission_menu.lua:279 scripts/comms_mission_menu.lua:296
 #: scripts/comms_mission_menu.lua:313
 msgctxt "station-comms"
 msgid "Acknowledged. Range adjusted. Reset timer engaged."
-msgstr ""
+msgstr "Acknowledged. Range adjusted. Reset timer engaged."
 
 #: scripts/comms_mission_menu.lua:282 scripts/comms_mission_menu.lua:299
 #: scripts/comms_mission_menu.lua:316 scripts/comms_mission_menu.lua:436
 #: scripts/comms_mission_menu.lua:439 scripts/comms_mission_menu.lua:443
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_mission_menu.lua:288
 msgctxt "station-comms"
 msgid "Reduce range by 50% for 2 minutes"
-msgstr ""
+msgstr "Reduce range by 50% for 2 minutes"
 
 #: scripts/comms_mission_menu.lua:305
 msgctxt "station-comms"
 msgid "Reduce range by 25% for 3 minutes"
-msgstr ""
+msgstr "Reduce range by 25% for 3 minutes"
 
 #: scripts/comms_mission_menu.lua:321
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
-msgstr ""
+msgstr "Insufficient reputation"
 
 #: scripts/comms_mission_menu.lua:331
 msgctxt "station-comms"
 msgid ""
 "Why do I have to pay reputation to log in to some of these warp jammers?"
-msgstr ""
+msgstr "Why do I have to pay reputation to log in to some of these warp jammers?"
 
 #: scripts/comms_mission_menu.lua:338
 #, lua-format
@@ -157,17 +157,17 @@ msgid ""
 "It's complicated. It depends on the relationships between the warp jammer "
 "owner, us, station %s and you, %s. The farther apart the relationship, the "
 "more reputation it costs to gain access. Do you want more details?"
-msgstr ""
+msgstr "It's complicated. It depends on the relationships between the warp jammer owner, us, station %s and you, %s. The farther apart the relationship, the more reputation it costs to gain access. Do you want more details?"
 
 #: scripts/comms_mission_menu.lua:347
 msgctxt "station-comms"
 msgid "Yes, please provide more details"
-msgstr ""
+msgstr "Yes, please provide more details"
 
 #: scripts/comms_mission_menu.lua:352
 msgctxt "station-comms"
 msgid "These are the cases and their reputation costs:"
-msgstr ""
+msgstr "These are the cases and their reputation costs:"
 
 #: scripts/comms_mission_menu.lua:357
 #, lua-format
@@ -175,7 +175,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ friendly to %s and WJ is friendly to %s = no reputation."
-msgstr ""
+msgstr "%s\n    WJ friendly to %s and WJ is friendly to %s = no reputation."
 
 #: scripts/comms_mission_menu.lua:366
 #, lua-format
@@ -183,7 +183,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ friendly to %s and WJ is neutral to %s = 5 reputation."
-msgstr ""
+msgstr "%s\n    WJ friendly to %s and WJ is neutral to %s = 5 reputation."
 
 #: scripts/comms_mission_menu.lua:375
 #, lua-format
@@ -191,7 +191,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ friendly to %s and WJ is enemy to %s = 10 reputation."
-msgstr ""
+msgstr "%s\n    WJ friendly to %s and WJ is enemy to %s = 10 reputation."
 
 #: scripts/comms_mission_menu.lua:384
 #, lua-format
@@ -199,7 +199,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ neutral to %s and WJ is friendly to %s = 10 reputation."
-msgstr ""
+msgstr "%s\n    WJ neutral to %s and WJ is friendly to %s = 10 reputation."
 
 #: scripts/comms_mission_menu.lua:393
 #, lua-format
@@ -207,7 +207,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ enemy to %s and WJ is friendly to %s = 15 reputation."
-msgstr ""
+msgstr "%s\n    WJ enemy to %s and WJ is friendly to %s = 15 reputation."
 
 #: scripts/comms_mission_menu.lua:402
 #, lua-format
@@ -215,7 +215,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ neutral to %s and WJ is neutral to %s = 20 reputation."
-msgstr ""
+msgstr "%s\n    WJ neutral to %s and WJ is neutral to %s = 20 reputation."
 
 #: scripts/comms_mission_menu.lua:411
 #, lua-format
@@ -223,7 +223,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ enemy to %s and WJ is neutral to %s = 20 reputation."
-msgstr ""
+msgstr "%s\n    WJ enemy to %s and WJ is neutral to %s = 20 reputation."
 
 #: scripts/comms_mission_menu.lua:420
 #, lua-format
@@ -231,7 +231,7 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ neutral to %s and WJ is enemy to %s = 25 reputation."
-msgstr ""
+msgstr "%s\n    WJ neutral to %s and WJ is enemy to %s = 25 reputation."
 
 #: scripts/comms_mission_menu.lua:429
 #, lua-format
@@ -239,4 +239,4 @@ msgctxt "station-comms"
 msgid ""
 "%s\n"
 "    WJ enemy to %s and WJ is enemy to %s = 100 reputation."
-msgstr ""
+msgstr "%s\n    WJ enemy to %s and WJ is enemy to %s = 100 reputation."

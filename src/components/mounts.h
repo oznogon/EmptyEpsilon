@@ -103,6 +103,7 @@ struct Mount
     int type_loaded = MW_None;
     MountState state = MountState::Empty;
     float delay = 0.0f;
+    float fired_delay = 0.0f; // Brief post-launch pulse for fire events.
     int fire_count = 0;
     float target_angle = 0.0f;
 

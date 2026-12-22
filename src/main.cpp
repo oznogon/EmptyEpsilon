@@ -166,6 +166,14 @@ int main(int argc, char** argv)
     SDL_SetHint(SDL_HINT_EMSCRIPTEN_KEYBOARD_ELEMENT, "#document");
 #endif
     auto configuration_path = initConfiguration(argc, argv);
+    const float screenshot_interval = PreferencesManager::get("screenshot_interval", "0").toFloat();
+    if (screenshot_interval > 0.0f)
+    {
+        Window::setAutoScreenshot(
+            screenshot_interval,
+            PreferencesManager::get("screenshot_prefix", "screenshot")
+        );
+    }
 
     const bool client_only = PreferencesManager::get("client_only") != "";
     const bool gui_client = PreferencesManager::get("gui_client") != "";
@@ -400,6 +408,7 @@ int main(int argc, char** argv)
     }
 
     engine->runMainLoop();
+    hardware_controller->shutdown();
 
     // Set FSAA and fullscreen defaults from windowManager, and line drawing
     // defaults from renderTarget.

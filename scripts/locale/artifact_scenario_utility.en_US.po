@@ -1,47 +1,47 @@
-#: scripts/artifact_scenario_utility.lua:239
+#: scripts/artifact_scenario_utility.lua:241
 msgid "upgrade-button"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:252
+#: scripts/artifact_scenario_utility.lua:254
 msgid "upgrade-msg"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:291
+#: scripts/artifact_scenario_utility.lua:293
 #, lua-format
 msgctxt "coolant-button"
 msgid "%s C. Pump"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:304
+#: scripts/artifact_scenario_utility.lua:306
 #, lua-format
 msgctxt "coolant-msg"
 msgid "The %s coolant pump has been repaired"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:865
+#: scripts/artifact_scenario_utility.lua:867
 #, lua-format
 msgctxt "artifactEffect-msg"
 msgid "The %s retrieved has repaired some hull damage"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:1234
+#: scripts/artifact_scenario_utility.lua:1236
 #, lua-format
 msgctxt "scienceDescription-artifact"
 msgid "Cargo (type: %s)"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:1262
+#: scripts/artifact_scenario_utility.lua:1264
 #, lua-format
 msgctxt "inventory-msg"
 msgid "One %s added to ship inventory"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:1279
+#: scripts/artifact_scenario_utility.lua:1281
 msgctxt "inventory-msg"
 msgid "No cargo space available. Cargo wasted"
 msgstr ""
 
-#: scripts/artifact_scenario_utility.lua:1297
+#: scripts/artifact_scenario_utility.lua:1299
 msgctxt "sabotage-msg"
 msgid ""
 "Booby trapped cargo container. Fortunately automated safety protocols "

@@ -249,171 +249,171 @@ msgctxt "Advance"
 msgid "Advance wave start to 9"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:73
+#: scripts/scenario_05_surfs_up.lua:74
 msgctxt "msgMainscreen"
 msgid "Easy"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:74
+#: scripts/scenario_05_surfs_up.lua:75
 msgctxt "msgMainscreen"
 msgid "Normal"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:75
+#: scripts/scenario_05_surfs_up.lua:76
 msgctxt "msgMainscreen"
 msgid "Hard"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:76
+#: scripts/scenario_05_surfs_up.lua:77
 msgctxt "msgMainscreen"
 msgid "Extreme"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:77
+#: scripts/scenario_05_surfs_up.lua:78
 msgctxt "msgMainscreen"
 msgid "Quixotic"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:131
+#: scripts/scenario_05_surfs_up.lua:132
 msgctxt "orders-comms"
 msgid "Defend friendly stations."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:156 scripts/scenario_05_surfs_up.lua:798
+#: scripts/scenario_05_surfs_up.lua:157 scripts/scenario_05_surfs_up.lua:615
 msgctxt "situationReport-comms"
 msgid ""
 "A recent reactor failure has put us on auxiliary power, so we cannot "
 "recharge ships."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:174 scripts/scenario_05_surfs_up.lua:802
+#: scripts/scenario_05_surfs_up.lua:175 scripts/scenario_05_surfs_up.lua:619
 msgctxt "situationReport-comms"
 msgid "A damaged power coupling makes it too dangerous to recharge ships."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:191 scripts/scenario_05_surfs_up.lua:806
+#: scripts/scenario_05_surfs_up.lua:192 scripts/scenario_05_surfs_up.lua:623
 msgctxt "situationReport-comms"
 msgid ""
 "An asteroid strike damaged our solar cells and we are short on power, so we "
 "can't recharge ships right now."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:209 scripts/scenario_05_surfs_up.lua:777
+#: scripts/scenario_05_surfs_up.lua:210 scripts/scenario_05_surfs_up.lua:594
 msgctxt "situationReport-comms"
 msgid "We're out of the necessary materials and supplies for hull repair."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:226 scripts/scenario_05_surfs_up.lua:781
+#: scripts/scenario_05_surfs_up.lua:227 scripts/scenario_05_surfs_up.lua:598
 msgctxt "situationReport-comms"
 msgid "Hull repair automation unavailable while it is undergoing maintenance."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:246 scripts/scenario_05_surfs_up.lua:785
+#: scripts/scenario_05_surfs_up.lua:247 scripts/scenario_05_surfs_up.lua:602
 msgctxt "situationReport-comms"
 msgid "All hull repair technicians quarantined to quarters due to illness."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:260 scripts/scenario_05_surfs_up.lua:756
+#: scripts/scenario_05_surfs_up.lua:261 scripts/scenario_05_surfs_up.lua:573
 msgctxt "situationReport-comms"
 msgid "Cannot replenish scan probes due to fabrication unit failure."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:278 scripts/scenario_05_surfs_up.lua:760
+#: scripts/scenario_05_surfs_up.lua:279 scripts/scenario_05_surfs_up.lua:577
 msgctxt "situationReport-comms"
 msgid "Parts shortage prevents scan probe replenishment."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:293 scripts/scenario_05_surfs_up.lua:764
+#: scripts/scenario_05_surfs_up.lua:294 scripts/scenario_05_surfs_up.lua:581
 msgctxt "situationReport-comms"
 msgid ""
 "Station management has curtailed scan probe replenishment for cost cutting "
 "reasons."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1262
+#: scripts/scenario_05_surfs_up.lua:1079
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hours, %s minutes and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1272
+#: scripts/scenario_05_surfs_up.lua:1089
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hours, %s minutes and %s second"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1284
+#: scripts/scenario_05_surfs_up.lua:1101
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hours, %s minute and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1294
+#: scripts/scenario_05_surfs_up.lua:1111
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hours, %s minute and %s second"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1308
+#: scripts/scenario_05_surfs_up.lua:1125
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hour, %s minutes and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1318
+#: scripts/scenario_05_surfs_up.lua:1135
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hour, %s minutes and %s second"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1330
+#: scripts/scenario_05_surfs_up.lua:1147
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hour, %s minute and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1340
+#: scripts/scenario_05_surfs_up.lua:1157
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s hour, %s minute and %s second"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1352
+#: scripts/scenario_05_surfs_up.lua:1169
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s minutes and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1358
+#: scripts/scenario_05_surfs_up.lua:1175
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s minutes and %s second"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1366
+#: scripts/scenario_05_surfs_up.lua:1183
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s minute and %s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1373
+#: scripts/scenario_05_surfs_up.lua:1190
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s seconds"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1379
+#: scripts/scenario_05_surfs_up.lua:1196
 #, lua-format
 msgctxt "name-tab"
 msgid "%s in %s"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1399
+#: scripts/scenario_05_surfs_up.lua:1216
 msgctxt "buttonGM"
 msgid "End with Odin"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1404
+#: scripts/scenario_05_surfs_up.lua:1221
 msgctxt "shipLog"
 msgid ""
 "We picked up an anomalous chroniton particle reading nearby. Encoded within "
@@ -424,110 +424,110 @@ msgid ""
 "when this event is supposed to occur."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1414
+#: scripts/scenario_05_surfs_up.lua:1231
 msgctxt "msgGM"
 msgid "30 second countdown to Odin spawn has begun."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1487
+#: scripts/scenario_05_surfs_up.lua:1304
 #, lua-format
 msgctxt "timer-tab"
 msgid "Anomalous Time:%s"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1505
+#: scripts/scenario_05_surfs_up.lua:1322
 msgctxt "orders-comms"
 msgid "What are my current orders?"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1508
+#: scripts/scenario_05_surfs_up.lua:1325
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1549 scripts/scenario_05_surfs_up.lua:1558
+#: scripts/scenario_05_surfs_up.lua:1366 scripts/scenario_05_surfs_up.lua:1375
 #, lua-format
 msgctxt "shipLog"
 msgid "Wave %i. Hunt down enemy base."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1566 scripts/scenario_05_surfs_up.lua:1572
+#: scripts/scenario_05_surfs_up.lua:1383 scripts/scenario_05_surfs_up.lua:1389
 #, lua-format
 msgctxt "shipLog"
 msgid "Wave %i."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1587
+#: scripts/scenario_05_surfs_up.lua:1404
 msgctxt "orders-comms"
 msgid "Hunt down enemy base."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1594
+#: scripts/scenario_05_surfs_up.lua:1411
 #, lua-format
 msgctxt "shipLog"
 msgid "%s Asteroid storm reported."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1602
+#: scripts/scenario_05_surfs_up.lua:1419
 #, lua-format
 msgctxt "tabRelay&Ops"
 msgid "Wave %i"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:1740
+#: scripts/scenario_05_surfs_up.lua:1557
 msgctxt "shipLog"
 msgid "Defense platform self destruct activated."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2577
+#: scripts/scenario_05_surfs_up.lua:2394
 msgctxt "msgScience"
 msgid ""
 "In addition to jamming our FTL drive, there's a warp jammer that is damaging "
 "our beam weapons"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2586
+#: scripts/scenario_05_surfs_up.lua:2403
 msgctxt "msgOperations"
 msgid ""
 "In addition to jamming our FTL drive, there's a warp jammer that is damaging "
 "our beam weapons"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2616
+#: scripts/scenario_05_surfs_up.lua:2433
 msgctxt "msgScience"
 msgid ""
 "In addition to jamming our FTL drive, there's a warp jammer that is damaging "
 "our missile systems"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2625
+#: scripts/scenario_05_surfs_up.lua:2442
 msgctxt "msgOperations"
 msgid ""
 "In addition to jamming our FTL drive, there's a warp jammer that is damaging "
 "our missile systems"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2698
+#: scripts/scenario_05_surfs_up.lua:2515
 msgctxt "msgMainscreen"
 msgid "Surf's up! Let the waves begin."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2700
+#: scripts/scenario_05_surfs_up.lua:2517
 msgctxt "msgMainscreen"
 msgid "Wave cleared!"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2704
+#: scripts/scenario_05_surfs_up.lua:2521
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Wave %i cleared."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2720
+#: scripts/scenario_05_surfs_up.lua:2537
 msgctxt "msgMainscreen"
 msgid "All friendly bases destroyed."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2723
+#: scripts/scenario_05_surfs_up.lua:2540
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -535,7 +535,7 @@ msgid ""
 "%i player ships deployed."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2729
+#: scripts/scenario_05_surfs_up.lua:2546
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -543,7 +543,7 @@ msgid ""
 "One player ship deployed."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2735
+#: scripts/scenario_05_surfs_up.lua:2552
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -551,7 +551,7 @@ msgid ""
 "%i waves completed at the %s setting."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2742
+#: scripts/scenario_05_surfs_up.lua:2559
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -559,7 +559,7 @@ msgid ""
 "One wave completed at the %s setting."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2749
+#: scripts/scenario_05_surfs_up.lua:2566
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -567,7 +567,7 @@ msgid ""
 "No waves completed at the %s setting."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2756
+#: scripts/scenario_05_surfs_up.lua:2573
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -575,7 +575,7 @@ msgid ""
 "Duration: %s."
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2762
+#: scripts/scenario_05_surfs_up.lua:2579
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -583,7 +583,7 @@ msgid ""
 "Wave advance setting: %s"
 msgstr ""
 
-#: scripts/scenario_05_surfs_up.lua:2769
+#: scripts/scenario_05_surfs_up.lua:2586
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""

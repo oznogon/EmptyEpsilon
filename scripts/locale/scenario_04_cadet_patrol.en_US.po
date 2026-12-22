@@ -19,108 +19,108 @@ msgid ""
 "Version 1 Mar 2025"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2847
+#: scripts/scenario_04_cadet_patrol.lua:2655
 msgctxt "scienceDescription-buoy"
 msgid "Come to Billy Bob's for the best food in the sector"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2851
+#: scripts/scenario_04_cadet_patrol.lua:2659
 msgctxt "scienceDescription-buoy"
 msgid "It's never too late to buy life insurance"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2853
+#: scripts/scenario_04_cadet_patrol.lua:2661
 msgctxt "scienceDescription-buoy"
 msgid "You'll feel better in an Adder Mark 9"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2856
+#: scripts/scenario_04_cadet_patrol.lua:2664
 msgctxt "scienceDescription-buoy"
 msgid ""
 "Melinda's Mynock Management service: excellent rates, satisfaction guaranteed"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2860
+#: scripts/scenario_04_cadet_patrol.lua:2668
 msgctxt "scienceDescription-buoy"
 msgid "Visit Repulse shipyards for the best deals"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2862
+#: scripts/scenario_04_cadet_patrol.lua:2670
 msgctxt "scienceDescription-buoy"
 msgid "Fresh fish! We catch, you buy!"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2863
+#: scripts/scenario_04_cadet_patrol.lua:2671
 msgctxt "scienceDescription-buoy"
 msgid "Get your fuel cells at Mariana's Market"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2866
+#: scripts/scenario_04_cadet_patrol.lua:2674
 msgctxt "scienceDescription-buoy"
 msgid "Find a special companion. All species available"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2870
+#: scripts/scenario_04_cadet_patrol.lua:2678
 msgctxt "scienceDescription-buoy"
 msgid "Feeling down? Robotherapist is there for you"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2872
+#: scripts/scenario_04_cadet_patrol.lua:2680
 msgctxt "scienceDescription-buoy"
 msgid "30 days, 30 kilograms, guaranteed"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2873
+#: scripts/scenario_04_cadet_patrol.lua:2681
 msgctxt "scienceDescription-buoy"
 msgid "Be sure to drink your Ovaltine"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2876
+#: scripts/scenario_04_cadet_patrol.lua:2684
 msgctxt "scienceDescription-buoy"
 msgid "Need a personal upgrade? Contact Celine's Cybernetic Implants"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2880
+#: scripts/scenario_04_cadet_patrol.lua:2688
 msgctxt "scienceDescription-buoy"
 msgid "Try our asteroid dust diet weight loss program"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2884
+#: scripts/scenario_04_cadet_patrol.lua:2692
 msgctxt "scienceDescription-buoy"
 msgid "Best tasting water in the quadrant at Willy's Waterway"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2888
+#: scripts/scenario_04_cadet_patrol.lua:2696
 msgctxt "scienceDescription-buoy"
 msgid "Amazing shows every night at Lenny's Lounge"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2892
+#: scripts/scenario_04_cadet_patrol.lua:2700
 msgctxt "scienceDescription-buoy"
 msgid "Get all your vaccinations at Fred's Pharmacy. Pick up some snacks, too"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2896
+#: scripts/scenario_04_cadet_patrol.lua:2704
 msgctxt "scienceDescription-buoy"
 msgid "Tip: make lemons an integral part of your diet"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2965
+#: scripts/scenario_04_cadet_patrol.lua:2773
 msgctxt "buttonGM"
 msgid "+Spawn Ship(s)"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2971
+#: scripts/scenario_04_cadet_patrol.lua:2779
 msgctxt "buttonGM"
 msgid "Stored ships"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2972
+#: scripts/scenario_04_cadet_patrol.lua:2780
 msgctxt "msgGM"
 msgid "These are the ships encrypted in storage:"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2975
+#: scripts/scenario_04_cadet_patrol.lua:2783
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -128,29 +128,29 @@ msgid ""
 "Key:%s Name:%s Level:%s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2984
+#: scripts/scenario_04_cadet_patrol.lua:2792
 msgctxt "buttonGM"
 msgid "Delete storage"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2986
+#: scripts/scenario_04_cadet_patrol.lua:2794
 msgctxt "msgGM"
 msgid "Deleted these encrypted ships:"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2989
+#: scripts/scenario_04_cadet_patrol.lua:2797
 #, lua-format
 msgctxt "msgGM"
 msgid "%s-%s-name"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2993
+#: scripts/scenario_04_cadet_patrol.lua:2801
 #, lua-format
 msgctxt "msgGM"
 msgid "%s-%s-level"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:2998
+#: scripts/scenario_04_cadet_patrol.lua:2806
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -158,47 +158,47 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4556
+#: scripts/scenario_04_cadet_patrol.lua:4364
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s station %s in %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4566
+#: scripts/scenario_04_cadet_patrol.lua:4374
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s, %s station %s in %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4617
+#: scripts/scenario_04_cadet_patrol.lua:4425
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s %s %s in %s carrying %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4629
+#: scripts/scenario_04_cadet_patrol.lua:4437
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s; %s %s %s in %s carrying %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4645
+#: scripts/scenario_04_cadet_patrol.lua:4453
 msgctxt "scienceDescription-buoy"
 msgid "No data recorded"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4650
-#: scripts/scenario_04_cadet_patrol.lua:4674
+#: scripts/scenario_04_cadet_patrol.lua:4458
+#: scripts/scenario_04_cadet_patrol.lua:4482
 msgctxt "scienceDescription-buoy"
 msgid "Automated data gathering device"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4838
+#: scripts/scenario_04_cadet_patrol.lua:4646
 msgctxt "crypto-comms"
 msgid "Select alphabetic prefix"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4844
+#: scripts/scenario_04_cadet_patrol.lua:4652
 #, lua-format
 msgctxt "crypto-comms"
 msgid ""
@@ -206,13 +206,13 @@ msgid ""
 "Enter first digit"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4850
+#: scripts/scenario_04_cadet_patrol.lua:4658
 #, lua-format
 msgctxt "crypto-comms"
 msgid "First digit is %i"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4856
+#: scripts/scenario_04_cadet_patrol.lua:4664
 #, lua-format
 msgctxt "crypto-comms"
 msgid ""
@@ -220,13 +220,13 @@ msgid ""
 "Enter second digit"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4865
+#: scripts/scenario_04_cadet_patrol.lua:4673
 #, lua-format
 msgctxt "crypto-comms"
 msgid "Second digit is %i"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4873
+#: scripts/scenario_04_cadet_patrol.lua:4681
 #, lua-format
 msgctxt "crypto-comms"
 msgid ""
@@ -234,53 +234,53 @@ msgid ""
 "Enter third digit"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4885
+#: scripts/scenario_04_cadet_patrol.lua:4693
 #, lua-format
 msgctxt "crypto-comms"
 msgid "Third digit is %i"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4902
+#: scripts/scenario_04_cadet_patrol.lua:4710
 #, lua-format
 msgctxt "crypto-comms"
 msgid "Key provided: %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4946
+#: scripts/scenario_04_cadet_patrol.lua:4754
 #, lua-format
 msgctxt "crypto-comms"
 msgid "Current ship state encrypted and stored using new key %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4961
+#: scripts/scenario_04_cadet_patrol.lua:4769
 #, lua-format
 msgctxt "crypto-comms"
 msgid "Current ship state encrypted and stored using key provided %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:4969
-#: scripts/scenario_04_cadet_patrol.lua:5064
+#: scripts/scenario_04_cadet_patrol.lua:4777
+#: scripts/scenario_04_cadet_patrol.lua:4872
 #, lua-format
 msgctxt "crypto-comms"
 msgid "No ship stored with encryption key %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5059
+#: scripts/scenario_04_cadet_patrol.lua:4867
 msgctxt "crypto-comms"
 msgid "Ship has been decrypted and restored"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5074
+#: scripts/scenario_04_cadet_patrol.lua:4882
 msgctxt "station-comms"
 msgid "Request permission to dock"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5076
+#: scripts/scenario_04_cadet_patrol.lua:4884
 msgctxt "station-comms"
 msgid "Permission granted"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5085
+#: scripts/scenario_04_cadet_patrol.lua:4893
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -288,12 +288,12 @@ msgid ""
 "You have the option to restore a previously encrypted ship when docked."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5117
+#: scripts/scenario_04_cadet_patrol.lua:4925
 msgctxt "station-comms"
 msgid "Ready for our first patrol mission"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5127
+#: scripts/scenario_04_cadet_patrol.lua:4935
 #, lua-format
 msgctxt "station-comms"
 msgid ""
@@ -301,48 +301,48 @@ msgid ""
 "shortly."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5153
+#: scripts/scenario_04_cadet_patrol.lua:4961
 msgctxt "crypto-comms"
 msgid "Encrypt ship state for future retrieval"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5158
+#: scripts/scenario_04_cadet_patrol.lua:4966
 msgctxt "crypto-comms"
 msgid "How would you like to encrypt the ship state for future retrieval?"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5163
+#: scripts/scenario_04_cadet_patrol.lua:4971
 msgctxt "crypto-comms"
 msgid "Reuse existing encryption key"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5173
+#: scripts/scenario_04_cadet_patrol.lua:4981
 msgctxt "crypto-comms"
 msgid "Discard all encryption keys and create a new key"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5183
+#: scripts/scenario_04_cadet_patrol.lua:4991
 msgctxt "crypto-comms"
 msgid "Create a new encryption key"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5195
+#: scripts/scenario_04_cadet_patrol.lua:5003
 msgctxt "crypto-comms"
 msgid "Retrieve and decrypt ship state from storage"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5207
+#: scripts/scenario_04_cadet_patrol.lua:5015
 msgctxt "upgrade-comms"
 msgid "Install EMPs"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5212
+#: scripts/scenario_04_cadet_patrol.lua:5020
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "The shipyard weapons specialists on %s have installed EMPs on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5220
+#: scripts/scenario_04_cadet_patrol.lua:5028
 msgctxt "msgHelms"
 msgid ""
 "EMP stands for Electro-Magnetic Pulse. These missiles have a blast radius of "
@@ -351,12 +351,12 @@ msgid ""
 "only damage shields."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5282
+#: scripts/scenario_04_cadet_patrol.lua:5090
 msgctxt "upgrade-comms"
 msgid "Increase long range sensor range"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5288
+#: scripts/scenario_04_cadet_patrol.lua:5096
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -364,7 +364,7 @@ msgid ""
 "%s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5296
+#: scripts/scenario_04_cadet_patrol.lua:5104
 msgctxt "msgScience"
 msgid ""
 "The reach of your sensors is now 30 units instead of 20 units. Use the zoom "
@@ -372,18 +372,18 @@ msgid ""
 "the surrounding area."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5329
+#: scripts/scenario_04_cadet_patrol.lua:5137
 msgctxt "upgrade-comms"
 msgid "Install combat maneuver"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5334
+#: scripts/scenario_04_cadet_patrol.lua:5142
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "The %s shipyard workers have installed combat maneuver on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5342
+#: scripts/scenario_04_cadet_patrol.lua:5150
 msgctxt "msgHelms"
 msgid ""
 "Use combat maneuver by dragging the solid white circle on the right hand "
@@ -393,25 +393,25 @@ msgid ""
 "don't over use it. Combat maneuver can help you dodge dangerous missiles."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5379
+#: scripts/scenario_04_cadet_patrol.lua:5187
 msgctxt "msgEngineer"
 msgid ""
 "With combat maneuver installed, heat will be added to maneuver and impulse "
 "when helm or tactical uses it. Be prepared."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5410
+#: scripts/scenario_04_cadet_patrol.lua:5218
 msgctxt "upgrade-comms"
 msgid "Install jump drive"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5415
+#: scripts/scenario_04_cadet_patrol.lua:5223
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "The %s shipyard workers have installed a jump drive on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5423
+#: scripts/scenario_04_cadet_patrol.lua:5231
 msgctxt "msgHelms"
 msgid ""
 "The jump drive can get you to far distances much faster than your impulse "
@@ -421,7 +421,7 @@ msgid ""
 "to activate the jump drive. There will be a countdown to jump."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5432
+#: scripts/scenario_04_cadet_patrol.lua:5240
 msgctxt "msgHelms"
 msgid ""
 "The jump drive can get you to far distances much faster than your impulse "
@@ -431,7 +431,7 @@ msgid ""
 "to activate the jump drive. There will be a countdown to jump."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5464
+#: scripts/scenario_04_cadet_patrol.lua:5272
 msgctxt "msgEngineer"
 msgid ""
 "The jump drive uses lots of energy. Each time the jump drive is activated, "
@@ -443,18 +443,18 @@ msgid ""
 "between jumps."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5500
+#: scripts/scenario_04_cadet_patrol.lua:5308
 msgctxt "upgrade-comms"
 msgid "Install nuclear weapons"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5505
+#: scripts/scenario_04_cadet_patrol.lua:5313
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "The %s shipyard weapons specialists have installed nukes on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5513
+#: scripts/scenario_04_cadet_patrol.lua:5321
 msgctxt "msgHelms"
 msgid ""
 "Nukes have a blast radius of one unit. It is very easy to accidentally blow "
@@ -464,23 +464,23 @@ msgid ""
 "blast when it detonates."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5568
+#: scripts/scenario_04_cadet_patrol.lua:5376
 #, lua-format
 msgctxt "goal-comms"
 msgid "Provide %s to %s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5576
+#: scripts/scenario_04_cadet_patrol.lua:5384
 msgctxt "goal-comms"
 msgid "Thanks! We can now enable our defensive rotational thrusters."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5589
+#: scripts/scenario_04_cadet_patrol.lua:5397
 msgctxt "upgrade-comms"
 msgid "Install scan proble launch system"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5595
+#: scripts/scenario_04_cadet_patrol.lua:5403
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -488,7 +488,7 @@ msgid ""
 "installed a probe launch system and probes on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5603
+#: scripts/scenario_04_cadet_patrol.lua:5411
 msgctxt "msgRelay"
 msgid ""
 "Probes give you a 5 unit radius circle of scanner information around the "
@@ -501,18 +501,18 @@ msgid ""
 "about ten minutes. They can also be shot down by enemies."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5619
+#: scripts/scenario_04_cadet_patrol.lua:5427
 msgctxt "upgrade-comms"
 msgid "Install hacking system"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5624
+#: scripts/scenario_04_cadet_patrol.lua:5432
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "The cyber security technicians on %s installed a hacking system on %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5632
+#: scripts/scenario_04_cadet_patrol.lua:5440
 msgctxt "msgRelay"
 msgid ""
 "Your newly installed hacking system allows you to degrade the performance of "
@@ -524,18 +524,18 @@ msgid ""
 "running at 25%. An enemy ship with hacked systems is much easier to destroy."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5745
+#: scripts/scenario_04_cadet_patrol.lua:5553
 #, lua-format
 msgctxt "goal-comms"
 msgid "We need you to get %s for us. You can get it from %s in sector %s."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5827
+#: scripts/scenario_04_cadet_patrol.lua:5635
 msgctxt "msgMainscreen"
 msgid "Arlenian resupply freighter destroyed"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5844
+#: scripts/scenario_04_cadet_patrol.lua:5652
 #, lua-format
 msgctxt "centralcommandGoal-incCall"
 msgid ""
@@ -543,7 +543,7 @@ msgid ""
 "investigate."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5852
+#: scripts/scenario_04_cadet_patrol.lua:5660
 #, lua-format
 msgctxt "centralcommandGoal-incCall"
 msgid ""
@@ -551,7 +551,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:5860
+#: scripts/scenario_04_cadet_patrol.lua:5668
 #, lua-format
 msgctxt "centralcommandGoal-incCall"
 msgid ""
@@ -560,7 +560,7 @@ msgid ""
 "for us."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:6301
+#: scripts/scenario_04_cadet_patrol.lua:6109
 #, lua-format
 msgctxt "centralcommandGoal-incCall"
 msgid ""
@@ -569,7 +569,7 @@ msgid ""
 "%s periodically to get your next assignment from the dispatch office."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:6325
+#: scripts/scenario_04_cadet_patrol.lua:6133
 #, lua-format
 msgctxt "centralcommandGoal-incCall"
 msgid ""
@@ -579,12 +579,12 @@ msgid ""
 "same time protect %s in sector %s. Good luck."
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:6357
+#: scripts/scenario_04_cadet_patrol.lua:6165
 msgctxt "msgMainscreen"
 msgid "Your home station has been destroyed"
 msgstr ""
 
-#: scripts/scenario_04_cadet_patrol.lua:6365
+#: scripts/scenario_04_cadet_patrol.lua:6173
 msgctxt "msgMainscreen"
 msgid "You have destroyed the Kraylor primary military station"
 msgstr ""

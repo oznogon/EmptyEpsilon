@@ -1,32 +1,32 @@
 #: scripts/comms_station_cartography.lua:10
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_station_cartography.lua:30
 msgctxt "cartographyOffice-comms"
 msgid "Visit cartography office"
-msgstr ""
+msgstr "Visit cartography office"
 
 #: scripts/comms_station_cartography.lua:37
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk looks up briefly at you then goes back to filing "
 "her nails."
-msgstr ""
+msgstr "The clerk behind the desk looks up briefly at you then goes back to filing her nails."
 
 #: scripts/comms_station_cartography.lua:42
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk examines you then returns to grooming her "
 "tentacles."
-msgstr ""
+msgstr "The clerk behind the desk examines you then returns to grooming her tentacles."
 
 #: scripts/comms_station_cartography.lua:47
 msgctxt "cartographyOffice-comms"
 msgid ""
 "The clerk behind the desk glances at you then returns to preening her "
 "feathers."
-msgstr ""
+msgstr "The clerk behind the desk glances at you then returns to preening her feathers."
 
 #: scripts/comms_station_cartography.lua:55
 #, lua-format
@@ -38,12 +38,12 @@ msgid ""
 "cartographer or talk to the master cartographer.\n"
 "\n"
 "Reputation: %i"
-msgstr ""
+msgstr "%s\n\nYou can examine the brochure on the coffee table, talk to the apprentice cartographer or talk to the master cartographer.\n\nReputation: %i"
 
 #: scripts/comms_station_cartography.lua:64
 msgctxt "cartographyOffice-comms"
 msgid "What's the difference between the apprentice and the master?"
-msgstr ""
+msgstr "What's the difference between the apprentice and the master?"
 
 #: scripts/comms_station_cartography.lua:70
 msgctxt "cartographyOffice-comms"
@@ -51,13 +51,13 @@ msgid ""
 "The clerk responds in a bored voice, 'The apprentice knows the local area "
 "and is learning the broader area. The master knows the local and the broader "
 "area but can't be bothered with the local area'"
-msgstr ""
+msgstr "The clerk responds in a bored voice, 'The apprentice knows the local area and is learning the broader area. The master knows the local and the broader area but can't be bothered with the local area'"
 
 #: scripts/comms_station_cartography.lua:78
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine brochure (%i rep)"
-msgstr ""
+msgstr "Examine brochure (%i rep)"
 
 #: scripts/comms_station_cartography.lua:89
 #, lua-format
@@ -66,13 +66,13 @@ msgid ""
 "The brochure has a list of nearby stations and has a list of goods nearby.\n"
 "\n"
 "Reputation: %i"
-msgstr ""
+msgstr "The brochure has a list of nearby stations and has a list of goods nearby.\n\nReputation: %i"
 
 #: scripts/comms_station_cartography.lua:98
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine station list (%i rep)"
-msgstr ""
+msgstr "Examine station list (%i rep)"
 
 #: scripts/comms_station_cartography.lua:124
 #: scripts/comms_station_cartography.lua:405
@@ -81,7 +81,7 @@ msgstr ""
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s"
-msgstr ""
+msgstr "%s %s %s"
 
 #: scripts/comms_station_cartography.lua:135
 #, lua-format
@@ -89,7 +89,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s %s %s"
-msgstr ""
+msgstr "%s\n%s %s %s"
 
 #: scripts/comms_station_cartography.lua:151
 #: scripts/comms_station_cartography.lua:229
@@ -98,13 +98,13 @@ msgstr ""
 #: scripts/comms_station_cartography.lua:790
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
-msgstr ""
+msgstr "Insufficient reputation"
 
 #: scripts/comms_station_cartography.lua:162
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine goods list (%i rep)"
-msgstr ""
+msgstr "Examine goods list (%i rep)"
 
 #: scripts/comms_station_cartography.lua:198
 #, lua-format
@@ -112,7 +112,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "Good, quantity, cost, station:\n"
 "%s, %i, %i, %s"
-msgstr ""
+msgstr "Good, quantity, cost, station:\n%s, %i, %i, %s"
 
 #: scripts/comms_station_cartography.lua:210
 #, lua-format
@@ -120,19 +120,19 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s, %i, %i, %s"
-msgstr ""
+msgstr "%s\n%s, %i, %i, %s"
 
 #: scripts/comms_station_cartography.lua:277
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Examine upgrades list (%i rep)"
-msgstr ""
+msgstr "Examine upgrades list (%i rep)"
 
 #: scripts/comms_station_cartography.lua:296
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s: %s: %s"
-msgstr ""
+msgstr "%s: %s: %s"
 
 #: scripts/comms_station_cartography.lua:307
 #, lua-format
@@ -140,35 +140,35 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "%s: %s: %s"
-msgstr ""
+msgstr "%s\n%s: %s: %s"
 
 #: scripts/comms_station_cartography.lua:341
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to apprentice cartographer (%i rep)"
-msgstr ""
+msgstr "Talk to apprentice cartographer (%i rep)"
 
 #: scripts/comms_station_cartography.lua:370
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Hi, would you like for me to locate a station, some goods or some upgrades "
 "for you?"
-msgstr ""
+msgstr "Hi, would you like for me to locate a station, some goods or some upgrades for you?"
 
 #: scripts/comms_station_cartography.lua:377
 msgctxt "cartographyOffice-comms"
 msgid "Hi, would you like for me to locate a station or some goods for you?"
-msgstr ""
+msgstr "Hi, would you like for me to locate a station or some goods for you?"
 
 #: scripts/comms_station_cartography.lua:382
 msgctxt "cartographyOffice-comms"
 msgid "Locate station"
-msgstr ""
+msgstr "Locate station"
 
 #: scripts/comms_station_cartography.lua:387
 msgctxt "cartographyOffice-comms"
 msgid "These are stations I have learned"
-msgstr ""
+msgstr "These are stations I have learned"
 
 #: scripts/comms_station_cartography.lua:419
 #: scripts/comms_station_cartography.lua:560
@@ -181,7 +181,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Good, quantity, cost"
-msgstr ""
+msgstr "%s\nGood, quantity, cost"
 
 #: scripts/comms_station_cartography.lua:432
 #: scripts/comms_station_cartography.lua:570
@@ -194,7 +194,7 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "   %s, %i, %i"
-msgstr ""
+msgstr "%s\n   %s, %i, %i"
 
 #: scripts/comms_station_cartography.lua:449
 #: scripts/comms_station_cartography.lua:583
@@ -208,7 +208,7 @@ msgid ""
 "%s\n"
 "General Information:\n"
 "   %s"
-msgstr ""
+msgstr "%s\nGeneral Information:\n   %s"
 
 #: scripts/comms_station_cartography.lua:463
 #: scripts/comms_station_cartography.lua:593
@@ -222,7 +222,7 @@ msgid ""
 "%s\n"
 "History:\n"
 "   %s"
-msgstr ""
+msgstr "%s\nHistory:\n   %s"
 
 #: scripts/comms_station_cartography.lua:477
 #: scripts/comms_station_cartography.lua:603
@@ -236,7 +236,7 @@ msgid ""
 "%s\n"
 "Gossip:\n"
 "   %s"
-msgstr ""
+msgstr "%s\nGossip:\n   %s"
 
 #: scripts/comms_station_cartography.lua:491
 #: scripts/comms_station_cartography.lua:616
@@ -250,43 +250,43 @@ msgid ""
 "%s\n"
 "%s:\n"
 "   %s"
-msgstr ""
+msgstr "%s\n%s:\n   %s"
 
 #: scripts/comms_station_cartography.lua:511
 msgctxt "cartographyOffice-comms"
 msgid "I have learned of no stations yet"
-msgstr ""
+msgstr "I have learned of no stations yet"
 
 #: scripts/comms_station_cartography.lua:519
 msgctxt "cartographyOffice-comms"
 msgid "Locate goods"
-msgstr ""
+msgstr "Locate goods"
 
 #: scripts/comms_station_cartography.lua:524
 msgctxt "cartographyOffice-comms"
 msgid "These are the goods I know about"
-msgstr ""
+msgstr "These are the goods I know about"
 
 #: scripts/comms_station_cartography.lua:638
 msgctxt "cartographyOffice-comms"
 msgid "Locate upgrade station"
-msgstr ""
+msgstr "Locate upgrade station"
 
 #: scripts/comms_station_cartography.lua:644
 msgctxt "cartographyOffice-comms"
 msgid "These are stations I have learned that have upgrades"
-msgstr ""
+msgstr "These are stations I have learned that have upgrades"
 
 #: scripts/comms_station_cartography.lua:781
 msgctxt "cartographyOffice-comms"
 msgid "I have learned of no upgrade stations yet"
-msgstr ""
+msgstr "I have learned of no upgrade stations yet"
 
 #: scripts/comms_station_cartography.lua:800
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "Talk to master cartographer (%i rep)"
-msgstr ""
+msgstr "Talk to master cartographer (%i rep)"
 
 #: scripts/comms_station_cartography.lua:809
 msgctxt "cartographyOffice-comms"
@@ -298,37 +298,37 @@ msgid ""
 "your systems appropriately.\n"
 "\n"
 "I just want you to get the maximum benefit for the time you spend with him"
-msgstr ""
+msgstr "The clerk clears her throat:\n\nMy indicators show you have zero available waypoints. To get the most from the master cartographer, you should delete one or more so that he can update your systems appropriately.\n\nI just want you to get the maximum benefit for the time you spend with him"
 
 #: scripts/comms_station_cartography.lua:815
 msgctxt "cartographyOffice-comms"
 msgid "Continue to Master Cartographer"
-msgstr ""
+msgstr "Continue to Master Cartographer"
 
 #: scripts/comms_station_cartography.lua:858
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "May I help you find a station, goods or an upgrade?"
-msgstr ""
+msgstr "Greetings,\nMay I help you find a station, goods or an upgrade?"
 
 #: scripts/comms_station_cartography.lua:865
 msgctxt "cartographyOffice-comms"
 msgid ""
 "Greetings,\n"
 "May I help you find a station or goods?"
-msgstr ""
+msgstr "Greetings,\nMay I help you find a station or goods?"
 
 #: scripts/comms_station_cartography.lua:869
 msgctxt "cartographyOffice-comms"
 msgid "Find station"
-msgstr ""
+msgstr "Find station"
 
 #: scripts/comms_station_cartography.lua:870
 #: scripts/comms_station_cartography.lua:1102
 msgctxt "cartographyOffice-comms"
 msgid "What station?"
-msgstr ""
+msgstr "What station?"
 
 #: scripts/comms_station_cartography.lua:887
 #: scripts/comms_station_cartography.lua:1019
@@ -336,7 +336,7 @@ msgstr ""
 #, lua-format
 msgctxt "cartographyOffice-comms"
 msgid "%s %s %s Distance:%.1fU"
-msgstr ""
+msgstr "%s %s %s Distance:%.1fU"
 
 #: scripts/comms_station_cartography.lua:962
 #: scripts/comms_station_cartography.lua:1083
@@ -346,29 +346,29 @@ msgctxt "cartographyOffice-comms"
 msgid ""
 "%s\n"
 "Added waypoint %i to your navigation system for %s"
-msgstr ""
+msgstr "%s\nAdded waypoint %i to your navigation system for %s"
 
 #: scripts/comms_station_cartography.lua:981
 msgctxt "cartographyOffice-comms"
 msgid "Try the apprentice, I'm tired"
-msgstr ""
+msgstr "Try the apprentice, I'm tyred"
 
 #: scripts/comms_station_cartography.lua:987
 msgctxt "cartographyOffice-comms"
 msgid "Find Goods"
-msgstr ""
+msgstr "Find Goods"
 
 #: scripts/comms_station_cartography.lua:989
 msgctxt "cartographyOffice-comms"
 msgid "What goods are you looking for?"
-msgstr ""
+msgstr "What goods are you looking for?"
 
 #: scripts/comms_station_cartography.lua:1099
 msgctxt "cartographyOffice-comms"
 msgid "Find Upgrade Station"
-msgstr ""
+msgstr "Find Upgrade Station"
 
 #: scripts/comms_station_cartography.lua:1203
 msgctxt "needRep-comms"
 msgid "Insufficient Reputation"
-msgstr ""
+msgstr "Insufficient Reputation"

@@ -48,6 +48,7 @@
 #include "gui/gui2_keyvaluedisplay.h"
 #include "gui/gui2_label.h"
 #include "gui/gui2_selector.h"
+#include "gui/gui2_togglebutton.h"
 
 TacticalScreen::TacticalScreen(GuiContainer* owner)
 : GuiOverlay(owner, "TACTICAL_SCREEN", GuiTheme::getColor("background"))
@@ -94,6 +95,7 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
             {
                 auto last_target = targets.get();
                 targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
+                if (!targets.get()) targets.set(last_target);
                 if (my_spaceship && targets.get() && (targets.get() != last_target))
                 {
                     my_player_info->commandSetBeamTarget(targets.get());
@@ -186,6 +188,18 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
     lock_aim = new AimLockButton(tactical_controls, "LOCK_AIM", tube_controls, missile_aim);
     lock_aim
         ->setPosition(250.0f, 20.0f, sp::Alignment::TopCenter)
+        ->setSize(150.0f, GuiElement::GuiSizeRow);
+
+    // Clear target button.
+    clear_target = new GuiToggleButton(this, "CLEAR_TARGET", tr("clear-target", "Clear"),
+        [](bool value)
+        {
+            my_player_info->commandSetTarget(sp::ecs::Entity());
+        }
+    );
+    clear_target
+        ->setIcon("gui/icons/lock")
+        ->setPosition(100.0f, 20.0f, sp::Alignment::TopCenter)
         ->setSize(150.0f, GuiElement::GuiSizeRow);
 
     // Beam weapons autofire safety toggle.
@@ -451,6 +465,9 @@ void TacticalScreen::onUpdate()
             my_player_info->commandSetMissileTarget(targets.get());
         }
     }
+    // Clear selected target.
+    if (keys.weapons_clear_target.getDown())
+        my_player_info->commandSetTarget(sp::ecs::Entity());
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
@@ -561,4 +578,10 @@ void TacticalScreen::onUpdate()
         missile_aim->setValue(missile_aim->getValue() + 5.0f);
         tube_controls->setMissileTargetAngle(missile_aim->getValue());
     }
+
+    // Light up clear target button if a target is selected.
+    const bool has_target = targets.getTargets().size() > 0;
+    clear_target
+        ->setValue(has_target)
+        ->setEnable(has_target);
 }

@@ -1,7 +1,7 @@
 #: scripts/comms_station_goods.lua:38
 msgctxt "trade-comms"
 msgid "Buy, sell, trade"
-msgstr ""
+msgstr "Buy, sell, trade"
 
 #: scripts/comms_station_goods.lua:42 scripts/comms_station_goods.lua:254
 #, lua-format
@@ -9,75 +9,75 @@ msgctxt "trade-comms"
 msgid ""
 "Station %s:\n"
 "Goods or components available: quantity, cost in reputation\n"
-msgstr ""
+msgstr "Station %s:\nGoods or components available: quantity, cost in reputation\n"
 
 #: scripts/comms_station_goods.lua:49
 #, lua-format
 msgctxt "trade-comms"
 msgid "     %s: %i, %i\n"
-msgstr ""
+msgstr "     %s: %i, %i\n"
 
 #: scripts/comms_station_goods.lua:55
 msgctxt "trade-comms"
 msgid "Current Cargo:\n"
-msgstr ""
+msgstr "Current Cargo:\n"
 
 #: scripts/comms_station_goods.lua:61
 #, lua-format
 msgctxt "trade-comms"
 msgid "     %s: %i\n"
-msgstr ""
+msgstr "     %s: %i\n"
 
 #: scripts/comms_station_goods.lua:69
 msgctxt "trade-comms"
 msgid "     Empty\n"
-msgstr ""
+msgstr "     Empty\n"
 
 #: scripts/comms_station_goods.lua:76
 #, lua-format
 msgctxt "trade-comms"
 msgid "Available Space: %i, Available Reputation: %i\n"
-msgstr ""
+msgstr "Available Space: %i, Available Reputation: %i\n"
 
 #: scripts/comms_station_goods.lua:89
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
-msgstr ""
+msgstr "Buy one %s for %i reputation"
 
 #: scripts/comms_station_goods.lua:95
 #, lua-format
 msgctxt "trade-comms"
 msgid "Type: %s, Quantity: %i, Rep: %i"
-msgstr ""
+msgstr "Type: %s, Quantity: %i, Rep: %i"
 
 #: scripts/comms_station_goods.lua:104
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Insufficient cargo space for purchase"
-msgstr ""
+msgstr "\nInsufficient cargo space for purchase"
 
 #: scripts/comms_station_goods.lua:110 scripts/comms_station_goods.lua:123
 msgctxt "needRep-comms"
 msgid ""
 "\n"
 "Insufficient reputation for purchase"
-msgstr ""
+msgstr "\nInsufficient reputation for purchase"
 
 #: scripts/comms_station_goods.lua:116 scripts/comms_station_goods.lua:169
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Insufficient station inventory"
-msgstr ""
+msgstr "\nInsufficient station inventory"
 
 #: scripts/comms_station_goods.lua:129
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "purchased"
-msgstr ""
+msgstr "\npurchased"
 
 #: scripts/comms_station_goods.lua:133 scripts/comms_station_goods.lua:178
 #: scripts/comms_station_goods.lua:186 scripts/comms_station_goods.lua:218
@@ -85,43 +85,43 @@ msgstr ""
 #: scripts/comms_station_goods.lua:295 scripts/comms_station_goods.lua:328
 #: scripts/comms_station_goods.lua:333
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_station_goods.lua:152
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade food for %s"
-msgstr ""
+msgstr "Trade food for %s"
 
 #: scripts/comms_station_goods.lua:153
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade medicine for %s"
-msgstr ""
+msgstr "Trade medicine for %s"
 
 #: scripts/comms_station_goods.lua:154
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
-msgstr ""
+msgstr "Trade luxury for %s"
 
 #: scripts/comms_station_goods.lua:161
 #, lua-format
 msgctxt "trade-comms"
 msgid "Type: %s,  Quantity: %i"
-msgstr ""
+msgstr "Type: %s,  Quantity: %i"
 
 #: scripts/comms_station_goods.lua:175
 msgctxt "trade-comms"
 msgid ""
 "\n"
 "Traded"
-msgstr ""
+msgstr "\nTraded"
 
 #: scripts/comms_station_goods.lua:196
 msgctxt "trade-comms"
 msgid "Jettison cargo"
-msgstr ""
+msgstr "Jettison cargo"
 
 #: scripts/comms_station_goods.lua:201
 #, lua-format
@@ -129,36 +129,36 @@ msgctxt "trade-comms"
 msgid ""
 "Available space: %i\n"
 "What would you like to jettison?"
-msgstr ""
+msgstr "Available space: %i\nWhat would you like to jettison?"
 
 #: scripts/comms_station_goods.lua:214
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
-msgstr ""
+msgstr "One %s jettisoned"
 
 #: scripts/comms_station_goods.lua:249
 msgctxt "trade-comms"
 msgid "What goods do you have available for sale or trade?"
-msgstr ""
+msgstr "What goods do you have available for sale or trade?"
 
 #: scripts/comms_station_goods.lua:261
 #, lua-format
 msgctxt "trade-comms"
 msgid "   %14s: %2i, %3i\n"
-msgstr ""
+msgstr "   %14s: %2i, %3i\n"
 
 #: scripts/comms_station_goods.lua:282
 msgctxt "trade-comms"
 msgid "Where can I find particular goods?"
-msgstr ""
+msgstr "Where can I find particular goods?"
 
 #: scripts/comms_station_goods.lua:286
 msgctxt "trade-comms"
 msgid ""
 "Friendly stations generally have food or medicine or both. Neutral stations "
 "often trade their goods for food, medicine or luxury."
-msgstr ""
+msgstr "Friendly stations generally have food or medicine or both. Neutral stations often trade their goods for food, medicine or luxury."
 
 #: scripts/comms_station_goods.lua:292
 msgctxt "trade-comms"
@@ -166,12 +166,12 @@ msgid ""
 " Beyond that, I have no knowledge of specific stations.\n"
 "\n"
 "Check back later, someone else may have better knowledge"
-msgstr ""
+msgstr " Beyond that, I have no knowledge of specific stations.\n\nCheck back later, someone else may have better knowledge"
 
 #: scripts/comms_station_goods.lua:305
 msgctxt "trade-comms"
 msgid " Beyond that, I have no knowledge of specific stations"
-msgstr ""
+msgstr " Beyond that, I have no knowledge of specific stations"
 
 #: scripts/comms_station_goods.lua:311
 msgctxt "trade-comms"
@@ -180,10 +180,10 @@ msgid ""
 "\n"
 "What goods are you interested in?\n"
 "I've heard about these:"
-msgstr ""
+msgstr "\n\nWhat goods are you interested in?\nI've heard about these:"
 
 #: scripts/comms_station_goods.lua:320
 #, lua-format
 msgctxt "trade-comms"
 msgid "Station %s in sector %s has %s%s"
-msgstr ""
+msgstr "Station %s in sector %s has %s%s"

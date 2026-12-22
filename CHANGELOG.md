@@ -13,16 +13,22 @@
     - Lacks a main menu or support for several preferences.
   - Limited-functionality HTML/CSS/JS frontends, with WebSocket-driven updates and commands driven by the WASM client.
   - Headless WASM client for driving tests.
-- Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
+- Main screen features
+  - Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
+  - Players can optionally control the split view camera, instead of synchronizing its view to main screen (`split_view_sync` Preference, Interface options)
 - GM screen database entry, missile weapon data, and faction entity editing lists now include a button that creates a blank entity with only the corresponding component
   - Related lists update while open, so newly created components appear and removed components disappear immediately
 - GM screen now has toggle buttons for modifier-key toggled (<kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Ctrl</kbd>) pointer selection states, allowing pointer-only use of those states
 - GM screen info sidebar now lists AI orders and weapons target if the selected entity has them
 - On-fire callback functions for mounts (`mount.on_mount_fire`)
 - Lua APIs for missile weapon data callbacks, run for events involving missile instances of that type: `onSpawn`, `onCollision`, `onLifetimeExpire`, `onExplode`
+- Add clear target button to Tactical, Single Pilot, and keybind to those screens and Weapons
 - New theming options
   - Minesweeper and lights out hacking minigames can now be themed
   - GuiButton/GuiToggleButton icon_color can now be themed across all states
+- Automated screenshot capture
+  - `screenshot_interval` and `screenshot_prefix` preferences periodically save screenshots automatically
+  - Server-side Lua `takeScreenshot(filename)` saves the current window frame to a PNG path
 
 ### Changes
 
@@ -33,9 +39,15 @@
 - "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
 - Mount arc colors can now be changed on all mounts, not just beams
 - Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
+- Jump activation period reverted to always display when Jump Drive is selected on Engineering, instead of only when a jump is in progress or the drive is broken/unpowered
 - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
-- `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
-- GLM updated from 1.0.1 (2024) to 1.0.3 (2026)
+- Localization updates
+  - French translations updated from upstream 2956
+  - Contexts, strings, labels added to resolve placeholders in 2956
+- Dependency updates
+  - Vendored SDL updated from 3.4.20 to 3.4.22
+  - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
+  - GLM updated from 1.0.1 (2024) to 1.0.3 (2026)
 
 ### Fixed
 
@@ -52,6 +64,8 @@
 - Beam turret direction is now clamped to the beam arc (upstream 3001)
 - Default impulse engine sound restored
 - Resizing the window on macOS should log an error about 0-sized windows or prevent a crash to desktop
+- Hacking dialog now refreshes its hackable systems list while open, closes when no hackable systems remain, and stops hacking and clears the board if the selected system can no longer be hacked (upstream #3025)
+- Failed scenario and mesh loading now logs debug messages when the resource stream cannot be opened, aiding diagnosis (#3026)
 
 ## [2026-11]
 

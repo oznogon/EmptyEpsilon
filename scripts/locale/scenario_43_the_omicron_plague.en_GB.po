@@ -18,21 +18,7 @@ msgid ""
 "USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
 "There's one every Saturday at 1600 UTC (aka GMT or Zulu). All experience "
 "levels are welcome."
-msgstr ""
-"A routine patrol mission turns into a desperate attempt to save humanity "
-"from an Exuari biological weapon\n"
-"\n"
-"Designed to run in a limited time with different terrain each time. Multiple "
-"player ships may join\n"
-"\n"
-"Duration: approximately 45 minutes depending on the configuration options "
-"chosen\n"
-"\n"
-"Version 1\n"
-"\n"
-"USN Discord: https://discord.gg/PntGG3a where you can join a game online. "
-"There's one every Saturday at 1600 UTC (aka GMT or Zulu). All experience "
-"levels are welcome."
+msgstr "A routine patrol mission turns into a desperate attempt to save humanity from an Exuari biological weapon\n\nDesigned to run in a limited time with different terrain each time. Multiple player ships may join\n\nDuration: approximately 45 minutes depending on the configuration options chosen\n\nVersion 1\n\nUSN Discord: https://discord.gg/PntGG3a where you can join a game online. There's one every Saturday at 1600 UTC (aka GMT or Zulu). All experience levels are welcome."
 
 # Scenario setting
 msgctxt "setting"
@@ -125,9 +111,7 @@ msgctxt "setting"
 msgid ""
 "Number of minutes given to rescue an ailing ensign. Grant more time to make "
 "it easier, less time to make it harder."
-msgstr ""
-"Number of minutes given to rescue an ailing ensign. Grant more time to make "
-"it easier, less time to make it harder."
+msgstr "Number of minutes given to rescue an ailing ensign. Grant more time to make it easier, less time to make it harder."
 
 msgctxt "Rescue"
 msgid "15"
@@ -170,9 +154,7 @@ msgctxt "setting"
 msgid ""
 "Number of minutes given to destroy designated enemy base. Grant more time to "
 "make it easier, less time to make it harder."
-msgstr ""
-"Number of minutes given to destroy designated enemy base. Grant more time to "
-"make it easier, less time to make it harder."
+msgstr "Number of minutes given to destroy designated enemy base. Grant more time to make it easier, less time to make it harder."
 
 msgctxt "Destroy"
 msgid "15"
@@ -230,8 +212,7 @@ msgstr "Nice"
 msgctxt "Reputation"
 msgid ""
 "20 reputation - you've had a small positive influence on the local community"
-msgstr ""
-"20 reputation - you've had a small positive influence on the local community"
+msgstr "20 reputation - you've had a small positive influence on the local community"
 
 msgctxt "Reputation"
 msgid "Hero"
@@ -248,8 +229,7 @@ msgstr "Major Hero"
 msgctxt "Reputation"
 msgid ""
 "100 reputation - you're well known by nearly everyone as a force for good"
-msgstr ""
-"100 reputation - you're well known by nearly everyone as a force for good"
+msgstr "100 reputation - you're well known by nearly everyone as a force for good"
 
 msgctxt "Reputation"
 msgid "Super Hero"
@@ -284,9 +264,7 @@ msgctxt "Unique Ship"
 msgid ""
 "Based on Atlantis, 4 beams (vs 2), single broadside tube on each side for "
 "large homing missiles only, 2 mining tubes, weaker defenses and engines"
-msgstr ""
-"Based on Atlantis, 4 beams (vs 2), single broadside tube on each side for "
-"large homing missiles only, 2 mining tubes, weaker defences and engines"
+msgstr "Based on Atlantis, 4 beams (vs 2), single broadside tube on each side for large homing missiles only, 2 mining tubes, weaker defences and engines"
 
 msgctxt "Unique Ship"
 msgid "Midian"
@@ -296,9 +274,7 @@ msgctxt "Unique Ship"
 msgid ""
 "Based on missile cruiser, reduced tubes, missiles and base warp speed to get "
 "beam weapons and HVLI"
-msgstr ""
-"Based on missile cruiser, reduced tubes, missiles and base warp speed to get "
-"beam weapons and HVLI"
+msgstr "Based on missile cruiser, reduced tubes, missiles and base warp speed to get beam weapons and HVLI"
 
 msgctxt "Unique Ship"
 msgid "Raven"
@@ -308,9 +284,7 @@ msgctxt "Unique Ship"
 msgid ""
 "Based on Cruiser, stronger shields, weaker hull, broadside beams, tweaked "
 "tubes and missiles, low powered warp drive, tweaked sensor ranges"
-msgstr ""
-"Based on Cruiser, stronger shields, weaker hull, broadside beams, tweaked "
-"tubes and missiles, low powered warp drive, tweaked sensor ranges"
+msgstr "Based on Cruiser, stronger shields, weaker hull, broadside beams, tweaked tubes and missiles, low powered warp drive, tweaked sensor ranges"
 
 msgctxt "Unique Ship"
 msgid "Squid"
@@ -321,89 +295,84 @@ msgid ""
 "Based on Piranha, stronger defenses, added a beam weapon, reduced missile "
 "load, large homing missiles, reconfigured tubes, shorter jump and sensor "
 "ranges"
-msgstr ""
-"Based on Piranha, stronger defences, added a beam weapon, reduced missile "
-"load, large homing missiles, reconfigured tubes, shorter jump and sensor "
-"ranges"
+msgstr "Based on Piranha, stronger defences, added a beam weapon, reduced missile load, large homing missiles, reconfigured tubes, shorter jump and sensor ranges"
 
-#: scripts/scenario_43_the_omicron_plague.lua:91
+#: scripts/scenario_43_the_omicron_plague.lua:92
 msgctxt "buttonGM"
 msgid "-From Enemy Power"
 msgstr "-From Enemy Power"
 
-#: scripts/scenario_43_the_omicron_plague.lua:99
+#: scripts/scenario_43_the_omicron_plague.lua:100
 msgctxt "buttonGM"
 msgid "-From Difficulty"
 msgstr "-From Difficulty"
 
-#: scripts/scenario_43_the_omicron_plague.lua:107
+#: scripts/scenario_43_the_omicron_plague.lua:108
 msgctxt "buttonGM"
 msgid "-From Reputation"
 msgstr "-From Reputation"
 
-#: scripts/scenario_43_the_omicron_plague.lua:350
+#: scripts/scenario_43_the_omicron_plague.lua:351
 msgctxt "orders-comms"
 msgid "Contact regional headquarters"
 msgstr "Contact regional headquarters"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2868
-#: scripts/scenario_43_the_omicron_plague.lua:2884
-#: scripts/scenario_43_the_omicron_plague.lua:2905
+#: scripts/scenario_43_the_omicron_plague.lua:2699
+#: scripts/scenario_43_the_omicron_plague.lua:2715
+#: scripts/scenario_43_the_omicron_plague.lua:2736
 #, lua-format
 msgctxt "buttonGM"
 msgid "Version %s"
 msgstr "Version %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2871
-#: scripts/scenario_43_the_omicron_plague.lua:2887
-#: scripts/scenario_43_the_omicron_plague.lua:2908
+#: scripts/scenario_43_the_omicron_plague.lua:2702
+#: scripts/scenario_43_the_omicron_plague.lua:2718
+#: scripts/scenario_43_the_omicron_plague.lua:2739
 #, lua-format
 msgctxt "msgGM"
 msgid ""
 "Scenario version %s\n"
 " LUA version %s"
-msgstr ""
-"Scenario version %s\n"
-" LUA version %s"
+msgstr "Scenario version %s\n LUA version %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2879
-#: scripts/scenario_43_the_omicron_plague.lua:2895
-#: scripts/scenario_43_the_omicron_plague.lua:2916
+#: scripts/scenario_43_the_omicron_plague.lua:2710
+#: scripts/scenario_43_the_omicron_plague.lua:2726
+#: scripts/scenario_43_the_omicron_plague.lua:2747
 msgctxt "buttonGM"
 msgid "+Station Reports"
 msgstr "+Station Reports"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2896
+#: scripts/scenario_43_the_omicron_plague.lua:2727
 msgctxt "buttonGM"
 msgid "+Rescue Time"
 msgstr "+Rescue Time"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2897
+#: scripts/scenario_43_the_omicron_plague.lua:2728
 msgctxt "buttonGM"
 msgid "+Destroy Time"
 msgstr "+Destroy Time"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2898
+#: scripts/scenario_43_the_omicron_plague.lua:2729
 msgctxt "buttonGM"
 msgid "+Difficulty"
 msgstr "+Difficulty"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2899
+#: scripts/scenario_43_the_omicron_plague.lua:2730
 msgctxt "buttonGM"
 msgid "+Enemy Power"
 msgstr "+Enemy Power"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2900
+#: scripts/scenario_43_the_omicron_plague.lua:2731
 msgctxt "buttonGM"
 msgid "+Reputation"
 msgstr "+Reputation"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2917
+#: scripts/scenario_43_the_omicron_plague.lua:2748
 msgctxt "buttonGM"
 msgid "Mission Stations"
 msgstr "Mission Stations"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2922
+#: scripts/scenario_43_the_omicron_plague.lua:2753
 #, lua-format
 msgctxt "msgGM"
 msgid ""
@@ -417,408 +386,364 @@ msgid ""
 "\n"
 "Medical research station: %s in sector %s\n"
 "Plague station %s in %s"
-msgstr ""
-"This is spoiler information. Consider carefully before you reveal this to "
-"the rest of the players. If you feel you have to reveal this information, I "
-"suggest you select the player ship using the widget to the right of the "
-"'Global message' button, then click the 'Hail ship' button, identify "
-"yourself as a character in game like the regional headquarters stellar "
-"cartography technician, then type the information as if you were that "
-"character helping them out on their mission.\n"
-"\n"
-"Medical research station: %s in sector %s\n"
-"Plague station %s in %s"
+msgstr "This is spoiler information. Consider carefully before you reveal this to the rest of the players. If you feel you have to reveal this information, I suggest you select the player ship using the widget to the right of the 'Global message' button, then click the 'Hail ship' button, identify yourself as a character in game like the regional headquarters stellar cartography technician, then type the information as if you were that character helping them out on their mission.\n\nMedical research station: %s in sector %s\nPlague station %s in %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2931
+#: scripts/scenario_43_the_omicron_plague.lua:2762
 msgctxt "buttonGM"
 msgid "+Test Non-DB Ships"
 msgstr "+Test Non-DB Ships"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2935
+#: scripts/scenario_43_the_omicron_plague.lua:2766
 msgctxt "buttonGM"
 msgid "-From Destroy Time"
 msgstr "-From Destroy Time"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2938
-#: scripts/scenario_43_the_omicron_plague.lua:2953
+#: scripts/scenario_43_the_omicron_plague.lua:2769
+#: scripts/scenario_43_the_omicron_plague.lua:2784
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i minutes"
 msgstr "%i minutes"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2950
+#: scripts/scenario_43_the_omicron_plague.lua:2781
 msgctxt "buttonGM"
 msgid "-From Rescue Time"
 msgstr "-From Rescue Time"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2965
-#: scripts/scenario_43_the_omicron_plague.lua:3206
+#: scripts/scenario_43_the_omicron_plague.lua:2796
+#: scripts/scenario_43_the_omicron_plague.lua:3037
 msgctxt "buttonGM"
 msgid "-Main"
 msgstr "-Main"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2979
+#: scripts/scenario_43_the_omicron_plague.lua:2810
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2987
+#: scripts/scenario_43_the_omicron_plague.lua:2818
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid "%s %s  %s  %s  Friendliness:%s"
 msgstr "%s %s  %s  %s  Friendliness:%s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:2998
+#: scripts/scenario_43_the_omicron_plague.lua:2829
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "Shares Energy: %s,  Repairs Hull: %s,  Restocks Scan Probes: %s"
-msgstr ""
-"%s\n"
-"Shares Energy: %s,  Repairs Hull: %s,  Restocks Scan Probes: %s"
+msgstr "%s\nShares Energy: %s,  Repairs Hull: %s,  Restocks Scan Probes: %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3008
+#: scripts/scenario_43_the_omicron_plague.lua:2839
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "Fix Probes: %s,  Fix Hack: %s,  Fix Scan: %s,  Fix Combat Maneuver: %s,  Fix "
 "Destruct: %s, Fix Slow Tube: %s"
-msgstr ""
-"%s\n"
-"Fix Probes: %s,  Fix Hack: %s,  Fix Scan: %s,  Fix Combat Manoeuvre: %s,  "
-"Fix Destruct: %s, Fix Slow Tube: %s"
+msgstr "%s\nFix Probes: %s,  Fix Hack: %s,  Fix Scan: %s,  Fix Combat Manoeuvre: %s,  Fix Destruct: %s, Fix Slow Tube: %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3062
+#: scripts/scenario_43_the_omicron_plague.lua:2893
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "Homing: %s %s,   Nuke: %s %s,   Mine: %s %s,   EMP: %s %s,   HVLI: %s %s"
-msgstr ""
-"%s\n"
-"Homing: %s %s,   Nuke: %s %s,   Mine: %s %s,   EMP: %s %s,   HVLI: %s %s"
+msgstr "%s\nHoming: %s %s,   Nuke: %s %s,   Mine: %s %s,   EMP: %s %s,   HVLI: %s %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3080
+#: scripts/scenario_43_the_omicron_plague.lua:2911
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "Services and their costs:"
-msgstr ""
-"%s\n"
-"Services and their costs:"
+msgstr "%s\nServices and their costs:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3088
+#: scripts/scenario_43_the_omicron_plague.lua:2919
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "      %s: %s"
-msgstr ""
-"%s\n"
-"      %s: %s"
+msgstr "%s\n      %s: %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3098
+#: scripts/scenario_43_the_omicron_plague.lua:2929
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "      jump overcharge: 10"
-msgstr ""
-"%s\n"
-"      jump overcharge: 10"
+msgstr "%s\n      jump overcharge: 10"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3109
+#: scripts/scenario_43_the_omicron_plague.lua:2940
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "Goods:"
-msgstr ""
-"%s\n"
-"Goods:"
+msgstr "%s\nGoods:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3116
+#: scripts/scenario_43_the_omicron_plague.lua:2947
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "    Sell:"
-msgstr ""
-"%s\n"
-"    Sell:"
+msgstr "%s\n    Sell:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3126
+#: scripts/scenario_43_the_omicron_plague.lua:2957
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "        %s: Cost:%s   Quantity:%s"
-msgstr ""
-"%s\n"
-"        %s: Cost:%s   Quantity:%s"
+msgstr "%s\n        %s: Cost:%s   Quantity:%s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3139
+#: scripts/scenario_43_the_omicron_plague.lua:2970
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "    Trade:"
-msgstr ""
-"%s\n"
-"    Trade:"
+msgstr "%s\n    Trade:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3149
-#: scripts/scenario_43_the_omicron_plague.lua:3168
+#: scripts/scenario_43_the_omicron_plague.lua:2980
+#: scripts/scenario_43_the_omicron_plague.lua:2999
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "        %s: %s"
-msgstr ""
-"%s\n"
-"        %s: %s"
+msgstr "%s\n        %s: %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3159
+#: scripts/scenario_43_the_omicron_plague.lua:2990
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "%s\n"
 "    Buy:"
-msgstr ""
-"%s\n"
-"    Buy:"
+msgstr "%s\n    Buy:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3189
-#: scripts/scenario_43_the_omicron_plague.lua:3198
+#: scripts/scenario_43_the_omicron_plague.lua:3020
+#: scripts/scenario_43_the_omicron_plague.lua:3029
 msgctxt "stationReport-msgGM"
 msgid "No applicable stations. Reports useless. No action taken"
 msgstr "No applicable stations. Reports useless. No action taken"
 
-#: scripts/scenario_43_the_omicron_plague.lua:3284
+#: scripts/scenario_43_the_omicron_plague.lua:3115
 #, lua-format
 msgctxt "stationReport-msgGM"
 msgid ""
 "Player ship %s's template type (%s) could not be found in table "
 "PlayerShipStats"
-msgstr ""
-"Player ship %s's template type (%s) could not be found in table "
-"PlayerShipStats"
+msgstr "Player ship %s's template type (%s) could not be found in table PlayerShipStats"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4087
+#: scripts/scenario_43_the_omicron_plague.lua:3918
 #, lua-format
 msgctxt "orders-comms"
 msgid "Protect freighter %s until they dock at %s"
 msgstr "Protect freighter %s until they dock at %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4699
+#: scripts/scenario_43_the_omicron_plague.lua:4530
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s station %s in %s"
 msgstr "Sensor Record: %s station %s in %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4709
+#: scripts/scenario_43_the_omicron_plague.lua:4540
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s, %s station %s in %s"
 msgstr "%s, %s station %s in %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4753
+#: scripts/scenario_43_the_omicron_plague.lua:4584
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "Sensor Record: %s %s %s in %s carrying %s"
 msgstr "Sensor Record: %s %s %s in %s carrying %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4765
+#: scripts/scenario_43_the_omicron_plague.lua:4596
 #, lua-format
 msgctxt "scienceDescription-buoy"
 msgid "%s; %s %s %s in %s carrying %s"
 msgstr "%s; %s %s %s in %s carrying %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4781
+#: scripts/scenario_43_the_omicron_plague.lua:4612
 msgctxt "scienceDescription-buoy"
 msgid "No data recorded"
 msgstr "No data recorded"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4784
-#: scripts/scenario_43_the_omicron_plague.lua:4844
+#: scripts/scenario_43_the_omicron_plague.lua:4615
+#: scripts/scenario_43_the_omicron_plague.lua:4675
 msgctxt "scienceDescription-buoy"
 msgid "Automated data gathering device"
 msgstr "Automated data gathering device"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4801
+#: scripts/scenario_43_the_omicron_plague.lua:4632
 msgctxt "scienceDescription-buoy"
 msgid "Come to Billy Bob's for the best food in the sector"
 msgstr "Come to Billy Bob's for the best food in the sector"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4805
+#: scripts/scenario_43_the_omicron_plague.lua:4636
 msgctxt "scienceDescription-buoy"
 msgid "It's never too late to buy life insurance"
 msgstr "It's never too late to buy life insurance"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4809
+#: scripts/scenario_43_the_omicron_plague.lua:4640
 msgctxt "scienceDescription-buoy"
 msgid "You'll feel better in an Adder Mark 9"
 msgstr "You'll feel better in an Adder Mark 9"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4813
+#: scripts/scenario_43_the_omicron_plague.lua:4644
 msgctxt "scienceDescription-buoy"
 msgid "Visit Repulse shipyards for the best deals"
 msgstr "Visit Repulse shipyards for the best deals"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4815
+#: scripts/scenario_43_the_omicron_plague.lua:4646
 msgctxt "scienceDescription-buoy"
 msgid "Fresh fish! We catch, you buy!"
 msgstr "Fresh fish! We catch, you buy!"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4818
+#: scripts/scenario_43_the_omicron_plague.lua:4649
 msgctxt "scienceDescription-buoy"
 msgid "Get your fuel cells at Melinda's Market"
 msgstr "Get your fuel cells at Melinda's Market"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4822
+#: scripts/scenario_43_the_omicron_plague.lua:4653
 msgctxt "scienceDescription-buoy"
 msgid "Find a companion. All species available"
 msgstr "Find a companion. All species available"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4826
+#: scripts/scenario_43_the_omicron_plague.lua:4657
 msgctxt "scienceDescription-buoy"
 msgid "Feeling down? Robotherapist is there for you"
 msgstr "Feeling down? Robotherapist is there for you"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4828
+#: scripts/scenario_43_the_omicron_plague.lua:4659
 msgctxt "scienceDescription-buoy"
 msgid "30 days, 30 kilograms, guaranteed"
 msgstr "30 days, 30 kilograms, guaranteed"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4831
+#: scripts/scenario_43_the_omicron_plague.lua:4662
 msgctxt "scienceDescription-buoy"
 msgid "Try our asteroid dust diet weight loss program"
 msgstr "Try our asteroid dust diet weight loss program"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4833
+#: scripts/scenario_43_the_omicron_plague.lua:4664
 msgctxt "scienceDescription-buoy"
 msgid "Best tasting water in the quadrant"
 msgstr "Best tasting water in the quadrant"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4836
+#: scripts/scenario_43_the_omicron_plague.lua:4667
 msgctxt "scienceDescription-buoy"
 msgid "Amazing shows every night at Lenny's Lounge"
 msgstr "Amazing shows every night at Lenny's Lounge"
 
-#: scripts/scenario_43_the_omicron_plague.lua:4840
+#: scripts/scenario_43_the_omicron_plague.lua:4671
 msgctxt "scienceDescription-buoy"
 msgid "Tip: make lemons an integral part of your diet"
 msgstr "Tip: make lemons an integral part of your diet"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5399
+#: scripts/scenario_43_the_omicron_plague.lua:5230
 #, lua-format
 msgctxt "upgrade-msgEngineer"
 msgid ""
 "With the %s just acquired, you improve your impulse engine top speed by 13%%"
-msgstr ""
-"With the %s just acquired, you improve your impulse engine top speed by 13%%"
+msgstr "With the %s just acquired, you improve your impulse engine top speed by 13%%"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5431
+#: scripts/scenario_43_the_omicron_plague.lua:5262
 #, lua-format
 msgctxt "upgrade-msgEngineer"
 msgid ""
 "With the %s just acquired, you improve your shield charge capacity top speed "
 "by 11%%"
-msgstr ""
-"With the %s just acquired, you improve your shield charge capacity top speed "
-"by 11%%"
+msgstr "With the %s just acquired, you improve your shield charge capacity top speed by 11%%"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5464
+#: scripts/scenario_43_the_omicron_plague.lua:5295
 #, lua-format
 msgctxt "upgrade-msgEngineer"
 msgid ""
 "With the %s just acquired, you improve your weapon tube load time by 33%%"
-msgstr ""
-"With the %s just acquired, you improve your weapon tube load time by 33%%"
+msgstr "With the %s just acquired, you improve your weapon tube load time by 33%%"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5518
+#: scripts/scenario_43_the_omicron_plague.lua:5349
 msgctxt "msgScience"
 msgid "beam weapons"
 msgstr "beam weapons"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5521
+#: scripts/scenario_43_the_omicron_plague.lua:5352
 msgctxt "msgScience"
 msgid "missile weapons system"
 msgstr "missile weapons system"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5523
+#: scripts/scenario_43_the_omicron_plague.lua:5354
 msgctxt "msgScience"
 msgid "front shield"
 msgstr "front shield"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5524
+#: scripts/scenario_43_the_omicron_plague.lua:5355
 msgctxt "msgScience"
 msgid "rear shield"
 msgstr "rear shield"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5530
+#: scripts/scenario_43_the_omicron_plague.lua:5361
 #, lua-format
 msgctxt "energyField-msgScience&Operations"
 msgid ""
 "Sensors just picked up an energy field. The ship must have triggered it. It "
 "seems to impact our %s and possibly other ship systems. The ship computers "
 "have plotted it on Science and Relay."
-msgstr ""
-"Sensors just picked up an energy field. The ship must have triggered it. It "
-"seems to impact our %s and possibly other ship systems. The ship computers "
-"have plotted it on Science and Relay."
+msgstr "Sensors just picked up an energy field. The ship must have triggered it. It seems to impact our %s and possibly other ship systems. The ship computers have plotted it on Science and Relay."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5664
+#: scripts/scenario_43_the_omicron_plague.lua:5495
 msgctxt "mission2ndBis-comms"
 msgid "Request medical research for Fargalli"
 msgstr "Request medical research for Fargalli"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5693
+#: scripts/scenario_43_the_omicron_plague.lua:5524
 msgctxt "mission3th-comms"
 msgid "We also upgraded your impulse engines."
 msgstr "We also upgraded your impulse engines."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5711
+#: scripts/scenario_43_the_omicron_plague.lua:5542
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "The technicians are standing by to transport you back to %s."
 msgstr "The technicians are standing by to transport you back to %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5750
+#: scripts/scenario_43_the_omicron_plague.lua:5581
 msgctxt "mission3th-comms"
 msgid "We also upgrded the damage your beams inflict."
 msgstr "We also upgrded the damage your beams inflict."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5783
+#: scripts/scenario_43_the_omicron_plague.lua:5614
 msgctxt "mission3th-comms"
 msgid "We also replenished your ordnance."
 msgstr "We also replenished your ordnance."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5812
+#: scripts/scenario_43_the_omicron_plague.lua:5643
 msgctxt "mission3th-comms"
 msgid "We also increased your shield charge capacity."
 msgstr "We also increased your shield charge capacity."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5835
+#: scripts/scenario_43_the_omicron_plague.lua:5666
 msgctxt "mission3th-comms"
 msgid "We also upgraded your maneuvering system."
 msgstr "We also upgraded your manoeuvring system."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5853
+#: scripts/scenario_43_the_omicron_plague.lua:5684
 msgctxt "mission3th-comms"
 msgid "We also upgraded your base warp speed."
 msgstr "We also upgraded your base warp speed."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5872
+#: scripts/scenario_43_the_omicron_plague.lua:5703
 msgctxt "mission3th-comms"
 msgid "We also overcharged your jump drive to three times your maximum range."
 msgstr "We also overcharged your jump drive to three times your maximum range."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5916
+#: scripts/scenario_43_the_omicron_plague.lua:5747
 #, lua-format
 msgctxt "mission2ndBis-comms"
 msgid ""
@@ -827,66 +752,56 @@ msgid ""
 "we believe will cure any victims of the plague along with unique raw "
 "materials required to manufacture more of the treatment. I hope you are able "
 "get this to Ensign Fargalli in time. %s"
-msgstr ""
-"We have transmitted all of our current research on the Omicron plague "
-"including treatment fabrication instructions. We have also transported what "
-"we believe will cure any victims of the plague along with unique raw "
-"materials required to manufacture more of the treatment. I hope you are able "
-"get this to Ensign Fargalli in time. %s"
+msgstr "We have transmitted all of our current research on the Omicron plague including treatment fabrication instructions. We have also transported what we believe will cure any victims of the plague along with unique raw materials required to manufacture more of the treatment. I hope you are able get this to Ensign Fargalli in time. %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5926
+#: scripts/scenario_43_the_omicron_plague.lua:5757
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Take return transit from %s to %s"
 msgstr "Take return transit from %s to %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5936
+#: scripts/scenario_43_the_omicron_plague.lua:5767
 msgctxt "mission3th-comms"
 msgid "Thanks for your help"
 msgstr "Thanks for your help"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5941
-#: scripts/scenario_43_the_omicron_plague.lua:5972
+#: scripts/scenario_43_the_omicron_plague.lua:5772
+#: scripts/scenario_43_the_omicron_plague.lua:5803
 msgid "Back"
 msgstr "Back"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5953
+#: scripts/scenario_43_the_omicron_plague.lua:5784
 msgctxt "mission2ndBis-comms"
 msgid "Give medical treatment and research to sickbay"
 msgstr "Give medical treatment and research to sickbay"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5960
+#: scripts/scenario_43_the_omicron_plague.lua:5791
 msgctxt "mission2ndBis-comms"
 msgid ""
 "Treatment received. Fargalli is expected to live. We are beginning to "
 "conduct in depth analysis of the research material with an eye to prevention "
 "of future infection."
-msgstr ""
-"Treatment received. Fargalli is expected to live. We are beginning to "
-"conduct in depth analysis of the research material with an eye to prevention "
-"of future infection."
+msgstr "Treatment received. Fargalli is expected to live. We are beginning to conduct in depth analysis of the research material with an eye to prevention of future infection."
 
-#: scripts/scenario_43_the_omicron_plague.lua:5968
+#: scripts/scenario_43_the_omicron_plague.lua:5799
 msgctxt "mission2ndBis-comms"
 msgid "The medical research and treatment is not aboard your ship"
 msgstr "The medical research and treatment is not aboard your ship"
 
-#: scripts/scenario_43_the_omicron_plague.lua:5985
+#: scripts/scenario_43_the_omicron_plague.lua:5816
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "\n"
 "   %i Minutes remain in game"
-msgstr ""
-"\n"
-"   %i Minutes remain in game"
+msgstr "\n   %i Minutes remain in game"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6027
+#: scripts/scenario_43_the_omicron_plague.lua:5858
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr "What kind of information do you need?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6052
+#: scripts/scenario_43_the_omicron_plague.lua:5883
 #, lua-format
 msgctxt "mission4th-comms"
 msgid ""
@@ -896,116 +811,92 @@ msgid ""
 "After treating Ensign Fargalli, we took a closer look at the accompanying "
 "research. Analysis of the research material, the telemetry from your ship, "
 "and recent reports from intelligence brings us to an ominous conclusion."
-msgstr ""
-"To: %s\n"
-"From: %s\n"
-"\n"
-"After treating Ensign Fargalli, we took a closer look at the accompanying "
-"research. Analysis of the research material, the telemetry from your ship, "
-"and recent reports from intelligence brings us to an ominous conclusion."
+msgstr "To: %s\nFrom: %s\n\nAfter treating Ensign Fargalli, we took a closer look at the accompanying research. Analysis of the research material, the telemetry from your ship, and recent reports from intelligence brings us to an ominous conclusion."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6058
+#: scripts/scenario_43_the_omicron_plague.lua:5889
 msgctxt "mission4th-comms"
 msgid "What have you concluded?"
 msgstr "What have you concluded?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6062
+#: scripts/scenario_43_the_omicron_plague.lua:5893
 msgctxt "mission4th-comms"
 msgid ""
 "Fargalli's illness and the previous similar cases experienced were not "
 "accidental. They were deliberately infected."
-msgstr ""
-"Fargalli's illness and the previous similar cases experienced were not "
-"accidental. They were deliberately infected."
+msgstr "Fargalli's illness and the previous similar cases experienced were not accidental. They were deliberately infected."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6066
+#: scripts/scenario_43_the_omicron_plague.lua:5897
 msgctxt "mission4th-comms"
 msgid "What? Who infected them?"
 msgstr "What? Who infected them?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6071
+#: scripts/scenario_43_the_omicron_plague.lua:5902
 msgctxt "mission4th-comms"
 msgid ""
 "The Exuari. Fargalli and others are apparently the victims of a preliminary "
 "experimental biological attack. The Exuari have code named this biological "
 "agent Omicron after the early 21st century pandemic virus variant on Earth "
 "which was highly contagious."
-msgstr ""
-"The Exuari. Fargalli and others are apparently the victims of a preliminary "
-"experimental biological attack. The Exuari have code named this biological "
-"agent Omicron after the early 21st century pandemic virus variant on Earth "
-"which was highly contagious."
+msgstr "The Exuari. Fargalli and others are apparently the victims of a preliminary experimental biological attack. The Exuari have code named this biological agent Omicron after the early 21st century pandemic virus variant on Earth which was highly contagious."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6077
+#: scripts/scenario_43_the_omicron_plague.lua:5908
 msgctxt "mission4th-comms"
 msgid "That's sobering. Do we have more information?"
 msgstr "That's sobering. Do we have more information?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6083
+#: scripts/scenario_43_the_omicron_plague.lua:5914
 msgctxt "mission4th-comms"
 msgid ""
 "Indeed we do. It looks like Omicron might be transmitted via subspace. We "
 "believe the Exuari plan to 'broadcast' Omicron to every known human "
 "location. Needless to say, this would have extinction level consequences."
-msgstr ""
-"Indeed we do. It looks like Omicron might be transmitted via subspace. We "
-"believe the Exuari plan to 'broadcast' Omicron to every known human "
-"location. Needless to say, this would have extinction level consequences."
+msgstr "Indeed we do. It looks like Omicron might be transmitted via subspace. We believe the Exuari plan to 'broadcast' Omicron to every known human location. Needless to say, this would have extinction level consequences."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6089
+#: scripts/scenario_43_the_omicron_plague.lua:5920
 msgctxt "mission4th-comms"
 msgid "Ouch. Is there a planned response?"
 msgstr "Ouch. Is there a planned response?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6095
+#: scripts/scenario_43_the_omicron_plague.lua:5926
 msgctxt "mission4th-comms"
 msgid ""
 "Destruction of the Exuari Omicron production and broadcast facility is the "
 "best thing we can think of."
-msgstr ""
-"Destruction of the Exuari Omicron production and broadcast facility is the "
-"best thing we can think of."
+msgstr "Destruction of the Exuari Omicron production and broadcast facility is the best thing we can think of."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6099
+#: scripts/scenario_43_the_omicron_plague.lua:5930
 msgctxt "mission4th-comms"
 msgid "Can we help?"
 msgstr "Can we help?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6104
+#: scripts/scenario_43_the_omicron_plague.lua:5935
 msgctxt "mission4th-comms"
 msgid ""
 "We hope that you can. We don't know the precise location of the Exuari "
 "facility, just a general direction. However, when we examined the telemetry "
 "from your science officer's console when you were near the independent "
 "medical research facility, we noticed something interesting."
-msgstr ""
-"We hope that you can. We don't know the precise location of the Exuari "
-"facility, just a general direction. However, when we examined the telemetry "
-"from your science officer's console when you were near the independent "
-"medical research facility, we noticed something interesting."
+msgstr "We hope that you can. We don't know the precise location of the Exuari facility, just a general direction. However, when we examined the telemetry from your science officer's console when you were near the independent medical research facility, we noticed something interesting."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6110
+#: scripts/scenario_43_the_omicron_plague.lua:5941
 msgctxt "mission4th-comms"
 msgid "What did you notice?"
 msgstr "What did you notice?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6116
+#: scripts/scenario_43_the_omicron_plague.lua:5947
 msgctxt "mission4th-comms"
 msgid ""
 "The entity used to produce the treatment is also likely to be used to create "
 "Omicron. It gives off a powerful bio-signature that is periodic in nature, "
 "vaguely resembling a heartbeat."
-msgstr ""
-"The entity used to produce the treatment is also likely to be used to create "
-"Omicron. It gives off a powerful bio-signature that is periodic in nature, "
-"vaguely resembling a heartbeat."
+msgstr "The entity used to produce the treatment is also likely to be used to create Omicron. It gives off a powerful bio-signature that is periodic in nature, vaguely resembling a heartbeat."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6122
+#: scripts/scenario_43_the_omicron_plague.lua:5953
 msgctxt "mission4th-comms"
 msgid "This signature can identify the Exuari Omicron facility?"
 msgstr "This signature can identify the Exuari Omicron facility?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6129
+#: scripts/scenario_43_the_omicron_plague.lua:5960
 #, lua-format
 msgctxt "mission4th-comms"
 msgid ""
@@ -1014,14 +905,9 @@ msgid ""
 "%i from station %s to find the Omicron facility and destroy it. Our best "
 "intelligence estimates that deployment will occur within the next %i "
 "minutes. Happy hunting!"
-msgstr ""
-"Yes, but if you're unsure, you are authorised to destroy every Exuari "
-"facility. You will need to travel into Exuari infested space along bearing "
-"%i from station %s to find the Omicron facility and destroy it. Our best "
-"intelligence estimates that deployment will occur within the next %i "
-"minutes. Happy hunting!"
+msgstr "Yes, but if you're unsure, you are authorised to destroy every Exuari facility. You will need to travel into Exuari infested space along bearing %i from station %s to find the Omicron facility and destroy it. Our best intelligence estimates that deployment will occur within the next %i minutes. Happy hunting!"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6157
+#: scripts/scenario_43_the_omicron_plague.lua:5988
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
@@ -1032,111 +918,91 @@ msgid ""
 "just reported to sickbay here on %s. We can treat his symptoms, but don't "
 "have a treatment for the root cause of his illness. This is the third case "
 "of this type we've seen in the last week. The last two ended up being fatal."
-msgstr ""
-"To %s\n"
-"From: %s\n"
-"\n"
-"Ensign Fargalli, one of the maintenance engineers aboard the freighter %s, "
-"just reported to sickbay here on %s. We can treat his symptoms, but don't "
-"have a treatment for the root cause of his illness. This is the third case "
-"of this type we've seen in the last week. The last two ended up being fatal."
+msgstr "To %s\nFrom: %s\n\nEnsign Fargalli, one of the maintenance engineers aboard the freighter %s, just reported to sickbay here on %s. We can treat his symptoms, but don't have a treatment for the root cause of his illness. This is the third case of this type we've seen in the last week. The last two ended up being fatal."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6166
+#: scripts/scenario_43_the_omicron_plague.lua:5997
 msgctxt "mission2nd-comms"
 msgid "Why are you telling me this?"
 msgstr "Why are you telling me this?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6172
+#: scripts/scenario_43_the_omicron_plague.lua:6003
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "We've received word that Independent station %s is conducting ongoing "
 "research into this malady and may have more information, maybe even a remedy."
-msgstr ""
-"We've received word that Independent station %s is conducting ongoing "
-"research into this malady and may have more information, maybe even a remedy."
+msgstr "We've received word that Independent station %s is conducting ongoing research into this malady and may have more information, maybe even a remedy."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6181
+#: scripts/scenario_43_the_omicron_plague.lua:6012
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid "Then you should get that treatment from %s to save Fargalli"
 msgstr "Then you should get that treatment from %s to save Fargalli"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6190
+#: scripts/scenario_43_the_omicron_plague.lua:6021
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "We can't contact %s directly since they are not on our communications "
 "network."
-msgstr ""
-"We can't contact %s directly since they are not on our communications "
-"network."
+msgstr "We can't contact %s directly since they are not on our communications network."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6196
+#: scripts/scenario_43_the_omicron_plague.lua:6027
 msgctxt "mission2nd-comms"
 msgid "A courier could get it"
 msgstr "A courier could get it"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6202
+#: scripts/scenario_43_the_omicron_plague.lua:6033
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "We tried sending couriers. All of our couriers were shot down. We are "
 "telling you all this because we need you to go to %s and bring back any "
 "medical research or treatment or medicine they may have"
-msgstr ""
-"We tried sending couriers. All of our couriers were shot down. We are "
-"telling you all this because we need you to go to %s and bring back any "
-"medical research or treatment or medicine they may have"
+msgstr "We tried sending couriers. All of our couriers were shot down. We are telling you all this because we need you to go to %s and bring back any medical research or treatment or medicine they may have"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6208
+#: scripts/scenario_43_the_omicron_plague.lua:6039
 msgctxt "mission2nd-comms"
 msgid "Now I understand"
 msgstr "Now I understand"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6214
+#: scripts/scenario_43_the_omicron_plague.lua:6045
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "There is some urgency. Based on the previous cases, Fargalli has about %i "
 "minutes to live"
-msgstr ""
-"There is some urgency. Based on the previous cases, Fargalli has about %i "
-"minutes to live"
+msgstr "There is some urgency. Based on the previous cases, Fargalli has about %i minutes to live"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6223
+#: scripts/scenario_43_the_omicron_plague.lua:6054
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid "Where is station %s?"
 msgstr "Where is station %s?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6233
+#: scripts/scenario_43_the_omicron_plague.lua:6064
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid "%s is in sector %s. Good luck"
 msgstr "%s is in sector %s. Good luck"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6244
+#: scripts/scenario_43_the_omicron_plague.lua:6075
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "%s is on an approximate bearing of %i from %s. Distance is greater than %.1f "
 "units."
-msgstr ""
-"%s is on an approximate bearing of %i from %s. Distance is greater than %.1f "
-"units."
+msgstr "%s is on an approximate bearing of %i from %s. Distance is greater than %.1f units."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6269
+#: scripts/scenario_43_the_omicron_plague.lua:6100
 #, lua-format
 msgctxt "mission2nd-comms"
 msgid ""
 "%s is on a precise bearing of %.1f from %s. Distance is greater than %.1f "
 "units."
-msgstr ""
-"%s is on a precise bearing of %.1f from %s. Distance is greater than %.1f "
-"units."
+msgstr "%s is on a precise bearing of %.1f from %s. Distance is greater than %.1f units."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6293
+#: scripts/scenario_43_the_omicron_plague.lua:6124
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
@@ -1144,639 +1010,544 @@ msgid ""
 "From: %s\n"
 "\n"
 "Hello, %s"
-msgstr ""
-"To: %s\n"
-"From: %s\n"
-"\n"
-"Hello, %s"
+msgstr "To: %s\nFrom: %s\n\nHello, %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6301
+#: scripts/scenario_43_the_omicron_plague.lua:6132
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Hello, %s"
 msgstr "Hello, %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6308
+#: scripts/scenario_43_the_omicron_plague.lua:6139
 msgctxt "mission3th-comms"
 msgid ""
 "One of the commercial freighters just docked up and their personnel inferred "
 "that you might be traveling in our direction."
-msgstr ""
-"One of the commercial freighters just docked up and their personnel inferred "
-"that you might be travelling in our direction."
+msgstr "One of the commercial freighters just docked up and their personnel inferred that you might be travelling in our direction."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6312
+#: scripts/scenario_43_the_omicron_plague.lua:6143
 msgctxt "mission3th-comms"
 msgid "Those are well informed personnel"
 msgstr "Those are well informed personnel"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6317
+#: scripts/scenario_43_the_omicron_plague.lua:6148
 msgctxt "mission3th-comms"
 msgid ""
 "It's amazing what commercial freighters learn and how quickly they learn it."
-msgstr ""
-"It's amazing what commercial freighters learn and how quickly they learn it."
+msgstr "It's amazing what commercial freighters learn and how quickly they learn it."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6323
+#: scripts/scenario_43_the_omicron_plague.lua:6154
 msgctxt "mission3th-comms"
 msgid "Indeed. Why are you contacting us?"
 msgstr "Indeed. Why are you contacting us?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6329
+#: scripts/scenario_43_the_omicron_plague.lua:6160
 msgctxt "mission3th-comms"
 msgid ""
 "We were wondering how soon you might get here. You see, there's this group "
 "of Exuari approaching and they don't look terribly friendly."
-msgstr ""
-"We were wondering how soon you might get here. You see, there's this group "
-"of Exuari approaching and they don't look terribly friendly."
+msgstr "We were wondering how soon you might get here. You see, there's this group of Exuari approaching and they don't look terribly friendly."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6335
+#: scripts/scenario_43_the_omicron_plague.lua:6166
 msgctxt "mission3th-comms"
 msgid "We intend to get medical research, not necessarily engage Exuari"
 msgstr "We intend to get medical research, not necessarily engage Exuari"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6341
+#: scripts/scenario_43_the_omicron_plague.lua:6172
 msgctxt "mission3th-comms"
 msgid ""
 "We could make it worth your while if you were to protect our station from "
 "these Exuari."
-msgstr ""
-"We could make it worth your while if you were to protect our station from "
-"these Exuari."
+msgstr "We could make it worth your while if you were to protect our station from these Exuari."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6345
+#: scripts/scenario_43_the_omicron_plague.lua:6176
 msgctxt "mission3th-comms"
 msgid "How so?"
 msgstr "How so?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6350
+#: scripts/scenario_43_the_omicron_plague.lua:6181
 msgctxt "mission3th-comms"
 msgid ""
 "If you were to destroy the attacking Exuari, we could offer you one of these:"
-msgstr ""
-"If you were to destroy the attacking Exuari, we could offer you one of these:"
+msgstr "If you were to destroy the attacking Exuari, we could offer you one of these:"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6356
+#: scripts/scenario_43_the_omicron_plague.lua:6187
 msgctxt "mission3th-comms"
 msgid "25% faster impulse speed"
 msgstr "25% faster impulse speed"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6365
-#: scripts/scenario_43_the_omicron_plague.lua:6387
-#: scripts/scenario_43_the_omicron_plague.lua:6411
-#: scripts/scenario_43_the_omicron_plague.lua:6436
+#: scripts/scenario_43_the_omicron_plague.lua:6196
+#: scripts/scenario_43_the_omicron_plague.lua:6218
+#: scripts/scenario_43_the_omicron_plague.lua:6242
+#: scripts/scenario_43_the_omicron_plague.lua:6267
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "You got it. We're in sector %s"
 msgstr "You got it. We're in sector %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6376
+#: scripts/scenario_43_the_omicron_plague.lua:6207
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Rapid transit back to %s"
 msgstr "Rapid transit back to %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6402
+#: scripts/scenario_43_the_omicron_plague.lua:6233
 msgctxt "mission3th-comms"
 msgid "25% stronger beam weapons"
 msgstr "25% stronger beam weapons"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6427
+#: scripts/scenario_43_the_omicron_plague.lua:6258
 msgctxt "mission3th-comms"
 msgid "Replenish all your ordnance"
 msgstr "Replenish all your ordnance"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6449
+#: scripts/scenario_43_the_omicron_plague.lua:6280
 msgctxt "mission3th-comms"
 msgid "We just need to know where you are located"
 msgstr "We just need to know where you are located"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6463
+#: scripts/scenario_43_the_omicron_plague.lua:6294
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "We added paypoint %i to your system which identifies our station. We may or "
 "may not be able to provide what you request depending on how busy we are "
 "fighting off Exuari."
-msgstr ""
-"We added paypoint %i to your system which identifies our station. We may or "
-"may not be able to provide what you request depending on how busy we are "
-"fighting off Exuari."
+msgstr "We added paypoint %i to your system which identifies our station. We may or may not be able to provide what you request depending on how busy we are fighting off Exuari."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6473
+#: scripts/scenario_43_the_omicron_plague.lua:6304
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "We are in sector %s. We may or may not be able to provide what you request "
 "depending on how busy we are fighting off Exuari."
-msgstr ""
-"We are in sector %s. We may or may not be able to provide what you request "
-"depending on how busy we are fighting off Exuari."
+msgstr "We are in sector %s. We may or may not be able to provide what you request depending on how busy we are fighting off Exuari."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6486
+#: scripts/scenario_43_the_omicron_plague.lua:6317
 msgctxt "mission3th-comms"
 msgid "Sounds bad. Do you need help?"
 msgstr "Sounds bad. Do you need help?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6492
+#: scripts/scenario_43_the_omicron_plague.lua:6323
 msgctxt "mission3th-comms"
 msgid ""
 "We welcome any help you might provide. It would facilitate our survival."
-msgstr ""
-"We welcome any help you might provide. It would facilitate our survival."
+msgstr "We welcome any help you might provide. It would facilitate our survival."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6498
+#: scripts/scenario_43_the_omicron_plague.lua:6329
 msgctxt "mission3th-comms"
 msgid "Could you provide us with your location?"
 msgstr "Could you provide us with your location?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6505
+#: scripts/scenario_43_the_omicron_plague.lua:6336
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "You mean %s did not tell you where to find us?"
 msgstr "You mean %s did not tell you where to find us?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6514
+#: scripts/scenario_43_the_omicron_plague.lua:6345
 msgctxt "mission3th-comms"
 msgid "They did, but we prefer greater precision"
 msgstr "They did, but we prefer greater precision"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6527
+#: scripts/scenario_43_the_omicron_plague.lua:6358
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "We added waypoint %i to your system for our station. Your timely arrival "
 "would be greatly appreciated."
-msgstr ""
-"We added waypoint %i to your system for our station. Your timely arrival "
-"would be greatly appreciated."
+msgstr "We added waypoint %i to your system for our station. Your timely arrival would be greatly appreciated."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6539
+#: scripts/scenario_43_the_omicron_plague.lua:6370
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "%s provided a bearing, but we prefer greater precision"
 msgstr "%s provided a bearing, but we prefer greater precision"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6548
+#: scripts/scenario_43_the_omicron_plague.lua:6379
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "We are in sector %s. Your timely arrival would be greatly appreciated."
 msgstr "We are in sector %s. Your timely arrival would be greatly appreciated."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6565
+#: scripts/scenario_43_the_omicron_plague.lua:6396
 msgctxt "mission3th-comms"
 msgid "Your information is correct"
 msgstr "Your information is correct"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6570
+#: scripts/scenario_43_the_omicron_plague.lua:6401
 msgctxt "mission3th-comms"
 msgid "That's great news. We've got some pesky Exuari in the area."
 msgstr "That's great news. We've got some pesky Exuari in the area."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6576
+#: scripts/scenario_43_the_omicron_plague.lua:6407
 msgctxt "mission3th-comms"
 msgid "Let me guess, you want our help with the Exuari?"
 msgstr "Let me guess, you want our help with the Exuari?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6583
+#: scripts/scenario_43_the_omicron_plague.lua:6414
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Got it in one. We're in sector %s. Please don't dawdle"
 msgstr "Got it in one. We're in sector %s. Please don't dawdle"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6591
+#: scripts/scenario_43_the_omicron_plague.lua:6422
 msgctxt "mission3th-comms"
 msgid "They're everywhere"
 msgstr "They're everywhere"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6596
+#: scripts/scenario_43_the_omicron_plague.lua:6427
 msgctxt "mission3th-comms"
 msgid ""
 "This batch is in our back yard. If you're going to be in the neighborhood "
 "already, could you help us out?"
-msgstr ""
-"This batch is in our back yard. If you're going to be in the neighbourhood "
-"already, could you help us out?"
+msgstr "This batch is in our back yard. If you're going to be in the neighbourhood already, could you help us out?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6600
+#: scripts/scenario_43_the_omicron_plague.lua:6431
 msgctxt "mission3th-comms"
 msgid "Sure"
 msgstr "Sure"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6606
+#: scripts/scenario_43_the_omicron_plague.lua:6437
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Great. We're in sector %s"
 msgstr "Great. We're in sector %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6618
+#: scripts/scenario_43_the_omicron_plague.lua:6449
 msgctxt "mission3th-comms"
 msgid "We're really only coming to get medical research"
 msgstr "We're really only coming to get medical research"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6622
+#: scripts/scenario_43_the_omicron_plague.lua:6453
 msgctxt "mission3th-comms"
 msgid "Understood."
 msgstr "Understood."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6631
+#: scripts/scenario_43_the_omicron_plague.lua:6462
 msgctxt "mission3th-comms"
 msgid "Identify your sector and we'll help"
 msgstr "Identify your sector and we'll help"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6638
+#: scripts/scenario_43_the_omicron_plague.lua:6469
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Fair enough. We're in sector %s"
 msgstr "Fair enough. We're in sector %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6649
+#: scripts/scenario_43_the_omicron_plague.lua:6480
 msgctxt "mission3th-comms"
 msgid "We might be. Why do you ask?"
 msgstr "We might be. Why do you ask?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6654
+#: scripts/scenario_43_the_omicron_plague.lua:6485
 msgctxt "mission3th-comms"
 msgid ""
 "Well, we've observed some Exuari headed our way. We don't think they're "
 "making a courtesy call"
-msgstr ""
-"Well, we've observed some Exuari headed our way. We don't think they're "
-"making a courtesy call"
+msgstr "Well, we've observed some Exuari headed our way. We don't think they're making a courtesy call"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6660
+#: scripts/scenario_43_the_omicron_plague.lua:6491
 msgctxt "mission3th-comms"
 msgid "They never do. Would you like our help?"
 msgstr "They never do. Would you like our help?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6667
+#: scripts/scenario_43_the_omicron_plague.lua:6498
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Yes, please. We're in sector %s"
 msgstr "Yes, please. We're in sector %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6676
+#: scripts/scenario_43_the_omicron_plague.lua:6507
 msgctxt "mission3th-comms"
 msgid "Where exactly is 'your way?'"
 msgstr "Where exactly is 'your way?'"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6682
+#: scripts/scenario_43_the_omicron_plague.lua:6513
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "Our station is located in sector %s. We hope to see you soon."
 msgstr "Our station is located in sector %s. We hope to see you soon."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6692
+#: scripts/scenario_43_the_omicron_plague.lua:6523
 msgctxt "mission3th-comms"
 msgid "We'd like to help, but we're having a hard time finding you"
 msgstr "We'd like to help, but we're having a hard time finding you"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6699
+#: scripts/scenario_43_the_omicron_plague.lua:6530
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "We're in sector %s. Please hurry, the Exuari look dangerous."
 msgstr "We're in sector %s. Please hurry, the Exuari look dangerous."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6710
+#: scripts/scenario_43_the_omicron_plague.lua:6541
 msgctxt "mission3th-comms"
 msgid "Technically, our mission does not cover protection from Exuari"
 msgstr "Technically, our mission does not cover protection from Exuari"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6713
+#: scripts/scenario_43_the_omicron_plague.lua:6544
 msgctxt "mission3th-comms"
 msgid "Drat"
 msgstr "Drat"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6720
+#: scripts/scenario_43_the_omicron_plague.lua:6551
 msgctxt "mission3th-comms"
 msgid "Where are you located?"
 msgstr "Where are you located?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6725
+#: scripts/scenario_43_the_omicron_plague.lua:6556
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "We are in sector %s. Please hurry, the Exuari are approaching."
 msgstr "We are in sector %s. Please hurry, the Exuari are approaching."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6732
+#: scripts/scenario_43_the_omicron_plague.lua:6563
 msgctxt "mission3th-comms"
 msgid "We are glad you contacted us"
 msgstr "We are glad you contacted us"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6737
+#: scripts/scenario_43_the_omicron_plague.lua:6568
 msgctxt "mission3th-comms"
 msgid "Coincidentally, we are glad to be in contact with you, too."
 msgstr "Coincidentally, we are glad to be in contact with you, too."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6740
+#: scripts/scenario_43_the_omicron_plague.lua:6571
 msgctxt "mission3th-comms"
 msgid "Why is that?"
 msgstr "Why is that?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6745
+#: scripts/scenario_43_the_omicron_plague.lua:6576
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "We are in need of some assistance with Exuari that are approaching our "
 "station, %s."
-msgstr ""
-"We are in need of some assistance with Exuari that are approaching our "
-"station, %s."
+msgstr "We are in need of some assistance with Exuari that are approaching our station, %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6750
+#: scripts/scenario_43_the_omicron_plague.lua:6581
 msgctxt "mission3th-comms"
 msgid "We can help"
 msgstr "We can help"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6754
+#: scripts/scenario_43_the_omicron_plague.lua:6585
 msgctxt "mission3th-comms"
 msgid "That's so good to hear. You may want to hurry, though."
 msgstr "That's so good to hear. You may want to hurry, though."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6758
+#: scripts/scenario_43_the_omicron_plague.lua:6589
 msgctxt "mission3th-comms"
 msgid "Why the rush?"
 msgstr "Why the rush?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6765
+#: scripts/scenario_43_the_omicron_plague.lua:6596
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "The Exuari! They're getting closer! Please come to us in sector %s as soon "
 "as you can."
-msgstr ""
-"The Exuari! They're getting closer! Please come to us in sector %s as soon "
-"as you can."
+msgstr "The Exuari! They're getting closer! Please come to us in sector %s as soon as you can."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6778
+#: scripts/scenario_43_the_omicron_plague.lua:6609
 #, lua-format
 msgctxt "mission3th-comms"
 msgid ""
 "The Exuari! They're getting closer! I'm adding waypoint %i into your system "
 "for our station. Please get here as soon as you can."
-msgstr ""
-"The Exuari! They're getting closer! I'm adding waypoint %i into your system "
-"for our station. Please get here as soon as you can."
+msgstr "The Exuari! They're getting closer! I'm adding waypoint %i into your system for our station. Please get here as soon as you can."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6791
-#: scripts/scenario_43_the_omicron_plague.lua:6812
-#: scripts/scenario_43_the_omicron_plague.lua:6834
-#: scripts/scenario_43_the_omicron_plague.lua:6855
+#: scripts/scenario_43_the_omicron_plague.lua:6622
+#: scripts/scenario_43_the_omicron_plague.lua:6643
+#: scripts/scenario_43_the_omicron_plague.lua:6665
+#: scripts/scenario_43_the_omicron_plague.lua:6686
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "In what sector is %s located?"
 msgstr "In what sector is %s located?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:6800
-#: scripts/scenario_43_the_omicron_plague.lua:6821
-#: scripts/scenario_43_the_omicron_plague.lua:6843
-#: scripts/scenario_43_the_omicron_plague.lua:6864
+#: scripts/scenario_43_the_omicron_plague.lua:6631
+#: scripts/scenario_43_the_omicron_plague.lua:6652
+#: scripts/scenario_43_the_omicron_plague.lua:6674
+#: scripts/scenario_43_the_omicron_plague.lua:6695
 #, lua-format
 msgctxt "mission3th-comms"
 msgid "%s is located in sector %s."
 msgstr "%s is located in sector %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:6922
+#: scripts/scenario_43_the_omicron_plague.lua:6753
 msgctxt "msgGM"
 msgid "Empty Template pool: fix excludes or other criteria"
 msgstr "Empty Template pool: fix excludes or other criteria"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7045
+#: scripts/scenario_43_the_omicron_plague.lua:6876
 msgctxt "scienceDB"
 msgid ""
 "The Farco models are evolutionary changes to the Phobos T3. In the case of "
 "the Farco 3, the beams are longer and faster and the shields are slightly "
 "stronger."
-msgstr ""
-"The Farco models are evolutionary changes to the Phobos T3. In the case of "
-"the Farco 3, the beams are longer and faster and the shields are slightly "
-"stronger."
+msgstr "The Farco models are evolutionary changes to the Phobos T3. In the case of the Farco 3, the beams are longer and faster and the shields are slightly stronger."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7082
+#: scripts/scenario_43_the_omicron_plague.lua:6913
 msgctxt "scienceDB"
 msgid ""
 "The Farco models are evolutionary changes to the Phobos T3. In the case of "
 "the Farco 5, the tubes load faster and the shields are slightly stronger."
-msgstr ""
-"The Farco models are evolutionary changes to the Phobos T3. In the case of "
-"the Farco 5, the tubes load faster and the shields are slightly stronger."
+msgstr "The Farco models are evolutionary changes to the Phobos T3. In the case of the Farco 5, the tubes load faster and the shields are slightly stronger."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7121
+#: scripts/scenario_43_the_omicron_plague.lua:6952
 msgctxt "scienceDB"
 msgid ""
 "The Farco models are evolutionary changes to the Phobos T3. In the case of "
 "the Farco 8, the beams are longer and faster, the tubes load faster and the "
 "shields are stronger."
-msgstr ""
-"The Farco models are evolutionary changes to the Phobos T3. In the case of "
-"the Farco 8, the beams are longer and faster, the tubes load faster and the "
-"shields are stronger."
+msgstr "The Farco models are evolutionary changes to the Phobos T3. In the case of the Farco 8, the beams are longer and faster, the tubes load faster and the shields are stronger."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7160
+#: scripts/scenario_43_the_omicron_plague.lua:6991
 msgctxt "scienceDB"
 msgid ""
 "The Farco models are evolutionary changes to the Phobos T3. In the case of "
 "the Farco 11, the maneuver speed is faster, the beams are longer and faster, "
 "there's an added longer sniping beam and the shields are stronger."
-msgstr ""
-"The Farco models are evolutionary changes to the Phobos T3. In the case of "
-"the Farco 11, the manoeuvre speed is faster, the beams are longer and "
-"faster, there's an added longer sniping beam and the shields are stronger."
+msgstr "The Farco models are evolutionary changes to the Phobos T3. In the case of the Farco 11, the manoeuvre speed is faster, the beams are longer and faster, there's an added longer sniping beam and the shields are stronger."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7205
+#: scripts/scenario_43_the_omicron_plague.lua:7036
 msgctxt "scienceDB"
 msgid ""
 "The Farco models are evolutionary changes to the Phobos T3. In the case of "
 "the Farco 13, the maneuver speed is faster, the beams are longer and faster, "
 "there's an added longer sniping beam, the tubes load faster, there are more "
 "missiles and the shields are stronger."
-msgstr ""
-"The Farco models are evolutionary changes to the Phobos T3. In the case of "
-"the Farco 13, the manoeuvre speed is faster, the beams are longer and "
-"faster, there's an added longer sniping beam, the tubes load faster, there "
-"are more missiles and the shields are stronger."
+msgstr "The Farco models are evolutionary changes to the Phobos T3. In the case of the Farco 13, the manoeuvre speed is faster, the beams are longer and faster, there's an added longer sniping beam, the tubes load faster, there are more missiles and the shields are stronger."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7252
+#: scripts/scenario_43_the_omicron_plague.lua:7083
 msgctxt "scienceDB"
 msgid ""
 "The Whirlwind, another heavy artillery cruiser, takes the Storm and adds "
 "tubes and missiles. It's as if the Storm swallowed a Pirahna and grew gills. "
 "Expect to see missiles, lots of missiles"
-msgstr ""
-"The Whirlwind, another heavy artillery cruiser, takes the Storm and adds "
-"tubes and missiles. It's as if the Storm swallowed a Pirahna and grew gills. "
-"Expect to see missiles, lots of missiles"
+msgstr "The Whirlwind, another heavy artillery cruiser, takes the Storm and adds tubes and missiles. It's as if the Storm swallowed a Pirahna and grew gills. Expect to see missiles, lots of missiles"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7296
+#: scripts/scenario_43_the_omicron_plague.lua:7127
 msgctxt "scienceDB"
 msgid ""
 "The Phobos R2 model is very similar to the Phobos T3. It's got a faster turn "
 "speed, but only one missile tube"
-msgstr ""
-"The Phobos R2 model is very similar to the Phobos T3. It's got a faster turn "
-"speed, but only one missile tube"
+msgstr "The Phobos R2 model is very similar to the Phobos T3. It's got a faster turn speed, but only one missile tube"
+
+#: scripts/scenario_43_the_omicron_plague.lua:7164
+msgctxt "scienceDB"
+msgid ""
+"The MV52 Hornet is very similar to the MT52 and MU52 models. The beam does "
+"more damage than both of the other Hornet models, it's max impulse speed is "
+"faster than both of the other Hornet models, it turns faster than the MT52, "
+"but slower than the MU52"
+msgstr "The MV52 Hornet is very similar to the MT52 and MU52 models. The beam does more damage than both of the other Hornet models, it's max impulse speed is faster than both of the other Hornet models, it turns faster than the MT52, but slower than the MU52"
+
+#: scripts/scenario_43_the_omicron_plague.lua:7195
+msgctxt "scienceDB"
+msgid ""
+"Enterprising designers published this design specification based on salvaged "
+"Ktlitan Fighters. Comparatively, it's got beams that cycle faster, but the "
+"hull is a bit weaker."
+msgstr "Enterprising designers published this design specification based on salvaged Ktlitan Fighters. Comparatively, it's got beams that cycle faster, but the hull is a bit weaker."
+
+#: scripts/scenario_43_the_omicron_plague.lua:7226
+msgctxt "scienceDB"
+msgid ""
+"Enterprising designers published this design specification based on salvaged "
+"Ktlitan Fighters. Comparatively, it's got beams that are stronger and that "
+"cycle faster, but the hull is weaker."
+msgstr "Enterprising designers published this design specification based on salvaged Ktlitan Fighters. Comparatively, it's got beams that are stronger and that cycle faster, but the hull is weaker."
+
+#: scripts/scenario_43_the_omicron_plague.lua:7261
+msgctxt "scienceDB"
+msgid ""
+"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
+"warp drives to them to produce the Waddle 5"
+msgstr "Conversions R Us purchased a number of Adder MK 5 ships at auction and added warp drives to them to produce the Waddle 5"
+
+#: scripts/scenario_43_the_omicron_plague.lua:7298
+msgctxt "scienceDB"
+msgid ""
+"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
+"jump drives to them to produce the Jade 5"
+msgstr "Conversions R Us purchased a number of Adder MK 5 ships at auction and added jump drives to them to produce the Jade 5"
 
 #: scripts/scenario_43_the_omicron_plague.lua:7333
 msgctxt "scienceDB"
 msgid ""
-"The MV52 Hornet is very similar to the MT52 and MU52 models. The beam does "
-"more damage than both of the other Hornet models, it's max impulse speed is "
-"faster than both of the other Hornet models, it turns faster than the MT52, "
-"but slower than the MU52"
-msgstr ""
-"The MV52 Hornet is very similar to the MT52 and MU52 models. The beam does "
-"more damage than both of the other Hornet models, it's max impulse speed is "
-"faster than both of the other Hornet models, it turns faster than the MT52, "
-"but slower than the MU52"
-
-#: scripts/scenario_43_the_omicron_plague.lua:7364
-msgctxt "scienceDB"
-msgid ""
-"Enterprising designers published this design specification based on salvaged "
-"Ktlitan Fighters. Comparatively, it's got beams that cycle faster, but the "
-"hull is a bit weaker."
-msgstr ""
-"Enterprising designers published this design specification based on salvaged "
-"Ktlitan Fighters. Comparatively, it's got beams that cycle faster, but the "
-"hull is a bit weaker."
-
-#: scripts/scenario_43_the_omicron_plague.lua:7395
-msgctxt "scienceDB"
-msgid ""
-"Enterprising designers published this design specification based on salvaged "
-"Ktlitan Fighters. Comparatively, it's got beams that are stronger and that "
-"cycle faster, but the hull is weaker."
-msgstr ""
-"Enterprising designers published this design specification based on salvaged "
-"Ktlitan Fighters. Comparatively, it's got beams that are stronger and that "
-"cycle faster, but the hull is weaker."
-
-#: scripts/scenario_43_the_omicron_plague.lua:7430
-msgctxt "scienceDB"
-msgid ""
-"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
-"warp drives to them to produce the Waddle 5"
-msgstr ""
-"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
-"warp drives to them to produce the Waddle 5"
-
-#: scripts/scenario_43_the_omicron_plague.lua:7467
-msgctxt "scienceDB"
-msgid ""
-"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
-"jump drives to them to produce the Jade 5"
-msgstr ""
-"Conversions R Us purchased a number of Adder MK 5 ships at auction and added "
-"jump drives to them to produce the Jade 5"
-
-#: scripts/scenario_43_the_omicron_plague.lua:7502
-msgctxt "scienceDB"
-msgid ""
 "The light drone was pieced together from scavenged parts of various damaged "
 "Ktlitan drones. Compared to the Ktlitan drone, the lite drone has a weaker "
 "hull, and a weaker beam, but a faster turn and impulse speed"
-msgstr ""
-"The light drone was pieced together from scavenged parts of various damaged "
-"Ktlitan drones. Compared to the Ktlitan drone, the lite drone has a weaker "
-"hull, and a weaker beam, but a faster turn and impulse speed"
+msgstr "The light drone was pieced together from scavenged parts of various damaged Ktlitan drones. Compared to the Ktlitan drone, the lite drone has a weaker hull, and a weaker beam, but a faster turn and impulse speed"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7534
+#: scripts/scenario_43_the_omicron_plague.lua:7365
 msgctxt "scienceDB"
 msgid ""
 "The heavy drone has a stronger hull and a stronger beam than the normal "
 "Ktlitan Drone, but it also moves slower"
-msgstr ""
-"The heavy drone has a stronger hull and a stronger beam than the normal "
-"Ktlitan Drone, but it also moves slower"
+msgstr "The heavy drone has a stronger hull and a stronger beam than the normal Ktlitan Drone, but it also moves slower"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7572
+#: scripts/scenario_43_the_omicron_plague.lua:7403
 msgctxt "scienceDB"
 msgid ""
 "The Jacket Drone is a Ktlitan Drone with a shield. It's also slightly slower "
 "and has a slightly weaker beam due to the energy requirements of the added "
 "shield"
-msgstr ""
-"The Jacket Drone is a Ktlitan Drone with a shield. It's also slightly slower "
-"and has a slightly weaker beam due to the energy requirements of the added "
-"shield"
+msgstr "The Jacket Drone is a Ktlitan Drone with a shield. It's also slightly slower and has a slightly weaker beam due to the energy requirements of the added shield"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7609
+#: scripts/scenario_43_the_omicron_plague.lua:7440
 msgctxt "scienceDB"
 msgid ""
 "The WZ-Lindworm is essentially the stock WX-Lindworm with more HVLIs, more "
 "homing missiles and added nukes. They had to remove some of the armor to get "
 "the additional missiles to fit, so the hull is weaker. Also, the WZ turns a "
 "little more slowly than the WX. This little bomber packs quite a whallop."
-msgstr ""
-"The WZ-Lindworm is essentially the stock WX-Lindworm with more HVLIs, more "
-"homing missiles and added nukes. They had to remove some of the armour to "
-"get the additional missiles to fit, so the hull is weaker. Also, the WZ "
-"turns a little more slowly than the WX. This little bomber packs quite a "
-"whallop."
+msgstr "The WZ-Lindworm is essentially the stock WX-Lindworm with more HVLIs, more homing missiles and added nukes. They had to remove some of the armour to get the additional missiles to fit, so the hull is weaker. Also, the WZ turns a little more slowly than the WX. This little bomber packs quite a whallop."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7662
+#: scripts/scenario_43_the_omicron_plague.lua:7493
 msgctxt "scienceDB"
 msgid ""
 "Loosely based on the Piranha F12 model, the Tempest adds four more broadside "
 "tubes (two on each side), more HVLIs, more Homing missiles and 8 Nukes. The "
 "Tempest can strike fear into the hearts of your enemies. Get yourself one "
 "today!"
-msgstr ""
-"Loosely based on the Piranha F12 model, the Tempest adds four more broadside "
-"tubes (two on each side), more HVLIs, more Homing missiles and 8 Nukes. The "
-"Tempest can strike fear into the hearts of your enemies. Get yourself one "
-"today!"
+msgstr "Loosely based on the Piranha F12 model, the Tempest adds four more broadside tubes (two on each side), more HVLIs, more Homing missiles and 8 Nukes. The Tempest can strike fear into the hearts of your enemies. Get yourself one today!"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7727
+#: scripts/scenario_43_the_omicron_plague.lua:7558
 msgctxt "scienceDB"
 msgid ""
 "The Enforcer is a highly modified Blockade Runner. A warp drive was added "
 "and impulse engines boosted along with turning speed. Three missile tubes "
 "were added to shoot homing missiles, large ones straight ahead. Stronger "
 "shields and hull. Removed rear facing beams and strengthened front beams."
-msgstr ""
-"The Enforcer is a highly modified Blockade Runner. A warp drive was added "
-"and impulse engines boosted along with turning speed. Three missile tubes "
-"were added to shoot homing missiles, large ones straight ahead. Stronger "
-"shields and hull. Removed rear facing beams and strengthened front beams."
+msgstr "The Enforcer is a highly modified Blockade Runner. A warp drive was added and impulse engines boosted along with turning speed. Three missile tubes were added to shoot homing missiles, large ones straight ahead. Stronger shields and hull. Removed rear facing beams and strengthened front beams."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7796
+#: scripts/scenario_43_the_omicron_plague.lua:7627
 msgctxt "scienceDB"
 msgid ""
 "The Predator is a significantly improved Piranha F8. Stronger shields and "
 "hull, faster impulse and turning speeds, a jump drive, beam weapons, eight "
 "missile tubes pointing in six directions and a large number of homing "
 "missiles to shoot."
-msgstr ""
-"The Predator is a significantly improved Piranha F8. Stronger shields and "
-"hull, faster impulse and turning speeds, a jump drive, beam weapons, eight "
-"missile tubes pointing in six directions and a large number of homing "
-"missiles to shoot."
+msgstr "The Predator is a significantly improved Piranha F8. Stronger shields and hull, faster impulse and turning speeds, a jump drive, beam weapons, eight missile tubes pointing in six directions and a large number of homing missiles to shoot."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7849
+#: scripts/scenario_43_the_omicron_plague.lua:7680
 msgctxt "scienceDB"
 msgid ""
 "The Atlantis Y42 improves on the Atlantis X23 with stronger shields, faster "
 "impulse and turn speeds, an extra beam in back and a larger missile stock"
-msgstr ""
-"The Atlantis Y42 improves on the Atlantis X23 with stronger shields, faster "
-"impulse and turn speeds, an extra beam in back and a larger missile stock"
+msgstr "The Atlantis Y42 improves on the Atlantis X23 with stronger shields, faster impulse and turn speeds, an extra beam in back and a larger missile stock"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7897
+#: scripts/scenario_43_the_omicron_plague.lua:7728
 msgctxt "scienceDB"
 msgid ""
 "The Starhammer V recognizes common modifications made in the field to the "
 "Starhammer II: stronger shields, faster impulse and turning speeds, "
 "additional rear beam and more missiles to shoot. These changes make the "
 "Starhammer V a force to be reckoned with."
-msgstr ""
-"The Starhammer V recognises common modifications made in the field to the "
-"Starhammer II: stronger shields, faster impulse and turning speeds, "
-"additional rear beam and more missiles to shoot. These changes make the "
-"Starhammer V a force to be reckoned with."
+msgstr "The Starhammer V recognises common modifications made in the field to the Starhammer II: stronger shields, faster impulse and turning speeds, additional rear beam and more missiles to shoot. These changes make the Starhammer V a force to be reckoned with."
 
-#: scripts/scenario_43_the_omicron_plague.lua:7950
+#: scripts/scenario_43_the_omicron_plague.lua:7781
 msgctxt "scienceDB"
 msgid ""
 "The Tyr is the shipyard's answer to admiral Konstatz' casual statement that "
@@ -1784,98 +1555,71 @@ msgid ""
 "on the Battlestation by fitting the Tyr with more than twice the impulse "
 "speed and more than six times the turn speed. They threw in stronger shields "
 "and hull and wider beam coverage just to show that they could"
-msgstr ""
-"The Tyr is the shipyard's answer to admiral Konstatz' casual statement that "
-"the Battlestation model was too slow to be effective. The shipyards improved "
-"on the Battlestation by fitting the Tyr with more than twice the impulse "
-"speed and more than six times the turn speed. They threw in stronger shields "
-"and hull and wider beam coverage just to show that they could"
+msgstr "The Tyr is the shipyard's answer to admiral Konstatz' casual statement that the Battlestation model was too slow to be effective. The shipyards improved on the Battlestation by fitting the Tyr with more than twice the impulse speed and more than six times the turn speed. They threw in stronger shields and hull and wider beam coverage just to show that they could"
 
-#: scripts/scenario_43_the_omicron_plague.lua:7981
+#: scripts/scenario_43_the_omicron_plague.lua:7812
 msgctxt "scienceDB"
 msgid ""
 "The Gnat is a nimbler version of the Ktlitan Drone. It's got half the hull, "
 "but it moves and turns faster"
-msgstr ""
-"The Gnat is a nimbler version of the Ktlitan Drone. It's got half the hull, "
-"but it moves and turns faster"
+msgstr "The Gnat is a nimbler version of the Ktlitan Drone. It's got half the hull, but it moves and turns faster"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8021
+#: scripts/scenario_43_the_omicron_plague.lua:7852
 msgctxt "scienceDB"
 msgid ""
 "The Cucaracha is a quick ship built around the Tug model with heavy shields "
 "and a heavy beam designed to be difficult to squash"
-msgstr ""
-"The Cucaracha is a quick ship built around the Tug model with heavy shields "
-"and a heavy beam designed to be difficult to squash"
+msgstr "The Cucaracha is a quick ship built around the Tug model with heavy shields and a heavy beam designed to be difficult to squash"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8061
+#: scripts/scenario_43_the_omicron_plague.lua:7892
 msgctxt "scienceDB"
 msgid ""
 "The designers of the Starhammer III took the Starhammer II and added a rear "
 "facing beam, enlarged one of the missile tubes and added more missiles to "
 "fire"
-msgstr ""
-"The designers of the Starhammer III took the Starhammer II and added a rear "
-"facing beam, enlarged one of the missile tubes and added more missiles to "
-"fire"
+msgstr "The designers of the Starhammer III took the Starhammer II and added a rear facing beam, enlarged one of the missile tubes and added more missiles to fire"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8109
+#: scripts/scenario_43_the_omicron_plague.lua:7940
 msgctxt "scienceDB"
 msgid ""
 "The K2 Breaker designers took the Ktlitan Breaker and beefed up the hull, "
 "added two bracketing tubes, enlarged the center tube and added more missiles "
 "to shoot. Should be good for a couple of enemy ships"
-msgstr ""
-"The K2 Breaker designers took the Ktlitan Breaker and beefed up the hull, "
-"added two bracketing tubes, enlarged the centre tube and added more missiles "
-"to shoot. Should be good for a couple of enemy ships"
+msgstr "The K2 Breaker designers took the Ktlitan Breaker and beefed up the hull, added two bracketing tubes, enlarged the centre tube and added more missiles to shoot. Should be good for a couple of enemy ships"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8164
+#: scripts/scenario_43_the_omicron_plague.lua:7995
 msgctxt "scienceDB"
 msgid ""
 "The Hurricane is designed to jump in and shower the target with missiles. It "
 "is based on the Piranha F8, but with a jump drive, five more tubes in "
 "various directions and sizes and lots more missiles to shoot"
-msgstr ""
-"The Hurricane is designed to jump in and shower the target with missiles. It "
-"is based on the Piranha F8, but with a jump drive, five more tubes in "
-"various directions and sizes and lots more missiles to shoot"
+msgstr "The Hurricane is designed to jump in and shower the target with missiles. It is based on the Piranha F8, but with a jump drive, five more tubes in various directions and sizes and lots more missiles to shoot"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8210
+#: scripts/scenario_43_the_omicron_plague.lua:8041
 msgctxt "scienceDB"
 msgid ""
 "The Phobos T4 makes some simple improvements on the Phobos T3: faster "
 "maneuver, stronger front shields, though weaker rear shields and longer and "
 "faster beam weapons"
-msgstr ""
-"The Phobos T4 makes some simple improvements on the Phobos T3: faster "
-"manoeuvre, stronger front shields, though weaker rear shields and longer and "
-"faster beam weapons"
+msgstr "The Phobos T4 makes some simple improvements on the Phobos T3: faster manoeuvre, stronger front shields, though weaker rear shields and longer and faster beam weapons"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8292
+#: scripts/scenario_43_the_omicron_plague.lua:8123
 msgctxt "scienceDB"
 msgid ""
 "Small, medium and large scale transport ships. These are the working ships "
 "that keep commerce going in any sector. They may carry personnel, goods, "
 "cargo, equipment, garbage, fuel, research material, etc."
-msgstr ""
-"Small, medium and large scale transport ships. These are the working ships "
-"that keep commerce going in any sector. They may carry personnel, goods, "
-"cargo, equipment, garbage, fuel, research material, etc."
+msgstr "Small, medium and large scale transport ships. These are the working ships that keep commerce going in any sector. They may carry personnel, goods, cargo, equipment, garbage, fuel, research material, etc."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8363
+#: scripts/scenario_43_the_omicron_plague.lua:8194
 msgctxt "scienceDB"
 msgid ""
 "The Service Jonque is a modified Equipment Jump Freighter 4. It's designed "
 "to carry spare parts and equipment as well as the necessary repair personnel "
 "to where it's needed to repair stations and ships"
-msgstr ""
-"The Service Jonque is a modified Equipment Jump Freighter 4. It's designed "
-"to carry spare parts and equipment as well as the necessary repair personnel "
-"to where it's needed to repair stations and ships"
+msgstr "The Service Jonque is a modified Equipment Jump Freighter 4. It's designed to carry spare parts and equipment as well as the necessary repair personnel to where it's needed to repair stations and ships"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8656
+#: scripts/scenario_43_the_omicron_plague.lua:8487
 #, lua-format
 msgctxt "mission1st-incCall"
 msgid ""
@@ -1886,28 +1630,21 @@ msgid ""
 "\n"
 "Please ensure the safe arrival of freighter %s at %s. Looks like the Exuari "
 "might attack them."
-msgstr ""
-"To: %s\n"
-"From: %s\n"
-"\n"
-"Greetings %s,\n"
-"\n"
-"Please ensure the safe arrival of freighter %s at %s. Looks like the Exuari "
-"might attack them."
+msgstr "To: %s\nFrom: %s\n\nGreetings %s,\n\nPlease ensure the safe arrival of freighter %s at %s. Looks like the Exuari might attack them."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8673
-#: scripts/scenario_43_the_omicron_plague.lua:8792
+#: scripts/scenario_43_the_omicron_plague.lua:8504
+#: scripts/scenario_43_the_omicron_plague.lua:8623
 msgctxt "msgMainscreen"
 msgid "The freighter blew up"
 msgstr "The freighter blew up"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8677
-#: scripts/scenario_43_the_omicron_plague.lua:8787
+#: scripts/scenario_43_the_omicron_plague.lua:8508
+#: scripts/scenario_43_the_omicron_plague.lua:8618
 msgctxt "msgMainscreen"
 msgid "Regional headquarters blew up"
 msgstr "Regional headquarters blew up"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8697
+#: scripts/scenario_43_the_omicron_plague.lua:8528
 #, lua-format
 msgctxt "incCall"
 msgid ""
@@ -1919,216 +1656,193 @@ msgid ""
 "Our engines just conked out and the only person we have that can fix them is "
 "too sick to work on them. Can you send over one of you repair crew to help "
 "us, please?"
-msgstr ""
-"To: %s\n"
-"From: %s\n"
-"\n"
-"%s,\n"
-"\n"
-"Our engines just conked out and the only person we have that can fix them is "
-"too sick to work on them. Can you send over one of you repair crew to help "
-"us, please?"
+msgstr "To: %s\nFrom: %s\n\n%s,\n\nOur engines just conked out and the only person we have that can fix them is too sick to work on them. Can you send over one of you repair crew to help us, please?"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8711
+#: scripts/scenario_43_the_omicron_plague.lua:8542
 msgctxt "crewTransfer-buttonEngineer"
 msgid "Send Repair Crew"
 msgstr "Send Repair Crew"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8725
+#: scripts/scenario_43_the_omicron_plague.lua:8556
 msgctxt "crewTransfer-buttonEngineer+"
 msgid "Send Repair Crew"
 msgstr "Send Repair Crew"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8739
+#: scripts/scenario_43_the_omicron_plague.lua:8570
 msgctxt "crewTransfer-buttonDamageControl"
 msgid "Send Repair Crew"
 msgstr "Send Repair Crew"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8776
+#: scripts/scenario_43_the_omicron_plague.lua:8607
 #, lua-format
 msgctxt "shipLog"
 msgid "The engines on %s have been repaired"
 msgstr "The engines on %s have been repaired"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8811
+#: scripts/scenario_43_the_omicron_plague.lua:8642
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid ""
 "We cannot transport a repair crew member from %s while the shields are up."
-msgstr ""
-"We cannot transport a repair crew member from %s while the shields are up."
+msgstr "We cannot transport a repair crew member from %s while the shields are up."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8824
+#: scripts/scenario_43_the_omicron_plague.lua:8655
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid ""
 "We cannot transport a repair crew member from %s while the shields are up."
-msgstr ""
-"We cannot transport a repair crew member from %s while the shields are up."
+msgstr "We cannot transport a repair crew member from %s while the shields are up."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8844
+#: scripts/scenario_43_the_omicron_plague.lua:8675
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid "%s is moving too fast to transport a repair crew member from %s."
 msgstr "%s is moving too fast to transport a repair crew member from %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8858
+#: scripts/scenario_43_the_omicron_plague.lua:8689
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid "%s is moving too fast to transport a repair crew member from %s."
 msgstr "%s is moving too fast to transport a repair crew member from %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:8873
+#: scripts/scenario_43_the_omicron_plague.lua:8704
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid "Repair crew member retrieved from %s"
 msgstr "Repair crew member retrieved from %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8886
+#: scripts/scenario_43_the_omicron_plague.lua:8717
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid "Repair crew member retrieved from %s"
 msgstr "Repair crew member retrieved from %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8912
-#: scripts/scenario_43_the_omicron_plague.lua:9170
+#: scripts/scenario_43_the_omicron_plague.lua:8743
+#: scripts/scenario_43_the_omicron_plague.lua:9001
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid ""
 "%s is too far from %s to transport a repair crew member. Functional "
 "transport may occur at or under 3 units"
-msgstr ""
-"%s is too far from %s to transport a repair crew member. Functional "
-"transport may occur at or under 3 units"
+msgstr "%s is too far from %s to transport a repair crew member. Functional transport may occur at or under 3 units"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8925
-#: scripts/scenario_43_the_omicron_plague.lua:9183
+#: scripts/scenario_43_the_omicron_plague.lua:8756
+#: scripts/scenario_43_the_omicron_plague.lua:9014
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid ""
 "%s is too far from %s to transport a repair crew member. Functional "
 "transport may occur at or under 3 units"
-msgstr ""
-"%s is too far from %s to transport a repair crew member. Functional "
-"transport may occur at or under 3 units"
+msgstr "%s is too far from %s to transport a repair crew member. Functional transport may occur at or under 3 units"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8941
+#: scripts/scenario_43_the_omicron_plague.lua:8772
 msgctxt "repairs-msgEngineer"
 msgid "Estimated time remaining on repairs: "
 msgstr "Estimated time remaining on repairs: "
 
-#: scripts/scenario_43_the_omicron_plague.lua:8945
+#: scripts/scenario_43_the_omicron_plague.lua:8776
 #, lua-format
 msgctxt "repairs-msgEngineer"
 msgid "%s %i seconds"
 msgstr "%s %i seconds"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8952
+#: scripts/scenario_43_the_omicron_plague.lua:8783
 #, lua-format
 msgctxt "repairs-msgEngineer"
 msgid "%s %i minutes and %i seconds"
 msgstr "%s %i minutes and %i seconds"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8959
+#: scripts/scenario_43_the_omicron_plague.lua:8790
 #, lua-format
 msgctxt "repairs-msgEngineer"
 msgid "%s %i minute and %i seconds"
 msgstr "%s %i minute and %i seconds"
 
-#: scripts/scenario_43_the_omicron_plague.lua:8973
-#: scripts/scenario_43_the_omicron_plague.lua:8987
+#: scripts/scenario_43_the_omicron_plague.lua:8804
+#: scripts/scenario_43_the_omicron_plague.lua:8818
 #, lua-format
 msgctxt "repairs-msgEngineer"
 msgid ""
 "[Repair Crewmember on %s]\n"
 "We're not done with engine repairs on %s yet.\n"
 "%s."
-msgstr ""
-"[Repair Crewmember on %s]\n"
-"We're not done with engine repairs on %s yet.\n"
-"%s."
+msgstr "[Repair Crewmember on %s]\nWe're not done with engine repairs on %s yet.\n%s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9009
+#: scripts/scenario_43_the_omicron_plague.lua:8840
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid ""
 "We cannot transport a repair crew member to %s while the shields are up."
-msgstr ""
-"We cannot transport a repair crew member to %s while the shields are up."
+msgstr "We cannot transport a repair crew member to %s while the shields are up."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9022
+#: scripts/scenario_43_the_omicron_plague.lua:8853
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid ""
 "We cannot transport a repair crew member to %s while the shields are up."
-msgstr ""
-"We cannot transport a repair crew member to %s while the shields are up."
+msgstr "We cannot transport a repair crew member to %s while the shields are up."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9041
+#: scripts/scenario_43_the_omicron_plague.lua:8872
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid "%s is moving too fast to transport a repair crew member to %s."
 msgstr "%s is moving too fast to transport a repair crew member to %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9054
+#: scripts/scenario_43_the_omicron_plague.lua:8885
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid "%s is moving too fast to transport a repair crew member to %s."
 msgstr "%s is moving too fast to transport a repair crew member to %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9071
+#: scripts/scenario_43_the_omicron_plague.lua:8902
 #, lua-format
 msgctxt "crewTransfer-shipLog"
 msgid ""
 "%s has transported one of her repair crew to %s. They report that the "
 "engines should be fixed in a minute or two."
-msgstr ""
-"%s has transported one of her repair crew to %s. They report that the "
-"engines should be fixed in a minute or two."
+msgstr "%s has transported one of her repair crew to %s. They report that the engines should be fixed in a minute or two."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9094
+#: scripts/scenario_43_the_omicron_plague.lua:8925
 msgctxt "crewTransfer-buttonEngineer"
 msgid "Get Repair Crew"
 msgstr "Get Repair Crew"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9108
-#: scripts/scenario_43_the_omicron_plague.lua:9122
+#: scripts/scenario_43_the_omicron_plague.lua:8939
+#: scripts/scenario_43_the_omicron_plague.lua:8953
 msgctxt "crewTransfer-buttonEngineer+"
 msgid "Get Repair Crew"
 msgstr "Get Repair Crew"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9139
+#: scripts/scenario_43_the_omicron_plague.lua:8970
 #, lua-format
 msgctxt "crewTransfer-msgEngineer"
 msgid ""
 "We don't have any repair crew to send over to %s. We might get one from %s"
-msgstr ""
-"We don't have any repair crew to send over to %s. We might get one from %s"
+msgstr "We don't have any repair crew to send over to %s. We might get one from %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9153
+#: scripts/scenario_43_the_omicron_plague.lua:8984
 #, lua-format
 msgctxt "crewTransfer-msgEngineer+"
 msgid ""
 "We don't have any repair crew to send over to %s. We might get one from %s"
-msgstr ""
-"We don't have any repair crew to send over to %s. We might get one from %s"
+msgstr "We don't have any repair crew to send over to %s. We might get one from %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9195
+#: scripts/scenario_43_the_omicron_plague.lua:9026
 msgctxt "mission1st-comms"
 msgid "unloading cargo"
 msgstr "unloading cargo"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9197
+#: scripts/scenario_43_the_omicron_plague.lua:9028
 msgctxt "mission1st-comms"
 msgid "picking up cargo"
 msgstr "picking up cargo"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9199
+#: scripts/scenario_43_the_omicron_plague.lua:9030
 msgctxt "mission1st-comms"
 msgid "disembarking passengers"
 msgstr "disembarking passengers"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9208
+#: scripts/scenario_43_the_omicron_plague.lua:9039
 #, lua-format
 msgctxt "mission1st-incCall"
 msgid ""
@@ -2138,117 +1852,105 @@ msgid ""
 "Hello %s,\n"
 "\n"
 "Freighter %s has safely docked and is %s. Thanks for your assistance."
-msgstr ""
-"To: %s\n"
-"From: %s\n"
-"\n"
-"Hello %s,\n"
-"\n"
-"Freighter %s has safely docked and is %s. Thanks for your assistance."
+msgstr "To: %s\nFrom: %s\n\nHello %s,\n\nFreighter %s has safely docked and is %s. Thanks for your assistance."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9224
-#: scripts/scenario_43_the_omicron_plague.lua:9345
+#: scripts/scenario_43_the_omicron_plague.lua:9055
+#: scripts/scenario_43_the_omicron_plague.lua:9176
 #, lua-format
 msgctxt "orders-comms"
 msgid "Protect station %s and other friendly stations and ships"
 msgstr "Protect station %s and other friendly stations and ships"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9260
+#: scripts/scenario_43_the_omicron_plague.lua:9091
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
 "Gather medical details and possible treatment from %s in roughly direction "
 "%i and return to %s"
-msgstr ""
-"Gather medical details and possible treatment from %s in roughly direction "
-"%i and return to %s"
+msgstr "Gather medical details and possible treatment from %s in roughly direction %i and return to %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9290
+#: scripts/scenario_43_the_omicron_plague.lua:9121
 msgctxt "msgMainscreen"
 msgid "Fargalli died. Omicron plague destroyed humanity"
 msgstr "Fargalli died. Omicron plague destroyed humanity"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9296
+#: scripts/scenario_43_the_omicron_plague.lua:9127
 msgctxt "-tabRelay&Operations"
 msgid "Ensign Death"
 msgstr "Ensign Death"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9299
-#: scripts/scenario_43_the_omicron_plague.lua:9514
+#: scripts/scenario_43_the_omicron_plague.lua:9130
+#: scripts/scenario_43_the_omicron_plague.lua:9345
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i"
 msgstr "%s %i"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9305
-#: scripts/scenario_43_the_omicron_plague.lua:9520
+#: scripts/scenario_43_the_omicron_plague.lua:9136
+#: scripts/scenario_43_the_omicron_plague.lua:9351
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i:%.2i"
 msgstr "%s %i:%.2i"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9332
-#: scripts/scenario_43_the_omicron_plague.lua:9366
+#: scripts/scenario_43_the_omicron_plague.lua:9163
+#: scripts/scenario_43_the_omicron_plague.lua:9197
 msgctxt "msgMainscreen"
 msgid "HQ destroyed. Omicron plague destroyed humanity"
 msgstr "HQ destroyed. Omicron plague destroyed humanity"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9359
+#: scripts/scenario_43_the_omicron_plague.lua:9190
 msgctxt "msgMainscreen"
 msgid "Station destroyed. Omicron plague destroyed humanity"
 msgstr "Station destroyed. Omicron plague destroyed humanity"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9482
+#: scripts/scenario_43_the_omicron_plague.lua:9313
 #, lua-format
 msgctxt "orders-comms"
 msgid "Destroy Exuari Omicron plague research station in roughly direction %i"
 msgstr "Destroy Exuari Omicron plague research station in roughly direction %i"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9505
+#: scripts/scenario_43_the_omicron_plague.lua:9336
 msgctxt "msgMainscreen"
 msgid "The Exuari deployed the Omicron plague. Humanity destroyed"
 msgstr "The Exuari deployed the Omicron plague. Humanity destroyed"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9511
+#: scripts/scenario_43_the_omicron_plague.lua:9342
 msgctxt "-tabRelay&Operations"
 msgid "Omicron Broadcast"
 msgstr "Omicron Broadcast"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9557
+#: scripts/scenario_43_the_omicron_plague.lua:9388
 #, lua-format
 msgctxt "shipLog"
 msgid ""
 "[%s] Our analysis of your routine ship telemetry indicates that you passed "
 "the Exuari plague station, %s."
-msgstr ""
-"[%s] Our analysis of your routine ship telemetry indicates that you passed "
-"the Exuari plague station, %s."
+msgstr "[%s] Our analysis of your routine ship telemetry indicates that you passed the Exuari plague station, %s."
 
-#: scripts/scenario_43_the_omicron_plague.lua:9587
-#: scripts/scenario_43_the_omicron_plague.lua:9594
+#: scripts/scenario_43_the_omicron_plague.lua:9418
+#: scripts/scenario_43_the_omicron_plague.lua:9425
 msgctxt "msgMainscreen"
 msgid "Exuari Omicron plague station destroyed. Humanity saved"
 msgstr "Exuari Omicron plague station destroyed. Humanity saved"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9606
-#: scripts/scenario_43_the_omicron_plague.lua:9649
+#: scripts/scenario_43_the_omicron_plague.lua:9437
+#: scripts/scenario_43_the_omicron_plague.lua:9480
 msgctxt "msgMainscreen"
 msgid "Duration"
 msgstr "Duration"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9628
-#: scripts/scenario_43_the_omicron_plague.lua:9671
+#: scripts/scenario_43_the_omicron_plague.lua:9459
+#: scripts/scenario_43_the_omicron_plague.lua:9502
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
 "%s.\n"
 "Score: %i. %s"
-msgstr ""
-"%s.\n"
-"Score: %i. %s"
+msgstr "%s.\nScore: %i. %s"
 
-#: scripts/scenario_43_the_omicron_plague.lua:9634
-#: scripts/scenario_43_the_omicron_plague.lua:9677
+#: scripts/scenario_43_the_omicron_plague.lua:9465
+#: scripts/scenario_43_the_omicron_plague.lua:9508
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "%s. Score: %i. %s"

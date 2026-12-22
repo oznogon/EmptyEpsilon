@@ -211,131 +211,131 @@ msgctxt "Murphy"
 msgid "Random factors are more against you"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:283
+#: scripts/scenario_40_defender_hunter.lua:284
 msgctxt "gossip-comms"
 msgid ""
 "I hear the head of operations has a thing for his administrative assistant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:290
+#: scripts/scenario_40_defender_hunter.lua:291
 msgctxt "gossip-comms"
 msgid "My mining friends tell me Krak or Kruk is about to strike it rich"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:297
+#: scripts/scenario_40_defender_hunter.lua:298
 msgctxt "gossip-comms"
 msgid ""
 "Did you know you can usually hire replacement repair crew cheaper at "
 "friendly stations?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:304
+#: scripts/scenario_40_defender_hunter.lua:305
 msgctxt "gossip-comms"
 msgid ""
 "Under their uniforms, the Kraylors have an extra appendage. I wonder what "
 "they use it for"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:311
+#: scripts/scenario_40_defender_hunter.lua:312
 msgctxt "gossip-comms"
 msgid ""
 "The Kraylors may be human navy enemies, but they make some mighty fine BBQ "
 "Mynock"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:318
+#: scripts/scenario_40_defender_hunter.lua:319
 msgctxt "gossip-comms"
 msgid ""
 "The Kraylors and the Ktlitans may be nearing a cease fire from what I hear. "
 "That'd be bad news for us"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:325
+#: scripts/scenario_40_defender_hunter.lua:326
 msgctxt "gossip-comms"
 msgid ""
 "Docking bay 7 has interesting mind altering substances for sale, but they're "
 "monitored between 1900 and 2300"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:332
+#: scripts/scenario_40_defender_hunter.lua:333
 msgctxt "gossip-comms"
 msgid ""
 "Watch the sky tonight in quadrant J around 2243. It should be spectacular"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:339
+#: scripts/scenario_40_defender_hunter.lua:340
 msgctxt "gossip-comms"
 msgid ""
 "I think the shuttle pilot has a tame miniature Ktlitan caged in his "
 "quarters. Sometimes I hear it at night"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:346
+#: scripts/scenario_40_defender_hunter.lua:347
 msgctxt "gossip-comms"
 msgid ""
 "Did you hear the screaming chase in the corridors on level 4 last night? "
 "Three Kraylors were captured and put in the brig"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:353
+#: scripts/scenario_40_defender_hunter.lua:354
 msgctxt "gossip-comms"
 msgid ""
 "Rumor has it that the two Lichten brothers are on the verge of a new "
 "discovery. And it's not another wine flavor either"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1440
-#: scripts/scenario_40_defender_hunter.lua:1471
+#: scripts/scenario_40_defender_hunter.lua:1251
+#: scripts/scenario_40_defender_hunter.lua:1282
 msgctxt "buttonGM"
 msgid "Turn On Diagnostic"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1442
-#: scripts/scenario_40_defender_hunter.lua:1473
+#: scripts/scenario_40_defender_hunter.lua:1253
+#: scripts/scenario_40_defender_hunter.lua:1284
 msgctxt "buttonGM"
 msgid "Turn Off Diagnostic"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1452
-#: scripts/scenario_40_defender_hunter.lua:1483
+#: scripts/scenario_40_defender_hunter.lua:1263
+#: scripts/scenario_40_defender_hunter.lua:1294
 msgctxt "buttonGM"
 msgid "Delay normal to slow"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1454
-#: scripts/scenario_40_defender_hunter.lua:1485
+#: scripts/scenario_40_defender_hunter.lua:1265
+#: scripts/scenario_40_defender_hunter.lua:1296
 msgctxt "buttonGM"
 msgid "Delay slow to fast"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1456
-#: scripts/scenario_40_defender_hunter.lua:1487
+#: scripts/scenario_40_defender_hunter.lua:1267
+#: scripts/scenario_40_defender_hunter.lua:1298
 msgctxt "buttonGM"
 msgid "Delay fast to normal"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1499
+#: scripts/scenario_40_defender_hunter.lua:1310
 msgctxt "buttonGM"
 msgid "Spawn Enemies"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1803
+#: scripts/scenario_40_defender_hunter.lua:1614
 msgctxt "scienceDescription-planet"
 msgid "Lush planet with only mild seasonal variations"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:1814
+#: scripts/scenario_40_defender_hunter.lua:1625
 msgctxt "scienceDescription-station"
 msgid "Alderaan communications network hub"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2165
+#: scripts/scenario_40_defender_hunter.lua:1976
 #, lua-format
 msgctxt "defTelemetry-comms"
 msgid "Establish defensive system telemetry (%i rep)"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2177
+#: scripts/scenario_40_defender_hunter.lua:1988
 #, lua-format
 msgctxt "defTelemetry-comms"
 msgid ""
@@ -343,91 +343,91 @@ msgid ""
 "Damage should show on Relay when it occurs"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2185
-#: scripts/scenario_40_defender_hunter.lua:3960
+#: scripts/scenario_40_defender_hunter.lua:1996
+#: scripts/scenario_40_defender_hunter.lua:3771
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2188
-#: scripts/scenario_40_defender_hunter.lua:2258
-#: scripts/scenario_40_defender_hunter.lua:2528
-#: scripts/scenario_40_defender_hunter.lua:2566
-#: scripts/scenario_40_defender_hunter.lua:2570
-#: scripts/scenario_40_defender_hunter.lua:2573
-#: scripts/scenario_40_defender_hunter.lua:2611
-#: scripts/scenario_40_defender_hunter.lua:2652
-#: scripts/scenario_40_defender_hunter.lua:2656
+#: scripts/scenario_40_defender_hunter.lua:1999
+#: scripts/scenario_40_defender_hunter.lua:2069
+#: scripts/scenario_40_defender_hunter.lua:2339
+#: scripts/scenario_40_defender_hunter.lua:2377
+#: scripts/scenario_40_defender_hunter.lua:2381
+#: scripts/scenario_40_defender_hunter.lua:2384
+#: scripts/scenario_40_defender_hunter.lua:2422
+#: scripts/scenario_40_defender_hunter.lua:2463
+#: scripts/scenario_40_defender_hunter.lua:2467
+#: scripts/scenario_40_defender_hunter.lua:2470
+#: scripts/scenario_40_defender_hunter.lua:2507
+#: scripts/scenario_40_defender_hunter.lua:2549
+#: scripts/scenario_40_defender_hunter.lua:2553
+#: scripts/scenario_40_defender_hunter.lua:2557
+#: scripts/scenario_40_defender_hunter.lua:2581
+#: scripts/scenario_40_defender_hunter.lua:2621
 #: scripts/scenario_40_defender_hunter.lua:2659
-#: scripts/scenario_40_defender_hunter.lua:2696
-#: scripts/scenario_40_defender_hunter.lua:2738
-#: scripts/scenario_40_defender_hunter.lua:2742
-#: scripts/scenario_40_defender_hunter.lua:2746
-#: scripts/scenario_40_defender_hunter.lua:2770
-#: scripts/scenario_40_defender_hunter.lua:2810
-#: scripts/scenario_40_defender_hunter.lua:2848
-#: scripts/scenario_40_defender_hunter.lua:2852
-#: scripts/scenario_40_defender_hunter.lua:2855
-#: scripts/scenario_40_defender_hunter.lua:2895
-#: scripts/scenario_40_defender_hunter.lua:3019
-#: scripts/scenario_40_defender_hunter.lua:3062
-#: scripts/scenario_40_defender_hunter.lua:3065
-#: scripts/scenario_40_defender_hunter.lua:3104
-#: scripts/scenario_40_defender_hunter.lua:3107
-#: scripts/scenario_40_defender_hunter.lua:3157
-#: scripts/scenario_40_defender_hunter.lua:3160
-#: scripts/scenario_40_defender_hunter.lua:3202
-#: scripts/scenario_40_defender_hunter.lua:3276
-#: scripts/scenario_40_defender_hunter.lua:3614
-#: scripts/scenario_40_defender_hunter.lua:3652
-#: scripts/scenario_40_defender_hunter.lua:3676
-#: scripts/scenario_40_defender_hunter.lua:3688
-#: scripts/scenario_40_defender_hunter.lua:3756
-#: scripts/scenario_40_defender_hunter.lua:3775
-#: scripts/scenario_40_defender_hunter.lua:3790
-#: scripts/scenario_40_defender_hunter.lua:3835
-#: scripts/scenario_40_defender_hunter.lua:3839
-#: scripts/scenario_40_defender_hunter.lua:3873
-#: scripts/scenario_40_defender_hunter.lua:3937
-#: scripts/scenario_40_defender_hunter.lua:3965
-#: scripts/scenario_40_defender_hunter.lua:4022
-#: scripts/scenario_40_defender_hunter.lua:4077
-#: scripts/scenario_40_defender_hunter.lua:4140
+#: scripts/scenario_40_defender_hunter.lua:2663
+#: scripts/scenario_40_defender_hunter.lua:2666
+#: scripts/scenario_40_defender_hunter.lua:2706
+#: scripts/scenario_40_defender_hunter.lua:2830
+#: scripts/scenario_40_defender_hunter.lua:2873
+#: scripts/scenario_40_defender_hunter.lua:2876
+#: scripts/scenario_40_defender_hunter.lua:2915
+#: scripts/scenario_40_defender_hunter.lua:2918
+#: scripts/scenario_40_defender_hunter.lua:2968
+#: scripts/scenario_40_defender_hunter.lua:2971
+#: scripts/scenario_40_defender_hunter.lua:3013
+#: scripts/scenario_40_defender_hunter.lua:3087
+#: scripts/scenario_40_defender_hunter.lua:3425
+#: scripts/scenario_40_defender_hunter.lua:3463
+#: scripts/scenario_40_defender_hunter.lua:3487
+#: scripts/scenario_40_defender_hunter.lua:3499
+#: scripts/scenario_40_defender_hunter.lua:3567
+#: scripts/scenario_40_defender_hunter.lua:3586
+#: scripts/scenario_40_defender_hunter.lua:3601
+#: scripts/scenario_40_defender_hunter.lua:3646
+#: scripts/scenario_40_defender_hunter.lua:3650
+#: scripts/scenario_40_defender_hunter.lua:3684
+#: scripts/scenario_40_defender_hunter.lua:3748
+#: scripts/scenario_40_defender_hunter.lua:3776
+#: scripts/scenario_40_defender_hunter.lua:3833
+#: scripts/scenario_40_defender_hunter.lua:3888
+#: scripts/scenario_40_defender_hunter.lua:3951
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2212
+#: scripts/scenario_40_defender_hunter.lua:2023
 msgctxt "-comms"
 msgid "Provide cargo"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2214
+#: scripts/scenario_40_defender_hunter.lua:2025
 msgctxt "-comms"
 msgid "Do you have something for us?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2235
+#: scripts/scenario_40_defender_hunter.lua:2046
 msgctxt "upgrade-comms"
 msgid "Request promised information"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2240
+#: scripts/scenario_40_defender_hunter.lua:2051
 msgctxt "upgrade-comms"
 msgid "Remind me what information I promised"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2369
+#: scripts/scenario_40_defender_hunter.lua:2180
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2392
+#: scripts/scenario_40_defender_hunter.lua:2203
 #, lua-format
 msgctxt "trade-comms"
 msgid "Provide %s as requested"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2403
+#: scripts/scenario_40_defender_hunter.lua:2214
 msgctxt "trade-comms"
 msgid ""
 "Thanks, we really needed that.\n"
@@ -435,29 +435,29 @@ msgid ""
 "I have some information for you. Decide which one you want"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2407
+#: scripts/scenario_40_defender_hunter.lua:2218
 msgctxt "upgrade-comms"
 msgid "Ship maneuver upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2413
-#: scripts/scenario_40_defender_hunter.lua:2423
+#: scripts/scenario_40_defender_hunter.lua:2224
+#: scripts/scenario_40_defender_hunter.lua:2234
 msgctxt "upgrade-comms"
 msgid "Check back shortly and I'll tell you all about it"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2418
+#: scripts/scenario_40_defender_hunter.lua:2229
 msgctxt "intelligence-comms"
 msgid "Intelligence"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2433
+#: scripts/scenario_40_defender_hunter.lua:2244
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Give %s as requested"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2445
+#: scripts/scenario_40_defender_hunter.lua:2256
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -466,75 +466,75 @@ msgid ""
 "I have information for you. Decide which one you want"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2452
-#: scripts/scenario_40_defender_hunter.lua:2979
+#: scripts/scenario_40_defender_hunter.lua:2263
+#: scripts/scenario_40_defender_hunter.lua:2790
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Upgrade %s to auto-rotate"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2460
-#: scripts/scenario_40_defender_hunter.lua:2472
-#: scripts/scenario_40_defender_hunter.lua:2484
+#: scripts/scenario_40_defender_hunter.lua:2271
+#: scripts/scenario_40_defender_hunter.lua:2283
+#: scripts/scenario_40_defender_hunter.lua:2295
 msgctxt "upgrade-comms"
 msgid "Check back in a bit and I'll tell you all about it"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2466
+#: scripts/scenario_40_defender_hunter.lua:2277
 msgctxt "upgrade-comms"
 msgid "Upgrade beam weapon cycle time"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2478
-#: scripts/scenario_40_defender_hunter.lua:3169
+#: scripts/scenario_40_defender_hunter.lua:2289
+#: scripts/scenario_40_defender_hunter.lua:2980
 msgctxt "upgrade-comms"
 msgid "Upgrade hull damage capacity"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2496
+#: scripts/scenario_40_defender_hunter.lua:2307
 msgctxt "upgrade-comms"
 msgid "What about that maneuver upgrade information you promised?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2503
+#: scripts/scenario_40_defender_hunter.lua:2314
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
 "I hear %s can upgrade your maneuverability, but they need %s to do the job"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2514
+#: scripts/scenario_40_defender_hunter.lua:2325
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Where is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2520
-#: scripts/scenario_40_defender_hunter.lua:2802
+#: scripts/scenario_40_defender_hunter.lua:2331
+#: scripts/scenario_40_defender_hunter.lua:2613
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "%s is in sector %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2533
+#: scripts/scenario_40_defender_hunter.lua:2344
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Where might I find some %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2539
+#: scripts/scenario_40_defender_hunter.lua:2350
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "I think %s might have some"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2549
+#: scripts/scenario_40_defender_hunter.lua:2360
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "And where the heck is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2557
+#: scripts/scenario_40_defender_hunter.lua:2368
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -542,36 +542,36 @@ msgid ""
 "%s is in sector %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2579
+#: scripts/scenario_40_defender_hunter.lua:2390
 msgctxt "upgrade-comms"
 msgid "You mentioned a beam weapon cycle time upgrade..."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2583
+#: scripts/scenario_40_defender_hunter.lua:2394
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Station %s can do that for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2593
+#: scripts/scenario_40_defender_hunter.lua:2404
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "I've never heard of %s. Where is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2602
+#: scripts/scenario_40_defender_hunter.lua:2413
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "You haven't? I'm surprised. %s is in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2618
+#: scripts/scenario_40_defender_hunter.lua:2429
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Can you direct me to a station with %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2627
+#: scripts/scenario_40_defender_hunter.lua:2438
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -579,71 +579,71 @@ msgid ""
 "tasted"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2639
+#: scripts/scenario_40_defender_hunter.lua:2450
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Sounds tasty. Where is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2645
+#: scripts/scenario_40_defender_hunter.lua:2456
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "It's in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2665
+#: scripts/scenario_40_defender_hunter.lua:2476
 msgctxt "upgrade-comms"
 msgid "Where's that station rotation upgrade information?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2671
+#: scripts/scenario_40_defender_hunter.lua:2482
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "station %s has the technical knowledge but lacks the %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2682
+#: scripts/scenario_40_defender_hunter.lua:2493
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Where is station %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2688
+#: scripts/scenario_40_defender_hunter.lua:2499
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "%s is in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2702
+#: scripts/scenario_40_defender_hunter.lua:2513
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Where could I get %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2708
+#: scripts/scenario_40_defender_hunter.lua:2519
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "%s should have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2721
+#: scripts/scenario_40_defender_hunter.lua:2532
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Do you know where %s is located?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2730
+#: scripts/scenario_40_defender_hunter.lua:2541
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Yes, it's in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2754
+#: scripts/scenario_40_defender_hunter.lua:2565
 msgctxt "intelligence-comms"
 msgid "What about that intelligence information you promised?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2761
+#: scripts/scenario_40_defender_hunter.lua:2572
 #, lua-format
 msgctxt "intelligence-comms"
 msgid ""
@@ -652,93 +652,93 @@ msgid ""
 "bases are located. She's based on %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2767
-#: scripts/scenario_40_defender_hunter.lua:3038
+#: scripts/scenario_40_defender_hunter.lua:2578
+#: scripts/scenario_40_defender_hunter.lua:2849
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Talk with Marcy Sorenson on %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2778
+#: scripts/scenario_40_defender_hunter.lua:2589
 msgctxt "upgrade-comms"
 msgid "Remember, you promised some ship hull upgrade information?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2785
+#: scripts/scenario_40_defender_hunter.lua:2596
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Oh yes, %s can upgrade your hull, but they want %s to do the job"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2796
+#: scripts/scenario_40_defender_hunter.lua:2607
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "So, where is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2815
+#: scripts/scenario_40_defender_hunter.lua:2626
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Where could I find some %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2821
+#: scripts/scenario_40_defender_hunter.lua:2632
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "I think %s may have some"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2831
+#: scripts/scenario_40_defender_hunter.lua:2642
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "And just where is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2839
+#: scripts/scenario_40_defender_hunter.lua:2650
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "If you must know, %s is in sector %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2863
+#: scripts/scenario_40_defender_hunter.lua:2674
 msgctxt "upgrade-comms"
 msgid "Upgrade maneuverability"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2882
+#: scripts/scenario_40_defender_hunter.lua:2693
 msgctxt "upgrade-comms"
 msgid "Upgraded maneuverability"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2889
-#: scripts/scenario_40_defender_hunter.lua:3013
+#: scripts/scenario_40_defender_hunter.lua:2700
+#: scripts/scenario_40_defender_hunter.lua:2824
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "You need to bring some %s for the upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2905
+#: scripts/scenario_40_defender_hunter.lua:2716
 msgctxt "upgrade-comms"
 msgid "Upgrade beam cycle time"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2911
+#: scripts/scenario_40_defender_hunter.lua:2722
 msgctxt "upgrade-comms"
 msgid "Your ship type does not support a beam weapon upgrade."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2954
+#: scripts/scenario_40_defender_hunter.lua:2765
 msgctxt "upgrade-comms"
 msgid "Beam cycle time reduced by 20%"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:2962
+#: scripts/scenario_40_defender_hunter.lua:2773
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We require %s before we can upgrade your beam weapons"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3001
+#: scripts/scenario_40_defender_hunter.lua:2812
 #, lua-format
 msgctxt "upgrade-comms"
 msgid ""
@@ -746,120 +746,120 @@ msgid ""
 "%s. The auto-rotation has begun"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3027
+#: scripts/scenario_40_defender_hunter.lua:2838
 msgctxt "intelligence-comms"
 msgid "May I speak with Marcy Sorenson?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3033
+#: scripts/scenario_40_defender_hunter.lua:2844
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "She transferred to %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3043
+#: scripts/scenario_40_defender_hunter.lua:2854
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Where exactly is %s?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3049
+#: scripts/scenario_40_defender_hunter.lua:2860
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "%s is in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3057
+#: scripts/scenario_40_defender_hunter.lua:2868
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Talk with Marcy Sorenson on %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3068
-#: scripts/scenario_40_defender_hunter.lua:3118
+#: scripts/scenario_40_defender_hunter.lua:2879
+#: scripts/scenario_40_defender_hunter.lua:2929
 msgctxt "intelligence-comms"
 msgid "This is Marcy. Whatcha want?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3073
-#: scripts/scenario_40_defender_hunter.lua:3123
+#: scripts/scenario_40_defender_hunter.lua:2884
+#: scripts/scenario_40_defender_hunter.lua:2934
 msgctxt "intelligence-comms"
 msgid "Please tell me about the enemy bases found"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3090
+#: scripts/scenario_40_defender_hunter.lua:2901
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Sure. We found a couple of enemy stations in %s and %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3099
+#: scripts/scenario_40_defender_hunter.lua:2910
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Investigate enemy bases in %s and %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3115
+#: scripts/scenario_40_defender_hunter.lua:2926
 msgctxt "intelligence-comms"
 msgid "May I speak with Marcy Sorenson, please?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3141
+#: scripts/scenario_40_defender_hunter.lua:2952
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Sure. We found some enemy stations in %s, %s and %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3151
+#: scripts/scenario_40_defender_hunter.lua:2962
 #, lua-format
 msgctxt "intelligence-comms"
 msgid "Investigate enemy bases in %s, %s and %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3188
+#: scripts/scenario_40_defender_hunter.lua:2999
 msgctxt "upgrade-comms"
 msgid "Upgraded hull capacity for damage by 20%"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3196
+#: scripts/scenario_40_defender_hunter.lua:3007
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "We won't upgrade your hull until we have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3211
+#: scripts/scenario_40_defender_hunter.lua:3022
 msgctxt "Maria-comms"
 msgid "Offer gift on behalf of Maria Shrivner"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3265
+#: scripts/scenario_40_defender_hunter.lua:3076
 msgctxt "Maria-comms"
 msgid ""
 "Thanks. He's impressed with the gift to such a degree that he's speechless"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3272
+#: scripts/scenario_40_defender_hunter.lua:3083
 msgctxt "Maria-comms"
 msgid ""
 "I know this couple (or former couple). Only gold, platinum, dilithium, "
 "tritanium or cobolt will work as a gift"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3287
+#: scripts/scenario_40_defender_hunter.lua:3098
 msgctxt "upgradeOrders-comms"
 msgid "Get ship maneuver upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3290
-#: scripts/scenario_40_defender_hunter.lua:3338
-#: scripts/scenario_40_defender_hunter.lua:3347
+#: scripts/scenario_40_defender_hunter.lua:3101
+#: scripts/scenario_40_defender_hunter.lua:3149
+#: scripts/scenario_40_defender_hunter.lua:3158
 msgctxt "upgradeOrders-comms"
 msgid ""
 "\n"
 "Optional:\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3296
+#: scripts/scenario_40_defender_hunter.lua:3107
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -868,7 +868,7 @@ msgid ""
 "Get ship maneuver upgrade from %s for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3305
+#: scripts/scenario_40_defender_hunter.lua:3116
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -877,7 +877,7 @@ msgid ""
 "Get ship maneuver upgrade from %s in sector %s for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3315
+#: scripts/scenario_40_defender_hunter.lua:3126
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -887,7 +887,7 @@ msgid ""
 "    You might find %s at %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3327
+#: scripts/scenario_40_defender_hunter.lua:3138
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -897,25 +897,25 @@ msgid ""
 "    You might find %s at %s in sector %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3353
+#: scripts/scenario_40_defender_hunter.lua:3164
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Upgrade %s to rotate"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3365
+#: scripts/scenario_40_defender_hunter.lua:3176
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Upgrade %s to auto-rotate by taking %s to %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3377
+#: scripts/scenario_40_defender_hunter.lua:3188
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Upgrade %s to auto-rotate by taking %s to %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3390
+#: scripts/scenario_40_defender_hunter.lua:3201
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -923,7 +923,7 @@ msgid ""
 "    %s may have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3405
+#: scripts/scenario_40_defender_hunter.lua:3216
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -931,24 +931,24 @@ msgid ""
 "    %s in %s may have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3418
+#: scripts/scenario_40_defender_hunter.lua:3229
 msgctxt "upgradeOrders-comms"
 msgid "Get beam cycle time upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3428
+#: scripts/scenario_40_defender_hunter.lua:3239
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Get beam cycle time upgrade from %s for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3439
+#: scripts/scenario_40_defender_hunter.lua:3250
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Get beam cycle time upgrade from %s in %s for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3451
+#: scripts/scenario_40_defender_hunter.lua:3262
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -956,7 +956,7 @@ msgid ""
 "    You might find %s at %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3465
+#: scripts/scenario_40_defender_hunter.lua:3276
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -964,24 +964,24 @@ msgid ""
 "    You might find %s at %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3476
+#: scripts/scenario_40_defender_hunter.lua:3287
 msgctxt "upgradeOrders-comms"
 msgid "Get hull upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3486
+#: scripts/scenario_40_defender_hunter.lua:3297
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Get %s to upgrade hull for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3497
+#: scripts/scenario_40_defender_hunter.lua:3308
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Get %s in %s to upgrade hull for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3509
+#: scripts/scenario_40_defender_hunter.lua:3320
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -989,7 +989,7 @@ msgid ""
 "    %s might have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3523
+#: scripts/scenario_40_defender_hunter.lua:3334
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid ""
@@ -997,123 +997,123 @@ msgid ""
 "    %s in %s might have %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3640
-#: scripts/scenario_40_defender_hunter.lua:3946
+#: scripts/scenario_40_defender_hunter.lua:3451
+#: scripts/scenario_40_defender_hunter.lua:3757
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3642
+#: scripts/scenario_40_defender_hunter.lua:3453
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3644
+#: scripts/scenario_40_defender_hunter.lua:3455
 msgctxt "shipAssist-comms"
 msgid "Defend a waypoint"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3649
+#: scripts/scenario_40_defender_hunter.lua:3460
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3655
+#: scripts/scenario_40_defender_hunter.lua:3466
 msgctxt "shipAssist-comms"
 msgid "Which waypoint should we defend?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3660
+#: scripts/scenario_40_defender_hunter.lua:3471
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP %d"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3671
+#: scripts/scenario_40_defender_hunter.lua:3482
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at WP %d."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3683
+#: scripts/scenario_40_defender_hunter.lua:3494
 msgctxt "shipAssist-comms"
 msgid "Assist me"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3685
+#: scripts/scenario_40_defender_hunter.lua:3496
 msgctxt "shipAssist-comms"
 msgid "Heading toward you to assist."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3691
+#: scripts/scenario_40_defender_hunter.lua:3502
 msgctxt "shipAssist-comms"
 msgid "Report status"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3693
+#: scripts/scenario_40_defender_hunter.lua:3504
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3700
+#: scripts/scenario_40_defender_hunter.lua:3511
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3710
+#: scripts/scenario_40_defender_hunter.lua:3521
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3719
+#: scripts/scenario_40_defender_hunter.lua:3530
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Rear Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3730
+#: scripts/scenario_40_defender_hunter.lua:3541
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield %s: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3745
+#: scripts/scenario_40_defender_hunter.lua:3556
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s Missiles: %d/%d\n"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3764
+#: scripts/scenario_40_defender_hunter.lua:3575
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3770
+#: scripts/scenario_40_defender_hunter.lua:3581
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3786
+#: scripts/scenario_40_defender_hunter.lua:3597
 msgctxt "trade-comms"
 msgid "Yes?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3788
+#: scripts/scenario_40_defender_hunter.lua:3599
 msgctxt "trade-comms"
 msgid "Where are you headed?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3806
+#: scripts/scenario_40_defender_hunter.lua:3617
 msgctxt "trade-comms"
 msgid "Jettison cargo"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3812
+#: scripts/scenario_40_defender_hunter.lua:3623
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
@@ -1121,94 +1121,94 @@ msgid ""
 "What would you like to jettison?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3830
+#: scripts/scenario_40_defender_hunter.lua:3641
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3854
+#: scripts/scenario_40_defender_hunter.lua:3665
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3868
+#: scripts/scenario_40_defender_hunter.lua:3679
 #, lua-format
 msgctxt "trade-comms"
 msgid "Traded luxury for %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3894
-#: scripts/scenario_40_defender_hunter.lua:3981
-#: scripts/scenario_40_defender_hunter.lua:4036
-#: scripts/scenario_40_defender_hunter.lua:4099
+#: scripts/scenario_40_defender_hunter.lua:3705
+#: scripts/scenario_40_defender_hunter.lua:3792
+#: scripts/scenario_40_defender_hunter.lua:3847
+#: scripts/scenario_40_defender_hunter.lua:3910
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3923
+#: scripts/scenario_40_defender_hunter.lua:3734
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchased %s from %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3933
-#: scripts/scenario_40_defender_hunter.lua:4009
-#: scripts/scenario_40_defender_hunter.lua:4064
-#: scripts/scenario_40_defender_hunter.lua:4127
+#: scripts/scenario_40_defender_hunter.lua:3744
+#: scripts/scenario_40_defender_hunter.lua:3820
+#: scripts/scenario_40_defender_hunter.lua:3875
+#: scripts/scenario_40_defender_hunter.lua:3938
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3953
+#: scripts/scenario_40_defender_hunter.lua:3764
 #, lua-format
 msgctxt "trade-comms"
 msgid "Where are you headed? (cost: %f reputation)"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3990
-#: scripts/scenario_40_defender_hunter.lua:4045
-#: scripts/scenario_40_defender_hunter.lua:4108
+#: scripts/scenario_40_defender_hunter.lua:3801
+#: scripts/scenario_40_defender_hunter.lua:3856
+#: scripts/scenario_40_defender_hunter.lua:3919
 msgctxt "trade-comms"
 msgid "Insufficient cargo space for purchase"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:3997
-#: scripts/scenario_40_defender_hunter.lua:4052
-#: scripts/scenario_40_defender_hunter.lua:4115
+#: scripts/scenario_40_defender_hunter.lua:3808
+#: scripts/scenario_40_defender_hunter.lua:3863
+#: scripts/scenario_40_defender_hunter.lua:3926
 msgctxt "trade-comms"
 msgid "Insufficient inventory on freighter"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4018
-#: scripts/scenario_40_defender_hunter.lua:4073
-#: scripts/scenario_40_defender_hunter.lua:4136
+#: scripts/scenario_40_defender_hunter.lua:3829
+#: scripts/scenario_40_defender_hunter.lua:3884
+#: scripts/scenario_40_defender_hunter.lua:3947
 msgctxt "trade-comms"
 msgid "Purchased"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4085
+#: scripts/scenario_40_defender_hunter.lua:3896
 msgctxt "trade-comms"
 msgid "Why are you bothering me?"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4153
+#: scripts/scenario_40_defender_hunter.lua:3964
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4158
+#: scripts/scenario_40_defender_hunter.lua:3969
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4187
+#: scripts/scenario_40_defender_hunter.lua:3998
 #, lua-format
 msgctxt "goalAudio-shipLog"
 msgid ""
@@ -1216,30 +1216,30 @@ msgid ""
 "other requests as you see fit"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4194
+#: scripts/scenario_40_defender_hunter.lua:4005
 #, lua-format
 msgctxt "goal-comms"
 msgid "Protect %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4583
+#: scripts/scenario_40_defender_hunter.lua:4394
 #, lua-format
 msgctxt "intelligenceOrdersAudio-shipLog"
 msgid "[%s] We need some goods of type %s. Can you help? I hear %s has some"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4594
+#: scripts/scenario_40_defender_hunter.lua:4405
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid "Bring %s to %s. Possible source: %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4613
+#: scripts/scenario_40_defender_hunter.lua:4424
 msgctxt "upgrade-comms"
 msgid "Get ship maneuver upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4974
+#: scripts/scenario_40_defender_hunter.lua:4785
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1247,13 +1247,13 @@ msgid ""
 "bases and stop these incursions. Threat Assessment: %.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:4987
+#: scripts/scenario_40_defender_hunter.lua:4798
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid "Find enemy bases. Stop enemy incursions. TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5022
+#: scripts/scenario_40_defender_hunter.lua:4833
 #, lua-format
 msgctxt "intelligenceOrdersAudio-shipLog"
 msgid ""
@@ -1261,28 +1261,28 @@ msgid ""
 "that station and the Kraylor incursion will crumble. Threat Assessment: %.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5036
+#: scripts/scenario_40_defender_hunter.lua:4847
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid "Destroy enemy base with Prefect Ghalontor aboard. TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5080
+#: scripts/scenario_40_defender_hunter.lua:4891
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
 "Enemy base located in %s. Others expected nearby. Threat Assessment: %.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5094
+#: scripts/scenario_40_defender_hunter.lua:4905
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
 "Destroy enemy base possibly near %s with Prefect Ghalontor aboard. TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5139
-#: scripts/scenario_40_defender_hunter.lua:5199
+#: scripts/scenario_40_defender_hunter.lua:4950
+#: scripts/scenario_40_defender_hunter.lua:5010
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1290,7 +1290,7 @@ msgid ""
 "%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5153
+#: scripts/scenario_40_defender_hunter.lua:4964
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1298,7 +1298,7 @@ msgid ""
 "%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5213
+#: scripts/scenario_40_defender_hunter.lua:5024
 #, lua-format
 msgctxt "IntelligenceOrders-comms"
 msgid ""
@@ -1306,7 +1306,7 @@ msgid ""
 "TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5249
+#: scripts/scenario_40_defender_hunter.lua:5060
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1314,7 +1314,7 @@ msgid ""
 "%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5263
+#: scripts/scenario_40_defender_hunter.lua:5074
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1322,7 +1322,7 @@ msgid ""
 "aboard. TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5300
+#: scripts/scenario_40_defender_hunter.lua:5111
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid ""
@@ -1330,13 +1330,13 @@ msgid ""
 "Assessment: %.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5315
+#: scripts/scenario_40_defender_hunter.lua:5126
 #, lua-format
 msgctxt "intelligenceOrders-comms"
 msgid "Destroy enemy base %s in %s. TA:%.1f"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5425
+#: scripts/scenario_40_defender_hunter.lua:5236
 #, lua-format
 msgctxt "upgradeOrdersAudio-shipLog"
 msgid ""
@@ -1344,29 +1344,29 @@ msgid ""
 "have some"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5437
+#: scripts/scenario_40_defender_hunter.lua:5248
 #, lua-format
 msgctxt "upgradeOrders-comms"
 msgid "Bring %s to %s. Possible source: %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5456
+#: scripts/scenario_40_defender_hunter.lua:5267
 #, lua-format
 msgctxt "upgrade-comms"
 msgid "Upgrade %s to rotate"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5528
+#: scripts/scenario_40_defender_hunter.lua:5339
 msgctxt "upgrade-comms"
 msgid "Get beam cycle time upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5623
+#: scripts/scenario_40_defender_hunter.lua:5434
 msgctxt "upgrade-comms"
 msgid "Get hull upgrade"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5796
+#: scripts/scenario_40_defender_hunter.lua:5607
 #, lua-format
 msgctxt "PaulOrders-shiplog"
 msgid ""
@@ -1374,13 +1374,13 @@ msgid ""
 "Pick him and his equipment up at station %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5803
+#: scripts/scenario_40_defender_hunter.lua:5614
 #, lua-format
 msgctxt "PaulOrders-comms"
 msgid "Get Paul Straight at station %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5829
+#: scripts/scenario_40_defender_hunter.lua:5640
 #, lua-format
 msgctxt "PaulOrders-shiplog"
 msgid ""
@@ -1391,35 +1391,35 @@ msgid ""
 "final calibration. Please take me to within 20 units of %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5840
+#: scripts/scenario_40_defender_hunter.lua:5651
 #, lua-format
 msgctxt "PaulOrders-comms"
 msgid "Take Paul Straight to within 20U of %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5861
+#: scripts/scenario_40_defender_hunter.lua:5672
 msgctxt "Paul-shiplog"
 msgid "[Paul Straight] I've got my readings. Let me calibrate the transporter"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5872
+#: scripts/scenario_40_defender_hunter.lua:5683
 msgctxt "Paul-msgHelms"
 msgid "[Paul Straight] The ship is in range. I completed my scans. Thank you"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5883
+#: scripts/scenario_40_defender_hunter.lua:5694
 msgctxt "Paul-msgTactical"
 msgid "[Paul Straight] The ship is in range. I completed my scans. Thank you"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5898
-#: scripts/scenario_40_defender_hunter.lua:5946
-#: scripts/scenario_40_defender_hunter.lua:6011
+#: scripts/scenario_40_defender_hunter.lua:5709
+#: scripts/scenario_40_defender_hunter.lua:5757
+#: scripts/scenario_40_defender_hunter.lua:5822
 msgctxt "Paul-shiplog"
 msgid "[Paul Straight] It's too bad the station was destroyed"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5920
+#: scripts/scenario_40_defender_hunter.lua:5731
 #, lua-format
 msgctxt "PaulOrders-shiplog"
 msgid ""
@@ -1430,37 +1430,37 @@ msgid ""
 "intelligence and transmit it back. I'm ready to proceed"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5930
+#: scripts/scenario_40_defender_hunter.lua:5741
 #, lua-format
 msgctxt "PaulOrders-comms"
 msgid "Get ship within 2.5U of %s in %s to secretly transport Paul Straight"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5972
+#: scripts/scenario_40_defender_hunter.lua:5783
 #, lua-format
 msgctxt "Paul-msgScience"
 msgid "Paul Straight has transported aboard %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5986
+#: scripts/scenario_40_defender_hunter.lua:5797
 #, lua-format
 msgctxt "Paul-msgOperations"
 msgid "Paul Straight has transported aboard %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:5996
+#: scripts/scenario_40_defender_hunter.lua:5807
 #, lua-format
 msgctxt "Paul-comms"
 msgid "Await intelligence results from Paul Straight on %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6028
+#: scripts/scenario_40_defender_hunter.lua:5839
 msgctxt "Paul-comms"
 msgid ""
 "[Paul Straight] I discovered the location of the enemy bases in the area:"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6034
+#: scripts/scenario_40_defender_hunter.lua:5845
 #, lua-format
 msgctxt "Paul-comms"
 msgid ""
@@ -1468,25 +1468,25 @@ msgid ""
 "%s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6056
-#: scripts/scenario_40_defender_hunter.lua:6106
-#: scripts/scenario_40_defender_hunter.lua:6153
-#: scripts/scenario_40_defender_hunter.lua:6188
-#: scripts/scenario_40_defender_hunter.lua:6218
+#: scripts/scenario_40_defender_hunter.lua:5867
+#: scripts/scenario_40_defender_hunter.lua:5917
+#: scripts/scenario_40_defender_hunter.lua:5964
+#: scripts/scenario_40_defender_hunter.lua:5999
+#: scripts/scenario_40_defender_hunter.lua:6029
 msgctxt "Paul-msgScience"
 msgid "Lifesign telemetry from Paul Straight's equipment has ceased"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6067
-#: scripts/scenario_40_defender_hunter.lua:6117
-#: scripts/scenario_40_defender_hunter.lua:6164
-#: scripts/scenario_40_defender_hunter.lua:6199
-#: scripts/scenario_40_defender_hunter.lua:6229
+#: scripts/scenario_40_defender_hunter.lua:5878
+#: scripts/scenario_40_defender_hunter.lua:5928
+#: scripts/scenario_40_defender_hunter.lua:5975
+#: scripts/scenario_40_defender_hunter.lua:6010
+#: scripts/scenario_40_defender_hunter.lua:6040
 msgctxt "Paul-msgOperations"
 msgid "Lifesign telemetry from Paul Straight's equipment has ceased"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6086
+#: scripts/scenario_40_defender_hunter.lua:5897
 #, lua-format
 msgctxt "Paul-shipLog"
 msgid ""
@@ -1494,14 +1494,14 @@ msgid ""
 "coming..."
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6136
+#: scripts/scenario_40_defender_hunter.lua:5947
 msgctxt "Paul-incCall"
 msgid ""
 "We discovered your perfidious spy aboard our station. He will be executed "
 "for his treasonous activities"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6266
+#: scripts/scenario_40_defender_hunter.lua:6077
 #, lua-format
 msgctxt "HMSBounty-shipLog"
 msgid ""
@@ -1509,40 +1509,40 @@ msgid ""
 "Can you help? We are in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6273
+#: scripts/scenario_40_defender_hunter.lua:6084
 #, lua-format
 msgctxt "HMSBounty-comms"
 msgid "Help HMS Bounty in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6296
+#: scripts/scenario_40_defender_hunter.lua:6107
 msgctxt "HMSBounty-shipLog"
 msgid ""
 "[HMS Bounty] Please ask your engineer to transport a spare repair technician "
 "to help with repairs"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6306
+#: scripts/scenario_40_defender_hunter.lua:6117
 msgctxt "crewTransfer-buttonEngineer"
 msgid "Transport technician"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6318
+#: scripts/scenario_40_defender_hunter.lua:6129
 msgctxt "crewTransfer-buttonEngineer+"
 msgid "Transport technician"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6328
+#: scripts/scenario_40_defender_hunter.lua:6139
 msgctxt "HMSBounty-shipLog"
 msgid "HMS Bounty has been destroyed"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6352
+#: scripts/scenario_40_defender_hunter.lua:6163
 msgctxt "HMSBounty-shipLog"
 msgid "[HMS Bounty] Our engines have been repaired. We stand ready to assist"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6378
+#: scripts/scenario_40_defender_hunter.lua:6189
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1551,13 +1551,13 @@ msgid ""
 "can be found on station %s in sector %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6390
+#: scripts/scenario_40_defender_hunter.lua:6201
 #, lua-format
 msgctxt "MariaOrders-comms"
 msgid "Find shield expert at station %s in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6416
+#: scripts/scenario_40_defender_hunter.lua:6227
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1568,14 +1568,14 @@ msgid ""
 "job on a freighter %s which was last reported in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6427
-#: scripts/scenario_40_defender_hunter.lua:6456
+#: scripts/scenario_40_defender_hunter.lua:6238
+#: scripts/scenario_40_defender_hunter.lua:6267
 #, lua-format
 msgctxt "MariaOrders-comms"
 msgid "Meet transport %s last reported in %s to find Maria Shrivner"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6445
+#: scripts/scenario_40_defender_hunter.lua:6256
 #, lua-format
 msgctxt "Maria-shipLog"
 msgid ""
@@ -1584,14 +1584,14 @@ msgid ""
 "job on freighter %s which was last reported in %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6470
+#: scripts/scenario_40_defender_hunter.lua:6281
 #, lua-format
 msgctxt "Maria-shipLog"
 msgid ""
 "Station %s has been destroyed leaving no hints for shield upgrade followup"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6492
+#: scripts/scenario_40_defender_hunter.lua:6303
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1599,14 +1599,14 @@ msgid ""
 "I'll double %s's shield effectiveness"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6504
-#: scripts/scenario_40_defender_hunter.lua:6569
-#: scripts/scenario_40_defender_hunter.lua:6606
+#: scripts/scenario_40_defender_hunter.lua:6315
+#: scripts/scenario_40_defender_hunter.lua:6380
+#: scripts/scenario_40_defender_hunter.lua:6417
 msgctxt "MariaOrders-comms"
 msgid "Return to home base with Maria Shrivner to double shield capacity"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6524
+#: scripts/scenario_40_defender_hunter.lua:6335
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1615,7 +1615,7 @@ msgid ""
 "double %s's shield effectiveness"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6536
+#: scripts/scenario_40_defender_hunter.lua:6347
 #, lua-format
 msgctxt "MariaOrders-comms"
 msgid ""
@@ -1623,7 +1623,7 @@ msgid ""
 "Shrivner to %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6559
+#: scripts/scenario_40_defender_hunter.lua:6370
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1631,13 +1631,13 @@ msgid ""
 "Take me to %s and let's get those shields upgraded"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6584
+#: scripts/scenario_40_defender_hunter.lua:6395
 #, lua-format
 msgctxt "Maria-shipLog"
 msgid "We were just notified that station %s has been destroyed"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6595
+#: scripts/scenario_40_defender_hunter.lua:6406
 #, lua-format
 msgctxt "MariaOrdersAudio-shipLog"
 msgid ""
@@ -1646,7 +1646,7 @@ msgid ""
 "double %s's shield capacity"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6641
+#: scripts/scenario_40_defender_hunter.lua:6452
 #, lua-format
 msgctxt "MariaAudio-shipLog"
 msgid ""
@@ -1654,232 +1654,232 @@ msgid ""
 "up to their new capacity eventually"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6681
+#: scripts/scenario_40_defender_hunter.lua:6492
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "[%s] Our sensors detect enemies nearby"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6690
+#: scripts/scenario_40_defender_hunter.lua:6501
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid " - Type: %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6737
+#: scripts/scenario_40_defender_hunter.lua:6548
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "   Shield: %.1f%% (%.1f/%.1f) "
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6754
+#: scripts/scenario_40_defender_hunter.lua:6565
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "   Shield count: %i "
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6794
+#: scripts/scenario_40_defender_hunter.lua:6605
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "      Shield %i: %i%% (%.1f/%i) "
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6815
-#: scripts/scenario_40_defender_hunter.lua:6851
+#: scripts/scenario_40_defender_hunter.lua:6626
+#: scripts/scenario_40_defender_hunter.lua:6662
 msgctxt "helpfullWarning-shipLog"
 msgid "Station Status:"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6859
+#: scripts/scenario_40_defender_hunter.lua:6670
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "   Hull: %i%% (%.1f/%i)"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6910
+#: scripts/scenario_40_defender_hunter.lua:6721
 msgctxt "scienceDescription-artifact"
 msgid "sprightly unassuming object"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:6913
+#: scripts/scenario_40_defender_hunter.lua:6724
 msgctxt "scienceDescription-artifact"
 msgid "Object shows rapidly building energy"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7554
+#: scripts/scenario_40_defender_hunter.lua:7365
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7566
+#: scripts/scenario_40_defender_hunter.lua:7377
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7603
+#: scripts/scenario_40_defender_hunter.lua:7414
 msgctxt "coolant-msgEngineer"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7615
+#: scripts/scenario_40_defender_hunter.lua:7426
 msgctxt "coolant-msgEngineer+"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7664
+#: scripts/scenario_40_defender_hunter.lua:7475
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7675
+#: scripts/scenario_40_defender_hunter.lua:7486
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7702
+#: scripts/scenario_40_defender_hunter.lua:7513
 msgctxt "coolant-msgEngineer"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7713
+#: scripts/scenario_40_defender_hunter.lua:7524
 msgctxt "coolant-msgEngineer+"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7727
+#: scripts/scenario_40_defender_hunter.lua:7538
 msgctxt "damage-msgEngineer"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7737
+#: scripts/scenario_40_defender_hunter.lua:7548
 msgctxt "damage-msgEngineer+"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7747
+#: scripts/scenario_40_defender_hunter.lua:7558
 msgctxt "damage-msgRelay"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7757
+#: scripts/scenario_40_defender_hunter.lua:7568
 msgctxt "damage-msgOperations"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7769
+#: scripts/scenario_40_defender_hunter.lua:7580
 msgctxt "damage-msgEngineer"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7779
+#: scripts/scenario_40_defender_hunter.lua:7590
 msgctxt "damage-msgEngineer+"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7789
+#: scripts/scenario_40_defender_hunter.lua:7600
 msgctxt "damage-msgRelay"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7799
+#: scripts/scenario_40_defender_hunter.lua:7610
 msgctxt "damage-msgOperations"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7811
+#: scripts/scenario_40_defender_hunter.lua:7622
 msgctxt "damage-msgEngineer"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7821
+#: scripts/scenario_40_defender_hunter.lua:7632
 msgctxt "damage-msgEngineer+"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7829
+#: scripts/scenario_40_defender_hunter.lua:7640
 msgctxt "damage-msgScience"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7838
+#: scripts/scenario_40_defender_hunter.lua:7649
 msgctxt "damage-msgOperations"
 msgid "The scanners have been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7850
+#: scripts/scenario_40_defender_hunter.lua:7661
 msgctxt "damage-msgEngineer"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7860
+#: scripts/scenario_40_defender_hunter.lua:7671
 msgctxt "damage-msgEngineer+"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7868
+#: scripts/scenario_40_defender_hunter.lua:7679
 msgctxt "damage-msgHelms"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7877
+#: scripts/scenario_40_defender_hunter.lua:7688
 msgctxt "damage-msgTactical"
 msgid "Combat maneuver has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7889
+#: scripts/scenario_40_defender_hunter.lua:7700
 msgctxt "damage-msgEngineer"
 msgid "Self destruct system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7899
+#: scripts/scenario_40_defender_hunter.lua:7710
 msgctxt "damage-msgEngineer+"
 msgid "Self destruct system has been damaged"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7918
+#: scripts/scenario_40_defender_hunter.lua:7729
 msgctxt "coolant-buttonEngineer"
 msgid "Auto cool"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7930
+#: scripts/scenario_40_defender_hunter.lua:7741
 msgctxt "coolant-buttonEngineer"
 msgid "Manual cool"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7947
+#: scripts/scenario_40_defender_hunter.lua:7758
 msgctxt "coolant-buttonEngineer+"
 msgid "Auto cool"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7959
+#: scripts/scenario_40_defender_hunter.lua:7770
 msgctxt "coolant-buttonEngineer+"
 msgid "Manual cool"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:7987
+#: scripts/scenario_40_defender_hunter.lua:7798
 msgctxt "coolant-tabEngineer"
 msgid "Gathering Coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8014
+#: scripts/scenario_40_defender_hunter.lua:7825
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Deploying Collectors %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8020
+#: scripts/scenario_40_defender_hunter.lua:7831
 #, lua-format
 msgctxt "coolant-tabEngineer"
 msgid "Configuring Collectors %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8075
+#: scripts/scenario_40_defender_hunter.lua:7886
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Stations: %i\t survived: %i\t destroyed: %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8084
+#: scripts/scenario_40_defender_hunter.lua:7895
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1887,7 +1887,7 @@ msgid ""
 "Friendly Stations: %i\t survived: %i\t destroyed: %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8094
+#: scripts/scenario_40_defender_hunter.lua:7905
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1895,7 +1895,7 @@ msgid ""
 "Neutral Stations: %i\t survived: %i\t destroyed: %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8104
+#: scripts/scenario_40_defender_hunter.lua:7915
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1906,37 +1906,37 @@ msgid ""
 "Enemy Stations: %i\t survived: %i\t destroyed: %i"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8116
-#: scripts/scenario_40_defender_hunter.lua:8130
+#: scripts/scenario_40_defender_hunter.lua:7927
+#: scripts/scenario_40_defender_hunter.lua:7941
 msgctxt "msgMainscreen"
 msgid "Ensign"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8118
-#: scripts/scenario_40_defender_hunter.lua:8132
+#: scripts/scenario_40_defender_hunter.lua:7929
+#: scripts/scenario_40_defender_hunter.lua:7943
 msgctxt "msgMainscreen"
 msgid "Lieutenant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8120
-#: scripts/scenario_40_defender_hunter.lua:8134
+#: scripts/scenario_40_defender_hunter.lua:7931
+#: scripts/scenario_40_defender_hunter.lua:7945
 msgctxt "msgMainscreen"
 msgid "Commander"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8122
-#: scripts/scenario_40_defender_hunter.lua:8136
+#: scripts/scenario_40_defender_hunter.lua:7933
+#: scripts/scenario_40_defender_hunter.lua:7947
 msgctxt "msgMainscreen"
 msgid "Captain"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8124
-#: scripts/scenario_40_defender_hunter.lua:8138
+#: scripts/scenario_40_defender_hunter.lua:7935
+#: scripts/scenario_40_defender_hunter.lua:7949
 msgctxt "msgMainscreen"
 msgid "Admiral"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8127
+#: scripts/scenario_40_defender_hunter.lua:7938
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1944,7 +1944,7 @@ msgid ""
 "Earned rank:  %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8145
+#: scripts/scenario_40_defender_hunter.lua:7956
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1952,7 +1952,7 @@ msgid ""
 "Post Target Enemy Base Survival Rank: %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8152
+#: scripts/scenario_40_defender_hunter.lua:7963
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -1960,18 +1960,18 @@ msgid ""
 "Post Home Base Destruction Rank: %s"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8191
+#: scripts/scenario_40_defender_hunter.lua:8002
 #, lua-format
 msgctxt "homeStationHealth-tabRelay&Operations"
 msgid "%s %s:%i%% H:%i%%"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8290
+#: scripts/scenario_40_defender_hunter.lua:8101
 msgctxt "coolant-buttonEngineer"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_40_defender_hunter.lua:8304
+#: scripts/scenario_40_defender_hunter.lua:8115
 msgctxt "coolant-buttonEngineer+"
 msgid "Get Coolant"
 msgstr ""

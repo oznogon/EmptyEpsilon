@@ -1,49 +1,49 @@
-#: scripts/artifact_scenario_utility.lua:239
+#: scripts/artifact_scenario_utility.lua:241
 msgid "upgrade-button"
-msgstr ""
+msgstr "upgrade-button"
 
-#: scripts/artifact_scenario_utility.lua:252
+#: scripts/artifact_scenario_utility.lua:254
 msgid "upgrade-msg"
-msgstr ""
+msgstr "upgrade-msg"
 
-#: scripts/artifact_scenario_utility.lua:291
+#: scripts/artifact_scenario_utility.lua:293
 #, lua-format
 msgctxt "coolant-button"
 msgid "%s C. Pump"
-msgstr ""
+msgstr "%s C. Pump"
 
-#: scripts/artifact_scenario_utility.lua:304
+#: scripts/artifact_scenario_utility.lua:306
 #, lua-format
 msgctxt "coolant-msg"
 msgid "The %s coolant pump has been repaired"
-msgstr ""
+msgstr "The %s coolant pump has been repaired"
 
-#: scripts/artifact_scenario_utility.lua:865
+#: scripts/artifact_scenario_utility.lua:867
 #, lua-format
 msgctxt "artifactEffect-msg"
 msgid "The %s retrieved has repaired some hull damage"
-msgstr ""
+msgstr "The %s retrieved has repaired some hull damage"
 
-#: scripts/artifact_scenario_utility.lua:1234
+#: scripts/artifact_scenario_utility.lua:1236
 #, lua-format
 msgctxt "scienceDescription-artifact"
 msgid "Cargo (type: %s)"
-msgstr ""
+msgstr "Cargo (type: %s)"
 
-#: scripts/artifact_scenario_utility.lua:1262
+#: scripts/artifact_scenario_utility.lua:1264
 #, lua-format
 msgctxt "inventory-msg"
 msgid "One %s added to ship inventory"
-msgstr ""
+msgstr "One %s added to ship inventory"
 
-#: scripts/artifact_scenario_utility.lua:1279
+#: scripts/artifact_scenario_utility.lua:1281
 msgctxt "inventory-msg"
 msgid "No cargo space available. Cargo wasted"
-msgstr ""
+msgstr "No cargo space available. Cargo wasted"
 
-#: scripts/artifact_scenario_utility.lua:1297
+#: scripts/artifact_scenario_utility.lua:1299
 msgctxt "sabotage-msg"
 msgid ""
 "Booby trapped cargo container. Fortunately automated safety protocols "
 "transported the cargo container off the ship before too much damage was taken"
-msgstr ""
+msgstr "Booby trapped cargo container. Fortunately automated safety protocols transported the cargo container off the ship before too much damage was taken"

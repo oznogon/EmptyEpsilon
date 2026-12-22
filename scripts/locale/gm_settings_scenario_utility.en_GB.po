@@ -2,9 +2,9 @@
 #: scripts/gm_settings_scenario_utility.lua:58
 #, lua-format
 msgid "buttonGM"
-msgstr ""
+msgstr "buttonGM"
 
 #: scripts/gm_settings_scenario_utility.lua:48
 msgctxt "buttonGM"
 msgid "+Spawn Ship(s)"
-msgstr ""
+msgstr "+Spawn Ship(s)"

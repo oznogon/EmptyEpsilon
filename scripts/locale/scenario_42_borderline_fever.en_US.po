@@ -376,202 +376,202 @@ msgid ""
 "Based on Hathcock, faster impulse, warp, add mining tube, no nukes or EMPs"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:2977
+#: scripts/scenario_42_borderline_fever.lua:2818
 msgctxt "scienceDescription-planet"
 msgid "Mining and Gambling"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3018
+#: scripts/scenario_42_borderline_fever.lua:2859
 msgctxt "scienceDescription-planet"
 msgid "M class planet"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3146
+#: scripts/scenario_42_borderline_fever.lua:2987
 msgctxt "buttonGM"
 msgid "-From Debug"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3147
+#: scripts/scenario_42_borderline_fever.lua:2988
 msgctxt "buttonGM"
 msgid "always popup debug"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3150
+#: scripts/scenario_42_borderline_fever.lua:2991
 msgctxt "buttonGM"
 msgid "once popup debug"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3153
+#: scripts/scenario_42_borderline_fever.lua:2994
 msgctxt "buttonGM"
 msgid "never popup debug"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3172
+#: scripts/scenario_42_borderline_fever.lua:3013
 #, lua-format
 msgctxt "buttonGM"
 msgid "+Player ships %i/%i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3178
+#: scripts/scenario_42_borderline_fever.lua:3019
 msgctxt "buttonGM"
 msgid "+Set Time Limit"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3179
+#: scripts/scenario_42_borderline_fever.lua:3020
 msgctxt "buttonGM"
 msgid "+Show Player Info"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3180
+#: scripts/scenario_42_borderline_fever.lua:3021
 msgctxt "buttonGM"
 msgid "+debug"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3182
+#: scripts/scenario_42_borderline_fever.lua:3023
 msgctxt "buttonGM"
 msgid "Fixed->Random Names"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3195
+#: scripts/scenario_42_borderline_fever.lua:3036
 msgctxt "buttonGM"
 msgid "Random->Fixed Names"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3205
+#: scripts/scenario_42_borderline_fever.lua:3046
 msgctxt "msgGM"
 msgid ""
 "No fixed names available. Either there never were any defined or they have "
 "all been used"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3220
+#: scripts/scenario_42_borderline_fever.lua:3061
 msgctxt "buttonGM"
 msgid "-From Player Info"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3221
+#: scripts/scenario_42_borderline_fever.lua:3062
 msgctxt "buttonGM"
 msgid "Show Info"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3223
-#: scripts/scenario_42_borderline_fever.lua:3231
-#: scripts/scenario_42_borderline_fever.lua:3239
-#: scripts/scenario_42_borderline_fever.lua:3247
+#: scripts/scenario_42_borderline_fever.lua:3064
+#: scripts/scenario_42_borderline_fever.lua:3072
+#: scripts/scenario_42_borderline_fever.lua:3080
+#: scripts/scenario_42_borderline_fever.lua:3088
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s*"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3229
+#: scripts/scenario_42_borderline_fever.lua:3070
 msgctxt "buttonGM"
 msgid "Omit Info"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3237
+#: scripts/scenario_42_borderline_fever.lua:3078
 msgctxt "buttonGM"
 msgid "Only Name"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3245
+#: scripts/scenario_42_borderline_fever.lua:3086
 msgctxt "buttonGM"
 msgid "More than Name"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3263
+#: scripts/scenario_42_borderline_fever.lua:3104
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Helm*"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3266
+#: scripts/scenario_42_borderline_fever.lua:3107
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Helm"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3278
+#: scripts/scenario_42_borderline_fever.lua:3119
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Weapons*"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3281
+#: scripts/scenario_42_borderline_fever.lua:3122
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Weapons"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3293
+#: scripts/scenario_42_borderline_fever.lua:3134
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Engineer*"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3298
+#: scripts/scenario_42_borderline_fever.lua:3139
 #, lua-format
 msgctxt "buttonGM"
 msgid "%s Engineer"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3537
+#: scripts/scenario_42_borderline_fever.lua:3378
 msgctxt "buttonGM"
 msgid "-From Player ships"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3538
+#: scripts/scenario_42_borderline_fever.lua:3379
 msgctxt "buttonGM"
 msgid "+Describe stock"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3540
+#: scripts/scenario_42_borderline_fever.lua:3381
 msgctxt "buttonGM"
 msgid "+Describe special"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3544
+#: scripts/scenario_42_borderline_fever.lua:3385
 msgctxt "buttonGM"
 msgid "Narsil"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3550
+#: scripts/scenario_42_borderline_fever.lua:3391
 msgctxt "buttonGM"
 msgid "Headhunter"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3556
+#: scripts/scenario_42_borderline_fever.lua:3397
 msgctxt "buttonGM"
 msgid "Blazon"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3562
+#: scripts/scenario_42_borderline_fever.lua:3403
 msgctxt "buttonGM"
 msgid "Sting"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3568
+#: scripts/scenario_42_borderline_fever.lua:3409
 msgctxt "buttonGM"
 msgid "Spyder"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3574
+#: scripts/scenario_42_borderline_fever.lua:3415
 msgctxt "buttonGM"
 msgid "Spinstar"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3580
-#: scripts/scenario_42_borderline_fever.lua:3589
+#: scripts/scenario_42_borderline_fever.lua:3421
+#: scripts/scenario_42_borderline_fever.lua:3430
 msgctxt "buttonGM"
 msgid "Simian"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3588
-#: scripts/scenario_42_borderline_fever.lua:3614
+#: scripts/scenario_42_borderline_fever.lua:3429
+#: scripts/scenario_42_borderline_fever.lua:3455
 msgctxt "buttonGM"
 msgid "-Back"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3593
+#: scripts/scenario_42_borderline_fever.lua:3434
 msgctxt "msgGM"
 msgid ""
 "Destroyer III(Simian):   Hull:100   Shield:110,70   Size:200   Repair "
@@ -597,12 +597,12 @@ msgid ""
 "and added HVLI"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3615
+#: scripts/scenario_42_borderline_fever.lua:3456
 msgctxt "buttonGM"
 msgid "Atlantis"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3619
+#: scripts/scenario_42_borderline_fever.lua:3460
 msgctxt "msgGM"
 msgid ""
 "Atlantis: Corvette, Destroyer   Hull:250   Shield:200,200   Size:400   "
@@ -630,12 +630,12 @@ msgid ""
 "modified Atlantis for an Atlantis X23 would be a deadly mistake."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3623
+#: scripts/scenario_42_borderline_fever.lua:3464
 msgctxt "buttonGM"
 msgid "Benedict"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3627
+#: scripts/scenario_42_borderline_fever.lua:3468
 msgctxt "msgGM"
 msgid ""
 "Benedict: Corvette, Freighter/Carrier   Hull:200   Shield:70,70   Size:400   "
@@ -649,12 +649,12 @@ msgid ""
 "Benedict is an improved version of the Jump Carrier"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3631
+#: scripts/scenario_42_borderline_fever.lua:3472
 msgctxt "buttonGM"
 msgid "Crucible"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3635
+#: scripts/scenario_42_borderline_fever.lua:3476
 msgctxt "msgGM"
 msgid ""
 "Crucible: Corvette, Popper   Hull:160   Shield:160,160   Size:200   Repair "
@@ -682,12 +682,12 @@ msgid ""
 "but not as strong as the Atlantis"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3639
+#: scripts/scenario_42_borderline_fever.lua:3480
 msgctxt "buttonGM"
 msgid "Ender"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3643
+#: scripts/scenario_42_borderline_fever.lua:3484
 msgctxt "msgGM"
 msgid ""
 "Ender: Dreadnaught, Battlecruiser   Hull:100   Shield:1200,1200   "
@@ -717,12 +717,12 @@ msgid ""
 "      6 Mine"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3647
+#: scripts/scenario_42_borderline_fever.lua:3488
 msgctxt "buttonGM"
 msgid "Flavia P.Falcon"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3651
+#: scripts/scenario_42_borderline_fever.lua:3492
 msgctxt "msgGM"
 msgid ""
 "Flavia P.Falcon: Frigate, Light Transport   Hull:100   Shield:70,70   "
@@ -743,12 +743,12 @@ msgid ""
 "drive."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3655
+#: scripts/scenario_42_borderline_fever.lua:3496
 msgctxt "buttonGM"
 msgid "Hathcock"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3659
+#: scripts/scenario_42_borderline_fever.lua:3500
 msgctxt "msgGM"
 msgid ""
 "Hathcock: Frigate, Cruiser: Sniper   Hull:120   Shield:70,70   Size:200   "
@@ -772,12 +772,12 @@ msgid ""
 "Agile for a frigate"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3663
+#: scripts/scenario_42_borderline_fever.lua:3504
 msgctxt "buttonGM"
 msgid "Kiriya"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3667
+#: scripts/scenario_42_borderline_fever.lua:3508
 msgctxt "msgGM"
 msgid ""
 "Kiriya: Corvette, Freighter/Carrier   Hull:200   Shield:70,70   Size:400   "
@@ -791,12 +791,12 @@ msgid ""
 "Kiriya is an improved warp drive version of the Jump Carrier"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3671
+#: scripts/scenario_42_borderline_fever.lua:3512
 msgctxt "buttonGM"
 msgid "MP52 Hornet"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3675
+#: scripts/scenario_42_borderline_fever.lua:3516
 msgctxt "msgGM"
 msgid ""
 "MP52 Hornet: Starfighter, Interceptor   Hull:70   Shield:60   Size:100   "
@@ -811,12 +811,12 @@ msgid ""
 "acceleration, impulse boosters, and a second laser cannon."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3679
+#: scripts/scenario_42_borderline_fever.lua:3520
 msgctxt "buttonGM"
 msgid "Maverick"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3683
+#: scripts/scenario_42_borderline_fever.lua:3524
 msgctxt "msgGM"
 msgid ""
 "Maverick: Corvette, Gunner   Hull:160   Shield:160,160   Size:200   Repair "
@@ -846,12 +846,12 @@ msgid ""
 "a frigate, but not as strong as the Atlantis"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3687
+#: scripts/scenario_42_borderline_fever.lua:3528
 msgctxt "buttonGM"
 msgid "Nautilus"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3691
+#: scripts/scenario_42_borderline_fever.lua:3532
 msgctxt "msgGM"
 msgid ""
 "Nautilus: Frigate, Mine Layer   Hull:100   Shield:60,60   Size:200   Repair "
@@ -870,12 +870,12 @@ msgid ""
 "Small mine laying vessel with minimal armament, shields and hull"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3695
+#: scripts/scenario_42_borderline_fever.lua:3536
 msgctxt "buttonGM"
 msgid "Phobos MP3"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3699
+#: scripts/scenario_42_borderline_fever.lua:3540
 msgctxt "msgGM"
 msgid ""
 "Phobos MP3: Frigate, Cruiser   Hull:200   Shield:100,100   Size:200   Repair "
@@ -899,12 +899,12 @@ msgid ""
 "front firing tubes, making it an easier to use ship in some scenarios."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3703
+#: scripts/scenario_42_borderline_fever.lua:3544
 msgctxt "buttonGM"
 msgid "Piranha"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3707
+#: scripts/scenario_42_borderline_fever.lua:3548
 msgctxt "msgGM"
 msgid ""
 "Piranha: Frigate, Cruiser: Light Artillery   Hull:120   Shield:70,70   "
@@ -929,12 +929,12 @@ msgid ""
 "maneuvering systems, and a jump drive."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3711
+#: scripts/scenario_42_borderline_fever.lua:3552
 msgctxt "buttonGM"
 msgid "Vindicator"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3715
+#: scripts/scenario_42_borderline_fever.lua:3556
 msgctxt "msgGM"
 msgid ""
 "Player Cruiser:   Hull:200   Shield:80,80   Size:400   Repair Crew:3   "
@@ -955,12 +955,12 @@ msgid ""
 "      06 EMP"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3719
+#: scripts/scenario_42_borderline_fever.lua:3560
 msgctxt "buttonGM"
 msgid "Stingray"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3723
+#: scripts/scenario_42_borderline_fever.lua:3564
 msgctxt "msgGM"
 msgid ""
 "Stingray:   Hull:60   Shield:40   Size:100   Repair Crew:3   Cargo:3   "
@@ -976,12 +976,12 @@ msgid ""
 "      4 HVLI"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3727
+#: scripts/scenario_42_borderline_fever.lua:3568
 msgctxt "buttonGM"
 msgid "Avalanche"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3731
+#: scripts/scenario_42_borderline_fever.lua:3572
 msgctxt "msgGM"
 msgid ""
 "Player Missile Cr.:   Hull:200   Shield:110,70   Size:200   Repair Crew:3   "
@@ -1003,12 +1003,12 @@ msgid ""
 "      10 EMP"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3735
+#: scripts/scenario_42_borderline_fever.lua:3576
 msgctxt "buttonGM"
 msgid "Repulse"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3739
+#: scripts/scenario_42_borderline_fever.lua:3580
 msgctxt "msgGM"
 msgid ""
 "Repulse: Frigate, Armored Transport   Hull:120   Shield:80,80   Size:200   "
@@ -1027,12 +1027,12 @@ msgid ""
 "Jump/Turret version of Flavia Falcon"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3743
+#: scripts/scenario_42_borderline_fever.lua:3584
 msgctxt "buttonGM"
 msgid "Crow"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3747
+#: scripts/scenario_42_borderline_fever.lua:3588
 msgctxt "msgGM"
 msgid ""
 "Striker: Starfighter, Patrol   Hull:120   Shield:50,30   Size:200   Repair "
@@ -1046,12 +1046,12 @@ msgid ""
 "does not do an extreme amount of damage, and lacks in shields"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3751
+#: scripts/scenario_42_borderline_fever.lua:3592
 msgctxt "buttonGM"
 msgid "ZX-Lindworm"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3755
+#: scripts/scenario_42_borderline_fever.lua:3596
 msgctxt "msgGM"
 msgid ""
 "ZX-Lindworm: Starfighter, Bomber   Hull:75   Shield:40   Size:100   Repair "
@@ -1069,82 +1069,82 @@ msgid ""
 "      12 HVLI"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3762
+#: scripts/scenario_42_borderline_fever.lua:3603
 msgctxt "buttonGM"
 msgid "-From time limit"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3766
+#: scripts/scenario_42_borderline_fever.lua:3607
 #, lua-format
 msgctxt "buttonGM"
 msgid "%i minutes"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3774
+#: scripts/scenario_42_borderline_fever.lua:3615
 #, lua-format
 msgctxt "msgGM"
 msgid "Game time limit set to %i minutes"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3794
+#: scripts/scenario_42_borderline_fever.lua:3635
 msgctxt "buttonGM"
 msgid "Limited War"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:3810
+#: scripts/scenario_42_borderline_fever.lua:3651
 msgctxt "buttonGM"
 msgid "Full War"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4076
+#: scripts/scenario_42_borderline_fever.lua:3917
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s: %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4118
+#: scripts/scenario_42_borderline_fever.lua:3959
 msgctxt "-buttonWeapons"
 msgid "Spinal Beam"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4130
+#: scripts/scenario_42_borderline_fever.lua:3971
 msgctxt "-buttonTactical"
 msgid "Spinal Beam"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4146
+#: scripts/scenario_42_borderline_fever.lua:3987
 #, lua-format
 msgctxt "-tabWeapons"
 msgid "%s Charging: %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4193
-#: scripts/scenario_42_borderline_fever.lua:4224
-#: scripts/scenario_42_borderline_fever.lua:4255
-#: scripts/scenario_42_borderline_fever.lua:4285
-#: scripts/scenario_42_borderline_fever.lua:4315
-#: scripts/scenario_42_borderline_fever.lua:10480
+#: scripts/scenario_42_borderline_fever.lua:4034
+#: scripts/scenario_42_borderline_fever.lua:4065
+#: scripts/scenario_42_borderline_fever.lua:4096
+#: scripts/scenario_42_borderline_fever.lua:4126
+#: scripts/scenario_42_borderline_fever.lua:4156
+#: scripts/scenario_42_borderline_fever.lua:10321
 msgctxt "scienceDescription-artifact"
 msgid "Scan to gather intelligence"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4197
-#: scripts/scenario_42_borderline_fever.lua:4228
-#: scripts/scenario_42_borderline_fever.lua:4259
-#: scripts/scenario_42_borderline_fever.lua:4289
-#: scripts/scenario_42_borderline_fever.lua:4319
+#: scripts/scenario_42_borderline_fever.lua:4038
+#: scripts/scenario_42_borderline_fever.lua:4069
+#: scripts/scenario_42_borderline_fever.lua:4100
+#: scripts/scenario_42_borderline_fever.lua:4130
+#: scripts/scenario_42_borderline_fever.lua:4160
 #, lua-format
 msgctxt "scienceDescription-artifact"
 msgid "Enemy fleet detected in sector %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4497
-#: scripts/scenario_42_borderline_fever.lua:8224
+#: scripts/scenario_42_borderline_fever.lua:4338
+#: scripts/scenario_42_borderline_fever.lua:8065
 msgctxt "msgGM"
 msgid "Empty Template pool: fix excludes or other criteria"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4696
+#: scripts/scenario_42_borderline_fever.lua:4537
 msgctxt "characterInfo-comms"
 msgid ""
 "He dabbles in ship system innovations. He's been working on improving beam "
@@ -1152,12 +1152,12 @@ msgid ""
 "installed some improvements on ships that have docked here previously"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4700
+#: scripts/scenario_42_borderline_fever.lua:4541
 msgctxt "scienceDB"
 msgid "May reduce beam cycle time"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4724
+#: scripts/scenario_42_borderline_fever.lua:4565
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1166,7 +1166,7 @@ msgid ""
 "it won't be free."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4776
+#: scripts/scenario_42_borderline_fever.lua:4617
 msgctxt "characterInfo-comms"
 msgid ""
 "She tinkers with ship systems like engines and thrusters. She's consulted "
@@ -1174,12 +1174,12 @@ msgid ""
 "got prototypes that are awaiting formal military approval before installation"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4780
+#: scripts/scenario_42_borderline_fever.lua:4621
 msgctxt "scienceDB"
 msgid "May improve maneuverability"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4804
+#: scripts/scenario_42_borderline_fever.lua:4645
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1189,7 +1189,7 @@ msgid ""
 "the navy for her improvements."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4856
+#: scripts/scenario_42_borderline_fever.lua:4697
 msgctxt "characterInfo-comms"
 msgid ""
 "He specializes in miniaturization of weapons systems. He's come up with a "
@@ -1197,12 +1197,12 @@ msgid ""
 "or configuration"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4860
+#: scripts/scenario_42_borderline_fever.lua:4701
 msgctxt "scienceDB"
 msgid "May add a missile tube"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4884
+#: scripts/scenario_42_borderline_fever.lua:4725
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1211,19 +1211,19 @@ msgid ""
 "the new paint job: amusingly phallic"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4936
+#: scripts/scenario_42_borderline_fever.lua:4777
 msgctxt "characterInfo-comms"
 msgid ""
 "She developed this technique for cooling beam systems so that they can be "
 "fired more often without burning out"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4940
+#: scripts/scenario_42_borderline_fever.lua:4781
 msgctxt "scienceDB"
 msgid "May provide beam cooling upgrade"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:4964
+#: scripts/scenario_42_borderline_fever.lua:4805
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1231,17 +1231,17 @@ msgid ""
 "hot, I mean she has a way of keeping your beam weapons from excessive heat."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5017
+#: scripts/scenario_42_borderline_fever.lua:4858
 msgctxt "characterInfo-comms"
 msgid "He knows how to modify beam systems to extend their range"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5021
+#: scripts/scenario_42_borderline_fever.lua:4862
 msgctxt "scienceDB"
 msgid "May increase beam range"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5045
+#: scripts/scenario_42_borderline_fever.lua:4886
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1249,17 +1249,17 @@ msgid ""
 "%s in %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5097
+#: scripts/scenario_42_borderline_fever.lua:4938
 msgctxt "characterInfo-comms"
 msgid "She can make your beams hit harder"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5100
+#: scripts/scenario_42_borderline_fever.lua:4941
 msgctxt "scienceDB"
 msgid "May increase damage by beams"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5124
+#: scripts/scenario_42_borderline_fever.lua:4965
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1267,17 +1267,17 @@ msgid ""
 "increase the damage done by your beams. Her name is %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5177
+#: scripts/scenario_42_borderline_fever.lua:5018
 msgctxt "characterInfo-comms"
 msgid "He can fit more missiles aboard your ship"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5181
+#: scripts/scenario_42_borderline_fever.lua:5022
 msgctxt "scienceDB"
 msgid "May increase missile capacity"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5205
+#: scripts/scenario_42_borderline_fever.lua:5046
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1286,17 +1286,17 @@ msgid ""
 "you will be able to store more missiles"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5257
+#: scripts/scenario_42_borderline_fever.lua:5098
 msgctxt "characterInfo-comms"
 msgid "She can soup up your impulse engines"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5260
+#: scripts/scenario_42_borderline_fever.lua:5101
 msgctxt "scienceDB"
 msgid "May increase impulse speed"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5284
+#: scripts/scenario_42_borderline_fever.lua:5125
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1305,17 +1305,17 @@ msgid ""
 "significant boost to their top speed"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5336
+#: scripts/scenario_42_borderline_fever.lua:5177
 msgctxt "characterInfo-comms"
 msgid "He can strengthen your hull"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5339
+#: scripts/scenario_42_borderline_fever.lua:5180
 msgctxt "scienceDB"
 msgid "May strengthen hull"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5363
+#: scripts/scenario_42_borderline_fever.lua:5204
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1323,19 +1323,19 @@ msgid ""
 "hull on your ship"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5416
+#: scripts/scenario_42_borderline_fever.lua:5257
 msgctxt "characterInfo-comms"
 msgid ""
 "She knows how to increase your maximum energy capacity by improving battery "
 "efficiency"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5421
+#: scripts/scenario_42_borderline_fever.lua:5262
 msgctxt "scienceDB"
 msgid "May increase battery capacity"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5446
+#: scripts/scenario_42_borderline_fever.lua:5287
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1343,17 +1343,17 @@ msgid ""
 "greater energy capacity by improving your battery efficiency"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5501
+#: scripts/scenario_42_borderline_fever.lua:5342
 msgctxt "characterInfo-comms"
 msgid "He can strengthen your shields"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5504
+#: scripts/scenario_42_borderline_fever.lua:5345
 msgctxt "scienceDB"
 msgid "May strengthen shields"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5528
+#: scripts/scenario_42_borderline_fever.lua:5369
 #, lua-format
 msgctxt "gossip-comms"
 msgid ""
@@ -1361,7 +1361,7 @@ msgid ""
 "shields. Trust me, it's always good to have stronger shields"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5599
+#: scripts/scenario_42_borderline_fever.lua:5440
 #, lua-format
 msgctxt "orders-comms"
 msgid ""
@@ -1369,12 +1369,12 @@ msgid ""
 "   %i Minutes remain in game"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5634
+#: scripts/scenario_42_borderline_fever.lua:5475
 msgctxt "station-comms"
 msgid "Why the yellow neutral border zones?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5639
+#: scripts/scenario_42_borderline_fever.lua:5480
 msgctxt "station-comms"
 msgid ""
 "Each neutral border zone is equipped with sensors and an auto-transmitter. "
@@ -1384,207 +1384,207 @@ msgid ""
 "science and relay consoles."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5643
-#: scripts/scenario_42_borderline_fever.lua:5655
+#: scripts/scenario_42_borderline_fever.lua:5484
+#: scripts/scenario_42_borderline_fever.lua:5496
+#: scripts/scenario_42_borderline_fever.lua:5715
+#: scripts/scenario_42_borderline_fever.lua:5745
+#: scripts/scenario_42_borderline_fever.lua:5777
+#: scripts/scenario_42_borderline_fever.lua:5810
+#: scripts/scenario_42_borderline_fever.lua:5843
+#: scripts/scenario_42_borderline_fever.lua:5845
 #: scripts/scenario_42_borderline_fever.lua:5874
-#: scripts/scenario_42_borderline_fever.lua:5904
-#: scripts/scenario_42_borderline_fever.lua:5936
-#: scripts/scenario_42_borderline_fever.lua:5969
-#: scripts/scenario_42_borderline_fever.lua:6002
-#: scripts/scenario_42_borderline_fever.lua:6004
-#: scripts/scenario_42_borderline_fever.lua:6033
-#: scripts/scenario_42_borderline_fever.lua:6088
-#: scripts/scenario_42_borderline_fever.lua:6109
-#: scripts/scenario_42_borderline_fever.lua:6139
-#: scripts/scenario_42_borderline_fever.lua:6169
-#: scripts/scenario_42_borderline_fever.lua:6211
-#: scripts/scenario_42_borderline_fever.lua:6213
-#: scripts/scenario_42_borderline_fever.lua:6306
-#: scripts/scenario_42_borderline_fever.lua:6339
-#: scripts/scenario_42_borderline_fever.lua:6403
-#: scripts/scenario_42_borderline_fever.lua:6415
-#: scripts/scenario_42_borderline_fever.lua:6482
-#: scripts/scenario_42_borderline_fever.lua:6501
-#: scripts/scenario_42_borderline_fever.lua:6617
-#: scripts/scenario_42_borderline_fever.lua:6672
+#: scripts/scenario_42_borderline_fever.lua:5929
+#: scripts/scenario_42_borderline_fever.lua:5950
+#: scripts/scenario_42_borderline_fever.lua:5980
+#: scripts/scenario_42_borderline_fever.lua:6010
+#: scripts/scenario_42_borderline_fever.lua:6052
+#: scripts/scenario_42_borderline_fever.lua:6054
+#: scripts/scenario_42_borderline_fever.lua:6147
+#: scripts/scenario_42_borderline_fever.lua:6180
+#: scripts/scenario_42_borderline_fever.lua:6244
+#: scripts/scenario_42_borderline_fever.lua:6256
+#: scripts/scenario_42_borderline_fever.lua:6323
+#: scripts/scenario_42_borderline_fever.lua:6342
+#: scripts/scenario_42_borderline_fever.lua:6458
+#: scripts/scenario_42_borderline_fever.lua:6513
+#: scripts/scenario_42_borderline_fever.lua:6532
+#: scripts/scenario_42_borderline_fever.lua:6544
+#: scripts/scenario_42_borderline_fever.lua:6659
 #: scripts/scenario_42_borderline_fever.lua:6691
-#: scripts/scenario_42_borderline_fever.lua:6703
-#: scripts/scenario_42_borderline_fever.lua:6818
-#: scripts/scenario_42_borderline_fever.lua:6850
-#: scripts/scenario_42_borderline_fever.lua:6904
-#: scripts/scenario_42_borderline_fever.lua:6908
-#: scripts/scenario_42_borderline_fever.lua:6966
-#: scripts/scenario_42_borderline_fever.lua:7030
-#: scripts/scenario_42_borderline_fever.lua:7106
-#: scripts/scenario_42_borderline_fever.lua:7170
-#: scripts/scenario_42_borderline_fever.lua:7247
-#: scripts/scenario_42_borderline_fever.lua:7277
-#: scripts/scenario_42_borderline_fever.lua:7712
-#: scripts/scenario_42_borderline_fever.lua:7716
-#: scripts/scenario_42_borderline_fever.lua:7774
-#: scripts/scenario_42_borderline_fever.lua:7829
-#: scripts/scenario_42_borderline_fever.lua:7889
-#: scripts/scenario_42_borderline_fever.lua:7944
-#: scripts/scenario_42_borderline_fever.lua:8004
+#: scripts/scenario_42_borderline_fever.lua:6745
+#: scripts/scenario_42_borderline_fever.lua:6749
+#: scripts/scenario_42_borderline_fever.lua:6807
+#: scripts/scenario_42_borderline_fever.lua:6871
+#: scripts/scenario_42_borderline_fever.lua:6947
+#: scripts/scenario_42_borderline_fever.lua:7011
+#: scripts/scenario_42_borderline_fever.lua:7088
+#: scripts/scenario_42_borderline_fever.lua:7118
+#: scripts/scenario_42_borderline_fever.lua:7553
+#: scripts/scenario_42_borderline_fever.lua:7557
+#: scripts/scenario_42_borderline_fever.lua:7615
+#: scripts/scenario_42_borderline_fever.lua:7670
+#: scripts/scenario_42_borderline_fever.lua:7730
+#: scripts/scenario_42_borderline_fever.lua:7785
+#: scripts/scenario_42_borderline_fever.lua:7845
 msgid "Back"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5779
+#: scripts/scenario_42_borderline_fever.lua:5620
 msgctxt "station-comms"
 msgid "What kind of information do you need?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:5826
+#: scripts/scenario_42_borderline_fever.lua:5667
 #, lua-format
 msgctxt "stationAssist-comms"
 msgid "Please send reinforcements! (%d rep)"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6101
+#: scripts/scenario_42_borderline_fever.lua:5942
 msgctxt "needRep-comms"
 msgid "Insufficient reputation"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6238
-#: scripts/scenario_42_borderline_fever.lua:6327
+#: scripts/scenario_42_borderline_fever.lua:6079
+#: scripts/scenario_42_borderline_fever.lua:6168
 msgctxt "shipAssist-comms"
 msgid "What do you want?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6240
-#: scripts/scenario_42_borderline_fever.lua:6329
+#: scripts/scenario_42_borderline_fever.lua:6081
+#: scripts/scenario_42_borderline_fever.lua:6170
 msgctxt "shipAssist-comms"
 msgid "Sir, how can we assist?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6242
-#: scripts/scenario_42_borderline_fever.lua:6418
+#: scripts/scenario_42_borderline_fever.lua:6083
+#: scripts/scenario_42_borderline_fever.lua:6259
 msgctxt "shipAssist-comms"
 msgid "Report status"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6244
-#: scripts/scenario_42_borderline_fever.lua:6420
+#: scripts/scenario_42_borderline_fever.lua:6085
+#: scripts/scenario_42_borderline_fever.lua:6261
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Hull: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6251
-#: scripts/scenario_42_borderline_fever.lua:6427
+#: scripts/scenario_42_borderline_fever.lua:6092
+#: scripts/scenario_42_borderline_fever.lua:6268
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6261
-#: scripts/scenario_42_borderline_fever.lua:6437
+#: scripts/scenario_42_borderline_fever.lua:6102
+#: scripts/scenario_42_borderline_fever.lua:6278
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6270
-#: scripts/scenario_42_borderline_fever.lua:6446
+#: scripts/scenario_42_borderline_fever.lua:6111
+#: scripts/scenario_42_borderline_fever.lua:6287
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Rear Shield: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6281
-#: scripts/scenario_42_borderline_fever.lua:6457
+#: scripts/scenario_42_borderline_fever.lua:6122
+#: scripts/scenario_42_borderline_fever.lua:6298
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Shield %s: %d%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6296
-#: scripts/scenario_42_borderline_fever.lua:6472
+#: scripts/scenario_42_borderline_fever.lua:6137
+#: scripts/scenario_42_borderline_fever.lua:6313
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s Missiles: %d/%d\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6331
-#: scripts/scenario_42_borderline_fever.lua:6694
+#: scripts/scenario_42_borderline_fever.lua:6172
+#: scripts/scenario_42_borderline_fever.lua:6535
 msgctxt "shipAssist-comms"
 msgid "Defend a waypoint"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6336
-#: scripts/scenario_42_borderline_fever.lua:6700
+#: scripts/scenario_42_borderline_fever.lua:6177
+#: scripts/scenario_42_borderline_fever.lua:6541
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6342
-#: scripts/scenario_42_borderline_fever.lua:6708
+#: scripts/scenario_42_borderline_fever.lua:6183
+#: scripts/scenario_42_borderline_fever.lua:6549
 msgctxt "shipAssist-comms"
 msgid "Which waypoint should we defend?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6347
+#: scripts/scenario_42_borderline_fever.lua:6188
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend WP %d"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6382
-#: scripts/scenario_42_borderline_fever.lua:6397
-#: scripts/scenario_42_borderline_fever.lua:6784
-#: scripts/scenario_42_borderline_fever.lua:6812
+#: scripts/scenario_42_borderline_fever.lua:6223
+#: scripts/scenario_42_borderline_fever.lua:6238
+#: scripts/scenario_42_borderline_fever.lua:6625
+#: scripts/scenario_42_borderline_fever.lua:6653
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "We are heading to assist at WP %d."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6410
-#: scripts/scenario_42_borderline_fever.lua:6674
+#: scripts/scenario_42_borderline_fever.lua:6251
+#: scripts/scenario_42_borderline_fever.lua:6515
 msgctxt "shipAssist-comms"
 msgid "Assist me"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6412
+#: scripts/scenario_42_borderline_fever.lua:6253
 msgctxt "shipAssist-comms"
 msgid "Heading toward you to assist."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6490
+#: scripts/scenario_42_borderline_fever.lua:6331
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Dock at %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6496
+#: scripts/scenario_42_borderline_fever.lua:6337
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Docking at %s."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6510
+#: scripts/scenario_42_borderline_fever.lua:6351
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Direct %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6518
+#: scripts/scenario_42_borderline_fever.lua:6359
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "What command should be given to %s?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6524
+#: scripts/scenario_42_borderline_fever.lua:6365
 msgctxt "shipAssist-comms"
 msgid "Report hull and shield status"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6526
+#: scripts/scenario_42_borderline_fever.lua:6367
 msgctxt "shipAssist-comms"
 msgid "Fleet status:"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6535
-#: scripts/scenario_42_borderline_fever.lua:6628
+#: scripts/scenario_42_borderline_fever.lua:6376
+#: scripts/scenario_42_borderline_fever.lua:6469
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -1592,7 +1592,7 @@ msgid ""
 " %s:"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6542
+#: scripts/scenario_42_borderline_fever.lua:6383
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -1600,7 +1600,7 @@ msgid ""
 "    Hull: %d%%"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6556
+#: scripts/scenario_42_borderline_fever.lua:6397
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -1608,26 +1608,26 @@ msgid ""
 "    Shield: %d%%"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6568
+#: scripts/scenario_42_borderline_fever.lua:6409
 msgctxt "shipAssist-comms"
 msgid ""
 "\n"
 "    Shields: "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6575
+#: scripts/scenario_42_borderline_fever.lua:6416
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Front: %d%% Rear: %d%%"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6598
+#: scripts/scenario_42_borderline_fever.lua:6439
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid " %d:%d%%"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6643
+#: scripts/scenario_42_borderline_fever.lua:6484
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -1635,7 +1635,7 @@ msgid ""
 "      %s: %d/%d"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6664
+#: scripts/scenario_42_borderline_fever.lua:6505
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
@@ -1643,51 +1643,51 @@ msgid ""
 "    Missiles: %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6686
+#: scripts/scenario_42_borderline_fever.lua:6527
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s heading toward you to assist"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6716
+#: scripts/scenario_42_borderline_fever.lua:6557
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Defend waypoint %d"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6742
+#: scripts/scenario_42_borderline_fever.lua:6583
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "We cannot break the treaty by defending WP %d in the neutral border zone"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6756
+#: scripts/scenario_42_borderline_fever.lua:6597
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid ""
 "We cannot break the treaty by defending WP %d across the neutral border zones"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6829
+#: scripts/scenario_42_borderline_fever.lua:6670
 msgctxt "shipAssist-comms"
 msgid "Go offensive, attack all enemy targets"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6845
+#: scripts/scenario_42_borderline_fever.lua:6686
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s is on an offensive rampage"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6882
-#: scripts/scenario_42_borderline_fever.lua:7690
+#: scripts/scenario_42_borderline_fever.lua:6723
+#: scripts/scenario_42_borderline_fever.lua:7531
 msgctxt "trade-comms"
 msgid "Jettison cargo"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6887
-#: scripts/scenario_42_borderline_fever.lua:7695
+#: scripts/scenario_42_borderline_fever.lua:6728
+#: scripts/scenario_42_borderline_fever.lua:7536
 #, lua-format
 msgctxt "trade-comms"
 msgid ""
@@ -1695,165 +1695,165 @@ msgid ""
 "What would you like to jettison?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6900
-#: scripts/scenario_42_borderline_fever.lua:7708
+#: scripts/scenario_42_borderline_fever.lua:6741
+#: scripts/scenario_42_borderline_fever.lua:7549
 #, lua-format
 msgctxt "trade-comms"
 msgid "One %s jettisoned"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6940
+#: scripts/scenario_42_borderline_fever.lua:6781
 #, lua-format
 msgctxt "trade-comms"
 msgid "Trade luxury for %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6960
+#: scripts/scenario_42_borderline_fever.lua:6801
 #, lua-format
 msgctxt "trade-comms"
 msgid "Traded your luxury for %s from %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:6989
-#: scripts/scenario_42_borderline_fever.lua:7063
-#: scripts/scenario_42_borderline_fever.lua:7127
-#: scripts/scenario_42_borderline_fever.lua:7204
-#: scripts/scenario_42_borderline_fever.lua:7731
-#: scripts/scenario_42_borderline_fever.lua:7786
-#: scripts/scenario_42_borderline_fever.lua:7846
-#: scripts/scenario_42_borderline_fever.lua:7901
-#: scripts/scenario_42_borderline_fever.lua:7961
+#: scripts/scenario_42_borderline_fever.lua:6830
+#: scripts/scenario_42_borderline_fever.lua:6904
+#: scripts/scenario_42_borderline_fever.lua:6968
+#: scripts/scenario_42_borderline_fever.lua:7045
+#: scripts/scenario_42_borderline_fever.lua:7572
+#: scripts/scenario_42_borderline_fever.lua:7627
+#: scripts/scenario_42_borderline_fever.lua:7687
+#: scripts/scenario_42_borderline_fever.lua:7742
+#: scripts/scenario_42_borderline_fever.lua:7802
 #, lua-format
 msgctxt "trade-comms"
 msgid "Buy one %s for %i reputation"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7016
-#: scripts/scenario_42_borderline_fever.lua:7092
-#: scripts/scenario_42_borderline_fever.lua:7156
-#: scripts/scenario_42_borderline_fever.lua:7233
-#: scripts/scenario_42_borderline_fever.lua:7760
-#: scripts/scenario_42_borderline_fever.lua:7815
-#: scripts/scenario_42_borderline_fever.lua:7875
-#: scripts/scenario_42_borderline_fever.lua:7930
-#: scripts/scenario_42_borderline_fever.lua:7990
+#: scripts/scenario_42_borderline_fever.lua:6857
+#: scripts/scenario_42_borderline_fever.lua:6933
+#: scripts/scenario_42_borderline_fever.lua:6997
+#: scripts/scenario_42_borderline_fever.lua:7074
+#: scripts/scenario_42_borderline_fever.lua:7601
+#: scripts/scenario_42_borderline_fever.lua:7656
+#: scripts/scenario_42_borderline_fever.lua:7716
+#: scripts/scenario_42_borderline_fever.lua:7771
+#: scripts/scenario_42_borderline_fever.lua:7831
 #, lua-format
 msgctxt "trade-comms"
 msgid "Purchased %s from %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7026
-#: scripts/scenario_42_borderline_fever.lua:7102
-#: scripts/scenario_42_borderline_fever.lua:7166
-#: scripts/scenario_42_borderline_fever.lua:7243
-#: scripts/scenario_42_borderline_fever.lua:7770
-#: scripts/scenario_42_borderline_fever.lua:7825
-#: scripts/scenario_42_borderline_fever.lua:7885
-#: scripts/scenario_42_borderline_fever.lua:7940
-#: scripts/scenario_42_borderline_fever.lua:8000
+#: scripts/scenario_42_borderline_fever.lua:6867
+#: scripts/scenario_42_borderline_fever.lua:6943
+#: scripts/scenario_42_borderline_fever.lua:7007
+#: scripts/scenario_42_borderline_fever.lua:7084
+#: scripts/scenario_42_borderline_fever.lua:7611
+#: scripts/scenario_42_borderline_fever.lua:7666
+#: scripts/scenario_42_borderline_fever.lua:7726
+#: scripts/scenario_42_borderline_fever.lua:7781
+#: scripts/scenario_42_borderline_fever.lua:7841
 msgctxt "needRep-comms"
 msgid "Insufficient reputation for purchase"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7257
-#: scripts/scenario_42_borderline_fever.lua:7657
+#: scripts/scenario_42_borderline_fever.lua:7098
+#: scripts/scenario_42_borderline_fever.lua:7498
 msgctxt "trade-comms"
 msgid "Do you have cargo you might sell?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7260
-#: scripts/scenario_42_borderline_fever.lua:7660
+#: scripts/scenario_42_borderline_fever.lua:7101
+#: scripts/scenario_42_borderline_fever.lua:7501
 msgctxt "trade-comms"
 msgid "We've got "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7265
-#: scripts/scenario_42_borderline_fever.lua:7665
+#: scripts/scenario_42_borderline_fever.lua:7106
+#: scripts/scenario_42_borderline_fever.lua:7506
 msgctxt "trade-comms"
 msgid ", "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7274
-#: scripts/scenario_42_borderline_fever.lua:7674
+#: scripts/scenario_42_borderline_fever.lua:7115
+#: scripts/scenario_42_borderline_fever.lua:7515
 msgctxt "trade-comms"
 msgid "nothing"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7291
+#: scripts/scenario_42_borderline_fever.lua:7132
 msgctxt "shipEnemy-comms"
 msgid "We will see to your destruction!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7293
+#: scripts/scenario_42_borderline_fever.lua:7134
 msgctxt "shipEnemy-comms"
 msgid "Your bloodline will end here!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7295
+#: scripts/scenario_42_borderline_fever.lua:7136
 msgctxt "shipEnemy-comms"
 msgid "Your feeble threats are meaningless."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7302
+#: scripts/scenario_42_borderline_fever.lua:7143
 msgctxt "shipEnemy-comms"
 msgid ""
 "Ktzzzsss.\n"
 "You will DIEEee weaklingsss!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7306
+#: scripts/scenario_42_borderline_fever.lua:7147
 msgctxt "shipEnemy-comms"
 msgid "We will destroy you"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7309
+#: scripts/scenario_42_borderline_fever.lua:7150
 msgctxt "shipEnemy-comms"
 msgid "We think not. It is you who will experience destruction!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7312
+#: scripts/scenario_42_borderline_fever.lua:7153
 msgctxt "shipEnemy-comms"
 msgid "You have no honor"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7315
+#: scripts/scenario_42_borderline_fever.lua:7156
 msgctxt "shipEnemy-comms"
 msgid "Your insult has brought our wrath upon you. Prepare to die."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7319
+#: scripts/scenario_42_borderline_fever.lua:7160
 msgctxt "shipEnemy-comms"
 msgid "Your comments about honor have no meaning to us"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7323
+#: scripts/scenario_42_borderline_fever.lua:7164
 msgctxt "shipEnemy-comms"
 msgid "We pity your pathetic race"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7326
+#: scripts/scenario_42_borderline_fever.lua:7167
 msgctxt "shipEnemy-comms"
 msgid "Pathetic? You will regret your disparagement!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7329
+#: scripts/scenario_42_borderline_fever.lua:7170
 msgctxt "shipEnemy-comms"
 msgid "We don't care what you think of us"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7337
+#: scripts/scenario_42_borderline_fever.lua:7178
 msgctxt "shipEnemy-comms"
 msgid ""
 "We wish you no harm, but will harm you if we must.\n"
 "End of transmission."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7346
+#: scripts/scenario_42_borderline_fever.lua:7187
 msgctxt "shipEnemy-comms"
 msgid "Stay out of our way, or your death will amuse us extremely!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7355
+#: scripts/scenario_42_borderline_fever.lua:7196
 msgctxt "shipEnemy-comms"
 msgid ""
 "One zero one.\n"
@@ -1864,22 +1864,22 @@ msgid ""
 "Communication halted."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7358
+#: scripts/scenario_42_borderline_fever.lua:7199
 msgctxt "shipEnemy-comms"
 msgid "EXECUTE: SELFDESTRUCT"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7361
+#: scripts/scenario_42_borderline_fever.lua:7202
 msgctxt "shipEnemy-comms"
 msgid "Rogue command received. Targeting source."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7364
+#: scripts/scenario_42_borderline_fever.lua:7205
 msgctxt "shipEnemy-comms"
 msgid "External command ignored."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7369
+#: scripts/scenario_42_borderline_fever.lua:7210
 msgctxt "shipEnemy-comms"
 msgid ""
 "The hive suffers no threats. Opposition to any of us is opposition to us "
@@ -1887,365 +1887,365 @@ msgid ""
 "Stand down or prepare to donate your corpses toward our nutrition."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7374
+#: scripts/scenario_42_borderline_fever.lua:7215
 msgctxt "shipEnemy-comms"
 msgid "<Transmit 'The Itsy-Bitsy Spider' on all wavelengths>"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7378
+#: scripts/scenario_42_borderline_fever.lua:7219
 msgctxt "shipEnemy-comms"
 msgid "We do not need permission to pluck apart such an insignificant threat."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7382
+#: scripts/scenario_42_borderline_fever.lua:7223
 msgctxt "shipEnemy-comms"
 msgid "The hive has greater priorities than exterminating pests."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7387
+#: scripts/scenario_42_borderline_fever.lua:7228
 msgctxt "shipEnemy-comms"
 msgid "State your business"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7392
+#: scripts/scenario_42_borderline_fever.lua:7233
 msgctxt "shipEnemy-comms"
 msgid "What do you want? (not that we care)"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7397
+#: scripts/scenario_42_borderline_fever.lua:7238
 msgctxt "shipEnemy-comms"
 msgid "Don't waste our time"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7399
+#: scripts/scenario_42_borderline_fever.lua:7240
 msgctxt "shipEnemy-comms"
 msgid "Mind your own business!"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7612
+#: scripts/scenario_42_borderline_fever.lua:7453
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "Disruption %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:7655
+#: scripts/scenario_42_borderline_fever.lua:7496
 msgctxt "trade-comms"
 msgid "Yes?"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8018
+#: scripts/scenario_42_borderline_fever.lua:7859
 msgctxt "ship-comms"
 msgid ""
 "Sorry, we have no time to chat with you.\n"
 "We are on an important mission."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8023
+#: scripts/scenario_42_borderline_fever.lua:7864
 msgctxt "ship-comms"
 msgid ""
 "We have nothing for you.\n"
 "Good day."
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8551
+#: scripts/scenario_42_borderline_fever.lua:8392
 msgctxt "-tabRelay"
 msgid "Fast Dock Expired"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8560
+#: scripts/scenario_42_borderline_fever.lua:8401
 msgctxt "-tabOperations"
 msgid "Fast Dock Expired"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8566
+#: scripts/scenario_42_borderline_fever.lua:8407
 msgctxt "-tabRelay&Operations"
 msgid "Fast Dock"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8573
+#: scripts/scenario_42_borderline_fever.lua:8414
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8579
+#: scripts/scenario_42_borderline_fever.lua:8420
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8824
+#: scripts/scenario_42_borderline_fever.lua:8665
 msgctxt "repairCrew-msgEngineer"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8835
+#: scripts/scenario_42_borderline_fever.lua:8676
 msgctxt "repairCrew-msgEngineer+"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8846
+#: scripts/scenario_42_borderline_fever.lua:8687
 msgctxt "repairCrew-msgDamageControl"
 msgid "Medical team has revived one of your repair crew"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8879
+#: scripts/scenario_42_borderline_fever.lua:8720
 msgctxt "coolant-msgEngineer"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8889
+#: scripts/scenario_42_borderline_fever.lua:8730
 msgctxt "coolant-msgEngineer+"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8899
+#: scripts/scenario_42_borderline_fever.lua:8740
 msgctxt "coolant-msgDamageControl"
 msgid "Automated systems have recovered some coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8912
+#: scripts/scenario_42_borderline_fever.lua:8753
 #, lua-format
 msgctxt "-tabRelay&Operations"
 msgid "F:%.1f%% E:%.1f%% D:%.1f%%"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8947
-#: scripts/scenario_42_borderline_fever.lua:9022
+#: scripts/scenario_42_borderline_fever.lua:8788
+#: scripts/scenario_42_borderline_fever.lua:8863
 msgctxt "repairCrew-msgEngineer"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8958
-#: scripts/scenario_42_borderline_fever.lua:9033
+#: scripts/scenario_42_borderline_fever.lua:8799
+#: scripts/scenario_42_borderline_fever.lua:8874
 msgctxt "repairCrew-msgEngineer+"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:8969
-#: scripts/scenario_42_borderline_fever.lua:9044
+#: scripts/scenario_42_borderline_fever.lua:8810
+#: scripts/scenario_42_borderline_fever.lua:8885
 msgctxt "repairCrew-msgDamageControl"
 msgid "One of your repair crew has perished"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9071
+#: scripts/scenario_42_borderline_fever.lua:8912
 msgctxt "damage-msgEngineer"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9082
+#: scripts/scenario_42_borderline_fever.lua:8923
 msgctxt "damage-msgEngineer+"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9093
+#: scripts/scenario_42_borderline_fever.lua:8934
 msgctxt "damage-msgDamageControl"
 msgid "Damage has caused a loss of coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9107
+#: scripts/scenario_42_borderline_fever.lua:8948
 msgctxt "damage-msgEngineer"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9117
+#: scripts/scenario_42_borderline_fever.lua:8958
 msgctxt "damage-msgEngineer+"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9127
+#: scripts/scenario_42_borderline_fever.lua:8968
 msgctxt "damage-msgDamageControl"
 msgid "The probe launch system has been damaged"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9139
+#: scripts/scenario_42_borderline_fever.lua:8980
 msgctxt "damage-msgEngineer"
 msgid "The hacking system has been damaged"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9149
+#: scripts/scenario_42_borderline_fever.lua:8990
 msgctxt "damage-msgEngineer+"
 msgid "The hacking system has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9000
+msgctxt "damage-msgDamageControl"
+msgid "The hacking system has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9012
+msgctxt "damage-msgEngineer"
+msgid "The scanners have been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9022
+msgctxt "damage-msgEngineer+"
+msgid "The scanners have been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9032
+msgctxt "damage-msgDamageControl"
+msgid "The scanners have been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9044
+msgctxt "damage-msgEngineer"
+msgid "Combat maneuver has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9054
+msgctxt "damage-msgEngineer+"
+msgid "Combat maneuver has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9064
+msgctxt "damage-msgDamageControl"
+msgid "Combat maneuver has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9076
+msgctxt "damage-msgEngineer"
+msgid "Self destruct system has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9086
+msgctxt "damage-msgEngineer+"
+msgid "Self destruct system has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9096
+msgctxt "damage-msgDamageControl"
+msgid "Self destruct system has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9112
+msgctxt "damage-msgEngineer"
+msgid "Reactor coolant pump has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9122
+msgctxt "damage-msgEngineer+"
+msgid "Reactor coolant pump has been damaged"
+msgstr ""
+
+#: scripts/scenario_42_borderline_fever.lua:9132
+msgctxt "damage-msgDamageControl"
+msgid "Reactor coolant pump has been damaged"
 msgstr ""
 
 #: scripts/scenario_42_borderline_fever.lua:9159
-msgctxt "damage-msgDamageControl"
-msgid "The hacking system has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9171
-msgctxt "damage-msgEngineer"
-msgid "The scanners have been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9181
-msgctxt "damage-msgEngineer+"
-msgid "The scanners have been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9191
-msgctxt "damage-msgDamageControl"
-msgid "The scanners have been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9203
-msgctxt "damage-msgEngineer"
-msgid "Combat maneuver has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9213
-msgctxt "damage-msgEngineer+"
-msgid "Combat maneuver has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9223
-msgctxt "damage-msgDamageControl"
-msgid "Combat maneuver has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9235
-msgctxt "damage-msgEngineer"
-msgid "Self destruct system has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9245
-msgctxt "damage-msgEngineer+"
-msgid "Self destruct system has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9255
-msgctxt "damage-msgDamageControl"
-msgid "Self destruct system has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9271
-msgctxt "damage-msgEngineer"
-msgid "Reactor coolant pump has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9281
-msgctxt "damage-msgEngineer+"
-msgid "Reactor coolant pump has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9291
-msgctxt "damage-msgDamageControl"
-msgid "Reactor coolant pump has been damaged"
-msgstr ""
-
-#: scripts/scenario_42_borderline_fever.lua:9318
 msgctxt "inventory-buttonRelay"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9332
+#: scripts/scenario_42_borderline_fever.lua:9173
 msgctxt "inventory-buttonOperations"
 msgid "Inventory"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9351
+#: scripts/scenario_42_borderline_fever.lua:9192
 msgctxt "coolant-buttonEngineer"
 msgid "Auto cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9363
+#: scripts/scenario_42_borderline_fever.lua:9204
 msgctxt "coolant-buttonEngineer"
 msgid "Manual cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9380
+#: scripts/scenario_42_borderline_fever.lua:9221
 msgctxt "coolant-buttonEngineer+"
 msgid "Auto cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9392
+#: scripts/scenario_42_borderline_fever.lua:9233
 msgctxt "coolant-buttonEngineer+"
 msgid "Manual cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9409
+#: scripts/scenario_42_borderline_fever.lua:9250
 msgctxt "coolant-buttonDamageControl"
 msgid "Auto cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9421
+#: scripts/scenario_42_borderline_fever.lua:9262
 msgctxt "coolant-buttonDamageControl"
 msgid "Manual cool"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9482
+#: scripts/scenario_42_borderline_fever.lua:9323
 msgctxt "coolant-buttonEngineer"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9494
+#: scripts/scenario_42_borderline_fever.lua:9335
 msgctxt "coolant-buttonEngineer+"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9506
+#: scripts/scenario_42_borderline_fever.lua:9347
 msgctxt "coolant-buttonDamageControl"
 msgid "Get Coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9563
+#: scripts/scenario_42_borderline_fever.lua:9404
 msgctxt "coolant-tabEngineer"
 msgid "Gathering Coolant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9590
+#: scripts/scenario_42_borderline_fever.lua:9431
 #, lua-format
 msgctxt "coolant-tabEngineer&Engineer+"
 msgid "Deploying Collectors %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:9596
+#: scripts/scenario_42_borderline_fever.lua:9437
 #, lua-format
 msgctxt "coolant-tabEngineer&Engineer+"
 msgid "Configuring Collectors %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:10484
+#: scripts/scenario_42_borderline_fever.lua:10325
 #, lua-format
 msgctxt "scienceDescription-artifact"
 msgid "Enemy fleet in sector %s is on the move"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11806
+#: scripts/scenario_42_borderline_fever.lua:11647
 #, lua-format
 msgctxt "mining-msgScience"
 msgid "Mining obtained %s which has been stored in the cargo hold"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11821
+#: scripts/scenario_42_borderline_fever.lua:11662
 msgctxt "mining-msgScience"
 msgid "mining failed to extract any minerals"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11856
+#: scripts/scenario_42_borderline_fever.lua:11697
 #, lua-format
 msgctxt "mining-tabWeapons"
 msgid "Mining %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11870
+#: scripts/scenario_42_borderline_fever.lua:11711
 msgctxt "mining-buttonWeapons"
 msgid "Start Mining"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11971
+#: scripts/scenario_42_borderline_fever.lua:11812
 msgctxt "mining-buttonScience"
 msgid "Lock for Mining"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11987
+#: scripts/scenario_42_borderline_fever.lua:11828
 msgctxt "mining-msgScience"
 msgid ""
 "Mining target locked\n"
 "Weapons may trigger the mining beam"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:11999
+#: scripts/scenario_42_borderline_fever.lua:11840
 #, lua-format
 msgctxt "mining-msgEngineer"
 msgid ""
@@ -2254,7 +2254,7 @@ msgid ""
 "Maximum range for mining is 1U"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12010
+#: scripts/scenario_42_borderline_fever.lua:11851
 #, lua-format
 msgctxt "mining-msgEngineer+"
 msgid ""
@@ -2263,7 +2263,7 @@ msgid ""
 "Maximum range for mining is 1U"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12021
+#: scripts/scenario_42_borderline_fever.lua:11862
 #, lua-format
 msgctxt "mining-msgDamageControl"
 msgid ""
@@ -2272,12 +2272,12 @@ msgid ""
 "Maximum range for mining is 1U"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12039
+#: scripts/scenario_42_borderline_fever.lua:11880
 msgctxt "mining-buttonScience"
 msgid "Target Asteroid"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12088
+#: scripts/scenario_42_borderline_fever.lua:11929
 #, lua-format
 msgctxt "mining-msgScience"
 msgid ""
@@ -2286,24 +2286,24 @@ msgid ""
 "Mineral traces detected: %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12106
+#: scripts/scenario_42_borderline_fever.lua:11947
 msgctxt "mining-buttonScience"
 msgid "Other mining target"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12284
+#: scripts/scenario_42_borderline_fever.lua:12125
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "[%s in %s] We detect one or more enemies nearby"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:12293
+#: scripts/scenario_42_borderline_fever.lua:12134
 #, lua-format
 msgctxt "helpfullWarning-shipLog"
 msgid "%s. At least one is of type %s"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13019
+#: scripts/scenario_42_borderline_fever.lua:12860
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -2311,7 +2311,7 @@ msgid ""
 "(%.1f%%)\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13037
+#: scripts/scenario_42_borderline_fever.lua:12878
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -2319,7 +2319,7 @@ msgid ""
 "(%.1f%%)\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13055
+#: scripts/scenario_42_borderline_fever.lua:12896
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -2327,25 +2327,25 @@ msgid ""
 "(%.1f%%)\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13074
+#: scripts/scenario_42_borderline_fever.lua:12915
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Friendly ships: strength: %i out of %i (%.1f%%)\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13085
+#: scripts/scenario_42_borderline_fever.lua:12926
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Enemy ships: strength: %i out of %i (%.1f%%)\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13110
+#: scripts/scenario_42_borderline_fever.lua:12951
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Friendly evaluation strength: %.1f%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13117
+#: scripts/scenario_42_borderline_fever.lua:12958
 #, lua-format
 msgctxt "msgMainscreen"
 msgid ""
@@ -2353,175 +2353,175 @@ msgid ""
 "%.2f\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13125
+#: scripts/scenario_42_borderline_fever.lua:12966
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "Enemy evaluation strength: %.1f%%\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13132
+#: scripts/scenario_42_borderline_fever.lua:12973
 #, lua-format
 msgctxt "msgMainscreen"
 msgid "   Weights: enemy station: %.2f, enemy ship: %.2f\n"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13150
+#: scripts/scenario_42_borderline_fever.lua:12991
 msgctxt "msgMainscreen"
 msgid "Mission ended because "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13165
-#: scripts/scenario_42_borderline_fever.lua:13184
+#: scripts/scenario_42_borderline_fever.lua:13006
+#: scripts/scenario_42_borderline_fever.lua:13025
 msgctxt "msgMainscreen"
 msgid "Ensign"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13167
-#: scripts/scenario_42_borderline_fever.lua:13186
+#: scripts/scenario_42_borderline_fever.lua:13008
+#: scripts/scenario_42_borderline_fever.lua:13027
 msgctxt "msgMainscreen"
 msgid "Lieutenant"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13169
-#: scripts/scenario_42_borderline_fever.lua:13188
+#: scripts/scenario_42_borderline_fever.lua:13010
+#: scripts/scenario_42_borderline_fever.lua:13029
 msgctxt "msgMainscreen"
 msgid "Commander"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13171
-#: scripts/scenario_42_borderline_fever.lua:13190
+#: scripts/scenario_42_borderline_fever.lua:13012
+#: scripts/scenario_42_borderline_fever.lua:13031
 msgctxt "msgMainscreen"
 msgid "Captain"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13173
-#: scripts/scenario_42_borderline_fever.lua:13192
+#: scripts/scenario_42_borderline_fever.lua:13014
+#: scripts/scenario_42_borderline_fever.lua:13033
 msgctxt "msgMainscreen"
 msgid "Admiral"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13175
+#: scripts/scenario_42_borderline_fever.lua:13016
 msgctxt "msgMainscreen"
 msgid "Earned rank: "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13198
+#: scripts/scenario_42_borderline_fever.lua:13039
 msgctxt "msgMainscreen"
 msgid "Player violated treaty terms by crossing neutral border zone"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13204
+#: scripts/scenario_42_borderline_fever.lua:13045
 msgctxt "msgMainscreen"
 msgid "Rank after court martial and imprisonment: "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13214
+#: scripts/scenario_42_borderline_fever.lua:13055
 msgctxt "msgMainscreen"
 msgid ""
 "Player committed war crimes by destroying civilians aboard Kraylor station"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13220
+#: scripts/scenario_42_borderline_fever.lua:13061
 msgctxt "msgMainscreen"
 msgid "Rank after being stripped of ship responsibilities: "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13230
+#: scripts/scenario_42_borderline_fever.lua:13071
 msgctxt "msgMainscreen"
 msgid "Rank after military reductions due to ignominious defeat: "
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13314
-#: scripts/scenario_42_borderline_fever.lua:13382
+#: scripts/scenario_42_borderline_fever.lua:13155
+#: scripts/scenario_42_borderline_fever.lua:13223
 msgctxt "-tabHelms&Tactical"
 msgid "C.M. Boost"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13319
-#: scripts/scenario_42_borderline_fever.lua:13387
-#: scripts/scenario_42_borderline_fever.lua:13599
-#: scripts/scenario_42_borderline_fever.lua:13658
-#: scripts/scenario_42_borderline_fever.lua:13715
-#: scripts/scenario_42_borderline_fever.lua:13842
+#: scripts/scenario_42_borderline_fever.lua:13160
+#: scripts/scenario_42_borderline_fever.lua:13228
+#: scripts/scenario_42_borderline_fever.lua:13440
+#: scripts/scenario_42_borderline_fever.lua:13499
+#: scripts/scenario_42_borderline_fever.lua:13556
+#: scripts/scenario_42_borderline_fever.lua:13683
 #, lua-format
 msgctxt "-tabHelms&Tactical"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13325
-#: scripts/scenario_42_borderline_fever.lua:13393
-#: scripts/scenario_42_borderline_fever.lua:13605
-#: scripts/scenario_42_borderline_fever.lua:13664
-#: scripts/scenario_42_borderline_fever.lua:13721
-#: scripts/scenario_42_borderline_fever.lua:13848
+#: scripts/scenario_42_borderline_fever.lua:13166
+#: scripts/scenario_42_borderline_fever.lua:13234
+#: scripts/scenario_42_borderline_fever.lua:13446
+#: scripts/scenario_42_borderline_fever.lua:13505
+#: scripts/scenario_42_borderline_fever.lua:13562
+#: scripts/scenario_42_borderline_fever.lua:13689
 #, lua-format
 msgctxt "-tabHelms&Tactical"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13450
+#: scripts/scenario_42_borderline_fever.lua:13291
 msgctxt "-tabWeapons&Tactical"
 msgid "Beam Damage"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13455
-#: scripts/scenario_42_borderline_fever.lua:13527
-#: scripts/scenario_42_borderline_fever.lua:13773
+#: scripts/scenario_42_borderline_fever.lua:13296
+#: scripts/scenario_42_borderline_fever.lua:13368
+#: scripts/scenario_42_borderline_fever.lua:13614
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13461
-#: scripts/scenario_42_borderline_fever.lua:13533
-#: scripts/scenario_42_borderline_fever.lua:13779
+#: scripts/scenario_42_borderline_fever.lua:13302
+#: scripts/scenario_42_borderline_fever.lua:13374
+#: scripts/scenario_42_borderline_fever.lua:13620
 #, lua-format
 msgctxt "-tabWeapons&Tactical"
 msgid "%s %i:%.2i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13522
+#: scripts/scenario_42_borderline_fever.lua:13363
 msgctxt "-tabWeapons&Tactical"
 msgid "Beam Cycle"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13594
+#: scripts/scenario_42_borderline_fever.lua:13435
 msgctxt "-tabHelms&Tactical"
 msgid "Impulse Speed"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13653
+#: scripts/scenario_42_borderline_fever.lua:13494
 msgctxt "-tabHelms&Tactical"
 msgid "Warp Speed"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13710
+#: scripts/scenario_42_borderline_fever.lua:13551
 msgctxt "-tabHelms&Tactical"
 msgid "Jump Range"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13768
+#: scripts/scenario_42_borderline_fever.lua:13609
 msgctxt "-tabWeapons&Tactical"
 msgid "Shield Capacity"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13837
+#: scripts/scenario_42_borderline_fever.lua:13678
 msgctxt "-tabHelms&Tactical"
 msgid "Spin Speed"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13900
+#: scripts/scenario_42_borderline_fever.lua:13741
 msgctxt "-tabEngineer&Engineer+"
 msgid "Battery Capacity"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13905
+#: scripts/scenario_42_borderline_fever.lua:13746
 #, lua-format
 msgctxt "-tabEngineer&Engineer+"
 msgid "%s %i"
 msgstr ""
 
-#: scripts/scenario_42_borderline_fever.lua:13911
+#: scripts/scenario_42_borderline_fever.lua:13752
 #, lua-format
 msgctxt "-tabEngineer&Engineer+"
 msgid "%s %i:%.2i"

@@ -49,6 +49,7 @@
 #include "gui/gui2_keyvaluedisplay.h"
 #include "gui/gui2_label.h"
 #include "gui/gui2_selector.h"
+#include "gui/gui2_togglebutton.h"
 
 SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
 : GuiOverlay(owner, "SINGLEPILOT_SCREEN", GuiTheme::getColor("background"))
@@ -76,10 +77,12 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
         ->enableHeadingIndicators()
         ->setStyle(GuiRadarView::Circular)
         ->setCallbacks(
+            // Mouse down
             [this](sp::io::Pointer::Button button, glm::vec2 position)
             {
                 auto last_target = targets.get();
                 targets.setToClosestTo(position, 250, TargetsContainer::Targetable);
+                if (!targets.get()) targets.set(last_target);
                 if (my_spaceship && targets.get() && (targets.get() != last_target))
                 {
                     my_player_info->commandSetCommsTarget(targets.get());
@@ -93,18 +96,23 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
                     drag_rotate = true;
                 }
             },
+            // Mouse drag
             [this](glm::vec2 position)
             {
+                // If we're dragging, rotate us toward the drag point.
                 if (drag_rotate)
                 {
                     if (auto transform = my_spaceship.getComponent<sp::Transform>())
                         my_player_info->commandTargetRotation(vec2ToAngle(position - transform->getPosition()));
                 }
             },
+            // Mouse up
             [this](glm::vec2 position)
             {
                 drag_rotate = false;
-            }, nullptr
+            },
+            // Mouse wheel
+            nullptr
         )
         ->setAutoRotating(PreferencesManager::get("single_pilot_radar_lock", "0") == "1")
         ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
@@ -190,6 +198,7 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
         ->setSize(100.0f, GuiElement::GuiSizeMax);
 
     // Docking, comms, and shields buttons across top.
+    // Docking, comms, and shields buttons across top.
     (new GuiDockingButton(this, "DOCKING"))
         ->setPosition(20.0f, 20.0f, sp::Alignment::TopLeft)
         ->setSize(250.0f, GuiElement::GuiSizeRow);
@@ -202,11 +211,23 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
         ->setPosition(520.0f, 20.0f, sp::Alignment::TopLeft)
         ->setSize(250.0f, GuiElement::GuiSizeRow);
 
+    // Button to clear the currently selected target.
+    clear_target = new GuiToggleButton(this, "CLEAR_TARGET", tr("clear-target", "Clear"),
+        [](bool value)
+        {
+            my_player_info->commandSetTarget(sp::ecs::Entity());
+        }
+    );
+    clear_target
+        ->setIcon("gui/icons/lock")
+        ->setPosition(30.0f, 70.0f, sp::Alignment::TopCenter)
+        ->setSize(110.0f, GuiElement::GuiSizeRow);
+
     // Missile lock button near top right of left panel.
     lock_aim = new AimLockButton(this, "LOCK_AIM", tube_controls, missile_aim);
     lock_aim
-        ->setPosition(250.0f, 70.0f, sp::Alignment::TopCenter)
-        ->setSize(130.0f, GuiElement::GuiSizeRow);
+        ->setPosition(140.0f, 70.0f, sp::Alignment::TopCenter)
+        ->setSize(110.0f, GuiElement::GuiSizeRow);
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
@@ -423,6 +444,9 @@ void SinglePilotScreen::onUpdate()
             my_player_info->commandSetMissileTarget(targets.get());
         }
     }
+    // Clear selected target.
+    if (keys.weapons_clear_target.getDown())
+        my_player_info->commandSetTarget(sp::ecs::Entity());
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
@@ -539,4 +563,10 @@ void SinglePilotScreen::onUpdate()
         missile_aim->setValue(missile_aim->getValue() + 5.0f);
         tube_controls->setMissileTargetAngle(missile_aim->getValue());
     }
+
+    // Light up clear target button if a target is selected.
+    const bool has_target = targets.getTargets().size() > 0;
+    clear_target
+        ->setValue(has_target)
+        ->setEnable(has_target);
 }

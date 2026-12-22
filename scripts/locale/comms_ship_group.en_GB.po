@@ -1,28 +1,28 @@
 #: scripts/comms_ship_group.lua:92
 msgid "Back"
-msgstr ""
+msgstr "Back"
 
 #: scripts/comms_ship_group.lua:151
 msgctxt "shipAssist-comms"
 msgid "No waypoints set. Please set a waypoint first."
-msgstr ""
+msgstr "No waypoints set. Please set a waypoint first."
 
 #: scripts/comms_ship_group.lua:244
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Stopping. Doing nothing except %s."
-msgstr ""
+msgstr "Stopping. Doing nothing except %s."
 
 #: scripts/comms_ship_group.lua:257
 msgctxt "shipAssist-comms"
 msgid "Report hull and shield status"
-msgstr ""
+msgstr "Report hull and shield status"
 
 #: scripts/comms_ship_group.lua:261
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Fleet %s status:"
-msgstr ""
+msgstr "Fleet %s status:"
 
 #: scripts/comms_ship_group.lua:266 scripts/comms_ship_group.lua:333
 #, lua-format
@@ -30,7 +30,7 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 " %s:"
-msgstr ""
+msgstr "%s\n %s:"
 
 #: scripts/comms_ship_group.lua:271
 #, lua-format
@@ -38,7 +38,7 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "    Hull: %d%%"
-msgstr ""
+msgstr "%s\n    Hull: %d%%"
 
 #: scripts/comms_ship_group.lua:278
 #, lua-format
@@ -46,7 +46,7 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "    Shield: %d%%"
-msgstr ""
+msgstr "%s\n    Shield: %d%%"
 
 #: scripts/comms_ship_group.lua:286 scripts/comms_ship_group.lua:301
 #, lua-format
@@ -54,30 +54,30 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "    Shields: "
-msgstr ""
+msgstr "%s\n    Shields: "
 
 #: scripts/comms_ship_group.lua:290
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%sFront: %d%% Rear: %d%%"
-msgstr ""
+msgstr "%sFront: %d%% Rear: %d%%"
 
 #: scripts/comms_ship_group.lua:306
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "%s %d:%d%%"
-msgstr ""
+msgstr "%s %d:%d%%"
 
 #: scripts/comms_ship_group.lua:325
 msgctxt "shipAssist-comms"
 msgid "Report missile status"
-msgstr ""
+msgstr "Report missile status"
 
 #: scripts/comms_ship_group.lua:328
 #, lua-format
 msgctxt "shipAssist-comms"
 msgid "Fleet %s missile status:"
-msgstr ""
+msgstr "Fleet %s missile status:"
 
 #: scripts/comms_ship_group.lua:347
 #, lua-format
@@ -85,7 +85,7 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "      %s: %d/%d"
-msgstr ""
+msgstr "%s\n      %s: %d/%d"
 
 #: scripts/comms_ship_group.lua:357
 #, lua-format
@@ -93,4 +93,4 @@ msgctxt "shipAssist-comms"
 msgid ""
 "%s\n"
 "    Missiles: %s"
-msgstr ""
+msgstr "%s\n    Missiles: %s"

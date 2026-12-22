@@ -45,6 +45,7 @@ GameGlobalInfo::GameGlobalInfo()
     registerMemberReplication(&allow_main_screen_strategic_map);
     registerMemberReplication(&gm_control_code);
     registerMemberReplication(&elapsed_time, 0.1f);
+    registerMemberReplication(&scenario_running);
     registerMemberReplication(&default_skybox);
 
     background_skybox_layers.resize(MAX_BACKGROUND_SKYBOX_LAYERS);
@@ -335,6 +336,7 @@ void GameGlobalInfo::reset()
     script_environment_base = nullptr;
 
     elapsed_time = 0.0f;
+    scenario_running = false;
     wall_time.restart();
     callsign_counter = 0;
     global_message = "";
@@ -469,6 +471,10 @@ void GameGlobalInfo::startScenario(string filename, std::unordered_map<string, s
             if (is_headless) printf("%s", error_message.c_str());
             else LuaConsole::addLog(error_message);
         }
+        else
+        {
+            scenario_running = true;
+        }
 
         // Announce StdinLuaConsole() on headless mode.
         if (is_headless)
@@ -477,6 +483,10 @@ void GameGlobalInfo::startScenario(string filename, std::unordered_map<string, s
             printf("EE> ");
             fflush(stdout);
         }
+    }
+    else if (res.isOk())
+    {
+        scenario_running = true;
     }
 
     previous_scenario_filename = filename;

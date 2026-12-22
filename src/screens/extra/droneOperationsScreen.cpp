@@ -1292,7 +1292,7 @@ void DroneOperationsScreen::onUpdate()
         {
             if (jump->delay > 0.0f)
             {
-                if (jump->get_seconds_to_jump() == std::numeric_limits<int>::max())
+                if (jump->getSecondsToJump() == std::numeric_limits<int>::max())
                 {
                     jump_label
                         ->setKey(tr("jumpcontrol", "Jump"))
@@ -1303,7 +1303,7 @@ void DroneOperationsScreen::onUpdate()
                     jump_label
                         ->setKey(tr("jumpcontrol", "Jump"))
                         ->setValue(tr("jumpcontrol", "{delay} sec.").format({
-                            {"delay", string(jump->get_seconds_to_jump())}
+                            {"delay", string(jump->getSecondsToJump())}
                         }));
                 }
 

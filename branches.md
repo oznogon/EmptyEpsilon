@@ -240,7 +240,9 @@ dj803:pr/49-allies-colon-calls 20261206 -- addressed in scenario refactoring
 
 gm-tweak-scroll XXXXXXXX -- GuiScrollContainer instead
 gm-tweaks-rewrite 20261207 -- tweaks, controls that weren't already added adapted to refactored panel
-2997-themable-minesweeper-flag 20261207 -- adapted to refactored minigame, themeing
+3030-tagged-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
+3029-filtered-gm-tweaks XXXXXXXX -- upstreaming of gm-tweaks-rewrite, component groups
+2997-themable-hacking-minigames 20261207 -- adapted to refactored minigame, themeing
 fix-missile-planet-collisions 20261207 -- addressed through Lua instead
 
 set-size 20261208
@@ -254,4 +256,32 @@ fix-init-order-warnings XXXXXXXX -- unnecessary
 2962-wormhole-right-click XXXXXXXX -- previously fixed in tweak refactor and Teleporter component
 
 3001-validate-turret-direction 20261209 -- adapt to Mounts
-aBlueShadow:patch-11 -- implemented differently in GM tweaks refactor
+aBlueShadow:patch-11 XXXXXXXX -- implemented differently in GM tweaks refactor
+fix-aicontroller-type XXXXXXXX -- fixed during tweaks refactor
+chained-shiptemplates XXXXXXXX -- fixed during shiptemplates refactor
+
+patch-french 20261215 -- adapt upstream 3040, 2956
+3037-target-move-conflict 20261215 -- adapt to refactored crew screens, hotkeys
+3039-split-main-screen-controls 20261215 -- adapt to refactored crew screens, hotkeys
+3023-always-show-jump-sec-on-eng 20261215 -- adapt to refactored crew screens
+
+3015-update-guislidertweak XXXXXXXX -- upstreamed
+3025-close-ineligible-hacking XXXXXXXX -- upstreamed, fork updated to match
+3051a1-self-destruct-tweak XXXXXXXX -- upstreamed from this fork's tweaks refactor
+3053-18-placeholder-if-no-trace XXXXXXXX -- upstreamed, fork uniquely has zoom-scaled transparency
+3051a2-small-crew-self-destruct XXXXXXXX -- upstreamed, but with different priorities upstream
+3051-close-tweak-panel-on-entity-destruction XXXXXXXX -- upstreamed from this fork's tweaks refactor
+
+3026-escape-directoryresourceprovider 20261218
+
+3001a-beam-arc-preview 20261221 -- adapted to drawArc changes
+set-guibutton-icon-color 20261221 -- adapted to GuiListbox, theming refactors
+refactor-gmmessage 20261221
+actually-empty-scenario 20261221 -- rename scenario file to fork naming conventions
+actually-empty-scenario 20261221
+gm-tweak-title-bar 20261221
+3020-3027-refactor-warp 20261221 -- adapt to refactored tweak, warp component
+fork-expand-hardware-integration 20261221 -- supplants system-status-blinkenlights
+3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
+3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
+3021-warp-jammer-tweak XXXXXXXX -- already addressed in tweaks refactor
