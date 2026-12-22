@@ -69,6 +69,7 @@ public:
     std::vector<BackgroundSkyboxLayer> background_skybox_layers;
     string gm_control_code = "";
     float elapsed_time = 0.0f;
+    bool scenario_running = false;
     float elapsed_delta = 0.0f;
     sp::SystemStopwatch wall_time;
     string scenario;

@@ -339,6 +339,7 @@ int main(int argc, char** argv)
     }
 
     engine->runMainLoop();
+    hardware_controller->shutdown();
 
     // Set FSAA and fullscreen defaults from windowManager, and line drawing
     // defaults from renderTarget.
