@@ -28,6 +28,7 @@
 #include "screens/extra/targetAnalysisScreen.h"
 #include "screens/extra/briefingScreen.h"
 #include "screens/extra/droneOperationsScreen.h"
+#include "screens/extra/blinkenlightsScreen.h"
 
 #include "screenComponents/mainScreenControls.h"
 #include "screenComponents/selfDestructEntry.h"
@@ -2407,6 +2408,8 @@ void PlayerInfo::spawnUI(int monitor_index, RenderLayer* render_layer)
             screen->addStationTab(new BriefingScreen(container), CrewPosition::briefing, getCrewPositionName(CrewPosition::briefing), getCrewPositionIcon(CrewPosition::briefing));
         if (cps.has(CrewPosition::droneOperations))
             screen->addStationTab(new DroneOperationsScreen(container), CrewPosition::droneOperations, getCrewPositionName(CrewPosition::droneOperations), getCrewPositionIcon(CrewPosition::droneOperations));
+        if (cps.has(CrewPosition::blinkenlights))
+            screen->addStationTab(new BlinkenlightsScreen(container), CrewPosition::blinkenlights, getCrewPositionName(CrewPosition::blinkenlights), getCrewPositionIcon(CrewPosition::blinkenlights));
 
         GuiSelfDestructEntry* sde = new GuiSelfDestructEntry(container, "SELF_DESTRUCT_ENTRY");
         for (int n = 0; n < static_cast<int>(CrewPosition::MAX); n++)
@@ -2465,6 +2468,7 @@ string getCrewPositionName(CrewPosition position)
     case CrewPosition::targetAnalysis: return tr("crew_screen", "Target analysis");
     case CrewPosition::briefing: return tr("crew_screen", "Briefing");
     case CrewPosition::droneOperations: return tr("crew_screen", "Drone operations");
+    case CrewPosition::blinkenlights: return tr("crew_screen", "Blinkenlights");
     default: return "ErrUnk: " + string(static_cast<int>(position));
     }
 }
@@ -2496,6 +2500,7 @@ string getCrewPositionIcon(CrewPosition position)
     case CrewPosition::targetAnalysis: return "gui/icons/lock";
     case CrewPosition::briefing: return "gui/icons/station-briefing";
     case CrewPosition::droneOperations: return "gui/icons/station-drone-operations";
+    case CrewPosition::blinkenlights: return "gui/icons/station-engineering";
     default: return "ErrUnk: " + string(static_cast<int>(position));
     }
 }

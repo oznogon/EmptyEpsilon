@@ -283,6 +283,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_resizabledialog.cpp
     src/gui/debugRenderer.cpp
     src/gui/gui2_element.cpp
+    src/gui/gui2_blinkenlight.cpp
     src/gui/gui2_keyvaluedisplay.cpp
     src/gui/gui2_listbox.cpp
     src/gui/gui2_scrollbar.cpp
@@ -300,6 +301,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_arrowbutton.h
     src/gui/gui2_arrow.h
     src/gui/gui2_briefingmap.h
+    src/gui/gui2_blinkenlight.h
     src/gui/gui2_button.h
     src/gui/gui2_canvas.h
     src/gui/gui2_container.h
@@ -412,6 +414,7 @@ set(MAIN_SOURCES
     src/screens/extra/probeScreen.cpp
     src/screens/extra/targetAnalysisScreen.cpp
     src/screens/extra/briefingScreen.cpp
+    src/screens/extra/blinkenlightsScreen.cpp
     src/screens/gm/gameMasterScreen.cpp
     src/screens/gm/limitedGameMasterScreen.cpp
     src/screens/gm/objectCreationView.cpp
@@ -864,6 +867,7 @@ set(MAIN_SOURCES
     src/screens/extra/probeScreen.h
     src/screens/extra/targetAnalysisScreen.h
     src/screens/extra/briefingScreen.h
+    src/screens/extra/blinkenlightsScreen.h
     src/screens/gm/chatDialog.h
     src/screens/gm/gameMasterScreen.h
     src/screens/gm/limitedGameMasterScreen.h

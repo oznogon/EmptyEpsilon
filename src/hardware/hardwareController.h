@@ -57,18 +57,25 @@ private:
     std::vector<HardwareMappingState> states;
     std::vector<HardwareMappingEvent> events;
     std::vector<float> channels;
+    std::vector<string> target_order;
+    bool output_devices_enabled = true;
     bool shutting_down = false;
 public:
     HardwareController() = default;
     ~HardwareController();
 
-    void loadConfiguration(string filename);
+    void loadConfiguration(string filename, bool enable_output_devices = true);
     void shutdown();
 
     virtual void update(float delta) override;
 
     bool getVariableValue(string variable_name, float& value);
+
+    const std::vector<string>& getTargetOrder() const { return target_order; }
+    const std::unordered_map<string, std::vector<int> >& getChannelMapping() const { return channel_mapping; }
+    const std::vector<float>& getChannelValues() const { return channels; }
 private:
+    void addTargetOrder(const string& target);
     void handleConfig(string section, std::unordered_map<string, string>& settings);
     void createNewHardwareMappingState(int channel_number, std::unordered_map<string, string>& settings);
     void createNewHardwareMappingEvent(int channel_number, std::unordered_map<string, string>& settings);

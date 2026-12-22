@@ -25,6 +25,7 @@ string crewPositionToString(CrewPosition value) {
     case CrewPosition::targetAnalysis: return "targetanalysis";
     case CrewPosition::briefing: return "briefingofficer";
     case CrewPosition::droneOperations: return "droneoperations";
+    case CrewPosition::blinkenlights: return "blinkenlights";
     default: return "none";
     }
 }
@@ -85,6 +86,8 @@ std::optional<CrewPosition> tryParseCrewPosition(string value) {
         return CrewPosition::briefing;
     else if (value == "droneoperations" || value == "drone")
         return CrewPosition::droneOperations;
+    else if (value == "blinkenlights" || value == "statuslights")
+        return CrewPosition::blinkenlights;
     else
         return {};
 }

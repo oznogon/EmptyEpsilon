@@ -34,6 +34,7 @@
 #include "systems/warpsystem.h"
 
 #include <glm/geometric.hpp>
+#include <algorithm>
 #include <chrono>
 #include <thread>
 
@@ -57,8 +58,10 @@ HardwareController::~HardwareController()
     for (HardwareMappingEvent& event : events) delete event.effect;
 }
 
-void HardwareController::loadConfiguration(string filename)
+void HardwareController::loadConfiguration(string filename, bool enable_output_devices)
 {
+    output_devices_enabled = enable_output_devices;
+
     FILE* f = fopen(filename.c_str(), "r");
     if (!f)
     {
@@ -95,6 +98,21 @@ void HardwareController::loadConfiguration(string filename)
     fclose(f);
 
     channels.resize(0);
+    if (!output_devices_enabled)
+    {
+        size_t channel_count = 0;
+        for (const auto& mapping : channel_mapping)
+        {
+            for (int channel : mapping.second)
+            {
+                if (channel >= 0)
+                    channel_count = std::max(channel_count, static_cast<size_t>(channel + 1));
+            }
+        }
+        channels.resize(channel_count, 0.0f);
+        return;
+    }
+
     for (HardwareOutputDevice* device : devices)
         channels.resize(channels.size() + device->getChannelCount(), 0.0f);
 
@@ -113,6 +131,8 @@ void HardwareController::handleConfig(string section, std::unordered_map<string,
 {
     if (section == "[hardware]")
     {
+        if (!output_devices_enabled) return;
+
         HardwareOutputDevice* device = nullptr;
 
         if (settings["device"] == "")
@@ -181,6 +201,7 @@ void HardwareController::handleConfig(string section, std::unordered_map<string,
             LOG(Error, "[hardware] Unknown target channel in hardware.ini: ", settings["target"]);
         else
         {
+            addTargetOrder(settings["target"]);
             std::vector<int> channel_numbers = channel_mapping[settings["target"]];
             for (unsigned int idx = 0; idx < channel_numbers.size(); idx++)
             {
@@ -202,6 +223,7 @@ void HardwareController::handleConfig(string section, std::unordered_map<string,
             LOG(Error, "[hardware] Unknown target channel in hardware.ini: ", settings["target"]);
         else
         {
+            addTargetOrder(settings["target"]);
             std::vector<int> channel_numbers = channel_mapping[settings["target"]];
             for (unsigned int idx = 0; idx < channel_numbers.size(); idx++)
             {
@@ -306,6 +328,12 @@ void HardwareController::shutdown()
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
 }
 
+void HardwareController::addTargetOrder(const string& target)
+{
+    if (std::find(target_order.begin(), target_order.end(), target) == target_order.end())
+        target_order.push_back(target);
+}
+
 void HardwareController::createNewHardwareMappingState(int channel_number, std::unordered_map<string, string>& settings)
 {
     string condition = settings["condition"];
@@ -367,6 +395,7 @@ void HardwareController::createNewHardwareMappingEvent(int channel_number, std::
     event.trigger_variable = trigger;
     event.channel_nr = channel_number;
     event.runtime = settings["runtime"].toFloat();
+    event.previous_valid = false;
     event.previous_value = 0.0f;
 
     event.effect = createEffect(settings);
@@ -520,6 +549,7 @@ bool HardwareController::getVariableValue(string variable_name, float& value)
         { CrewPosition::targetAnalysis, "TargetAnalysis" },
         { CrewPosition::briefing, "Briefing" },
         { CrewPosition::droneOperations, "DroneOperations" },
+        { CrewPosition::blinkenlights, "Blinkenlights" },
     };
     for (const auto& station : station_hooks)
     {

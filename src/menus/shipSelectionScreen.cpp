@@ -1415,6 +1415,9 @@ void CrewPositionSelection::setCrewScreenInfo(CrewPosition cp)
     case CrewPosition::droneOperations:
         text = "<color=#C0C0FF>" + tr("crew_screen", "Drone operations") + "</>\n" + tr("drone_operations", "Provides control over linked probes, if the ship has a drone controller and linked drones are within control range");
         break;
+    case CrewPosition::blinkenlights:
+        text = "<color=#C0C0FF>" + tr("crew_screen", "Blinkenlights") + "</>\n" + tr("blinkenlights", "Displays a panel of simulated status lights defined by the hardware.ini file selected with the blinkenlights preference");
+        break;
     default:
         text = tr("Select at least one crew screen to play.\nYou can select multiple crew screens and switch between them during the game. You can also select the main screen alongside any other screen, which splits the screen to show the viewscreen if your display's width is sufficient.");
     }
