@@ -128,9 +128,9 @@ static string mountTypeToString(MountType t)
 {
     switch (t)
     {
-    case MountType::BeamWeapon:   return tr("mount_type", "Beam weapon");
+    case MountType::BeamWeapon:    return tr("mount_type", "Beam weapon");
     case MountType::MissileWeapon: return tr("mount_type", "Missile weapon");
-    case MountType::UtilityBeam:  return tr("mount_type", "Utility beam");
+    case MountType::UtilityBeam:   return tr("mount_type", "Utility beam");
     }
 
     return tr("Unknown");
