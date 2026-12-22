@@ -281,6 +281,7 @@ actually-empty-scenario 20261221 -- rename scenario file to fork naming conventi
 actually-empty-scenario 20261221
 gm-tweak-title-bar 20261221
 3020-3027-refactor-warp 20261221 -- adapt to refactored tweak, warp component
+fork-expand-hardware-integration 20261221 -- supplants system-status-blinkenlights
 3052-default-vector-selection XXXXXXXX -- already addressed in tweaks refactor
 3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
 3021-warp-jammer-tweak XXXXXXXX -- already addressed in tweaks refactor
