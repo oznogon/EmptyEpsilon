@@ -97,10 +97,11 @@ namespace ShaderRegistry
     using Attributes_t = std::underlying_type<Attributes>::type;
 
     void updateProjectionView(std::optional<std::reference_wrapper<const glm::mat4>> projection, std::optional<std::reference_wrapper<const glm::mat4>> view, float time = 0.0f);
-    // Convert a GL-style projection to the backend's clip-space convention
-    // (Z [0, 1] on every SDL GPU backend, and WebGPU's opposite Y direction).
-    // Call this before handing a projection straight to a Gpu3D draw that does
-    // not go through updateProjectionView().
+    // Convert a GLM projection to the active target's clip-space convention.
+    // On most platforms this is reversed-Z clip on 32-bit float depth targets,
+    // and on WASM also WebGPU's opposite Y direction.
+    // Call before handing a projection to a Gpu3D draw that doesn't go through
+    // updateProjectionView().
     glm::mat4 toClipSpaceProjection(glm::mat4 projection);
     glm::mat4 getActiveView();
     glm::mat4 getActiveProjection();
