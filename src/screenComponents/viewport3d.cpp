@@ -282,7 +282,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         projection_matrix = glm::ortho(-ortho_width, ortho_width, -ortho_height, ortho_height, 1.0f, far_plane);
     }
     else
-        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, 1.0f, far_plane);
+        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, RenderSystem::near_plane, far_plane);
 
     // Every GPU 3D draw must use the same clip-space convention as the mesh
     // path in ShaderRegistry. The starbox, decals, particles, and spacedust are

@@ -217,7 +217,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             const float width = height * aspect;
             return glm::ortho(-width, width, -height, height, 1.0f, unified_far_plane);
         }
-        return glm::perspective(glm::radians(camera_fov), aspect, 1.0f, unified_far_plane);
+        return glm::perspective(glm::radians(camera_fov), aspect, near_plane, unified_far_plane);
     };
 
     // Sort all render lists back-to-front once

@@ -31,6 +31,11 @@ public:
         render_handlers.push_back({rif, &RenderSystem::findRenderObjects<COMPONENT, TRANSPARENT>});
     }
 
+    // Keep the world near plane far enough from zero that the 24-bit depth
+    // buffer retains useful resolution at long draw distances.
+    // SDL GPU gives us a 32-bit buffer but macOS and Meta are well-designed
+    // software so they crash immediately if you try to use it.
+    static constexpr float near_plane = 10.0f;
     void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f});
     // Set by render3D() for the current frame; consumed by nebula LoD.
     static bool current_orthographic;
