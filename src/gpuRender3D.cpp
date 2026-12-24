@@ -192,7 +192,8 @@ namespace Gpu3D
         info.multisample_state.sample_count = static_cast<SDL_GPUSampleCount>(
             sp::RenderTarget::getGpuSampleCount());
         info.depth_stencil_state.enable_depth_test = depth_test == DepthTest::On;
-        info.depth_stencil_state.compare_op = SDL_GPU_COMPAREOP_LESS;
+        info.depth_stencil_state.compare_op = sp::gpu::isReversedDepthFormat(depth_format)
+            ? SDL_GPU_COMPAREOP_GREATER : SDL_GPU_COMPAREOP_LESS;
         info.depth_stencil_state.enable_depth_write =
             depth_test == DepthTest::On && depth_write == DepthWrite::On;
         info.target_info.num_color_targets = 1;

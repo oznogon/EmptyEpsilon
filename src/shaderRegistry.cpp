@@ -1,5 +1,8 @@
 #include "shaderRegistry.h"
 
+#include "graphics/gpuContext.h"
+#include "graphics/renderTarget.h"
+
 #include <glm/glm.hpp>
 
 namespace ShaderRegistry
@@ -16,6 +19,14 @@ namespace ShaderRegistry
 
     glm::mat4 toClipSpaceProjection(glm::mat4 projection)
     {
+        // GLM_FORCE_DEPTH_ZERO_TO_ONE produces SDL GPU's native [0, 1] depth
+        // range. On 32-bit float depth targets, reverse it and map near to 1
+        // and far to 0.
+        if (sp::gpu::isReversedDepthFormat(sp::RenderTarget::getGpuDepthFormat()))
+        {
+            for (int col = 0; col < 4; ++col)
+                projection[col][2] = projection[col][3] - projection[col][2];
+        }
 #ifdef SP_WITH_WEBGPU
         // WebGPU's clip-space Y runs opposite to SDL's native GPU backends.
         // Flip the 3D projection once here so scenes match native instead
@@ -29,9 +40,7 @@ namespace ShaderRegistry
     {
         (void)time;
         if (projection_in.has_value())
-        {
             projection = toClipSpaceProjection(projection_in.value());
-        }
         if (view_in.has_value())
         {
             view = view_in.value();

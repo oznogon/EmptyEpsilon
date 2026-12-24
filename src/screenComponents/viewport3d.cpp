@@ -284,11 +284,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     else
         projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, RenderSystem::near_plane, far_plane);
 
-    // Every GPU 3D draw must use the same clip-space convention as the mesh
-    // path in ShaderRegistry. The starbox, decals, particles, and spacedust are
-    // handed this matrix directly rather than going through
-    // updateProjectionView(), so apply the backend flip here too. worldToScreen
-    // intentionally keeps the raw matrix because it applies its own Y mapping.
+    // Direct GPU draws bypass updateProjectionView(), so convert the
+    // projection to the backend's clip-space convention.
     const glm::mat4 clip_projection_matrix = ShaderRegistry::toClipSpaceProjection(projection_matrix);
 
     // Camera coordinates: X across (left-to-right), Y up, Z towards.
