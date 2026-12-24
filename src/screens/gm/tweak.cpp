@@ -2999,6 +2999,24 @@ private:
             if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->VALUE = text.toInt(); } \
         }); \
     } while(0)
+#define ADD_INT_SLIDER_TWEAK_GS(LABEL, COMPONENT, MIN_VALUE, MAX_VALUE, GET, SET) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row \
+            ->setSize(GuiElement::GuiSizeMax, 30.0f) \
+            ->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiSliderTweak(row, "", static_cast<float>(MIN_VALUE), static_cast<float>(MAX_VALUE), 0u, [this](float number) { if (auto v = entity.getComponent<COMPONENT>()) v->SET(static_cast<decltype(v->VALUE)>(number)); }); \
+        for (float i = static_cast<float>(MIN_VALUE); i <= static_cast<float>(MAX_VALUE); i++) \
+            ui->addSnapValue(i, 0.5f); \
+        ui->update_func = [this, ui]() -> float { \
+            if (auto v = entity.getComponent<COMPONENT>()) \
+                return static_cast<float>(v->GET()); \
+            return ui->value_entry->getText().toFloat(); }; \
+        new_page->apply_functions.push_back([this, ui]() { \
+            string text = ui->value_entry->getText(); \
+            if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->SET(text.toInt()); } \
+        }); \
+    } while(0)
 // Add a toggle button to tweak a Boolean field for the given component.
 #define ADD_BOOL_TWEAK(LABEL, COMPONENT, VALUE) do { \
         auto row = new GuiElement(new_page->tweaks, ""); \
@@ -3901,6 +3919,17 @@ private:
         ui->update_func = [this]() -> float { \
             if (auto v = entity.getComponent<COMPONENT>()) \
                 return v->VALUE; \
+            return 0.0f; \
+        }; \
+    } while(0)
+// Use a getter function for a read-only progress bar displaying a float value.
+#define ADD_NUM_BAR_TWEAK_GS(LABEL, COMPONENT, MIN_VALUE, MAX_VALUE, GET) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiProgressbarTweak(row, "", MIN_VALUE, MAX_VALUE, 0.0f); \
+        ui->update_func = [this]() -> float { \
+            if (auto v = entity.getComponent<COMPONENT>()) return v->GET(); \
             return 0.0f; \
         }; \
     } while(0)
@@ -5232,12 +5261,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
-        auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f, [this](float value)
-        {
-            if (auto v = entity.getComponent<JumpDrive>()) v->distance = value;
-        });
+        auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f,
+            [this](float value)
+            {
+                if (auto v = entity.getComponent<JumpDrive>())
+                    v->distance = value;
+            }
+        );
         ui->addOverlay(0u, 20.0f);
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             // Update slider range based on component's min/max distance
             if (auto v = entity.getComponent<JumpDrive>())
             {

@@ -286,5 +286,7 @@ fork-expand-hardware-integration 20261221 -- supplants system-status-blinkenligh
 3033-hotkey-label XXXXXXXX -- already addressed in hotkey menu refactor
 3021-warp-jammer-tweak XXXXXXXX -- already addressed in tweaks refactor
 
+fix-aicontroller-type 20261222 -- mostly already addressed, adapt to refactored tweaks
+
 3053-planet-generation 20261223
 reverse-z-32-bit-depth-buffer 20261223 -- guess what, the branch name is what you _can't_ do on macOS. increase near plane distance instead
