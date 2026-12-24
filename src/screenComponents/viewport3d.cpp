@@ -282,7 +282,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         projection_matrix = glm::ortho(-ortho_width, ortho_width, -ortho_height, ortho_height, 1.0f, far_plane);
     }
     else
-        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, 1.0f, far_plane);
+        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, RenderSystem::near_plane, far_plane);
 
     // Camera coordinates: X across (left-to-right), Y up, Z towards.
     view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), {1.0f, 0.0f, 0.0f}); // -> X across (l-t-r), Y "towards", Z down
