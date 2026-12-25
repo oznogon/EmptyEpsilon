@@ -6742,7 +6742,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             }
         );
     }
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Bank angle:"), MeshRenderComponent, bank_angle);
     ADD_VEC4_COLOR_TWEAK(tr("tweak-text", "Illumination modulation:"), MeshRenderComponent, illumination_modulation);
     addPageToGroup(rendering_group);
 

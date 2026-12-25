@@ -436,7 +436,10 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                     if (thruster_scale.radius <= 0.001f) continue;
 
                     // Calculate emitter positions, including banking.
-                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, mrc, ed);
+                    float bank_angle = 0.0f;
+                    if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+                        bank_angle = animation->bank_angle;
+                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, bank_angle, ed);
                     // Apply emitter color and alpha modifications.
                     const glm::vec3 color = ed.color * (thruster_scale.color_intensity * thruster_scale.opacity);
 
@@ -568,10 +571,13 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             float emitter_span = max_x - min_x;
             float light_radius = std::max(emitter_span * 2.0f, 500.0f);
 
+            float bank_angle = 0.0f;
+            if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+                bank_angle = animation->bank_angle;
             for (auto ed : ee.emitters)
             {
                 DynamicLightManager::add({
-                    calculateEngineEmitterPosition(transform, mrc, ed),
+                    calculateEngineEmitterPosition(transform, bank_angle, ed),
                     ed.color,
                     light_radius,
                     std::abs(impulse.actual)

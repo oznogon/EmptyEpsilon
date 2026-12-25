@@ -124,7 +124,7 @@ template<typename COMPONENT, bool TRANSPARENT> Render3DInterface<COMPONENT, TRAN
 glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mesh_offset, float scale);
 glm::vec3 calculateEngineEmitterPosition(
     const sp::Transform& transform,
-    const MeshRenderComponent& mrc,
+    float bank_angle,
     const EngineEmitter::Emitter& emitter);
 
 class ImpulseEngine;

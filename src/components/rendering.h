@@ -30,7 +30,6 @@ public:
     TextureRef normal_texture;
     glm::vec3 mesh_offset{};
     float scale = 1.0f;
-    float bank_angle = 0.0f;
     glm::vec4 illumination_modulation{1.0f, 1.0f, 1.0f, 1.0f};
 
     Mesh* getMesh();
@@ -38,6 +37,13 @@ public:
     sp::Texture* getSpecularTexture();
     sp::Texture* getIlluminationTexture();
     sp::Texture* getNormalTexture();
+};
+
+// Client-side visual state; intentionally not replicated.
+class MeshRenderAnimation
+{
+public:
+    float bank_angle = 0.0f;
 };
 
 class EngineEmitter
