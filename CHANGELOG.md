@@ -35,6 +35,8 @@
   - Added a `hardware/virtualOutputDevice_example.ini` example configuration
 - New Blinkenlights crew screen displays a grid of colored status lights defined by a VirtualOutputDevice-style `hardware.ini`, selected with the `blinkenlights` preference, labeled by target. This allows both easier testing of `hardware.ini` design and a player-facing equivalent panel as a crew-screen display
 - New Scenario Toolkit development scenario (`scripts/scenario_92_scenario_tools.lua`, #2993) with GM menus to spawn stations, fleets, and terrain, manage player ships and control codes, resupply ships, modify and destroy selections, declare victory, and export scenario Lua, plus an in-game help menu with a basic GM screen and scenario creation tutorial
+- Entities with both Zone and NebulaRenderer components now fill the Zone shape with NebulaRenderer clouds.
+- Entities with both Zone and RadarBlock components now set the RadarBlock shape by the Zone shape instead of a radius.
 
 ### Changes
 
@@ -93,7 +95,7 @@
     - Float depth increased from 24 to 32 bits where supported, and if 32-bit is supported this also uses reversed-Z depth more accurate depth cutoffs at long range
     - World-rendering near plane increased from 1.0 to 10.0, to preserve 24-bit depth precision at long distances
   - Resizing the window on macOS should log an error about 0-sized windows or prevent a crash to desktop
-
+- Nebula cloud density now distributes more clouds throughout the nebula shape, instead of stacking more clouds on existing cloud locations
 
 ## [2026-11]
 
