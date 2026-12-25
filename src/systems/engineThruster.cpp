@@ -43,7 +43,10 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
 
         if (radius <= 0.001f) continue;
 
-        glm::mat4 model_matrix = glm::translate(glm::mat4(1.0f), calculateEngineEmitterPosition(transform, *mrc, emitter));
+        float bank_angle = 0.0f;
+        if (auto* animation = e.getComponent<MeshRenderAnimation>())
+            bank_angle = animation->bank_angle;
+        glm::mat4 model_matrix = glm::translate(glm::mat4(1.0f), calculateEngineEmitterPosition(transform, bank_angle, emitter));
         model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3(0.0f, 0.0f, 1.0f));
         model_matrix = glm::scale(model_matrix, glm::vec3(thruster_scale.length, radius, radius));
 

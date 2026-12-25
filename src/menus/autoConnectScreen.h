@@ -4,6 +4,7 @@
 #include "playerInfo.h"
 #include "io/network/address.h"
 #include "preferenceManager.h"
+#include "timer.h"
 
 class GuiLabel;
 class ServerScanner;
@@ -30,6 +31,8 @@ class AutoConnectScreen : public GuiCanvas, public Updatable
     bool control_main_screen;
     std::map<string, string> ship_filters;
     bool tried_password = false;
+    int retry_attempts = 0;
+    sp::SystemTimer retry_timer;
 
     GuiLabel* status_label;
 public:
@@ -41,4 +44,7 @@ public:
 private:
     bool isValidShip(sp::ecs::Entity ship);
     void connectToShip(sp::ecs::Entity ship);
+    void startScanning();
+    void connectDirectly();
+    void scheduleRetry();
 };

@@ -13,9 +13,16 @@
 #endif
 
 
+static string configuration_path = ".";
+
+string getConfigurationPath()
+{
+    return configuration_path;
+}
+
 string initConfiguration(int argc, char** argv)
 {
-    string configuration_path = ".";
+    configuration_path = ".";
     if (getenv("EE_CONF_DIR"))
         configuration_path = string(getenv("EE_CONF_DIR"));
     else if (getenv("HOME"))

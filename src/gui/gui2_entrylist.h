@@ -14,7 +14,9 @@ protected:
     public:
         string name;
         string value;
+        glm::u8vec4 color{};
         string icon_name = "";
+        glm::u8vec4 icon_color{};
         GuiEntry(string name, string value) : name(name), value(value) {}
         GuiEntry(string name, string value, string icon_name) : name(name), value(value), icon_name(icon_name) {}
     };
@@ -31,7 +33,9 @@ public:
 
     virtual void setEntryName(int index, string name);
     virtual void setEntryValue(int index, string value);
+    virtual void setEntryColor(int index, glm::u8vec4 color);
     virtual void setEntryIcon(int index, string icon_name);
+    virtual void setEntryIconColor(int index, glm::u8vec4 color);
     virtual void setEntry(int index, string name, string value);
 
     virtual int addEntry(string name, string value);
@@ -39,12 +43,13 @@ public:
     virtual void removeEntry(int index);
     virtual void clear();
     int entryCount() const;
+
     string getEntryName(int index) const;
     string getEntryValue(int index) const;
     string getEntryIcon(int index) const;
-
     int getSelectionIndex() const;
     GuiEntryList* setSelectionIndex(int index);
+    bool isValidIndex(int index) const;
     string getSelectionValue() const;
 
     void sortEntries();

@@ -17,16 +17,19 @@
 
 #include "gui/gui2_label.h"
 
+namespace
+{
+// Set auto-reconnect delay constants.
+constexpr float RETRY_BASE_DELAY = 2.0f;
+constexpr float RETRY_MAX_DELAY = 10.0f;
+}
+
 AutoConnectScreen::AutoConnectScreen(std::vector<AutoConnectPosition> positions, bool control_main_screen, string ship_filter)
 : positions(positions), control_main_screen(control_main_screen)
 {
     if (positions.size() < 1) positions = {AutoConnectPosition("helms")};
 
-    if (!game_client)
-    {
-        scanner = new ServerScanner(VERSION_NUMBER);
-        scanner->scanLocalNetwork();
-    }
+    if (!game_client) startScanning();
 
     status_label = new GuiLabel(this, "STATUS", tr("autoconnect-client-scanning", "Searching for server..."), 50.0f);
     status_label
@@ -64,66 +67,105 @@ AutoConnectScreen::~AutoConnectScreen()
     if (scanner) scanner->destroy();
 }
 
-void AutoConnectScreen::update(float delta)
+void AutoConnectScreen::startScanning()
 {
+    scanner = new ServerScanner(VERSION_NUMBER);
+    scanner->scanLocalNetwork(true);
+}
+
+void AutoConnectScreen::connectDirectly()
+{
+    string autoconnect_address = PreferencesManager::get("autoconnect_address", "");
+
+    // Set autoconnect_port. If autoconnect_address specifies a port,
+    // use that. Otherwise, use DEFAULT_SERVER_PORT.
+    autoconnect_address = autoconnect_address.strip();
+    int autoconnect_port = DEFAULT_SERVER_PORT;
+
+    if (autoconnect_address.find(":") != -1)
+    {
+        autoconnect_port = autoconnect_address.substr(autoconnect_address.find(":") + 1).toInt();
+        autoconnect_address = autoconnect_address.substr(0, autoconnect_address.find(":"));
+
+        const PortCheck port_check = checkPort(autoconnect_port, "[autoconnect]", PORT_RANGE_MIN, PORT_RANGE_MAX);
+        if (port_check != PortCheck::Valid)
+        {
+            if (port_check == PortCheck::UnsetOrInvalid)
+                LOG(Debug, "[autoconnect] autoconnect port is not set or not an integer; using default port " + string(DEFAULT_SERVER_PORT));
+            else
+                LOG(Warning, "[autoconnect] autoconnect port " + string(autoconnect_port) + " is outside of the valid range (" + string(PORT_RANGE_MIN) + " to " + string(PORT_RANGE_MAX) + "); using default port " + string(DEFAULT_SERVER_PORT));
+            autoconnect_port = DEFAULT_SERVER_PORT;
+        }
+    }
+
+    LOG(Info, "[autoconnect] Connecting to server at " + autoconnect_address + ":" + string(autoconnect_port));
+    status_label->setText(tr("autoconnect-client-scanning", "Using autoconnect server {address}:{port}").format({
+        {"address", autoconnect_address},
+        {"port", string(autoconnect_port)}
+    }));
+    connect_to_address = autoconnect_address;
+    connect_to_port = autoconnect_port;
+    tried_password = false;
+    new GameClient(VERSION_NUMBER, connect_to_address, connect_to_port);
     if (scanner)
     {
-        std::vector<ServerScanner::ServerInfo> serverList = scanner->getServerList();
-        string autoconnect_address = PreferencesManager::get("autoconnect_address", "");
+        scanner->destroy();
+        scanner = nullptr;
+    }
+}
 
-        if (!autoconnect_address.empty())
+void AutoConnectScreen::scheduleRetry()
+{
+    retry_attempts++;
+    float delay = RETRY_BASE_DELAY;
+    for (int i = 1; i < retry_attempts && delay < RETRY_MAX_DELAY; i++)
+        delay += 1.0f;
+    if (delay > RETRY_MAX_DELAY) delay = RETRY_MAX_DELAY;
+
+    retry_timer.start(delay);
+    LOG(Warning, "[autoconnect] Connection failed; retrying in ", delay, " seconds");
+    status_label->setText(tr("autoconnect-client-scanning", "Searching for server..."));
+}
+
+void AutoConnectScreen::update(float delta)
+{
+    if (retry_timer.isRunning())
+    {
+        if (!retry_timer.isExpired()) return;
+        retry_timer.stop();
+
+        if (PreferencesManager::get("autoconnect_address", "").empty())
+            startScanning();
+        else connectDirectly();
+        return;
+    }
+
+    if (scanner)
+    {
+        if (!PreferencesManager::get("autoconnect_address", "").empty())
         {
-            // Set autoconnect_port. If autoconnect_address specifies a port,
-            // use that. Otherwise, use DEFAULT_SERVER_PORT.
-            autoconnect_address = autoconnect_address.strip();
-            int autoconnect_port = DEFAULT_SERVER_PORT;
+            connectDirectly();
+            return;
+        }
 
-            if (autoconnect_address.find(":") != -1)
-            {
-                autoconnect_port = autoconnect_address.substr(autoconnect_address.find(":") + 1).toInt();
-                autoconnect_address = autoconnect_address.substr(0, autoconnect_address.find(":"));
+        std::vector<ServerScanner::ServerInfo> serverList = scanner->getServerList();
+        auto name_filter = PreferencesManager::get("autoconnect_servername", "");
+        for (auto server : serverList) {
+            if (name_filter != "" && name_filter != server.name) continue;
 
-                const PortCheck port_check = checkPort(autoconnect_port, "[autoconnect]", PORT_RANGE_MIN, PORT_RANGE_MAX);
-                if (port_check != PortCheck::Valid)
-                {
-                    if (port_check == PortCheck::UnsetOrInvalid)
-                        LOG(Debug, "[autoconnect] autoconnect port is not set or not an integer; using default port " + string(DEFAULT_SERVER_PORT));
-                    else
-                        LOG(Warning, "[autoconnect] autoconnect port " + string(autoconnect_port) + " is outside of the valid range (" + string(PORT_RANGE_MIN) + " to " + string(PORT_RANGE_MAX) + "); using default port " + string(DEFAULT_SERVER_PORT));
-                    autoconnect_port = DEFAULT_SERVER_PORT;
-                }
-            }
-
-            LOG(Info, "[autoconnect] Connecting to server at " + autoconnect_address + ":" + string(autoconnect_port));
-            status_label->setText(tr("autoconnect-client-scanning", "Using autoconnect server {address}:{port}").format({
-                {"address", autoconnect_address},
-                {"port", string(autoconnect_port)}
-            }));
-            connect_to_address = autoconnect_address;
-            connect_to_port = autoconnect_port;
+            status_label->setText(tr("autoconnect-client-scanning", "Found server {name}").format({{"name", server.name}}));
+            connect_to_address = server.address;
+            connect_to_port = DEFAULT_SERVER_PORT;
             tried_password = false;
             new GameClient(VERSION_NUMBER, connect_to_address, connect_to_port);
             scanner->destroy();
+            scanner = nullptr;
+            return;
         }
-        else
-        {
-            auto name_filter = PreferencesManager::get("autoconnect_servername", "");
-            for (auto server : serverList) {
-                if (name_filter != "" && name_filter != server.name) continue;
 
-                status_label->setText(tr("autoconnect-client-scanning", "Found server {name}").format({{"name", server.name}}));
-                connect_to_address = server.address;
-                connect_to_port = DEFAULT_SERVER_PORT;
-                tried_password = false;
-                new GameClient(VERSION_NUMBER, connect_to_address, connect_to_port);
-                scanner->destroy();
-                return;
-            }
-
-            status_label->setText(tr("autoconnect-client-scanning", "Searching for server..."));
-        }
+        status_label->setText(tr("autoconnect-client-scanning", "Searching for server..."));
     }
-    else
+    else if (game_client)
     {
         switch (game_client->getStatus())
         {
@@ -149,10 +191,10 @@ void AutoConnectScreen::update(float delta)
             [[fallthrough]];
         case GameClient::Disconnected:
             disconnectFromServer();
-            scanner = new ServerScanner(VERSION_NUMBER);
-            scanner->scanLocalNetwork();
+            scheduleRetry();
             break;
         case GameClient::Connected:
+            retry_attempts = 0;
             if (game_client->getClientId() > 0)
             {
                 foreach (PlayerInfo, i, player_info_list)

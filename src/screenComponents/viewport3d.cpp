@@ -217,11 +217,15 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
 
     for (auto [entity, nr, t] : sp::ecs::Query<NebulaRenderer, sp::Transform>())
     {
+        // A Zone skybox on the same entity takes precedence over the nebula's.
+        string skybox = nr.skybox;
+        if (auto zone = entity.getComponent<Zone>(); zone && !zone->skybox.empty())
+            skybox.clear();
         nebula_infos.push_back({
             t.getPosition(),
             nr.radius,
             nr.skybox_fade_distance,
-            nr.skybox,
+            skybox,
             nr.fog_color,
             nr.visibility_distance
         });
@@ -282,7 +286,11 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         projection_matrix = glm::ortho(-ortho_width, ortho_width, -ortho_height, ortho_height, 1.0f, far_plane);
     }
     else
-        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, 1.0f, far_plane);
+        projection_matrix = glm::perspective(glm::radians(camera_fov), rect.size.x / rect.size.y, RenderSystem::near_plane, far_plane);
+
+    // Direct GPU draws bypass updateProjectionView(), so convert the
+    // projection to the backend's clip-space convention.
+    const glm::mat4 clip_projection_matrix = ShaderRegistry::toClipSpaceProjection(projection_matrix);
 
     // Camera coordinates: X across (left-to-right), Y up, Z towards.
     view_matrix = glm::rotate(glm::identity<glm::mat4>(), glm::radians(90.0f), {1.0f, 0.0f, 0.0f}); // -> X across (l-t-r), Y "towards", Z down
@@ -327,7 +335,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             }
         }
 
-        // Check NebulaRenderer-based skybox transitions (circular nebulae)
+        // Check NebulaRenderer-based skybox transitions (circular nebulae unless overridden by a Zone)
         for (const auto& info : nebula_infos)
         {
             if (info.skybox.empty() || info.radius <= 0.0f) continue;
@@ -377,7 +385,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         {
             glm::mat4 skybox_view = glm::mat4(glm::mat3(view_matrix));
             SDL_BindGPUGraphicsPipeline(pass, pipeline);
-            Gpu3D::pushStarbox(commands, projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
+            Gpu3D::pushStarbox(commands, clip_projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
             SDL_GPUTexture* skyboxes[] = {global_cubemap, local_cubemap};
             Gpu3D::bindSamplers(pass, skyboxes, sp::gpu::linearClampSampler(device), 2);
             SDL_GPUBuffer* vbos[] = {gpu_starbox_vertex};
@@ -386,7 +394,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         if (gameGlobalInfo)
         {
             DecalRenderer::renderBackgroundSkyboxLayers(
-                projection_matrix,
+                clip_projection_matrix,
                 view_matrix,
                 skybox_scale,
                 gameGlobalInfo->background_skybox_layers
@@ -432,7 +440,10 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                     if (thruster_scale.radius <= 0.001f) continue;
 
                     // Calculate emitter positions, including banking.
-                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, mrc, ed);
+                    float bank_angle = 0.0f;
+                    if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+                        bank_angle = animation->bank_angle;
+                    const glm::vec3 pos3d = calculateEngineEmitterPosition(transform, bank_angle, ed);
                     // Apply emitter color and alpha modifications.
                     const glm::vec3 color = ed.color * (thruster_scale.color_intensity * thruster_scale.opacity);
 
@@ -564,10 +575,13 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             float emitter_span = max_x - min_x;
             float light_radius = std::max(emitter_span * 2.0f, 500.0f);
 
+            float bank_angle = 0.0f;
+            if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+                bank_angle = animation->bank_angle;
             for (auto ed : ee.emitters)
             {
                 DynamicLightManager::add({
-                    calculateEngineEmitterPosition(transform, mrc, ed),
+                    calculateEngineEmitterPosition(transform, bank_angle, ed),
                     ed.color,
                     light_radius,
                     std::abs(impulse.actual)
@@ -607,8 +621,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // Update view matrix in shaders.
     ShaderRegistry::updateProjectionView({}, view_matrix, engine->getElapsedTime());
 
-    RenderSystem::post_opaque_render = [this]() {
-        ParticleEngine::render(this->projection_matrix, this->view_matrix);
+    RenderSystem::post_opaque_render = [this, clip_projection_matrix]() {
+        ParticleEngine::render(clip_projection_matrix, this->view_matrix);
     };
     RenderSystem render_system;
     render_system.render3D(rect.size.x / rect.size.y, camera_fov, projection_type, far_plane, ortho_height, ignore_nebula_occlusion, viewport_pixel_size);
@@ -655,7 +669,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             Gpu3D::DepthTest::On, Gpu3D::Cull::None, Gpu3D::Topology::Lines) : nullptr;
         if (pipeline && gpu_spacedust_buffer && gpu_spacedust_signs)
         {
-            Gpu3D::pushSpacedust(commands, projection_matrix, dust_rotation, previous_rotation,
+            Gpu3D::pushSpacedust(commands, clip_projection_matrix, dust_rotation, previous_rotation,
                 camera_mod, SPACEDUST_BOX_SIZE, camera_delta,
                 glm::vec2(2.0f / std::max(viewport_pixel_size.x, 1.0f),
                     2.0f / std::max(viewport_pixel_size.y, 1.0f)),

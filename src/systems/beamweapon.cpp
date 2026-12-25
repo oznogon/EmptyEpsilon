@@ -20,6 +20,7 @@
 #include "components/coolant.h"
 #include "components/docking.h"
 #include "components/faction.h"
+#include "components/hull.h"
 #include "components/mounts.h"
 #include "components/reactor.h"
 #include "components/scanning.h"
@@ -46,6 +47,8 @@ void BeamWeaponSystem::update(float delta)
             target_entity = bt->entity;
         else if (auto t = entity.getComponent<Target>())
             target_entity = t->entity;
+        if (auto hull = target_entity.getComponent<Hull>())
+            if (!hull->targetable) target_entity = {};
 
         // An unscanned target's faction is unknown, so beam weapons should
         // fire on it regardless of faction. Scanned targets are fired on only

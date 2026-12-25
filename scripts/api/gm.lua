@@ -106,7 +106,7 @@ function getSpawnableGMObjects()
     }
     result[#result + 1] = {
         function()
-            return Planet()
+            return __spawnPlanet()
         end,
         _("create", "Planet"),
         _("create", "Various"),
@@ -190,6 +190,33 @@ function getSpawnableGMObjects()
     end
 
     return result
+end
+
+function __spawnPlanet()
+    local surface_textures = {
+        "planets/gas-1.png",
+        "planets/gas-2.png",
+        "planets/gas-3.png",
+        "planets/moon-1.png",
+        "planets/moon-2.png",
+        "planets/moon-3.png",
+        "planets/planet-1.png",
+        "planets/planet-2.png",
+        "planets/planet-3.png",
+        "planets/planet-4.png",
+        "planets/planet-5.png",
+        "planets/planet-earth.png",
+    }
+    local cloud_textures = {
+        "planets/clouds-1.png",
+        "planets/clouds-2.png",
+        "planets/clouds-3.png",
+    }
+    return Planet()
+        :setPlanetSurfaceTexture(surface_textures[math.random(1, #surface_textures)])
+        :setPlanetCloudTexture(cloud_textures[math.random(1, #cloud_textures)])
+        :setPlanetAtmosphereTexture("planets/atmosphere.png")
+        :setPlanetAtmosphereColor(random(0.1, 1.0), random(0.1, 1.0), random(0.1, 1.0))
 end
 
 function __spawnStationFunc(key)
@@ -470,6 +497,13 @@ function __exportBasics(entity, default_scan_state)
                     end
                 end
             end
+        end
+    end
+    local hull = entity.components.hull
+    if hull and hull.targetable ~= nil then
+        local default_targetable = entity:getPrefabName() ~= "Planet"
+        if hull.targetable ~= default_targetable then
+            extras = extras .. ":setTargetable(" .. tostring(hull.targetable) .. ")"
         end
     end
     return extras

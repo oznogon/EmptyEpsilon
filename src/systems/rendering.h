@@ -7,6 +7,7 @@
 #include "components/collision.h"
 #include "components/rendering.h"
 #include "components/radarblock.h"
+#include "components/zone.h"
 #include "main.h"
 #include "systems/radar.h"
 #include "gpuRender3D.h"
@@ -31,6 +32,11 @@ public:
         render_handlers.push_back({rif, &RenderSystem::findRenderObjects<COMPONENT, TRANSPARENT>});
     }
 
+    // Keep the world near plane far enough from zero that the 24-bit depth
+    // buffer retains useful resolution at long draw distances.
+    // SDL GPU gives us a 32-bit buffer but macOS and Meta are well-designed
+    // software so they crash immediately if you try to use it.
+    static constexpr float near_plane = 10.0f;
     void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f});
     // Set by render3D() for the current frame; consumed by nebula LoD.
     static bool current_orthographic;
@@ -40,7 +46,9 @@ public:
     static bool current_ignore_nebula_occlusion;
     struct NebulaOccluder {
         glm::vec2 position;
-        float occlusion_radius;
+        float occlusion_radius = 0.0f;
+        bool use_polygon = false;
+        std::vector<glm::vec2> outline;
     };
     static void refreshNebulaCache();
     static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target);
@@ -80,6 +88,8 @@ private:
                 radius = physics->getSize().x;
             if (auto nr = entity.template getComponent<NebulaRenderer>())
                 radius = std::max(radius, nr->radius);
+            if (auto zone = entity.template getComponent<Zone>())
+                radius = std::max(radius, zone->radius);
             // Near/bottom-edge test with object height: the bottom ray meets
             // the plane at depth z * cot, but an object of radius r reaches r
             // above the plane, so it stays visible while
@@ -119,7 +129,7 @@ template<typename COMPONENT, bool TRANSPARENT> Render3DInterface<COMPONENT, TRAN
 glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mesh_offset, float scale);
 glm::vec3 calculateEngineEmitterPosition(
     const sp::Transform& transform,
-    const MeshRenderComponent& mrc,
+    float bank_angle,
     const EngineEmitter::Emitter& emitter);
 
 class ImpulseEngine;

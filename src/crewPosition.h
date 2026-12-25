@@ -35,6 +35,7 @@ enum class CrewPosition
     targetAnalysis,
     briefing,
     droneOperations,
+    blinkenlights,
 
     MAX
 };

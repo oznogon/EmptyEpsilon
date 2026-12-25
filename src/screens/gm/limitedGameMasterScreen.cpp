@@ -536,6 +536,14 @@ private:
             },
             page.update_funcs
         );
+        addBoolTweak(page.page, tr("tweak-text", "Targetable by weapons"), ".components.hull.targetable",
+            [this]()
+            {
+                if (auto v = entity.getComponent<Hull>()) return v->targetable;
+                return false;
+            },
+            page.update_funcs
+        );
     }
 
     void createShieldsPage()

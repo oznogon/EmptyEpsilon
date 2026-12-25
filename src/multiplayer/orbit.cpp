@@ -7,4 +7,6 @@ BASIC_REPLICATION_IMPL(OrbitReplication, Orbit)
     BASIC_REPLICATION_FIELD(center);
     BASIC_REPLICATION_FIELD(distance);
     BASIC_REPLICATION_FIELD(time);
+    BASIC_REPLICATION_FIELD(sync_position);
+    BASIC_REPLICATION_FIELD(sync_revision);
 }

@@ -16,6 +16,8 @@ void GuiButton::onDraw(sp::RenderTarget& renderer)
 {
     const auto& back = back_style->get(getState());
     const auto& front = front_style->get(getState());
+    const glm::u8vec4 front_color = color_set ? color : front.color;
+    const glm::u8vec4 icon_draw_color = icon_color_set ? icon_color : (front.icon_color_set ? front.icon_color : front_color);
     renderer.drawStretched(rect, back.texture, back.color);
 
     if (icon_name != "")
@@ -41,10 +43,10 @@ void GuiButton::onDraw(sp::RenderTarget& renderer)
             text_rect.size.x = rect.size.x - rect.size.y;
             text_align = sp::Alignment::CenterRight;
         }
-        renderer.drawRotatedSprite(icon_name, glm::vec2(icon_x, rect.position.y + rect.size.y * 0.5f), rect.size.y * icon_size, icon_rotation, icon_color_set ? icon_color : (front.icon_color_set ? front.icon_color : front.color));
-        renderer.drawText(text_rect, text, text_align, text_size > 0 ? text_size : front.size, front.font, front.color);
+        renderer.drawRotatedSprite(icon_name, glm::vec2(icon_x, rect.position.y + rect.size.y * 0.5f), rect.size.y * icon_size, icon_rotation, icon_draw_color);
+        renderer.drawText(text_rect, text, text_align, text_size > 0 ? text_size : front.size, front.font, front_color);
     }else{
-        renderer.drawText(rect, text, sp::Alignment::Center, text_size > 0 ? text_size : front.size, front.font, front.color);
+        renderer.drawText(rect, text, sp::Alignment::Center, text_size > 0 ? text_size : front.size, front.font, front_color);
     }
 }
 
@@ -97,10 +99,17 @@ GuiButton* GuiButton::setIconSize(float size)
     return this;
 }
 
+GuiButton* GuiButton::setColor(glm::u8vec4 color)
+{
+    this->color = color;
+    this->color_set = color != glm::u8vec4{};
+    return this;
+}
+
 GuiButton* GuiButton::setIconColor(glm::u8vec4 color)
 {
     this->icon_color = color;
-    this->icon_color_set = true;
+    this->icon_color_set = color != glm::u8vec4{};
     return this;
 }
 

@@ -11,8 +11,7 @@
 #include "io/json.h"
 #include "audio/sound.h"
 #include "math/centerOfMass.h"
-
-#include <algorithm>
+#include "windowManager.h"
 
 #include "script/component.h"
 #include "script/crewPosition.h"
@@ -29,16 +28,18 @@
 #include "components/coolant.h"
 #include "components/drone.h"
 #include "components/faction.h"
+#include "components/hull.h"
 #include "components/impulse.h"
 #include "components/internalrooms.h"
 #include "components/maneuveringthrusters.h"
+#include "components/mounts.h"
+#include "components/pickup.h"
 #include "components/radar.h"
 #include "components/selfdestruct.h"
 #include "components/shields.h"
 #include "components/shiplog.h"
 #include "components/target.h"
 #include "components/utilityBeam.h"
-#include "components/mounts.h"
 #include "components/warpdrive.h"
 #include "components/zone.h"
 
@@ -47,7 +48,6 @@
 #include "systems/docking.h"
 #include "systems/jumpsystem.h"
 #include "systems/missilesystem.h"
-#include "components/pickup.h"
 #include "systems/probe.h"
 #include "systems/radarblock.h"
 #include "systems/selfdestruct.h"
@@ -1002,6 +1002,11 @@ static float luaGetWallTime()
     return gameGlobalInfo->wall_time.get();
 }
 
+static bool luaTakeScreenshot(string filename)
+{
+    return Window::saveScreenshotToFile(filename);
+}
+
 static int luaGetAllObjects(lua_State* L)
 {
     lua_newtable(L);
@@ -1704,6 +1709,8 @@ void luaCommandSetTarget(sp::ecs::Entity ship, sp::ecs::Entity target)
         return;
     }
 
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) target = {};
     ship.getOrAddComponent<Target>().entity = target;
 }
 
@@ -2827,6 +2834,11 @@ bool setupScriptEnvironment(sp::script::Environment& env)
     /// This timer does *not* stop when the game is paused.
     /// Example: getWallTime() -- after 1 minute of the game being paused and 2 minutes of the game running, returns 180.0 (3 minutes)
     env.setGlobal("getWallTime", &luaGetWallTime);
+    /// bool takeScreenshot(string filename)
+    /// Saves the current window frame to the given PNG path. Intended for
+    /// development scenarios and deterministic visual captures of the server only.
+    /// Example: takeScreenshot("screenshot.png") -- captures the current window frame to screenshot.png
+    env.setGlobal("takeScreenshot", &luaTakeScreenshot);
 
     /// std::vector<sp::ecs::Entity> getAllObjects()
     /// Returns a list of all objects that have a position in the world.
@@ -3273,6 +3285,7 @@ bool setupScriptEnvironment(sp::script::Environment& env)
 
     /// boolean isRadarBlockedFrom(table source, entity target, number short_range)
     /// Returns true if target is hidden from radar at the source coordinates due to the effect of a radar-blocking entity, such as a nebula.
+    /// If a radar-blocking entity also has a Zone component, the Zone's outline defines the obstruction shape instead of the RadarBlock radius.
     /// source is a world-position table {x, y}. Targets within short_range of source are never blocked.
     /// Targets with the NeverRadarBlocked component always return false.
     /// Example:

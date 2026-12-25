@@ -20,4 +20,5 @@ public:
     bool zone_dirty = true;
 
     void updateTriangles();
+    bool hasShape() const;
 };

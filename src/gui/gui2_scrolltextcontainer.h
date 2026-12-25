@@ -43,6 +43,7 @@ public:
     GuiScrollFormattedText* disableAutoScrollDown();
     GuiScrollFormattedText* setScrollbarWidth(float width);
     GuiScrollFormattedText* setAlignment(sp::Alignment alignment);
+    GuiScrollFormattedText* scrollToFraction(float fraction);
 
     virtual void updateLayout(const sp::Rect& bounds) override;
 };

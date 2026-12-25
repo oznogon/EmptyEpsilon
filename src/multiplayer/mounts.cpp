@@ -54,7 +54,7 @@ namespace sp::io
             << static_cast<uint16_t>(m.damage_type) << m.texture << m.cooldown
             << m.load_time << m.type_allowed_mask << m.missile_size
             << m.type_loaded << static_cast<uint8_t>(m.state) << m.delay
-            << m.fire_count << m.target_angle
+            << m.fired_delay << m.fire_count << m.target_angle
             << m.max_arc << m.fixed_arc << m.max_range << m.fixed_range
             << m.strength
             << m.energy_use_per_second << m.heat_per_second
@@ -90,7 +90,7 @@ namespace sp::io
             packet >> v;
             m.state = static_cast<MountState>(v);
         }
-        packet >> m.delay >> m.fire_count >> m.target_angle
+        packet >> m.delay >> m.fired_delay >> m.fire_count >> m.target_angle
             >> m.max_arc >> m.fixed_arc >> m.max_range >> m.fixed_range
             >> m.strength
             >> m.energy_use_per_second >> m.heat_per_second

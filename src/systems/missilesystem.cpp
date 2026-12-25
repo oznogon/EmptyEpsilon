@@ -39,6 +39,13 @@ void MissileSystem::update(float delta)
         {
             if (tube.type != MountType::MissileWeapon) continue;
 
+            if (tube.fired_delay > 0.0f)
+            {
+                tube.fired_delay -= delta;
+                if (tube.fired_delay < 0.0f)
+                    tube.fired_delay = 0.0f;
+            }
+
             // Turreted missile tubes rotate their direction toward a target
             // within the turret arc, and return to their default direction when
             // there is no target or the target is outside of the turret arc.
@@ -52,6 +59,8 @@ void MissileSystem::update(float delta)
                         target_entity = mt->entity;
                     else if (auto tgt = entity.getComponent<Target>())
                         target_entity = tgt->entity;
+                    if (auto hull = target_entity.getComponent<Hull>())
+                        if (!hull->targetable) target_entity = {};
 
                     float rotation_rate = tube.turret_rotation_rate * tubes.getSystemEffectiveness();
                     if (rotation_rate > 0.0f)
@@ -99,11 +108,14 @@ void MissileSystem::update(float delta)
                                 target_entity = mt->entity;
                             else if (auto tgt = entity.getComponent<Target>())
                                 target_entity = tgt->entity;
+                            if (auto hull = target_entity.getComponent<Hull>())
+                                if (!hull->targetable) target_entity = {};
                         }
                         auto missile = spawnProjectile(entity, tube, tube.target_angle, target_entity);
                         if (missile && tube.on_mount_fire)
                             LuaConsole::checkResult(tube.on_mount_fire.call<void>(entity, missile));
 
+                        tube.fired_delay = 0.1f;
                         tube.fire_count -= 1;
                         if (tube.fire_count > 0) tube.delay = 1.5f;
                         else
@@ -311,6 +323,7 @@ void MissileSystem::fire(sp::ecs::Entity source, Mount& tube, float target_angle
         auto missile = spawnProjectile(source, tube, target_angle, target);
         if (missile && tube.on_mount_fire)
             LuaConsole::checkResult(tube.on_mount_fire.call<void>(source, missile));
+        tube.fired_delay = 0.1f;
         tube.state = MountState::Empty;
         tube.type_loaded = MW_None;
     }
@@ -509,6 +522,8 @@ static float calculateTurnAngle(glm::vec2 aim_position, float turn_direction, fl
 float MissileSystem::calculateFiringSolution(sp::ecs::Entity source, const Mount& tube, sp::ecs::Entity target)
 {
     if (!target) return std::numeric_limits<float>::infinity();
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) return std::numeric_limits<float>::infinity();
 
     auto& registry = MissileWeaponDataRegistry::instance();
     float missile_speed = registry.getSpeed(tube.type_loaded);

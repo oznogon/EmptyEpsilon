@@ -10,6 +10,7 @@
 #include "dynamicLight.h"
 #include "gpuRender3D.h"
 #include "gpuShaderRegistry.h"
+#include "preferenceManager.h"
 
 #include <graphics/gpuContext.h>
 #include <graphics/gpuTexture.h>
@@ -25,9 +26,11 @@
 
 #include "components/rendering.h"
 #include "components/radarblock.h"
+#include "components/zone.h"
 #include "components/decals.h"
 #include "components/maneuveringthrusters.h"
 #include "components/impulse.h"
+#include "math/centerOfMass.h"
 
 struct NebulaBatchEntry
 {
@@ -88,6 +91,17 @@ void RenderSystem::refreshNebulaCache()
         occ.position = transform.getPosition();
         const float occlusion_radius = radar_block.range * 0.8f;
 
+        if (auto zone = entity.getComponent<Zone>(); zone && zone->hasShape())
+        {
+            if (!pointInPolygonOrOnEdge(zone->outline, source - occ.position))
+            {
+                occ.use_polygon = true;
+                occ.outline = zone->outline;
+            }
+            nebula_occluder_cache.push_back(occ);
+            continue;
+        }
+
         if (auto nr = entity.getComponent<NebulaRenderer>())
         {
             const float fade_zone = nr->skybox_fade_distance > 0.0f
@@ -131,6 +145,13 @@ bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target, const 
         return false;
     for (const auto& occ : occluders)
     {
+        if (occ.use_polygon)
+        {
+            if (segmentIntersectsPolygon(occ.outline, source - occ.position, target - occ.position))
+                return true;
+            continue;
+        }
+
         // Target occluded due to being inside occlusion radius.
         if (glm::length2(target - occ.position) < occ.occlusion_radius * occ.occlusion_radius)
             return true;
@@ -227,7 +248,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             const float width = height * aspect;
             return glm::ortho(-width, width, -height, height, 1.0f, unified_far_plane);
         }
-        return glm::perspective(glm::radians(camera_fov), aspect, 1.0f, unified_far_plane);
+        return glm::perspective(glm::radians(camera_fov), aspect, near_plane, unified_far_plane);
     };
 
     // Sort all render lists back-to-front once
@@ -288,10 +309,13 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
 
     for (auto [entity, ee, transform, mrc] : sp::ecs::Query<EngineEmitter, sp::Transform, MeshRenderComponent>())
     {
+        float bank_angle = 0.0f;
+        if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+            bank_angle = animation->bank_angle;
         float best = std::numeric_limits<float>::max();
         for (const auto& emitter : ee.emitters)
         {
-            glm::vec3 pos = calculateEngineEmitterPosition(transform, mrc, emitter);
+            glm::vec3 pos = calculateEngineEmitterPosition(transform, bank_angle, emitter);
             best = std::min(best, glm::length2(camera_position - pos));
         }
         if (best == std::numeric_limits<float>::max())
@@ -421,15 +445,15 @@ glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mes
     return model_matrix;
 }
 
-glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, const MeshRenderComponent& mrc, const EngineEmitter::Emitter& emitter)
+glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, float bank_angle, const EngineEmitter::Emitter& emitter)
 {
     glm::vec3 local_offset = emitter.position;
 
-    if (mrc.bank_angle != 0.0f)
+    if (bank_angle != 0.0f)
     {
         glm::mat4 bank_matrix = glm::rotate(
             glm::mat4(1.0f),
-            glm::radians(-mrc.bank_angle),
+            glm::radians(-bank_angle),
             glm::vec3(1.0f, 0.0f, 0.0f)
         );
         local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
@@ -595,13 +619,26 @@ void drawMeshGpu(MeshRenderComponent& mrc, ShaderRegistry::Shaders shader_id,
 
 void MeshRenderSystem::update(float delta)
 {
-    // Update banking angle for all physics entities that have maneuvering
-    // thrusters.
+    // Banking is a client-side visual effect; calculate it locally instead of
+    // replicating animation state to clients.
+    if (PreferencesManager::get("headless") != "" || PreferencesManager::get("client_only") != "") return;
+
+    // Add banking animation state to entities that can bank.
     for (auto [entity, mrc, transform, physics, maneuvering] : sp::ecs::Query<MeshRenderComponent, sp::Transform, sp::Physics, ManeuveringThrusters>())
+        entity.getOrAddComponent<MeshRenderAnimation>();
+
+    // Update every banking animation so ships that stop rotating, or lose
+    // their physics/thrusters, settle back to a level bank angle.
+    for (auto [entity, animation] : sp::ecs::Query<MeshRenderAnimation>())
     {
         float target_bank_angle = 0.0f;
-        target_bank_angle = std::clamp(physics.getAngularVelocity(), -4.0f, 4.0f);
-        mrc.bank_angle = mrc.bank_angle * 0.97f + target_bank_angle * 0.03f;
+        if (auto* physics = entity.getComponent<sp::Physics>();
+            physics && entity.hasComponent<MeshRenderComponent>() && entity.hasComponent<ManeuveringThrusters>())
+            target_bank_angle = std::clamp(physics->getAngularVelocity(), -4.0f, 4.0f);
+
+        animation.bank_angle = animation.bank_angle * 0.97f + target_bank_angle * 0.03f;
+        if (target_bank_angle == 0.0f && std::abs(animation.bank_angle) < 0.01f)
+            animation.bank_angle = 0.0f;
     }
 }
 
@@ -615,11 +652,14 @@ void MeshRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Mes
     );
 
     // Bank slightly around forward axis while rotating.
-    if (mrc.bank_angle != 0.0f)
+    float bank_angle = 0.0f;
+    if (auto* animation = e.getComponent<MeshRenderAnimation>())
+        bank_angle = animation->bank_angle;
+    if (bank_angle != 0.0f)
     {
         model_matrix = glm::rotate(
             model_matrix,
-            glm::radians(mrc.bank_angle),
+            glm::radians(bank_angle),
             glm::vec3{1.0f, 0.0f, 0.0f}
         );
     }
@@ -797,7 +837,7 @@ void flushGlobalNebulaDraw(const std::vector<GlobalNebulaDraw>& run, Gpu3D::Nebu
 
 PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr, Gpu3D::NebulaBatchBuffer& batch_buffer)
 {
-    nr.generateCloudsFromSeed();
+    nr.generateCloudsFromSeed(e.getComponent<Zone>());
     if (nr.clouds.empty()) return {};
 
     SDL_GPUDevice* device = sp::gpu::getDevice();
@@ -831,6 +871,10 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
     const float cloud_density = std::max(0.0f, nr.cloud_density);
     if (cloud_density <= 0.0f || shell_alpha <= 0.0f)
         return {};
+    // Seeded clouds express density through their count, so keep per-cloud
+    // opacity constant and only fade the volume shells when thinning them out.
+    const bool seeded_clouds = nr.seed != 0;
+    const float shell_density = seeded_clouds ? std::min(cloud_density, 1.0f) : cloud_density;
 
     const auto& lights = DynamicLightManager::getLights();
     glm::vec3 ring_center = glm::vec3(nebula_pos.x, nebula_pos.y, 0.0f);
@@ -863,7 +907,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
             int tex_idx = v % static_cast<int>(nr.clouds.size());
             auto& cloud = nr.clouds[tex_idx];
             float volume_size = nr.radius * (0.3f + v * 0.15f);
-            float volume_alpha = shell_alpha * 0.8f * (1.0f - v * 0.16f) * cloud_density;
+            float volume_alpha = shell_alpha * 0.8f * (1.0f - v * 0.16f) * shell_density;
 
             float ring_light = 0.0f;
             for (const auto& light : lights)
@@ -952,7 +996,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
         return static_cast<float>((x >> 8) & 0xFFFFFFu) * (1.0f / 16777216.0f);
     };
 
-    const float per_cloud_alpha = 0.6f * shell_alpha * cloud_density;
+    const float per_cloud_alpha = 0.6f * shell_alpha * (seeded_clouds ? 1.0f : cloud_density);
     for (const auto& cand : candidates)
     {
         const float keep_fraction = std::clamp(cand.diam_px / 32.0f, 0.03125f /* 1.0f / 32.0f */, 1.0f);

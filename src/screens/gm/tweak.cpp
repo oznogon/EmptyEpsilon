@@ -1,13 +1,15 @@
+#include "tweak.h"
 #include <algorithm>
 #include <cmath>
 #include <i18n.h>
 #include <limits>
 #include <type_traits>
-#include "tweak.h"
+#include "gameMasterScreen.h"
 #include "playerInfo.h"
 #include "engine.h"
 #include "ai/ai.h"
 #include "ecs/query.h"
+#include "tween.h"
 
 #include "components/collision.h"
 #include "components/constantParticleEmitter.h"
@@ -58,6 +60,8 @@
 #include "components/warpdrive.h"
 #include "components/zone.h"
 
+#include "systems/beamweapon.h"
+
 #include "gui/gui2_keyvaluedisplay.h"
 #include "gui/gui2_label.h"
 #include "gui/gui2_listbox.h"
@@ -69,12 +73,12 @@
 #include "gui/gui2_slider.h"
 #include "gui/gui2_textentry.h"
 #include "gui/gui2_togglebutton.h"
+#include "gui/theme.h"
 
 static float normalizeAngle(float angle)
 {
     angle = fmodf(angle, 360.0f);
-    if (angle < 0.0f)
-        angle += 360.0f;
+    if (angle < 0.0f) angle += 360.0f;
     return angle;
 }
 
@@ -124,9 +128,9 @@ static string mountTypeToString(MountType t)
 {
     switch (t)
     {
-    case MountType::BeamWeapon:   return tr("mount_type", "Beam weapon");
+    case MountType::BeamWeapon:    return tr("mount_type", "Beam weapon");
     case MountType::MissileWeapon: return tr("mount_type", "Missile weapon");
-    case MountType::UtilityBeam:  return tr("mount_type", "Utility beam");
+    case MountType::UtilityBeam:   return tr("mount_type", "Utility beam");
     }
 
     return tr("Unknown");
@@ -275,6 +279,142 @@ public:
     }
 
     std::function<string()> update_func;
+};
+
+// Preview an entity's radar trace, beam arcs, and/or missile tubes.
+class GuiEntityTweakPreview : public GuiElement
+{
+public:
+    enum class ShowDetails
+    {
+        None = 0,
+        BeamArcs = 1 << 0,
+        MissileTubes = 1 << 1,
+    } show_options = ShowDetails::None;
+
+    friend GuiEntityTweakPreview::ShowDetails operator|(GuiEntityTweakPreview::ShowDetails lhs, GuiEntityTweakPreview::ShowDetails rhs)
+    {
+        return static_cast<GuiEntityTweakPreview::ShowDetails>(
+            static_cast<std::underlying_type_t<
+            GuiEntityTweakPreview::ShowDetails>>(lhs) | static_cast<std::underlying_type_t<
+            GuiEntityTweakPreview::ShowDetails>>(rhs)
+        );
+    }
+
+    GuiEntityTweakPreview(GuiContainer* owner)
+    : GuiElement(owner, "")
+    {
+    }
+
+    bool has(ShowDetails detail) const
+    {
+        return (static_cast<uint32_t>(show_options) & static_cast<uint32_t>(detail)) != 0;
+    }
+
+    std::function<sp::ecs::Entity()> getEntity;
+
+    virtual void onDraw(sp::RenderTarget& target) override
+    {
+        // Don't bother if we don't have an entity or a radar trace.
+        auto preview_entity = getEntity ? getEntity() : sp::ecs::Entity();
+        auto trace = preview_entity.getComponent<RadarTrace>();
+        if (!trace) return;
+
+        // Default heading is pointing up (east is rotation 0).
+        float rotation = 270.0f;
+        if (auto transform = preview_entity.getComponent<sp::Transform>())
+            rotation = transform->getRotation();
+
+        auto mounts = preview_entity.getComponent<Mounts>();
+        bool draw_beams = mounts && has(ShowDetails::BeamArcs);
+        bool draw_tubes = mounts && has(ShowDetails::MissileTubes);
+
+        // Set camera distance.
+        float range = 1500.0f;
+
+        // If the trace is big, expand the distance.
+        if (trace)
+            range = std::max(range, trace->radius * 2.0f);
+
+        // If drawing beam arcs and they're big, expand the distance.
+        if (draw_beams)
+        {
+            for (auto& mount : mounts->mounts)
+            {
+                if (mount.type != MountType::BeamWeapon && mount.type != MountType::UtilityBeam)
+                    continue;
+                range = std::max(range, mount.range);
+            }
+        }
+
+        float preview_radius = std::min(rect.size.x, rect.size.y) * 0.5f - 10.0f;
+        if (preview_radius <= 0.0f) return;
+
+        float scale = preview_radius / range;
+        glm::vec2 center = rect.center();
+
+        // Draw the radar trace.
+        if (trace)
+        {
+            glm::u8vec4 color = (trace->flags & RadarTrace::ColorByFaction)
+                ? Faction::getInfo(preview_entity).gm_color
+                : trace->color;
+            float size = std::clamp(trace->radius * scale * 2.0f, trace->min_size, trace->max_size);
+
+            if ((trace->flags & RadarTrace::BlendAdd) && (trace->flags & RadarTrace::Rotate))
+                target.drawRotatedSpriteBlendAdd(trace->icon, center, size, rotation);
+            else if (trace->flags & RadarTrace::BlendAdd)
+                target.drawRotatedSpriteBlendAdd(trace->icon, center, size, 0);
+            else if (trace->flags & RadarTrace::Rotate)
+                target.drawRotatedSprite(trace->icon, center, size, rotation, color);
+            else
+                target.drawSprite(trace->icon, center, size, color);
+        }
+
+        // Draw beam arcs just like Weapons does.
+        if (draw_beams)
+        {
+            for (auto& mount : mounts->mounts)
+            {
+                if (mount.type != MountType::BeamWeapon && mount.type != MountType::UtilityBeam)
+                    continue;
+
+                // If the beam has no range, don't bother.
+                if (mount.range == 0.0f) continue;
+
+                // Draw the arc just like we do on Weapons.
+                glm::u8vec4 color = Tween<glm::u8vec4>::linear(std::max(0.0f, mount.cooldown), 0, mount.cycle_time, mount.arc_color, mount.arc_color_fire);
+
+                auto arc_center = center + rotateVec2(glm::vec2(mount.position.x, mount.position.y) * scale, rotation);
+
+                drawArc(target, arc_center, rotation + (mount.direction - mount.arc * 0.5f), mount.arc, mount.range * scale, color);
+
+                // Draw the turret arc only if it has one.
+                if (mount.turret_arc == 0.0f) continue;
+
+                // Draw the beam arc.
+                color.a /= 4;
+                drawArc(target, arc_center, rotation + (mount.turret_direction - mount.turret_arc * 0.5f), mount.turret_arc, mount.range * scale, color);
+            }
+        }
+
+        // Draw missile tubes just like Helms does.
+        if (draw_tubes)
+        {
+            const auto& color = theme->getStyle("radar.missile_tubes")->get(getState()).color;
+            for (auto& mount : mounts->mounts)
+            {
+                if (mount.type != MountType::MissileWeapon) continue;
+
+                auto fire_position = center + rotateVec2(glm::vec2(mount.position.x, mount.position.y) * scale, rotation);
+
+                float fire_angle = rotation + mount.direction;
+
+                // Draw the missile tube indicator.
+                target.drawLine(fire_position, fire_position + vec2FromAngle(fire_angle) * 1000.0f * scale, 2.0f, color, glm::u8vec4{color.r, color.g, color.b, 0});
+            }
+        }
+    }
 };
 
 // A GuiElement that tweaks a float value using a slider.
@@ -2859,6 +2999,24 @@ private:
             if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->VALUE = text.toInt(); } \
         }); \
     } while(0)
+#define ADD_INT_SLIDER_TWEAK_GS(LABEL, COMPONENT, MIN_VALUE, MAX_VALUE, GET, SET) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row \
+            ->setSize(GuiElement::GuiSizeMax, 30.0f) \
+            ->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiSliderTweak(row, "", static_cast<float>(MIN_VALUE), static_cast<float>(MAX_VALUE), 0u, [this](float number) { if (auto v = entity.getComponent<COMPONENT>()) v->SET(static_cast<decltype(v->VALUE)>(number)); }); \
+        for (float i = static_cast<float>(MIN_VALUE); i <= static_cast<float>(MAX_VALUE); i++) \
+            ui->addSnapValue(i, 0.5f); \
+        ui->update_func = [this, ui]() -> float { \
+            if (auto v = entity.getComponent<COMPONENT>()) \
+                return static_cast<float>(v->GET()); \
+            return ui->value_entry->getText().toFloat(); }; \
+        new_page->apply_functions.push_back([this, ui]() { \
+            string text = ui->value_entry->getText(); \
+            if (!text.empty()) { if (auto v = entity.getComponent<COMPONENT>()) v->SET(text.toInt()); } \
+        }); \
+    } while(0)
 // Add a toggle button to tweak a Boolean field for the given component.
 #define ADD_BOOL_TWEAK(LABEL, COMPONENT, VALUE) do { \
         auto row = new GuiElement(new_page->tweaks, ""); \
@@ -3764,6 +3922,17 @@ private:
             return 0.0f; \
         }; \
     } while(0)
+// Use a getter function for a read-only progress bar displaying a float value.
+#define ADD_NUM_BAR_TWEAK_GS(LABEL, COMPONENT, MIN_VALUE, MAX_VALUE, GET) do { \
+        auto row = new GuiElement(new_page->tweaks, ""); \
+        row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal"); \
+        (new GuiLabel(row, "", LABEL, 20.0f))->setAlignment(sp::Alignment::CenterRight)->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax); \
+        auto ui = new GuiProgressbarTweak(row, "", MIN_VALUE, MAX_VALUE, 0.0f); \
+        ui->update_func = [this]() -> float { \
+            if (auto v = entity.getComponent<COMPONENT>()) return v->GET(); \
+            return 0.0f; \
+        }; \
+    } while(0)
 // Add a read-only progress bar to display a float runtime value in a vector of
 // the given component.
 #define ADD_VECTOR_NUM_BAR_TWEAK(LABEL, COMPONENT, VECTOR, MIN_VALUE, MAX_VALUE, VALUE) do { \
@@ -3780,18 +3949,65 @@ private:
 
 // END macros for GM tweak UI elements
 
+// Add a tweak preview to the page for a given entity.
+static void addEntityTweakPreview(GuiTweakPage* page, std::function<sp::ecs::Entity()> get_entity, GuiEntityTweakPreview::ShowDetails show_options)
+{
+    auto preview = new GuiEntityTweakPreview(page);
+    preview
+        ->setPosition(0.0f, 0.0f, sp::Alignment::BottomLeft)
+        ->setSize(250.0f, 250.0f);
+    preview->getEntity = get_entity;
+    preview->show_options = show_options;
+}
+
 GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 : GuiPanel(owner, "GM_TWEAK_DIALOG")
 {
     setPosition(0.0f, -100.0f, sp::Alignment::BottomCenter);
     setSize(GuiElement::GuiSizeMax, 700.0f);
-    setAttribute("padding", "20");
     setAttribute("margin", "50, 0");
+    setAttribute("layout", "vertical");
+
+    title_bar = new GuiElement(this, "GM_TWEAK_DIALOG_TITLE");
+    title_bar
+        ->setSize(GuiElement::GuiSizeMax, 50.0f)
+        ->setAttribute("layout", "horizontal");
+
+    title = new GuiLabel(title_bar, "", tr("tweak-title", "Tweak entity:"), 24.0f);
+    title
+        ->addBackground()
+        ->setSize(GuiElement::GuiSizeMax, 50.0f);
+
+    (new GuiButton(title_bar, "SHOW_BUTTON", tr("button", "Show"),
+        [this]()
+        {
+            auto transform = entity.getComponent<sp::Transform>();
+            // Access the GM screen that should own this dialog.
+            auto gm_screen = dynamic_cast<GameMasterScreen*>(getOwner());
+            if (!transform || !gm_screen) return;
+
+            // Center the entity in the map area above the tweak dialog.
+            const auto screen_rect = getOwner()->getRect();
+            const auto dialog_rect = getRect();
+            const glm::vec2 visible_center(screen_rect.center().x, dialog_rect.position.y * 0.5f);
+            gm_screen->moveMapTo(transform->getPosition(), visible_center - screen_rect.center());
+        }
+    ))
+        ->setTextSize(24.0f)
+        ->setSize(100.0f, 50.0f);
+
+    (new GuiButton(title_bar, "CLOSE_BUTTON", tr("button-close", "X"),
+        [this]() { hide(); }
+    ))
+        ->setTextSize(24.0f)
+        ->setSize(50.0f, 50.0f);
 
     content = new GuiElement(this, "GM_TWEAK_DIALOG_CONTENT");
     content
         ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax)
         ->setAttribute("layout", "horizontal");
+    content
+        ->setAttribute("padding", "20");
 
     auto left_panel = new GuiElement(content, "");
     left_panel
@@ -3871,7 +4087,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             }
         }
     );
-
     component_list->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
     GuiTweakPage* new_page;
@@ -4016,6 +4231,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     // instead of direct access to members.
     ADD_PAGE(tr("tweak-tab", "Transform"), sp::Transform);
     new_page->description = tr("tweak-transform", "Sets the entity's position (X, Y) and rotation angle. Position is in game units (1000 = 1U), rotation in degrees (0 = right/east-facing/heading 90).");
+    addEntityTweakPreview(new_page, [this]() { return entity; }, GuiEntityTweakPreview::ShowDetails::None);
     {
         // Position as vec2 widget
         auto row = new GuiElement(new_page->tweaks, "");
@@ -4358,6 +4574,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     new_page->description = tr("tweak-hull", "Structural hit points. If an entity with a hull has zero hull points, its Allow destruction property is enabled, and it takes damage, the entity can be destroyed. Docking to certain entities can restore hull points.\n\nCallback members on_destruction and on_taking_damage can't be tweaked via this dialog.");
     ADD_VALUE_MAX_TWEAK(tr("tweak-text", "Hull:"), Hull, current, max);
     ADD_BOOL_TWEAK(tr("tweak-text", "Entity can be destroyed"), Hull, allow_destruction);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Targetable by weapons"), Hull, targetable);
     ADD_NUM_BAR_TWEAK(tr("tweak-text", "Damage indicator:"), Hull, 0.0f, 1.5f, damage_indicator);
     ADD_LABEL("Damage types that can damage this hull");
     {
@@ -4624,6 +4841,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     ADD_PAGE(tr("tweak-tab", "Beam system"), BeamWeaponSys);
     new_page->description =  tr("tweak-beam-system", "Ship system providing beam weapon configuration. Beam frequency affects damage against shields.\n\nEach beam weapon has a mount that defines its firing arc, the direction the arc points in, and its range, damage, and cycle time. It also optionally supports functioning as a rotating turret with a defined speed in tracking targets. If a turret arc is defined, the beam direction rotates the beam arc within the larger turret arc and direction. Beam and turret performance are affected by the Beam weapon system, and firing generates additional heat into the system.");
+    addEntityTweakPreview(new_page, [this]() { return entity; }, GuiEntityTweakPreview::ShowDetails::BeamArcs);
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row->setSize(GuiElement::GuiSizeMax, 30.0f)->setAttribute("layout", "horizontal");
@@ -4667,6 +4885,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     ADD_PAGE(tr("tweak-tab", "Utility beam system"), UtilityBeam);
     new_page->description = tr("tweak-utility-beam", "Ship system providing a configurable utility beam.\n\nCallback members inside custom_beam_modes can't be tweaked via this dialog.");
+    addEntityTweakPreview(new_page, [this]() { return entity; }, GuiEntityTweakPreview::ShowDetails::BeamArcs);
     ADD_ENTITY_TWEAK(tr("tweak-text", "Effect target entity:"), UtilityBeam, effect_target_entity);
     ADD_BOOL_TWEAK(tr("tweak-text", "Was active:"), UtilityBeam, was_active);
     ADD_VEC2_TWEAK(tr("tweak-text", "Target coordinates:"), UtilityBeam, utility_target_coordinates);
@@ -4733,6 +4952,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     ADD_PAGE(tr("tweak-tab", "Missile system"), MissileTubes);
     new_page->description =  tr("tweak-missile-system", "Ship system and storage for missiles and mines. Defines current stock and maximum capacity for each type.\n\nEach missile launch tube has a mount that defines its fire direction, load time, size class, and allowed ammunition types. Performance is affected by, and firing generates heat into, the Missile weapon system.");
+    addEntityTweakPreview(new_page, [this]() { return entity; }, GuiEntityTweakPreview::ShowDetails::MissileTubes);
     ADD_LABEL(tr("tweak-text", "Weapon stocks"));
     {
         auto ui = new GuiMissileTypeListTweak(new_page->tweaks);
@@ -4802,6 +5022,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     // determines which type-specific fields apply.
     ADD_PAGE(tr("tweak-tab", "Mounts"), Mounts);
     new_page->description = tr("tweak-mounts", "Defines beam weapon, missile weapon, and utility beam mounts on this entity.\n\nEach mount has a type that determines which fields apply. Beam weapons fire within an arc in a direction, and optionally function as rotating turrets. Missile weapons load and fire ammunition types allowed by their mask. Utility beams project effects toward targets.\n\nThe Mount type selector changes which type-specific fields are used. Callback members inside custom_beam_modes can't be tweaked via this dialog.");
+    addEntityTweakPreview(new_page, [this]() { return entity; }, GuiEntityTweakPreview::ShowDetails::BeamArcs | GuiEntityTweakPreview::ShowDetails::MissileTubes);
     ADD_VECTOR(tr("tweak-vector", "Mount"), Mounts, mounts);
     ADD_LABEL(tr("tweak-text", "Common"));
     ADD_VECTOR_ENUM_TWEAK(tr("tweak-text", "Mount type:"), Mounts, mounts, type, static_cast<int>(MountType::BeamWeapon), static_cast<int>(MountType::UtilityBeam), mountTypeToString);
@@ -5041,12 +5262,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
-        auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f, [this](float value)
-        {
-            if (auto v = entity.getComponent<JumpDrive>()) v->distance = value;
-        });
+        auto ui = new GuiSliderTweak(row, "", 5000.0f, 50000.0f, 0.0f,
+            [this](float value)
+            {
+                if (auto v = entity.getComponent<JumpDrive>())
+                    v->distance = value;
+            }
+        );
         ui->addOverlay(0u, 20.0f);
-        ui->update_func = [this, ui]() -> float {
+        ui->update_func = [this, ui]() -> float
+        {
             // Update slider range based on component's min/max distance
             if (auto v = entity.getComponent<JumpDrive>())
             {
@@ -5168,7 +5393,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // TODO: Add a custom interface to draw zones on the map.
     ADD_PAGE(tr("tweak-tab", "Zone"), Zone);
-    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
+    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row
@@ -6127,7 +6352,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(countermeasures_group);
 
     ADD_PAGE(tr("tweak-tab", "Radar block"), RadarBlock);
-    new_page->description = tr("tweak-radar-block", "If present, this component causes this entity to block radar sensor signals around, and optionally also behind, it over the given radius.");
+    new_page->description = tr("tweak-radar-block", "If present, this component causes this entity to block radar sensor signals around, and optionally also behind, it over the given radius. If this entity also has a Zone component with a defined outline of at least three points, the Zone's outline defines the obstruction shape instead of the radius.");
     ADD_BOOL_TWEAK(tr("tweak-text", "Casts obstruction shadow"), RadarBlock, behind);
     ADD_NUM_SLIDER_TWEAK_SCALED(tr("tweak-text", "Radius (U):"), RadarBlock, 0.0f, 50000.0f, range, 0.001f, 3);
     addPageToGroup(sensors_group);
@@ -6518,7 +6743,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             }
         );
     }
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Bank angle:"), MeshRenderComponent, bank_angle);
     ADD_VEC4_COLOR_TWEAK(tr("tweak-text", "Illumination modulation:"), MeshRenderComponent, illumination_modulation);
     addPageToGroup(rendering_group);
 
@@ -6575,7 +6799,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Nebula renderer"), NebulaRenderer);
-    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views.\n\nclouds_dirty is an internal flag and can't be tweaked.");
+    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius. A defined Zone skybox overrides this component's skybox.\n\nclouds_dirty is an internal flag and can't be tweaked.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Radius:"), NebulaRenderer, radius);
     ADD_TEXT_TWEAK(tr("tweak-text", "Skybox:"), NebulaRenderer, skybox);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Skybox fade distance:"), NebulaRenderer, skybox_fade_distance);
@@ -6628,7 +6852,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Size:"), PlanetRender, size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud size:"), PlanetRender, cloud_size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Atmosphere size:"), PlanetRender, atmosphere_size);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Distance from movement plane:"), PlanetRender, distance_from_movement_plane);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Distance from plane:"), PlanetRender, distance_from_movement_plane);
     ADD_TEXT_TWEAK(tr("tweak-text", "Texture:"), PlanetRender, texture);
     ADD_TEXT_TWEAK(tr("tweak-text", "Cloud texture:"), PlanetRender, cloud_texture);
     ADD_TEXT_TWEAK(tr("tweak-text", "Atmosphere texture:"), PlanetRender, atmosphere_texture);
@@ -7042,17 +7266,6 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setAttribute("margin", "0, 0, 20, 0");
 
     showGroups();
-
-    // Button to close the tweaks window.
-    (new GuiButton(this, "CLOSE_BUTTON", "X",
-        [this]()
-        {
-            hide();
-        }
-    ))
-        ->setTextSize(30.0f)
-        ->setPosition(10.0f, -20.0f, sp::Alignment::TopRight)
-        ->setSize(GuiElement::GuiSizeRow, GuiElement::GuiSizeRow);
 }
 
 void GuiEntityTweak::open(sp::ecs::Entity e, string select_component)
@@ -7190,6 +7403,27 @@ void GuiEntityTweak::showPageDescription(int page_index)
         component_description->setText(pages[page_index]->description);
     else
         component_description->setText("");
+}
+
+void GuiEntityTweak::onDraw(sp::RenderTarget& target)
+{
+    GuiPanel::onDraw(target);
+
+    if (entity)
+    {
+        string new_title = tr("tweak-title", "Tweak entity:");
+
+        if (auto faction = entity.getComponent<Faction>())
+            new_title += faction->getInfo(faction->entity).locale_name + " ";
+        if (auto type_name = entity.getComponent<TypeName>())
+            new_title += type_name->localized + " ";
+        if (auto callsign = entity.getComponent<CallSign>())
+            new_title += callsign->callsign + " ";
+
+        new_title += "(id " + entity.toString() + ")";
+
+        title->setText(new_title);
+    }
 }
 
 GuiTweakPage::GuiTweakPage(GuiContainer* owner)

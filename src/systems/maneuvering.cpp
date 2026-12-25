@@ -10,6 +10,7 @@
 
 void ManeuveringSystem::update(float delta)
 {
+    if (!game_server) return;
     if (delta <= 0.0f) return;
 
     for (auto [entity, thrusters, transform, physics] : sp::ecs::Query<ManeuveringThrusters, sp::Transform, sp::Physics>())

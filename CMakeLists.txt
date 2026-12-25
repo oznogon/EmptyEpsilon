@@ -246,6 +246,17 @@ if(NOT meshoptimizer_POPULATED)
   FetchContent_MakeAvailable(meshoptimizer)
 endif()
 
+# oscpp (header-only OSC packet construction)
+set(OSCPP_GIT_SHA a62fe7690ce3563c997d7c9915d8cb54ff8f79b0)
+include(FetchContent)
+FetchContent_Declare(
+  oscpp
+  GIT_REPOSITORY https://github.com/kaoskorobase/oscpp/
+  GIT_TAG "${OSCPP_GIT_SHA}"
+  SOURCE_SUBDIR "cmake-disabled" # Header-only; skip oscpp's test project.
+)
+FetchContent_MakeAvailable(oscpp)
+
 set(GUI_LIB_SOURCES
     src/gui/hotkeyBinder.cpp
     src/gui/hotkeyConfig.cpp
@@ -272,6 +283,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_resizabledialog.cpp
     src/gui/debugRenderer.cpp
     src/gui/gui2_element.cpp
+    src/gui/gui2_blinkenlight.cpp
     src/gui/gui2_keyvaluedisplay.cpp
     src/gui/gui2_listbox.cpp
     src/gui/gui2_scrollbar.cpp
@@ -289,6 +301,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_arrowbutton.h
     src/gui/gui2_arrow.h
     src/gui/gui2_briefingmap.h
+    src/gui/gui2_blinkenlight.h
     src/gui/gui2_button.h
     src/gui/gui2_canvas.h
     src/gui/gui2_container.h
@@ -403,6 +416,7 @@ set(MAIN_SOURCES
     src/screens/extra/probeScreen.cpp
     src/screens/extra/targetAnalysisScreen.cpp
     src/screens/extra/briefingScreen.cpp
+    src/screens/extra/blinkenlightsScreen.cpp
     src/screens/gm/gameMasterScreen.cpp
     src/screens/gm/limitedGameMasterScreen.cpp
     src/screens/gm/objectCreationView.cpp
@@ -716,6 +730,7 @@ set(MAIN_SOURCES
     src/hardware/serialDriver.cpp
     src/hardware/devices/dmx512SerialDevice.cpp
     src/hardware/devices/enttecDMXProDevice.cpp
+    src/hardware/devices/OSCDevice.cpp
     src/hardware/devices/sACNDMXDevice.cpp
     src/hardware/devices/uDMXDevice.cpp
     src/hardware/devices/virtualOutputDevice.cpp
@@ -740,6 +755,7 @@ set(MAIN_SOURCES
     src/GMActions.h
     src/hardware/devices/dmx512SerialDevice.h
     src/hardware/devices/enttecDMXProDevice.h
+    src/hardware/devices/OSCDevice.h
     src/hardware/devices/philipsHueV1Device.h
     src/hardware/devices/sACNDMXDevice.h
     src/hardware/devices/uDMXDevice.h
@@ -853,6 +869,7 @@ set(MAIN_SOURCES
     src/screens/extra/probeScreen.h
     src/screens/extra/targetAnalysisScreen.h
     src/screens/extra/briefingScreen.h
+    src/screens/extra/blinkenlightsScreen.h
     src/screens/gm/chatDialog.h
     src/screens/gm/gameMasterScreen.h
     src/screens/gm/limitedGameMasterScreen.h
@@ -941,6 +958,8 @@ target_include_directories(${PROJECT_NAME}
     PUBLIC
         "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src;${CMAKE_CURRENT_BINARY_DIR}/include>"
         "$<$<BOOL:${WITH_SDL_GPU}>:$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv>>"
+    PRIVATE
+        "${oscpp_SOURCE_DIR}/include"
 )
 
 # Headless GPU test executables (WITH_GPU_TESTS): device + compile-all + fence

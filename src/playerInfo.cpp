@@ -28,6 +28,7 @@
 #include "screens/extra/targetAnalysisScreen.h"
 #include "screens/extra/briefingScreen.h"
 #include "screens/extra/droneOperationsScreen.h"
+#include "screens/extra/blinkenlightsScreen.h"
 
 #include "screenComponents/mainScreenControls.h"
 #include "screenComponents/selfDestructEntry.h"
@@ -1012,6 +1013,13 @@ void PlayerInfo::commandSetAIOrder(sp::ecs::Entity entity, AIOrder order, sp::ec
     sendClientCommand(packet);
 }
 
+static sp::ecs::Entity sanitizeWeaponTarget(sp::ecs::Entity target)
+{
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) return {};
+    return target;
+}
+
 void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& packet)
 {
     if (client_id != this->client_id) return;
@@ -1084,6 +1092,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
         {
             sp::ecs::Entity target;
             packet >> target;
+            target = sanitizeWeaponTarget(target);
 
             ship.getOrAddComponent<Target>().entity = target;
             ship.getOrAddComponent<BeamWeaponTarget>().entity = target;
@@ -1103,7 +1112,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             sp::ecs::Entity target;
             packet >> target;
 
-            ship.getOrAddComponent<BeamWeaponTarget>().entity = target;
+            ship.getOrAddComponent<BeamWeaponTarget>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_SET_MISSILE_TARGET:
@@ -1111,7 +1120,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             sp::ecs::Entity target;
             packet >> target;
 
-            ship.getOrAddComponent<MissileWeaponTarget>().entity = target;
+            ship.getOrAddComponent<MissileWeaponTarget>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_SET_COMMS_TARGET:
@@ -2128,7 +2137,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             packet >> target;
 
             if (auto dl = ship.getComponent<DroneLink>())
-                dl->linked_drone.getOrAddComponent<Target>().entity = target;
+                dl->linked_drone.getOrAddComponent<Target>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_DRONE_SET_SHIELDS:
@@ -2407,6 +2416,8 @@ void PlayerInfo::spawnUI(int monitor_index, RenderLayer* render_layer)
             screen->addStationTab(new BriefingScreen(container), CrewPosition::briefing, getCrewPositionName(CrewPosition::briefing), getCrewPositionIcon(CrewPosition::briefing));
         if (cps.has(CrewPosition::droneOperations))
             screen->addStationTab(new DroneOperationsScreen(container), CrewPosition::droneOperations, getCrewPositionName(CrewPosition::droneOperations), getCrewPositionIcon(CrewPosition::droneOperations));
+        if (cps.has(CrewPosition::blinkenlights))
+            screen->addStationTab(new BlinkenlightsScreen(container), CrewPosition::blinkenlights, getCrewPositionName(CrewPosition::blinkenlights), getCrewPositionIcon(CrewPosition::blinkenlights));
 
         GuiSelfDestructEntry* sde = new GuiSelfDestructEntry(container, "SELF_DESTRUCT_ENTRY");
         for (int n = 0; n < static_cast<int>(CrewPosition::MAX); n++)
@@ -2465,6 +2476,7 @@ string getCrewPositionName(CrewPosition position)
     case CrewPosition::targetAnalysis: return tr("crew_screen", "Target analysis");
     case CrewPosition::briefing: return tr("crew_screen", "Briefing");
     case CrewPosition::droneOperations: return tr("crew_screen", "Drone operations");
+    case CrewPosition::blinkenlights: return tr("crew_screen", "Blinkenlights");
     default: return "ErrUnk: " + string(static_cast<int>(position));
     }
 }
@@ -2496,6 +2508,7 @@ string getCrewPositionIcon(CrewPosition position)
     case CrewPosition::targetAnalysis: return "gui/icons/lock";
     case CrewPosition::briefing: return "gui/icons/station-briefing";
     case CrewPosition::droneOperations: return "gui/icons/station-drone-operations";
+    case CrewPosition::blinkenlights: return "gui/icons/station-engineering";
     default: return "ErrUnk: " + string(static_cast<int>(position));
     }
 }
