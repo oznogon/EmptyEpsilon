@@ -10,6 +10,7 @@
 #include "dynamicLight.h"
 #include "gpuRender3D.h"
 #include "gpuShaderRegistry.h"
+#include "preferenceManager.h"
 
 #include <graphics/gpuContext.h>
 #include <graphics/gpuTexture.h>
@@ -278,10 +279,13 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
 
     for (auto [entity, ee, transform, mrc] : sp::ecs::Query<EngineEmitter, sp::Transform, MeshRenderComponent>())
     {
+        float bank_angle = 0.0f;
+        if (auto* animation = entity.getComponent<MeshRenderAnimation>())
+            bank_angle = animation->bank_angle;
         float best = std::numeric_limits<float>::max();
         for (const auto& emitter : ee.emitters)
         {
-            glm::vec3 pos = calculateEngineEmitterPosition(transform, mrc, emitter);
+            glm::vec3 pos = calculateEngineEmitterPosition(transform, bank_angle, emitter);
             best = std::min(best, glm::length2(camera_position - pos));
         }
         if (best == std::numeric_limits<float>::max())
@@ -420,15 +424,15 @@ glm::mat4 calculateModelMatrix(glm::vec2 position, float rotation, glm::vec3 mes
     return model_matrix;
 }
 
-glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, const MeshRenderComponent& mrc, const EngineEmitter::Emitter& emitter)
+glm::vec3 calculateEngineEmitterPosition(const sp::Transform& transform, float bank_angle, const EngineEmitter::Emitter& emitter)
 {
     glm::vec3 local_offset = emitter.position;
 
-    if (mrc.bank_angle != 0.0f)
+    if (bank_angle != 0.0f)
     {
         glm::mat4 bank_matrix = glm::rotate(
             glm::mat4(1.0f),
-            glm::radians(-mrc.bank_angle),
+            glm::radians(-bank_angle),
             glm::vec3(1.0f, 0.0f, 0.0f)
         );
         local_offset = glm::vec3(bank_matrix * glm::vec4(local_offset, 1.0f));
@@ -601,13 +605,26 @@ void drawMeshGpu(MeshRenderComponent& mrc, ShaderRegistry::Shaders shader_id,
 
 void MeshRenderSystem::update(float delta)
 {
-    // Update banking angle for all physics entities that have maneuvering
-    // thrusters.
+    // Banking is a client-side visual effect; calculate it locally instead of
+    // replicating animation state to clients.
+    if (PreferencesManager::get("headless") != "" || PreferencesManager::get("client_only") != "") return;
+
+    // Add banking animation state to entities that can bank.
     for (auto [entity, mrc, transform, physics, maneuvering] : sp::ecs::Query<MeshRenderComponent, sp::Transform, sp::Physics, ManeuveringThrusters>())
+        entity.getOrAddComponent<MeshRenderAnimation>();
+
+    // Update every banking animation so ships that stop rotating, or lose
+    // their physics/thrusters, settle back to a level bank angle.
+    for (auto [entity, animation] : sp::ecs::Query<MeshRenderAnimation>())
     {
         float target_bank_angle = 0.0f;
-        target_bank_angle = std::clamp(physics.getAngularVelocity(), -4.0f, 4.0f);
-        mrc.bank_angle = mrc.bank_angle * 0.97f + target_bank_angle * 0.03f;
+        if (auto* physics = entity.getComponent<sp::Physics>();
+            physics && entity.hasComponent<MeshRenderComponent>() && entity.hasComponent<ManeuveringThrusters>())
+            target_bank_angle = std::clamp(physics->getAngularVelocity(), -4.0f, 4.0f);
+
+        animation.bank_angle = animation.bank_angle * 0.97f + target_bank_angle * 0.03f;
+        if (target_bank_angle == 0.0f && std::abs(animation.bank_angle) < 0.01f)
+            animation.bank_angle = 0.0f;
     }
 }
 
@@ -621,11 +638,14 @@ void MeshRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Mes
     );
 
     // Bank slightly around forward axis while rotating.
-    if (mrc.bank_angle != 0.0f)
+    float bank_angle = 0.0f;
+    if (auto* animation = e.getComponent<MeshRenderAnimation>())
+        bank_angle = animation->bank_angle;
+    if (bank_angle != 0.0f)
     {
         model_matrix = glm::rotate(
             model_matrix,
-            glm::radians(mrc.bank_angle),
+            glm::radians(bank_angle),
             glm::vec3{1.0f, 0.0f, 0.0f}
         );
     }

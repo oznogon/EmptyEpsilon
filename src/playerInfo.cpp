@@ -1013,6 +1013,13 @@ void PlayerInfo::commandSetAIOrder(sp::ecs::Entity entity, AIOrder order, sp::ec
     sendClientCommand(packet);
 }
 
+static sp::ecs::Entity sanitizeWeaponTarget(sp::ecs::Entity target)
+{
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) return {};
+    return target;
+}
+
 void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& packet)
 {
     if (client_id != this->client_id) return;
@@ -1085,6 +1092,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
         {
             sp::ecs::Entity target;
             packet >> target;
+            target = sanitizeWeaponTarget(target);
 
             ship.getOrAddComponent<Target>().entity = target;
             ship.getOrAddComponent<BeamWeaponTarget>().entity = target;
@@ -1104,7 +1112,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             sp::ecs::Entity target;
             packet >> target;
 
-            ship.getOrAddComponent<BeamWeaponTarget>().entity = target;
+            ship.getOrAddComponent<BeamWeaponTarget>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_SET_MISSILE_TARGET:
@@ -1112,7 +1120,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             sp::ecs::Entity target;
             packet >> target;
 
-            ship.getOrAddComponent<MissileWeaponTarget>().entity = target;
+            ship.getOrAddComponent<MissileWeaponTarget>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_SET_COMMS_TARGET:
@@ -2129,7 +2137,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             packet >> target;
 
             if (auto dl = ship.getComponent<DroneLink>())
-                dl->linked_drone.getOrAddComponent<Target>().entity = target;
+                dl->linked_drone.getOrAddComponent<Target>().entity = sanitizeWeaponTarget(target);
         }
         break;
     case CMD_DRONE_SET_SHIELDS:

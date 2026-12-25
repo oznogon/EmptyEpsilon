@@ -413,6 +413,8 @@ bool TargetsContainer::isValidTarget(sp::ecs::Entity entity, ESelectionType sele
         if (entity.hasComponent<ShareShortRangeRadar>()) return true;
         break;
     case Targetable:
+        if (auto hull = entity.getComponent<Hull>()) return hull->targetable;
+        break;
     case Analyzable:
         if (entity.hasComponent<Hull>()) return true;
         break;
