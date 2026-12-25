@@ -34,6 +34,7 @@
   - Hardware hooks expanded across beam and missile mounts, missile storage, ship systems, shields, hull, impulse/warp/maneuvering/jump drives, comms, science scanners and probes, drones, docking bays, self-destruct, crew station assignments, main screen controls, and scenario state (`RunningScenario`, `ShuttingDown`, `Victory`, `GamePaused`, via gwaland's fork)
   - Added a `hardware/virtualOutputDevice_example.ini` example configuration
 - New Blinkenlights crew screen displays a grid of colored status lights defined by a VirtualOutputDevice-style `hardware.ini`, selected with the `blinkenlights` preference, labeled by target. This allows both easier testing of `hardware.ini` design and a player-facing equivalent panel as a crew-screen display
+- Optional toggle to distribute nebula clouds across a 3D volume instead of a 2D shape
 - New Scenario Toolkit development scenario (`scripts/scenario_92_scenario_tools.lua`, #2993) with GM menus to spawn stations, fleets, and terrain, manage player ships and control codes, resupply ships, modify and destroy selections, declare victory, and export scenario Lua, plus an in-game help menu with a basic GM screen and scenario creation tutorial
 - Entities with both Zone and NebulaRenderer components now fill the Zone shape with NebulaRenderer clouds.
 - Entities with both Zone and RadarBlock components now set the RadarBlock shape by the Zone shape instead of a radius.

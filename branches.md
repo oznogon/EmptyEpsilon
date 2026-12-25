@@ -290,3 +290,5 @@ fix-aicontroller-type 20261222 -- mostly already addressed, adapt to refactored 
 
 3053-planet-generation 20261223
 reverse-z-32-bit-depth-buffer 20261223 -- guess what, the branch name is what you _can't_ do on macOS. increase near plane distance instead
+
+oz-fork-volumetric-nebula 20261225
