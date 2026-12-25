@@ -1,7 +1,13 @@
 #include "zone.h"
 #include "math/centerOfMass.h"
 #include "math/triangulate.h"
+#include <cmath>
 
+
+bool Zone::hasShape() const
+{
+    return outline.size() >= 3 && std::abs(polygonArea(outline)) > 1e-4f;
+}
 
 void Zone::updateTriangles()
 {

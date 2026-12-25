@@ -26,9 +26,11 @@
 
 #include "components/rendering.h"
 #include "components/radarblock.h"
+#include "components/zone.h"
 #include "components/decals.h"
 #include "components/maneuveringthrusters.h"
 #include "components/impulse.h"
+#include "math/centerOfMass.h"
 
 struct NebulaBatchEntry
 {
@@ -56,8 +58,18 @@ struct PreparedNebula
     Gpu3D::NebulaBatchBuffer* batch_buffer = nullptr;
 };
 
+struct GlobalNebulaDraw
+{
+    const NebulaBatchEntry* entry = nullptr;
+    glm::vec2 proximity_fade{0.0f};
+    sp::Texture* texture = nullptr;
+    bool use_atlas = false;
+};
+
+namespace { sp::Texture* getNebulaAtlasTexture(); }
 PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr, Gpu3D::NebulaBatchBuffer& batch_buffer);
 void flushNebulaSegment(const PreparedNebula& prepared, size_t begin, size_t end);
+void flushGlobalNebulaDraw(const std::vector<GlobalNebulaDraw>& run, Gpu3D::NebulaBatchBuffer& batch_buffer);
 void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr, Gpu3D::NebulaBatchBuffer& batch_buffer);
 void renderExplosionGpu(sp::ecs::Entity e, sp::Transform& transform, ExplosionEffect& ee);
 
@@ -78,6 +90,17 @@ void RenderSystem::refreshNebulaCache()
         NebulaOccluder occ;
         occ.position = transform.getPosition();
         const float occlusion_radius = radar_block.range * 0.8f;
+
+        if (auto zone = entity.getComponent<Zone>(); zone && zone->hasShape())
+        {
+            if (!pointInPolygonOrOnEdge(zone->outline, source - occ.position))
+            {
+                occ.use_polygon = true;
+                occ.outline = zone->outline;
+            }
+            nebula_occluder_cache.push_back(occ);
+            continue;
+        }
 
         if (auto nr = entity.getComponent<NebulaRenderer>())
         {
@@ -122,6 +145,13 @@ bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target, const 
         return false;
     for (const auto& occ : occluders)
     {
+        if (occ.use_polygon)
+        {
+            if (segmentIntersectsPolygon(occ.outline, source - occ.position, target - occ.position))
+                return true;
+            continue;
+        }
+
         // Target occluded due to being inside occlusion radius.
         if (glm::length2(target - occ.position) < occ.occlusion_radius * occ.occlusion_radius)
             return true;
@@ -302,8 +332,9 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     };
 
     // Nebulae, static billboards (black/wormholes) and engine thrusters are
-    // interleaved by depth so a nearer billboard renders in front of a distant
-    // nebula, while a farther billboard is still covered by it.
+    // interleaved per cloud/object by depth so overlapping nebulae blend in a
+    // consistent back-to-front order instead of flickering as whole-nebula
+    // batches swap order.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -311,44 +342,18 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         ShaderRegistry::updateProjectionView(projection, {});
 
         Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
-        const bool has_thruster = std::any_of(render_list.begin(), render_list.end(),
-            [](const RenderEntry& info) { return info.transparent && info.entity.hasComponent<EngineEmitter>(); });
-        if (!has_thruster)
-        {
-            for (auto info : render_list)
-            {
-                if (info.transparent
-                    && (info.entity.hasComponent<NebulaRenderer>()
-                        || info.entity.hasComponent<BillboardRenderer>()
-                        || info.entity.hasComponent<EngineEmitter>()))
-                    info.call_rif(info.rif, info.entity, *info.transform, info.component_ptr);
-            }
-            continue;
-        }
-
-        // Thruster anchor depths in this bucket, far to near.
-        std::vector<float> anchors;
-        for (auto& info : render_list)
-        {
-            if (info.transparent && info.entity.hasComponent<EngineEmitter>())
-                anchors.push_back(anchorDist2(info.entity, *info.transform));
-        }
-        std::sort(anchors.begin(), anchors.end(), [](float a, float b) { return a > b; });
-        anchors.erase(std::unique(anchors.begin(), anchors.end()), anchors.end());
 
         struct FinalEvent
         {
-            float key;
-            int kind; // 0 = nebula segment, 1 = billboard, 2 = thruster
-            const RenderEntry* entry;
-            size_t prepared_index;
-            size_t begin;
-            size_t end;
+            float key = 0.0f;
+            int kind = 0; // 0 = nebula cloud, 1 = render entry
+            GlobalNebulaDraw nebula;
+            const RenderEntry* entry = nullptr;
         };
-        std::vector<FinalEvent> events;
         std::vector<PreparedNebula> prepareds;
         prepareds.reserve(std::count_if(render_list.begin(), render_list.end(),
             [](const RenderEntry& info) { return info.transparent && info.entity.hasComponent<NebulaRenderer>(); }));
+        Gpu3D::NebulaBatchBuffer* global_batch_buffer = nullptr;
 
         for (auto& info : render_list)
         {
@@ -362,54 +367,70 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
                 auto prepared = prepareNebulaGpu(info.entity, *info.transform, *nr, nebula_system->batch_buffer);
                 if (!prepared.valid)
                     continue;
+                global_batch_buffer = prepared.batch_buffer;
                 prepareds.push_back(std::move(prepared));
-                const size_t prepared_index = prepareds.size() - 1;
-                const auto& entries = prepareds.back().entries;
-                const size_t cloud_begin = std::min<size_t>(
-                    static_cast<size_t>(prepareds.back().shell_count), entries.size());
-                size_t seg_begin = 0;
-                for (float anchor : anchors)
-                {
-                    size_t seg_end = seg_begin < cloud_begin ? cloud_begin : seg_begin;
-                    while (seg_end < entries.size() && entries[seg_end].dist2 >= anchor)
-                        seg_end++;
-                    if (seg_end > seg_begin)
-                    {
-                        // Shells belong to the far segment even when it has no
-                        // far clouds; infinity keeps them backdrop-first.
-                        const float key = seg_end > cloud_begin
-                            ? entries[std::max(seg_begin, cloud_begin)].dist2
-                            : std::numeric_limits<float>::infinity();
-                        events.push_back({key, 0, &info, prepared_index, seg_begin, seg_end});
-                    }
-                    seg_begin = seg_end;
-                }
-                if (seg_begin < entries.size())
-                {
-                    const float key = entries[std::max(seg_begin, cloud_begin)].dist2;
-                    events.push_back({key, 0, &info, prepared_index, seg_begin, entries.size()});
-                }
-            }
-            else if (info.entity.hasComponent<BillboardRenderer>())
-            {
-                const float key = glm::length2(camera_position - glm::vec3{info.transform->getPosition(), 0.0f});
-                events.push_back({key, 1, &info, 0, 0, 0});
-            }
-            else if (info.entity.hasComponent<EngineEmitter>())
-            {
-                events.push_back({anchorDist2(info.entity, *info.transform), 2, &info, 0, 0, 0});
             }
         }
 
+        std::vector<FinalEvent> events;
+        sp::Texture* atlas_texture = getNebulaAtlasTexture();
+        for (auto& prepared : prepareds)
+        {
+            const bool use_atlas = prepared.use_atlas && atlas_texture != nullptr;
+            for (size_t i = 0; i < prepared.entries.size(); i++)
+            {
+                const auto& entry = prepared.entries[i];
+                GlobalNebulaDraw draw;
+                draw.entry = &entry;
+                draw.proximity_fade = prepared.proximity_fade;
+                draw.texture = use_atlas ? atlas_texture : entry.texture;
+                draw.use_atlas = use_atlas;
+                const bool shell = static_cast<int>(i) < prepared.shell_count;
+                events.push_back({shell ? std::numeric_limits<float>::infinity() : entry.dist2,
+                    0, draw, nullptr});
+            }
+        }
+        for (auto& info : render_list)
+        {
+            if (!info.transparent || info.entity.hasComponent<NebulaRenderer>())
+                continue;
+            if (info.entity.hasComponent<BillboardRenderer>())
+            {
+                const float key = glm::length2(camera_position - glm::vec3{info.transform->getPosition(), 0.0f});
+                events.push_back({key, 1, {}, &info});
+            }
+            else if (info.entity.hasComponent<EngineEmitter>())
+            {
+                events.push_back({anchorDist2(info.entity, *info.transform), 1, {}, &info});
+            }
+        }
         std::stable_sort(events.begin(), events.end(),
             [](const FinalEvent& a, const FinalEvent& b) { return a.key > b.key; });
+
+        std::vector<GlobalNebulaDraw> nebula_run;
+        auto flush_nebula_run = [&]() {
+            if (!nebula_run.empty() && global_batch_buffer)
+                flushGlobalNebulaDraw(nebula_run, *global_batch_buffer);
+            nebula_run.clear();
+        };
         for (const auto& event : events)
         {
             if (event.kind == 0)
-                flushNebulaSegment(prepareds[event.prepared_index], event.begin, event.end);
+            {
+                if (!nebula_run.empty()
+                    && (nebula_run.back().texture != event.nebula.texture
+                        || nebula_run.back().use_atlas != event.nebula.use_atlas))
+                    flush_nebula_run();
+                nebula_run.push_back(event.nebula);
+            }
             else
-                event.entry->call_rif(event.entry->rif, event.entry->entity, *event.entry->transform, event.entry->component_ptr);
+            {
+                flush_nebula_run();
+                event.entry->call_rif(event.entry->rif, event.entry->entity,
+                    *event.entry->transform, event.entry->component_ptr);
+            }
         }
+        flush_nebula_run();
     }
 }
 
@@ -755,9 +776,75 @@ sp::Texture* getNebulaAtlasTexture()
 
 } // namespace
 
+void flushGlobalNebulaDraw(const std::vector<GlobalNebulaDraw>& run, Gpu3D::NebulaBatchBuffer& batch_buffer)
+{
+    if (run.empty())
+        return;
+    SDL_GPUDevice* device = sp::gpu::getDevice();
+    SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+    const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("billboardBatch");
+    if (!device || !pass || !stages)
+        return;
+
+    static thread_local std::vector<Gpu3D::NebulaBatchVertex> verts;
+    static thread_local std::vector<uint16_t> indices;
+    static const glm::vec2 corners[4] = {{0.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f}, {0.0f, 0.0f}};
+    static const uint16_t quad_indices[6] = {0, 2, 1, 0, 3, 2};
+    constexpr size_t kMaxEntriesPerFlush = 8192;
+
+    for (size_t offset = 0; offset < run.size(); offset += kMaxEntriesPerFlush)
+    {
+        const size_t count = std::min(run.size() - offset, kMaxEntriesPerFlush);
+        const bool use_atlas = run[offset].use_atlas;
+        sp::Texture* texture = run[offset].texture;
+        if (!texture)
+            continue;
+        verts.clear();
+        indices.clear();
+        verts.reserve(count * 4);
+        indices.reserve(count * 6);
+        for (size_t n = 0; n < count; n++)
+        {
+            const auto& draw = run[offset + n];
+            if (draw.texture != texture || draw.use_atlas != use_atlas)
+                break;
+            const auto& entry = *draw.entry;
+            const uint16_t base = static_cast<uint16_t>(verts.size());
+            const float c = std::cos(entry.rotation);
+            const float s = std::sin(entry.rotation);
+            for (const glm::vec2& uv : corners)
+            {
+                const glm::vec2 corner = uv - glm::vec2{0.5f};
+                glm::vec2 rotated{c * corner.x - s * corner.y, s * corner.x + c * corner.y};
+                glm::vec2 out_uv = uv;
+                if (use_atlas)
+                {
+                    out_uv.x = (entry.atlas_tile * kNebulaAtlasStride + kNebulaAtlasGutter + 0.5f
+                        + uv.x * (kNebulaAtlasTile - 1.0f)) / static_cast<float>(kNebulaAtlasWidth);
+                    out_uv.y = (kNebulaAtlasGutter + 0.5f
+                        + uv.y * (kNebulaAtlasTile - 1.0f)) / static_cast<float>(kNebulaAtlasHeight);
+                }
+                verts.push_back({entry.position, rotated, out_uv,
+                    {entry.size, entry.color_val, entry.alpha, entry.light}, draw.proximity_fade});
+            }
+            for (uint16_t quad_index : quad_indices)
+                indices.push_back(static_cast<uint16_t>(base + quad_index));
+        }
+
+        SDL_GPUTexture* gpu_texture = nullptr;
+        SDL_GPUSampler* sampler = nullptr;
+        if (!Gpu3D::resolveTexture(device, texture, gpu_texture, sampler))
+            continue;
+        Gpu3D::drawNebulaBatch(device, stages, batch_buffer, verts.data(),
+            static_cast<unsigned int>(verts.size()), indices.data(),
+            static_cast<unsigned int>(indices.size()), gpu_texture, sampler,
+            run[offset].proximity_fade, Gpu3D::currentBlend(), Gpu3D::currentDepthWrite());
+    }
+}
+
 PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr, Gpu3D::NebulaBatchBuffer& batch_buffer)
 {
-    nr.generateCloudsFromSeed();
+    nr.generateCloudsFromSeed(e.getComponent<Zone>());
     if (nr.clouds.empty()) return {};
 
     SDL_GPUDevice* device = sp::gpu::getDevice();
@@ -791,6 +878,10 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
     const float cloud_density = std::max(0.0f, nr.cloud_density);
     if (cloud_density <= 0.0f || shell_alpha <= 0.0f)
         return {};
+    // Seeded clouds express density through their count, so keep per-cloud
+    // opacity constant and only fade the volume shells when thinning them out.
+    const bool seeded_clouds = nr.seed != 0;
+    const float shell_density = seeded_clouds ? std::min(cloud_density, 1.0f) : cloud_density;
 
     const auto& lights = DynamicLightManager::getLights();
     glm::vec3 ring_center = glm::vec3(nebula_pos.x, nebula_pos.y, 0.0f);
@@ -823,7 +914,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
             int tex_idx = v % static_cast<int>(nr.clouds.size());
             auto& cloud = nr.clouds[tex_idx];
             float volume_size = nr.radius * (0.3f + v * 0.15f);
-            float volume_alpha = shell_alpha * 0.8f * (1.0f - v * 0.16f) * cloud_density;
+            float volume_alpha = shell_alpha * 0.8f * (1.0f - v * 0.16f) * shell_density;
 
             float ring_light = 0.0f;
             for (const auto& light : lights)
@@ -874,7 +965,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
 
     for (int i = 0; i < static_cast<int>(nr.clouds.size()); i++)
     {
-        glm::vec3 pos = ring_center + glm::vec3(nr.clouds[i].offset.x, nr.clouds[i].offset.y, 0.0f);
+        glm::vec3 pos = ring_center + glm::vec3(nr.clouds[i].offset.x, nr.clouds[i].offset.y, nr.clouds[i].offset_z);
         glm::vec4 clip = view_projection * glm::vec4(pos, 1.0f);
         if (clip.w <= 0.0f) continue;
 
@@ -912,7 +1003,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
         return static_cast<float>((x >> 8) & 0xFFFFFFu) * (1.0f / 16777216.0f);
     };
 
-    const float per_cloud_alpha = 0.6f * shell_alpha * cloud_density;
+    const float per_cloud_alpha = 0.6f * shell_alpha * (seeded_clouds ? 1.0f : cloud_density);
     for (const auto& cand : candidates)
     {
         const float keep_fraction = std::clamp(cand.diam_px / 32.0f, 0.03125f /* 1.0f / 32.0f */, 1.0f);
@@ -920,7 +1011,7 @@ PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, Neb
             continue;
 
         auto& cloud = nr.clouds[cand.index];
-        glm::vec3 cloud_pos = ring_center + glm::vec3(cloud.offset.x, cloud.offset.y, 0.0f);
+        glm::vec3 cloud_pos = ring_center + glm::vec3(cloud.offset.x, cloud.offset.y, cloud.offset_z);
 
         // If we don't have a cloud texture, don't bother.
         if (!cloud.texture.ptr)
@@ -1010,7 +1101,8 @@ void flushNebulaSegment(const PreparedNebula& prepared, size_t begin, size_t end
                 }
 
                 verts.push_back({entry.position, rotated, out_uv,
-                    {entry.size, entry.color_val, entry.alpha, entry.light}});
+                    {entry.size, entry.color_val, entry.alpha, entry.light},
+                    prepared.proximity_fade});
             }
             for (uint16_t quad_index : quad_indices)
                 indices.push_back(static_cast<uint16_t>(base + quad_index));

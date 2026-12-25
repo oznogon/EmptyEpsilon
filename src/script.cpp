@@ -3285,6 +3285,7 @@ bool setupScriptEnvironment(sp::script::Environment& env)
 
     /// boolean isRadarBlockedFrom(table source, entity target, number short_range)
     /// Returns true if target is hidden from radar at the source coordinates due to the effect of a radar-blocking entity, such as a nebula.
+    /// If a radar-blocking entity also has a Zone component, the Zone's outline defines the obstruction shape instead of the RadarBlock radius.
     /// source is a world-position table {x, y}. Targets within short_range of source are never blocked.
     /// Targets with the NeverRadarBlocked component always return false.
     /// Example:

@@ -218,8 +218,9 @@ namespace Gpu3D
         glm::vec2 corner{0.0f}; // rotated, in [-0.5, 0.5]
         glm::vec2 uv{0.0f};
         float params[4]{1.0f, 1.0f, 1.0f, 0.0f}; // size, color_val, alpha, light
+        glm::vec2 proximity_fade{0.0f}; // per-nebula near fade range
     };
-    static_assert(sizeof(NebulaBatchVertex) == 44, "NebulaBatchVertex packing");
+    static_assert(sizeof(NebulaBatchVertex) == 52, "NebulaBatchVertex packing");
     struct NebulaBatchBuffer
     {
         SDL_GPUBuffer* vertex_buffer = nullptr;

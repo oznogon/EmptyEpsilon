@@ -4,8 +4,8 @@
 namespace sp::io {
     static inline DataBuffer& operator << (DataBuffer& packet, const EngineEmitter::Emitter& e) { return packet << e.position << e.color << e.scale; } \
     static inline DataBuffer& operator >> (DataBuffer& packet, EngineEmitter::Emitter& e) { packet >> e.position >> e.color >> e.scale; return packet; }
-    static inline DataBuffer& operator << (DataBuffer& packet, const NebulaRenderer::Cloud& c) { return packet << c.offset << c.texture.name << c.size; } \
-    static inline DataBuffer& operator >> (DataBuffer& packet, NebulaRenderer::Cloud& c) { packet >> c.offset >> c.texture.name >> c.size; return packet; }
+    static inline DataBuffer& operator << (DataBuffer& packet, const NebulaRenderer::Cloud& c) { return packet << c.offset << c.offset_z << c.texture.name << c.size; } \
+    static inline DataBuffer& operator >> (DataBuffer& packet, NebulaRenderer::Cloud& c) { packet >> c.offset >> c.offset_z >> c.texture.name >> c.size; return packet; }
 }
 
 BASIC_REPLICATION_IMPL(MeshRenderComponentReplication, MeshRenderComponent)
@@ -33,6 +33,8 @@ BASIC_REPLICATION_IMPL(NebulaRendererReplication, NebulaRenderer)
     BASIC_REPLICATION_FIELD(cloud_density);
     BASIC_REPLICATION_FIELD(visibility_distance);
     BASIC_REPLICATION_FIELD(seed);
+    BASIC_REPLICATION_FIELD(volumetric);
+    BASIC_REPLICATION_FIELD(volumetric_height);
     REPLICATE_VECTOR_IF_DIRTY(clouds, clouds_dirty);
 }
 BASIC_REPLICATION_IMPL(ExplosionEffectReplication, ExplosionEffect)

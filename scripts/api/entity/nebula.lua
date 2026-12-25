@@ -38,8 +38,13 @@ local nebulaPrefab = Prefab("Nebula", SpaceObjectPrefab, {
 --- This hides any entities inside of a Nebula, as well as entities on the other side of its radar "shadow", from any ship outside of it.
 --- Likewise, a ship fully inside of a nebula has effectively no long-range radar functionality.
 --- In 3D space, a Nebula resembles a dense cloud of colorful gases.
+--- If this entity also has a Zone component with at least three outline points,
+--- generated clouds are distributed across the Zone's outline instead of within the
+--- NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox,
+--- and the Zone's outline defines the radar obstruction shape when a RadarBlock component is present (with at least three outline points).
 --- Cloud positions and textures are generated deterministically from a randomization seed,
 --- replicated across the network as just the seed, and generated locally on each client.
+--- Cloud density scales the number of generated clouds spread throughout the nebula volume.
 --- Explicit cloud overrides (via script or GM Tweaks) replicate the full cloud data instead.
 --- Example: nebula = Nebula():setPosition(1000,2000)
 --- @type creation
