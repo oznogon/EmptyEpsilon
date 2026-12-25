@@ -20,6 +20,8 @@ public:
     }
 
     bool allow_destruction = true;
+    // Whether weapons can select this entity as a target.
+    bool targetable = true;
     int damaged_by_flags = (1 << static_cast<int>(DamageType::Energy)) | (1 << static_cast<int>(DamageType::Kinetic));
     float damage_indicator = 0.0f;
 

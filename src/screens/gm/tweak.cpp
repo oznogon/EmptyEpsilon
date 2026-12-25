@@ -4574,6 +4574,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     new_page->description = tr("tweak-hull", "Structural hit points. If an entity with a hull has zero hull points, its Allow destruction property is enabled, and it takes damage, the entity can be destroyed. Docking to certain entities can restore hull points.\n\nCallback members on_destruction and on_taking_damage can't be tweaked via this dialog.");
     ADD_VALUE_MAX_TWEAK(tr("tweak-text", "Hull:"), Hull, current, max);
     ADD_BOOL_TWEAK(tr("tweak-text", "Entity can be destroyed"), Hull, allow_destruction);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Targetable by weapons"), Hull, targetable);
     ADD_NUM_BAR_TWEAK(tr("tweak-text", "Damage indicator:"), Hull, 0.0f, 1.5f, damage_indicator);
     ADD_LABEL("Damage types that can damage this hull");
     {

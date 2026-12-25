@@ -140,7 +140,7 @@ RelayScreen::RelayScreen(GuiContainer* owner, bool allow_comms)
                 switch(mode)
                 {
                 case TargetSelection:
-                    targets.setToClosestTo(position, 1000, TargetsContainer::Targetable);
+                    targets.setToClosestTo(position, 1000, TargetsContainer::Selectable);
                     if (my_spaceship && targets.get())
                     {
                         my_player_info->commandSetCommsTarget(targets.get());
@@ -555,7 +555,7 @@ void RelayScreen::onUpdate()
         // Select visible targetable entities.
         if (keys.relay_next_target.getDown())
         {
-            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Targetable, isRelayTargetable);
+            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Selectable, isRelayTargetable);
             if (targets.get())
             {
                 my_player_info->commandSetCommsTarget(targets.get());
@@ -565,7 +565,7 @@ void RelayScreen::onUpdate()
         }
         if (keys.relay_prev_target.getDown())
         {
-            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Targetable, isRelayTargetable);
+            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Selectable, isRelayTargetable);
             if (targets.get())
             {
                 my_player_info->commandSetCommsTarget(targets.get());
@@ -577,7 +577,7 @@ void RelayScreen::onUpdate()
         // Select visible hostile entities.
         if (keys.relay_enemy_next_target.getDown())
         {
-            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Targetable,
+            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Selectable,
                 [](sp::ecs::Entity entity)
                 {
                     if (!isVisibleOnRelay(entity)) return false;
@@ -595,7 +595,7 @@ void RelayScreen::onUpdate()
         }
         if (keys.relay_enemy_prev_target.getDown())
         {
-            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Targetable,
+            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Selectable,
                 [](sp::ecs::Entity entity)
                 {
                     if (!isVisibleOnRelay(entity)) return false;
@@ -615,7 +615,7 @@ void RelayScreen::onUpdate()
         // Select visible hackable entities.
         if (keys.relay_next_hackable.getDown())
         {
-            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Targetable,
+            targets.setNextTarget(transform->getPosition(), view_range, TargetsContainer::Selectable,
                 [](sp::ecs::Entity entity)
                 {
                     return isVisibleOnRelay(entity) && canHack(entity);
@@ -629,7 +629,7 @@ void RelayScreen::onUpdate()
         }
         if (keys.relay_prev_hackable.getDown())
         {
-            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Targetable,
+            targets.setPrevTarget(transform->getPosition(), view_range, TargetsContainer::Selectable,
                 [](sp::ecs::Entity entity)
                 {
                     return isVisibleOnRelay(entity) && canHack(entity);

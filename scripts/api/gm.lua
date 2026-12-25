@@ -499,6 +499,13 @@ function __exportBasics(entity, default_scan_state)
             end
         end
     end
+    local hull = entity.components.hull
+    if hull and hull.targetable ~= nil then
+        local default_targetable = entity:getPrefabName() ~= "Planet"
+        if hull.targetable ~= default_targetable then
+            extras = extras .. ":setTargetable(" .. tostring(hull.targetable) .. ")"
+        end
+    end
     return extras
 end
 

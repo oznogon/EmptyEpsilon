@@ -231,6 +231,23 @@ function Entity:getCanBeDestroyed()
     end
     return false
 end
+--- Defines whether weapons can select this entity as a target.
+--- Defaults to true for most entities, but false for planets.
+--- Example: stbo:setTargetable(false) -- prevents weapons from targeting the entity
+function Entity:setTargetable(targetable)
+    if self.components.hull then
+        self.components.hull.targetable = targetable
+    end
+    return self
+end
+--- Returns whether weapons can select this entity as a target.
+--- Example: stbo:getTargetable()
+function Entity:getTargetable()
+    if self.components.hull then
+        return self.components.hull.targetable
+    end
+    return false
+end
 --- Returns the shield points for this entity's shield segment with the given index.
 --- Shield segments are 0-indexed.
 --- Example for a ship with two shield segments:

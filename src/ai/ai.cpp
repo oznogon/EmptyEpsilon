@@ -546,6 +546,10 @@ void ShipAI::updateTarget()
     if (target && Faction::getRelation(owner, target) != FactionRelation::Enemy)
         target = {};
 
+    // Clear targets that weapons cannot select.
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) target = {};
+
     // If we're roaming, select the best target within long-range radar range.
     if (ai->orders == AIOrder::Roaming)
     {
@@ -617,6 +621,8 @@ void ShipAI::updateTarget()
     }
 
     // Check if we want to switch to a new target.
+    if (auto hull = new_target.getComponent<Hull>())
+        if (!hull->targetable) new_target = {};
     if (new_target)
         if (!target || betterTarget(new_target, target)) target = new_target;
 
@@ -1225,7 +1231,8 @@ sp::ecs::Entity ShipAI::findBestTarget(glm::vec2 position, float radius)
 
     for (auto entity : sp::CollisionSystem::queryArea(position - glm::vec2(radius, radius), position + glm::vec2(radius, radius)))
     {
-        if (!entity.hasComponent<Hull>()
+        auto hull = entity.getComponent<Hull>();
+        if (!hull || !hull->targetable
             || Faction::getRelation(owner, entity) != FactionRelation::Enemy
             || entity == target
         ) continue;

@@ -28,6 +28,7 @@
 #include "components/coolant.h"
 #include "components/drone.h"
 #include "components/faction.h"
+#include "components/hull.h"
 #include "components/impulse.h"
 #include "components/internalrooms.h"
 #include "components/maneuveringthrusters.h"
@@ -1708,6 +1709,8 @@ void luaCommandSetTarget(sp::ecs::Entity ship, sp::ecs::Entity target)
         return;
     }
 
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) target = {};
     ship.getOrAddComponent<Target>().entity = target;
 }
 

@@ -59,6 +59,8 @@ void MissileSystem::update(float delta)
                         target_entity = mt->entity;
                     else if (auto tgt = entity.getComponent<Target>())
                         target_entity = tgt->entity;
+                    if (auto hull = target_entity.getComponent<Hull>())
+                        if (!hull->targetable) target_entity = {};
 
                     float rotation_rate = tube.turret_rotation_rate * tubes.getSystemEffectiveness();
                     if (rotation_rate > 0.0f)
@@ -106,6 +108,8 @@ void MissileSystem::update(float delta)
                                 target_entity = mt->entity;
                             else if (auto tgt = entity.getComponent<Target>())
                                 target_entity = tgt->entity;
+                            if (auto hull = target_entity.getComponent<Hull>())
+                                if (!hull->targetable) target_entity = {};
                         }
                         auto missile = spawnProjectile(entity, tube, tube.target_angle, target_entity);
                         if (missile && tube.on_mount_fire)
@@ -518,6 +522,8 @@ static float calculateTurnAngle(glm::vec2 aim_position, float turn_direction, fl
 float MissileSystem::calculateFiringSolution(sp::ecs::Entity source, const Mount& tube, sp::ecs::Entity target)
 {
     if (!target) return std::numeric_limits<float>::infinity();
+    if (auto hull = target.getComponent<Hull>())
+        if (!hull->targetable) return std::numeric_limits<float>::infinity();
 
     auto& registry = MissileWeaponDataRegistry::instance();
     float missile_speed = registry.getSpeed(tube.type_loaded);

@@ -10,6 +10,7 @@ local planetPrefab = Prefab("Planet", SpaceObjectPrefab, {
         never_radar_blocked = {},
         hull = {
             allow_destruction = false,
+            targetable = false,
             current = 1,
             max = 1,
         },
