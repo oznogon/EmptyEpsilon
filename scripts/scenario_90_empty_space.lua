@@ -153,8 +153,8 @@ function init()
             end
         end
     end)
+    ]]--
 end
-]]
 -- Clean up the current play field. Find all objects and destroy everything that is not a player ship.
 -- If it is a player ship, position it near the center of the play field.
 
