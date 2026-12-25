@@ -1,7 +1,6 @@
 #include "webClientSession.h"
 #include "clientStatusScreen.h"
 #include "client/webBridge.h"
-#include "menus/shipSelectionScreen.h"
 #include "gui/gui2_canvas.h"
 
 #include <i18n.h>
@@ -14,22 +13,29 @@
 #include "gameGlobalInfo.h"
 #include "crewPosition.h"
 #include "preferenceManager.h"
-#include "components/name.h"
-#include "components/player.h"
 #include "ecs/query.h"
 #include "io/network/address.h"
 #include "io/network/websocketStreamSocket.h"
+
+#include "menus/shipSelectionScreen.h"
+
+#include "components/name.h"
+#include "components/player.h"
 
 #include <cmath>
 
 namespace
 {
+// Set local re-connection timeouts.
 constexpr float CONNECT_TIMEOUT_SECONDS = 15.0f;
+constexpr float RECONNECT_BASE_DELAY_SECONDS = 3.0f;
+constexpr float RECONNECT_MAX_DELAY_SECONDS = 10.0f;
 
 string shipLabel(sp::ecs::Entity entity)
 {
     if (auto call_sign = entity.getComponent<CallSign>())
         return call_sign->callsign;
+
     return entity.toString();
 }
 } // namespace
@@ -41,8 +47,7 @@ WebClientSession::WebClientSession(string host, int port, string crew_position, 
   manage_ui(manage_ui), server_url(PreferencesManager::get("server_url"))
 {
     locked_to_crew = shouldLockToCrew();
-    if (manage_ui)
-        active = this;
+    if (manage_ui) active = this;
     startConnection();
 }
 
@@ -50,8 +55,7 @@ WebClientSession::~WebClientSession()
 {
     destroyActiveScreen();
     hideStatus();
-    if (active == this)
-        active = nullptr;
+    if (active == this) active = nullptr;
 }
 
 WebClientSession* WebClientSession::getActive()
@@ -100,11 +104,18 @@ void WebClientSession::resetSession()
     my_player_info = nullptr;
     gui_ready_logged = false;
     screen_created = false;
-    reconnect_timer.start(3.0f);
-    reconnecting = true;
     reconnect_attempts++;
+
+    float delay = RECONNECT_BASE_DELAY_SECONDS;
+    for (int i = 1; i < reconnect_attempts && delay < RECONNECT_MAX_DELAY_SECONDS; ++i)
+        delay += 1.0f;
+    if (delay > RECONNECT_MAX_DELAY_SECONDS)
+        delay = RECONNECT_MAX_DELAY_SECONDS;
+
+    reconnect_timer.start(delay);
+    reconnecting = true;
     showStatus(tr("Connecting") + "...");
-    LOG(Warning, "[client] Disconnected; reconnect attempt ", reconnect_attempts, " in 3s");
+    LOG(Warning, "[client] Disconnected. Reconnection attempt ", reconnect_attempts, " in ", delay, " seconds.");
 }
 
 bool WebClientSession::isConnected() const
@@ -114,79 +125,72 @@ bool WebClientSession::isConnected() const
 
 void WebClientSession::destroyActiveScreen()
 {
-    if (active_screen.isAlive())
-        active_screen->destroy();
+    if (active_screen.isAlive()) active_screen->destroy();
     active_screen = nullptr;
     active_requires_ship = false;
 }
 
 void WebClientSession::manageScreen(GuiCanvas* screen, bool requires_ship)
 {
-    if (!manage_ui || !screen)
-        return;
-    if (active_screen.isAlive() && *active_screen == screen)
-        return;
+    if (!manage_ui || !screen) return;
+    if (active_screen.isAlive() && *active_screen == screen) return;
+
     destroyActiveScreen();
     active_screen = screen;
     active_requires_ship = requires_ship;
     screen_created = true;
     hideStatus();
+
     if (requires_ship && !gui_ready_logged)
     {
         gui_ready_logged = true;
-        LOG(Info, "[client] GUI_READY");
+        LOG(Info, "[client] GUI ready");
         if (my_player_info)
-            LOG(Info, "[client] Crew screen created for ", shipLabel(my_player_info->ship),
-                " position=", crewPositionToString(selected_crew_position));
+            LOG(Info, "[client] Crew screen created for ", shipLabel(my_player_info->ship), " position=", crewPositionToString(selected_crew_position));
     }
 }
 
 void WebClientSession::spawnCrewScreenIfReady()
 {
-    if (!manage_ui || !locked_to_crew)
-        return;
-    if (!my_player_info || !my_player_info->ship || !selected_position)
-        return;
-    if (active_screen.isAlive() && active_requires_ship)
-        return;
-    // Wait until the server has replicated the selected crew position;
+    if (!manage_ui || !locked_to_crew) return;
+    if (!my_player_info || !my_player_info->ship || !selected_position) return;
+    if (active_screen.isAlive() && active_requires_ship) return;
+
+    // Wait until the server has replicated the selected crew position.
     // spawnUI builds the crew tabs from this mask.
-    if (!my_player_info->hasPosition(selected_crew_position))
-        return;
+    if (!my_player_info->hasPosition(selected_crew_position)) return;
 
     GuiCanvas* screen = my_player_info->spawnUI(0, defaultRenderLayer);
-    if (!screen)
-        return;
+    if (!screen) return;
+
     manageScreen(screen, true);
 }
 
 void WebClientSession::showShipSelection()
 {
-    if (!manage_ui || locked_to_crew)
-        return;
+    if (!manage_ui || locked_to_crew) return;
+
     destroyActiveScreen();
-    auto* screen = new ShipSelectionScreen([this](GuiCanvas* crew_screen)
-    {
-        manageScreen(crew_screen, true);
-    });
+
+    auto* screen = new ShipSelectionScreen(
+        [this](GuiCanvas* crew_screen) { manageScreen(crew_screen, true); }
+    );
     manageScreen(screen, false);
 }
 
 void WebClientSession::returnToMainMenu()
 {
-    if (!manage_ui)
-        return;
+    if (!manage_ui) return;
 
-    // The browser client has no main menu. If it is still connected this is a
-    // screen-level "back" action: restore ship selection, or the locked crew
+    // The browser client has no main menu. If still connected this is a
+    // screen-level "back" action to restore ship selection, or the locked crew
     // screen. If the connection is gone, return to the persistent reconnect
     // owner (status screen) and let it reconnect.
     if (game_client && game_client->getStatus() == GameClient::Connected)
     {
-        if (!locked_to_crew)
-            showShipSelection();
-        else
-            spawnCrewScreenIfReady();
+        if (!locked_to_crew) showShipSelection();
+        else spawnCrewScreenIfReady();
+
         return;
     }
     resetSession();
@@ -194,36 +198,32 @@ void WebClientSession::returnToMainMenu()
 
 void WebClientSession::showStatus(const string& message)
 {
-    if (!manage_ui)
-        return;
-    if (!status_screen)
-        status_screen = new ClientStatusScreen(message);
-    else
-        status_screen->setMessage(message);
+    if (!manage_ui) return;
+
+    if (!status_screen) status_screen = new ClientStatusScreen(message);
+    else status_screen->setMessage(message);
+
     if (status_message != message)
     {
         status_message = message;
-        LOG(Info, "[client] CLIENT_STATUS ", status_message);
+        LOG(Info, "[client] Client status: ", status_message);
     }
 }
 
 void WebClientSession::hideStatus()
 {
-    if (status_screen)
-        status_screen->destroy();
+    if (status_screen) status_screen->destroy();
     status_screen = nullptr;
     status_message.clear();
 }
 
 void WebClientSession::update(float /*delta*/)
 {
-    if (failed)
-        return;
+    if (failed) return;
 
     if (reconnecting)
     {
-        if (reconnect_timer.isExpired())
-            startConnection();
+        if (reconnect_timer.isExpired()) startConnection();
         return;
     }
 
@@ -278,19 +278,19 @@ void WebClientSession::update(float /*delta*/)
             failed = true;
             last_error = "version-mismatch";
             showStatus("Connection failed: version mismatch");
-            LOG(Error, "[client] Version mismatch; not reconnecting.");
+            LOG(Error, "[client] Version mismatch, not reconnecting.");
             return;
         case GameClient::DisconnectReason::BadCredentials:
             failed = true;
             last_error = "bad-credentials";
             showStatus("Connection failed: bad credentials");
-            LOG(Error, "[client] Bad credentials; not reconnecting.");
+            LOG(Error, "[client] Bad credentials, not reconnecting.");
             return;
         case GameClient::DisconnectReason::Unknown:
             failed = true;
             last_error = "unknown-disconnect";
             showStatus("Connection failed: unknown error");
-            LOG(Error, "[client] Unknown disconnect; not reconnecting.");
+            LOG(Error, "[client] Unknown disconnection issue, not reconnecting.");
             return;
         default:
             last_error = "disconnected";
@@ -324,7 +324,7 @@ void WebClientSession::update(float /*delta*/)
     if (!announced_connected)
     {
         announced_connected = true;
-        LOG(Info, "[client] CLIENT_CONNECTED client_id=", game_client->getClientId());
+        LOG(Info, "[client] Connected, client_id=", game_client->getClientId());
         my_player_info->commandSetName(PreferencesManager::get("username"));
     }
 
@@ -340,8 +340,7 @@ void WebClientSession::update(float /*delta*/)
                 resetSession();
                 return;
             }
-            if (!screen_created)
-                showShipSelection();
+            if (!screen_created) showShipSelection();
             return;
         }
 
@@ -349,7 +348,7 @@ void WebClientSession::update(float /*delta*/)
         // position, then spawn the crew screen. Mirrors AutoConnectScreen.
         if (active_requires_ship && selected_position && !my_player_info->ship)
         {
-            LOG(Warning, "[client] Ship lost; reconnecting");
+            LOG(Warning, "[client] Ship lost, reconnecting.");
             resetSession();
             return;
         }
@@ -372,7 +371,7 @@ void WebClientSession::update(float /*delta*/)
         if (ship_wait_timer.isExpired())
         {
             last_error = "no-ship";
-            showStatus("No matching player ship is available. Reconnecting...");
+            showStatus("No matching player ship available. Reconnecting...");
             resetSession();
             return;
         }
@@ -380,11 +379,13 @@ void WebClientSession::update(float /*delta*/)
         for (auto [entity, pc] : sp::ecs::Query<PlayerControl>())
         {
             (void)pc;
+
             if (preferred_ship.empty())
             {
                 chosen = entity;
                 break;
             }
+
             if (shipLabel(entity).lower().find(preferred_ship.lower()) != -1)
             {
                 chosen = entity;
@@ -395,7 +396,7 @@ void WebClientSession::update(float /*delta*/)
         {
             my_player_info->commandSetShip(chosen);
             claimed_ship = true;
-            LOG(Info, "[client] CLIENT_SHIP ship=", shipLabel(chosen));
+            LOG(Info, "[client] ship=", shipLabel(chosen));
         }
         return;
     }
@@ -406,16 +407,15 @@ void WebClientSession::update(float /*delta*/)
         auto position = tryParseCrewPosition(preferred_position.empty() ? "helms" : preferred_position);
         if (!position)
         {
-            LOG(Warning, "[client] Unknown crew position '", preferred_position, "', falling back to helms");
+            LOG(Warning, "[client] Unknown crew position '", preferred_position, "', falling back to helms.");
             position = CrewPosition::helmsOfficer;
         }
         selected_crew_position = *position;
         my_player_info->commandSetCrewPosition(0, *position, true);
-        LOG(Info, "[client] CLIENT_POSITION position=", crewPositionToString(*position));
+        LOG(Info, "[client] position=", crewPositionToString(*position));
     }
 
-    if (manage_ui && locked_to_crew)
-        spawnCrewScreenIfReady();
+    if (manage_ui && locked_to_crew) spawnCrewScreenIfReady();
 
     if (selected_position && PreferencesManager::get("test_bridge") != "")
     {
