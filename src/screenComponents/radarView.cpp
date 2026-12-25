@@ -24,6 +24,9 @@
 #include "components/shields.h"
 #include "components/target.h"
 #include "components/utilityBeam.h"
+#include "components/zone.h"
+#include "math/centerOfMass.h"
+#include "math/triangulate.h"
 
 #include "systems/collision.h"
 #include "systems/missilesystem.h"
@@ -332,9 +335,62 @@ void GuiRadarView::drawNebulaBlockedAreas(sp::RenderTarget& renderer)
     auto scan_center = transform->getPosition();
     float scale = std::min(rect.size.x, rect.size.y) / 2.0f / distance;
 
-    for (auto [entity, radarblock, transform] : sp::ecs::Query<RadarBlock, sp::Transform>())
+    for (auto [entity, radarblock, block_transform] : sp::ecs::Query<RadarBlock, sp::Transform>())
     {
-        auto diff = transform.getPosition() - scan_center;
+        const glm::vec2 block_position = block_transform.getPosition();
+        if (auto zone = entity.getComponent<Zone>(); zone && zone->hasShape())
+        {
+            if (pointInPolygonOrOnEdge(zone->outline, scan_center - block_position))
+            {
+                // Inside a nebula - everything is blocked out.
+                renderer.fillRect(rect, glm::u8vec4(0, 0, 0, 255));
+                break;
+            }
+
+            std::vector<glm::vec2> outline_world;
+            outline_world.reserve(zone->outline.size());
+            for (const auto& p : zone->outline)
+                outline_world.push_back(block_position + p);
+
+            std::vector<uint16_t> zone_triangles;
+            const auto* triangles = &zone->triangles;
+            if (triangles->size() != (zone->outline.size() - 2) * 3 || triangles->empty())
+            {
+                Triangulate::process(zone->outline, zone_triangles);
+                triangles = &zone_triangles;
+            }
+            if (!triangles->empty())
+            {
+                std::vector<glm::vec2> outline_screen;
+                outline_screen.reserve(outline_world.size());
+                for (const auto& p : outline_world)
+                    outline_screen.push_back(worldToScreen(p));
+                renderer.drawTriangles(outline_screen, *triangles, glm::u8vec4(0, 0, 0, 255));
+            }
+
+            if (radarblock.behind)
+            {
+                const size_t count = outline_world.size();
+                for (size_t i = 0; i < count; i++)
+                {
+                    const glm::vec2 a = outline_world[i];
+                    const glm::vec2 b = outline_world[(i + 1) % count];
+                    const glm::vec2 da = a - scan_center;
+                    const glm::vec2 db = b - scan_center;
+                    if (glm::length2(da) <= 0.0f || glm::length2(db) <= 0.0f) continue;
+                    const glm::vec2 far_a = scan_center + glm::normalize(da) * distance * 3.0f;
+                    const glm::vec2 far_b = scan_center + glm::normalize(db) * distance * 3.0f;
+                    static const std::vector<uint16_t> quad_indices = {0, 1, 2, 0, 2, 3};
+                    renderer.drawTriangles({
+                        worldToScreen(a), worldToScreen(b),
+                        worldToScreen(far_b), worldToScreen(far_a)
+                    }, quad_indices, glm::u8vec4(0, 0, 0, 255));
+                }
+            }
+            continue;
+        }
+
+        auto diff = block_position - scan_center;
         float diff_len = glm::length(diff);
 
         if (diff_len < radarblock.range + distance)
@@ -350,15 +406,15 @@ void GuiRadarView::drawNebulaBlockedAreas(sp::RenderTarget& renderer)
             else
             {
                 float r = radarblock.range * scale;
-                renderer.fillCircle(worldToScreen(transform.getPosition()), r, glm::u8vec4(0, 0, 0, 255));
+                renderer.fillCircle(worldToScreen(block_position), r, glm::u8vec4(0, 0, 0, 255));
 
                 if (radarblock.behind)
                 {
                     float diff_angle = vec2ToAngle(diff);
                     float angle = glm::degrees(acosf(radarblock.range / diff_len));
 
-                    auto pos_a = transform.getPosition() - vec2FromAngle(diff_angle + angle) * radarblock.range;
-                    auto pos_b = transform.getPosition() - vec2FromAngle(diff_angle - angle) * radarblock.range;
+                    auto pos_a = block_position - vec2FromAngle(diff_angle + angle) * radarblock.range;
+                    auto pos_b = block_position - vec2FromAngle(diff_angle - angle) * radarblock.range;
                     auto pos_c = scan_center + glm::normalize(pos_a - scan_center) * distance * 3.0f;
                     auto pos_d = scan_center + glm::normalize(pos_b - scan_center) * distance * 3.0f;
                     auto pos_e = scan_center + diff / diff_len * distance * 3.0f;

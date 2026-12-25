@@ -5393,7 +5393,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // TODO: Add a custom interface to draw zones on the map.
     ADD_PAGE(tr("tweak-tab", "Zone"), Zone);
-    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
+    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row
@@ -6352,7 +6352,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(countermeasures_group);
 
     ADD_PAGE(tr("tweak-tab", "Radar block"), RadarBlock);
-    new_page->description = tr("tweak-radar-block", "If present, this component causes this entity to block radar sensor signals around, and optionally also behind, it over the given radius.");
+    new_page->description = tr("tweak-radar-block", "If present, this component causes this entity to block radar sensor signals around, and optionally also behind, it over the given radius. If this entity also has a Zone component with a defined outline of at least three points, the Zone's outline defines the obstruction shape instead of the radius.");
     ADD_BOOL_TWEAK(tr("tweak-text", "Casts obstruction shadow"), RadarBlock, behind);
     ADD_NUM_SLIDER_TWEAK_SCALED(tr("tweak-text", "Radius (U):"), RadarBlock, 0.0f, 50000.0f, range, 0.001f, 3);
     addPageToGroup(sensors_group);
@@ -6799,7 +6799,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Nebula renderer"), NebulaRenderer);
-    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views.\n\nclouds_dirty is an internal flag and can't be tweaked.");
+    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius. A defined Zone skybox overrides this component's skybox.\n\nclouds_dirty is an internal flag and can't be tweaked.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Radius:"), NebulaRenderer, radius);
     ADD_TEXT_TWEAK(tr("tweak-text", "Skybox:"), NebulaRenderer, skybox);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Skybox fade distance:"), NebulaRenderer, skybox_fade_distance);

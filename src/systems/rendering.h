@@ -7,6 +7,7 @@
 #include "components/collision.h"
 #include "components/rendering.h"
 #include "components/radarblock.h"
+#include "components/zone.h"
 #include "main.h"
 #include "systems/radar.h"
 #include "gpuRender3D.h"
@@ -45,7 +46,9 @@ public:
     static bool current_ignore_nebula_occlusion;
     struct NebulaOccluder {
         glm::vec2 position;
-        float occlusion_radius;
+        float occlusion_radius = 0.0f;
+        bool use_polygon = false;
+        std::vector<glm::vec2> outline;
     };
     static void refreshNebulaCache();
     static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target);
@@ -85,6 +88,8 @@ private:
                 radius = physics->getSize().x;
             if (auto nr = entity.template getComponent<NebulaRenderer>())
                 radius = std::max(radius, nr->radius);
+            if (auto zone = entity.template getComponent<Zone>())
+                radius = std::max(radius, zone->radius);
             // Near/bottom-edge test with object height: the bottom ray meets
             // the plane at depth z * cot, but an object of radius r reaches r
             // above the plane, so it stays visible while

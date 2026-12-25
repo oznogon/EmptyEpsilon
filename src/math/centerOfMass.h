@@ -1,5 +1,8 @@
 #pragma once
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
 #include <glm/vec2.hpp>
 #include <glm/gtx/norm.hpp>
 
@@ -72,6 +75,69 @@ static inline bool insidePolygon(const std::vector<glm::vec2>& path, glm::vec2 p
     }
 
     return (crossings % 2) == 1;
+}
+
+static inline float cross2D(glm::vec2 a, glm::vec2 b)
+{
+    return a.x * b.y - a.y * b.x;
+}
+
+static inline bool pointOnSegment(glm::vec2 point, glm::vec2 a, glm::vec2 b)
+{
+    const glm::vec2 ab = b - a;
+    const float len2 = glm::length2(ab);
+    if (len2 <= 0.0f) return glm::length2(point - a) <= 1e-6f;
+    if (std::abs(cross2D(ab, point - a)) > 1e-4f * std::sqrt(len2)) return false;
+    const float t = glm::dot(point - a, ab) / len2;
+    return t >= -1e-4f && t <= 1.0f + 1e-4f;
+}
+
+static inline bool pointInPolygonOrOnEdge(const std::vector<glm::vec2>& path, glm::vec2 point)
+{
+    if (insidePolygon(path, point)) return true;
+    if (path.empty()) return false;
+
+    auto p0 = path[path.size() - 1];
+    for (const auto& p1 : path)
+    {
+        if (pointOnSegment(point, p0, p1)) return true;
+        p0 = p1;
+    }
+    return false;
+}
+
+static inline bool segmentsIntersect(glm::vec2 a, glm::vec2 b, glm::vec2 c, glm::vec2 d)
+{
+    const float o1 = cross2D(b - a, c - a);
+    const float o2 = cross2D(b - a, d - a);
+    const float o3 = cross2D(d - c, a - c);
+    const float o4 = cross2D(d - c, b - c);
+    const float eps1 = 1e-4f * glm::length(b - a);
+    const float eps2 = 1e-4f * glm::length(d - c);
+    const int s1 = (o1 > eps1) - (o1 < -eps1);
+    const int s2 = (o2 > eps1) - (o2 < -eps1);
+    const int s3 = (o3 > eps2) - (o3 < -eps2);
+    const int s4 = (o4 > eps2) - (o4 < -eps2);
+    if (s1 * s2 < 0 && s3 * s4 < 0) return true;
+    if (s1 == 0 && pointOnSegment(c, a, b)) return true;
+    if (s2 == 0 && pointOnSegment(d, a, b)) return true;
+    if (s3 == 0 && pointOnSegment(a, c, d)) return true;
+    if (s4 == 0 && pointOnSegment(b, c, d)) return true;
+    return false;
+}
+
+static inline bool segmentIntersectsPolygon(const std::vector<glm::vec2>& path, glm::vec2 a, glm::vec2 b)
+{
+    if (path.size() < 3) return false;
+    if (pointInPolygonOrOnEdge(path, a) || pointInPolygonOrOnEdge(path, b)) return true;
+
+    auto p0 = path[path.size() - 1];
+    for (const auto& p1 : path)
+    {
+        if (segmentsIntersect(a, b, p0, p1)) return true;
+        p0 = p1;
+    }
+    return false;
 }
 
 // Find the distance from a point to the closest position on the edge of a polygon.

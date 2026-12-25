@@ -67,6 +67,8 @@ public:
     float size = 512.0f;
 };
 
+class Zone;
+
 class NebulaRenderer
 {
 public:
@@ -89,43 +91,30 @@ public:
     string skybox;
     float skybox_fade_distance = 1000.0f;
     glm::vec3 fog_color{0.02f, 0.01f, 0.03f};
-    // Multiplier on cloud/fog volume alpha. 0.0 = invisible clouds, 1.0 = baseline, >1.0 = thicker.
+    // Multiplier on the number of seed-generated clouds distributed through the volume.
+    // 0.0 = no clouds, 1.0 = baseline (500 clouds), >1.0 = more clouds. For explicit cloud
+    // lists (seed = 0), scales cloud/fog volume alpha instead.
     float cloud_density = 1.0f;
     // In-nebula visibility distance: the fog draw distance used when the camera is fully inside
     // the nebula. Lower values make objects fade out sooner while inside the cloud.
     float visibility_distance = 1000.0f;
     // Randomization seed for deterministic cloud generation.
-    // When non-zero, clouds are generated locally from this seed whenever the seed
-    // changes. Changing the seed in GM Tweaks immediately regenerates the clouds.
-    // When seed is 0, no seed-based generation occurs; clouds must be set explicitly.
+    // When non-zero, clouds are generated locally from this seed whenever the seed,
+    // cloud density, or Zone outline changes. Changing them in GM Tweaks immediately
+    // regenerates the clouds. When seed is 0, no seed-based generation occurs; clouds
+    // must be set explicitly.
     uint32_t seed = 0;
     uint32_t last_generated_seed = 0;
+    uint32_t last_generated_cloud_count = 0;
+    // Local cache of the Zone outline used for the last seed generation.
+    std::vector<glm::vec2> last_generated_zone_outline;
+    bool last_generated_with_zone = false;
     std::vector<Cloud> clouds;
     bool clouds_dirty = false;
 
-    void generateCloudsFromSeed()
-    {
-        if (seed == 0 || seed == last_generated_seed) return;
-
-        last_generated_seed = seed;
-        clouds_dirty = false;
-        std::mt19937_64 rng(seed);
-        clouds.resize(500); // more than this and we get slowdown, especially on Metal
-
-        for (auto& cloud : clouds)
-        {
-            const float size = std::uniform_real_distribution<float>(256.0f, 2048.0f)(rng);
-            const float angle_deg = std::uniform_real_distribution<float>(0.0f, 360.0f)(rng);
-            const float sqrt_factor = std::sqrt(std::uniform_real_distribution<float>(0.0f, 1.0f)(rng));
-            const int tex_idx = std::uniform_int_distribution<>(1, 3)(rng);
-            cloud.size = size;
-            cloud.texture.name = "Nebula" + std::to_string(tex_idx) + ".png";
-            const float angle_rad = angle_deg / 180.0f * glm::pi<float>();
-            const float dist = sqrt_factor * (radius - size * 0.75f);
-            cloud.offset = glm::vec2(std::cos(angle_rad) * dist, std::sin(angle_rad) * dist);
-            cloud.rotation = std::uniform_real_distribution<float>(0.0f, 360.0f)(rng);
-        }
-    }
+    // If zone has a valid outline, generated clouds are distributed inside it
+    // instead of within radius.
+    void generateCloudsFromSeed(const Zone* zone = nullptr);
 };
 
 class ExplosionEffect

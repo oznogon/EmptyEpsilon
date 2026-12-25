@@ -217,11 +217,15 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
 
     for (auto [entity, nr, t] : sp::ecs::Query<NebulaRenderer, sp::Transform>())
     {
+        // A Zone skybox on the same entity takes precedence over the nebula's.
+        string skybox = nr.skybox;
+        if (auto zone = entity.getComponent<Zone>(); zone && !zone->skybox.empty())
+            skybox.clear();
         nebula_infos.push_back({
             t.getPosition(),
             nr.radius,
             nr.skybox_fade_distance,
-            nr.skybox,
+            skybox,
             nr.fog_color,
             nr.visibility_distance
         });
@@ -331,7 +335,7 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             }
         }
 
-        // Check NebulaRenderer-based skybox transitions (circular nebulae)
+        // Check NebulaRenderer-based skybox transitions (circular nebulae unless overridden by a Zone)
         for (const auto& info : nebula_infos)
         {
             if (info.skybox.empty() || info.radius <= 0.0f) continue;

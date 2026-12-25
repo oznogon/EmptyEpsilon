@@ -8,6 +8,10 @@ local zonePrefab = Prefab("Zone", SpaceObjectPrefab, {
 --- A Zone is a polygonal area of space defined by a series of coordinates.
 --- Although a Zone is an entity, it isn't affected by physics and isn't rendered in 3D.
 --- Zones are drawn on GM, comms, and long-range radar screens, can have a text label, and can return whether an entity is within their bounds.
+--- If this entity also has a NebulaRenderer component with at least three outline points,
+--- the Zone's outline distributes the generated clouds instead of the NebulaRenderer's radius,
+--- and a defined Zone skybox overrides the NebulaRenderer's skybox.
+--- If this entity also has a RadarBlock component and the Zone has at least three outline points, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.
 --- New Zones can't be created via the exec.lua HTTP API.
 --- Example:
 --- -- Defines a blue rectangular 200sqU zone labeled "Home" around 0,0
@@ -21,6 +25,7 @@ local Entity = getLuaEntityFunctionTable()
 --- Sets the corners of this Zone n-gon to x_1, y_1, x_2, y_2, ... x_n, y_n.
 --- Positive x coordinates are right/"east" of the origin, and positive y coordinates are down/"south" of the origin in space.
 --- This also moves the Zone's Transform coordinates to the new centroid via setPosition().
+--- If this Zone is on the same entity as a NebulaRenderer or RadarBlock component, its points define the shape used for cloud distribution and radar obstruction, and its skybox takes precedence over the NebulaRenderer's.
 --- Example: zone:setPoints(2000,0, 0,3000, -2000,0) -- defines a triangular zone
 function Entity:setPoints(...)
     if self.components.zone then
@@ -91,6 +96,7 @@ function Entity:getLabel()
     return ""
 end
 --- Sets this Zone's local skybox. Optionally also sets this zone's skybox fade transition distance, which defaults to 0.
+--- If this Zone is on the same entity as a NebulaRenderer, a non-empty skybox set here overrides the NebulaRenderer's skybox.
 --- Examples:
 ---   zone:setLocalSkybox("purple", 250) -- sets this zone's local skybox to "purple" with a 0.25U transition distance
 ---   zone:setLocalSkybox("purple") -- sets the local skybox but doesn't modify the fade distance
