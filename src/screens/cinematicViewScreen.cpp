@@ -467,14 +467,28 @@ void CinematicViewScreen::update(float delta)
     // Handle camera movement.
     bool is_camera_moving = false;
 
+    // Limit camera movement/rotation to real-time frame movement.
+    const float reference_fps = 60.0f;
+    const float frame_scale = std::max(delta * reference_fps, 0.0f);
+    auto controlValue = [&](const sp::io::Keybinding& key)
+    {
+        return key.getNonMouseValue() * frame_scale + key.getMouseMovementValue();
+    };
+    auto wheelValue = [&](const sp::io::Keybinding& key)
+    {
+        return key.getNonMouseValue() * frame_scale + key.getMouseWheelValue();
+    };
+
     // Map mouse wheel input to zoom in/out.
     // TODO: Enable keybind mapping of mouse wheel, which might be problematic
     // for other player screens.
-    float mouse_wheel_delta = keys.zoom_in.getValue() - keys.zoom_out.getValue();
+    float mouse_wheel_delta = wheelValue(keys.zoom_in) - wheelValue(keys.zoom_out);
 
     // Detect axis vs. digital input.
-    auto calculateAxis = [&](float pos, float neg, bool invert = false)
+    auto calculateAxis = [&](const sp::io::Keybinding& pos_key, const sp::io::Keybinding& neg_key, bool invert = false)
     {
+        float pos = controlValue(pos_key);
+        float neg = controlValue(neg_key);
         float value = 0.0f;
 
         // If one axis is bound to two inputs (i.e. left and right) and is
@@ -537,8 +551,8 @@ void CinematicViewScreen::update(float delta)
                 || mouse_wheel_delta != 0.0f)
             {
                 is_camera_moving = true;
-                flyby_fov_modifier = viewport->modifyFoV(flyby_fov_modifier - (delta * camera_zoom_speed * (
-                    calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue())
+                flyby_fov_modifier = viewport->modifyFoV(flyby_fov_modifier - ((camera_zoom_speed / reference_fps) * (
+                    calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward)
                     + mouse_wheel_delta
                 )));
             }
@@ -549,8 +563,8 @@ void CinematicViewScreen::update(float delta)
             {
                 is_camera_moving = true;
                 flyby_height = std::clamp(flyby_height + camera_translation_speed * (
-                    calculateAxis(keys.cinematic.move_up.getValue(), keys.cinematic.move_down.getValue())
-                    + calculateAxis(keys.cinematic.tilt_up.getValue(), keys.cinematic.tilt_down.getValue(), invert_mouselook_y)
+                    calculateAxis(keys.cinematic.move_up, keys.cinematic.move_down)
+                    + calculateAxis(keys.cinematic.tilt_up, keys.cinematic.tilt_down, invert_mouselook_y)
                 ), flyby_height_min, flyby_height_max);
             }
             break;
@@ -566,8 +580,8 @@ void CinematicViewScreen::update(float delta)
                 {
                     is_camera_moving = true;
                     orbit_yaw += camera_rotation_speed * (
-                        calculateAxis(keys.cinematic.strafe_left.getValue(), keys.cinematic.strafe_right.getValue())
-                        + calculateAxis(keys.cinematic.rotate_left.getValue(), keys.cinematic.rotate_right.getValue())
+                        calculateAxis(keys.cinematic.strafe_left, keys.cinematic.strafe_right)
+                        + calculateAxis(keys.cinematic.rotate_left, keys.cinematic.rotate_right)
                     );
                 }
 
@@ -578,8 +592,8 @@ void CinematicViewScreen::update(float delta)
                     is_camera_moving = true;
                     // No full range because of culling issues viewing models from beneath.
                     orbit_pitch = std::clamp(orbit_pitch + camera_rotation_speed * (
-                        calculateAxis(keys.cinematic.move_up.getValue(), keys.cinematic.move_down.getValue())
-                        + calculateAxis(keys.cinematic.tilt_up.getValue(), keys.cinematic.tilt_down.getValue(), invert_mouselook_y)
+                        calculateAxis(keys.cinematic.move_up, keys.cinematic.move_down)
+                        + calculateAxis(keys.cinematic.tilt_up, keys.cinematic.tilt_down, invert_mouselook_y)
                     ), -19.9f, 89.9f);
                 }
 
@@ -588,7 +602,7 @@ void CinematicViewScreen::update(float delta)
                 {
                     is_camera_moving = true;
                     orbit_distance = std::clamp(orbit_distance - camera_translation_speed * (
-                        calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue())
+                        calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward)
                         + mouse_wheel_delta
                     ), getScaledCameraDistance(orbit_distance_min), getScaledCameraDistance(orbit_distance_max));
                 }
@@ -603,7 +617,7 @@ void CinematicViewScreen::update(float delta)
             {
                 is_camera_moving = true;
                 chase_distance = std::clamp(chase_distance - camera_translation_speed * (
-                    calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue())
+                    calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward)
                     + mouse_wheel_delta
                 ), getScaledCameraDistance(chase_distance_min), getScaledCameraDistance(chase_distance_max));
             }
@@ -614,8 +628,8 @@ void CinematicViewScreen::update(float delta)
             {
                 is_camera_moving = true;
                 chase_height = std::clamp(chase_height + camera_rotation_speed * (
-                    calculateAxis(keys.cinematic.move_up.getValue(), keys.cinematic.move_down.getValue())
-                    + calculateAxis(keys.cinematic.tilt_up.getValue(), keys.cinematic.tilt_down.getValue(), invert_mouselook_y)
+                    calculateAxis(keys.cinematic.move_up, keys.cinematic.move_down)
+                    + calculateAxis(keys.cinematic.tilt_up, keys.cinematic.tilt_down, invert_mouselook_y)
                 ), chase_height_min, chase_height_max);
             }
 
@@ -635,7 +649,7 @@ void CinematicViewScreen::update(float delta)
             {
                 is_camera_moving = true;
                 isometric_distance = std::clamp(isometric_distance - camera_translation_speed * (
-                    calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue())
+                    calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward)
                     + mouse_wheel_delta
                 ), isometric_distance_min, isometric_distance_max);
             }
@@ -686,8 +700,8 @@ void CinematicViewScreen::update(float delta)
             {
                 is_camera_moving = true;
                 topdown_zoom = std::clamp(topdown_zoom - camera_translation_speed * (
-                    calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue())
-                    + calculateAxis(keys.cinematic.move_up.getValue(), keys.cinematic.move_down.getValue(), invert_mouselook_y)
+                    calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward)
+                    + calculateAxis(keys.cinematic.move_up, keys.cinematic.move_down, invert_mouselook_y)
                     + mouse_wheel_delta
                 ), topdown_zoom_min, topdown_zoom_max);
             }
@@ -699,7 +713,7 @@ void CinematicViewScreen::update(float delta)
             if (keys.cinematic.move_forward.getValue() || keys.cinematic.move_backward.getValue())
             {
                 is_camera_moving = true;
-                glm::vec2 xy_vector = vec2FromAngle(camera_yaw) * camera_translation_speed * calculateAxis(keys.cinematic.move_forward.getValue(), keys.cinematic.move_backward.getValue());
+                glm::vec2 xy_vector = vec2FromAngle(camera_yaw) * camera_translation_speed * calculateAxis(keys.cinematic.move_forward, keys.cinematic.move_backward);
                 camera_position.x += xy_vector.x;
                 camera_position.y += xy_vector.y;
             }
@@ -707,7 +721,7 @@ void CinematicViewScreen::update(float delta)
             if (keys.cinematic.strafe_left.getValue() || keys.cinematic.strafe_right.getValue())
             {
                 is_camera_moving = true;
-                glm::vec2 xy_vector = vec2FromAngle(camera_yaw) * camera_translation_speed * calculateAxis(keys.cinematic.strafe_left.getValue(), keys.cinematic.strafe_right.getValue());
+                glm::vec2 xy_vector = vec2FromAngle(camera_yaw) * camera_translation_speed * calculateAxis(keys.cinematic.strafe_left, keys.cinematic.strafe_right);
                 camera_position.x += xy_vector.y;
                 camera_position.y -= xy_vector.x;
             }
@@ -715,25 +729,25 @@ void CinematicViewScreen::update(float delta)
             if (keys.cinematic.move_up.getValue() || keys.cinematic.move_down.getValue())
             {
                 is_camera_moving = true;
-                camera_position.z += camera_translation_speed * calculateAxis(keys.cinematic.move_up.getValue(), keys.cinematic.move_down.getValue());
+                camera_position.z += camera_translation_speed * calculateAxis(keys.cinematic.move_up, keys.cinematic.move_down);
             }
 
             if (keys.cinematic.rotate_left.getValue() || keys.cinematic.rotate_right.getValue())
             {
                 is_camera_moving = true;
-                camera_yaw -= camera_rotation_speed * calculateAxis(keys.cinematic.rotate_left.getValue(), keys.cinematic.rotate_right.getValue());
+                camera_yaw -= camera_rotation_speed * calculateAxis(keys.cinematic.rotate_left, keys.cinematic.rotate_right);
             }
 
             if (keys.cinematic.tilt_down.getValue() || keys.cinematic.tilt_up.getValue())
             {
                 is_camera_moving = true;
-                camera_pitch = std::clamp(camera_pitch - camera_rotation_speed * calculateAxis(keys.cinematic.tilt_down.getValue(), keys.cinematic.tilt_up.getValue(), invert_mouselook_y), -89.9f, 89.9f);
+                camera_pitch = std::clamp(camera_pitch - camera_rotation_speed * calculateAxis(keys.cinematic.tilt_down, keys.cinematic.tilt_up, invert_mouselook_y), -89.9f, 89.9f);
             }
 
             if (mouse_wheel_delta != 0.0f)
             {
                 is_camera_moving = true;
-                viewport->modifyFoV(viewport->getFoVModifier() + (2.0f * delta * camera_zoom_speed * -mouse_wheel_delta));
+                viewport->modifyFoV(viewport->getFoVModifier() + (2.0f * (camera_zoom_speed / reference_fps) * -mouse_wheel_delta));
             }
             break;
 
@@ -749,7 +763,7 @@ void CinematicViewScreen::update(float delta)
 
     // Boost speed ("run") for camera movement, -1.0 to 1.0.
     // Positive values speed up, negative values slow down.
-    const float move_speed_factor = keys.cinematic.move_faster.getValue() - keys.cinematic.move_slower.getValue();
+    const float move_speed_factor = keys.cinematic.move_faster.getNonMouseValue() - keys.cinematic.move_slower.getNonMouseValue();
 
     // Translate axis to target speed value.
     // factor ranges from -1 (returns min), to 1 (returns max)
