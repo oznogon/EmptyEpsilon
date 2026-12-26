@@ -5,4 +5,5 @@
 BASIC_REPLICATION_IMPL(GravityReplication, Gravity)
     BASIC_REPLICATION_FIELD(range);
     BASIC_REPLICATION_FIELD(force);
+    BASIC_REPLICATION_FIELD(spiral);
 }

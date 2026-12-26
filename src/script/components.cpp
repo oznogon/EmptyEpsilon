@@ -940,6 +940,7 @@ void initComponentScriptBindings()
     BIND_MEMBER(Gravity, range);
     BIND_MEMBER(Gravity, force);
     BIND_MEMBER(Gravity, damage);
+    BIND_MEMBER(Gravity, spiral);
     BIND_MEMBER(Gravity, on_singularity);
     // Deprecated: use teleporter.target_coordinates and
     // teleporter.on_teleportation instead.

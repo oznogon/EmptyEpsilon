@@ -6487,10 +6487,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(sensors_group);
 
     ADD_PAGE(tr("tweak-tab", "Gravity"), Gravity);
-    new_page->description = tr("tweak-gravity", "Defines this entity's gravitational attraction, which pulls nearby entities toward this one. Can optionally deal damage like a black hole.\n\nThe on_singularity callback fires when an entity reaches the center of the gravity well and can be defined through Lua scripting. The deprecated wormhole_target and on_teleportation fields are no longer used by the engine; use a Teleporter component instead.");
+    new_page->description = tr("tweak-gravity", "Defines this entity's gravitational attraction, which pulls nearby entities toward this one. Can optionally deal damage like a black hole.\n\nWhen Spiral force is enabled, entities are pulled into orbit around the center with a strong tangential force and a weak inward pull instead of directly toward the center.\n\nThe on_singularity callback fires when an entity reaches the center of the gravity well and can be defined through Lua scripting. The deprecated wormhole_target and on_teleportation fields are no longer used by the engine; use a Teleporter component instead.");
     ADD_NUM_SLIDER_TWEAK_SCALED(tr("tweak-text", "Radius (U):"), Gravity, 0.0f, 50000.0f, range, 0.001f, 3);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Attraction force:"), Gravity, force);
     ADD_BOOL_TWEAK(tr("tweak-text", "Damages affected hulls within radius"), Gravity, damage);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Spiral force (orbit)"), Gravity, spiral);
     addPageToGroup(world_group);
 
     ADD_PAGE(tr("tweak-tab", "Teleporter"), Teleporter);

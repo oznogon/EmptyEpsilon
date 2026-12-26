@@ -10,6 +10,8 @@ public:
     float range = 5000.0f;
     float force = 50.0f;
     bool damage = false;
+    // Pulls targets tangentially into orbit with only a weak inward pull.
+    bool spiral = false;
 
     // Called with (gravity entity, entity that reached the center).
     sp::script::Callback on_singularity;
