@@ -149,6 +149,11 @@ private:
 
     std::function<void(glm::vec2)> pick_position_callback;
     std::function<void(sp::ecs::Entity)> pick_entity_callback;
+    std::function<void(glm::vec2)> map_draw_add_callback;
+    std::function<void()> map_draw_remove_last_callback;
+    std::function<void()> map_draw_exit_callback;
+    sp::io::Pointer::Button map_click_button = sp::io::Pointer::Button::Left;
+    bool map_click_ctrl = false;
     bool pick_hid_tweak_dialog = false;
 
     void finishMapPick();
@@ -178,6 +183,10 @@ public:
     void pickMapPosition(std::function<void(glm::vec2)> callback);
     void pickMapEntity(std::function<void(sp::ecs::Entity)> callback);
     void cancelMapPick();
+    void beginMapDraw(std::function<void(glm::vec2)> add_point,
+        std::function<void()> remove_last_point,
+        std::function<void()> on_exit = nullptr);
+    void cancelMapDraw();
 
     string getScriptExport(bool selected_only);
 };

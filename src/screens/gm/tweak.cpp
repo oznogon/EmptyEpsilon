@@ -2000,6 +2000,29 @@ public:
         ))
             ->setTextSize(18.0f)
             ->setSize(55.0f, GuiElement::GuiSizeMax);
+
+        (new GuiButton(row, "", tr("tweak-button", "Draw"),
+            [this]()
+            {
+                auto gm_screen = dynamic_cast<GameMasterScreen*>(getTopLevelContainer());
+                if (!gm_screen) return;
+                gm_screen->beginMapDraw(
+                    [this](glm::vec2 point)
+                    {
+                        if (map_pick_transform) point = map_pick_transform(point);
+                        if (on_add) on_add(point);
+                    },
+                    [this]()
+                    {
+                        if (!on_remove) return;
+                        int count = update_func ? static_cast<int>(update_func().size()) : item_list->entryCount();
+                        if (count > 0) on_remove(count - 1);
+                    }
+                );
+            }
+        ))
+            ->setTextSize(18.0f)
+            ->setSize(60.0f, GuiElement::GuiSizeMax);
     }
 
     virtual void onDraw(sp::RenderTarget& target) override
@@ -5446,7 +5469,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // TODO: Add a custom interface to draw zones on the map.
     ADD_PAGE(tr("tweak-tab", "Zone"), Zone);
-    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.\n\ntriangles and zone_dirty are internal and can't be tweaked.");
+    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row
@@ -5477,6 +5500,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 v->zone_dirty = true;
             }
         };
+
         new_page->apply_functions.push_back(
             [this, ui]()
             {
@@ -5555,7 +5579,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
             return ui->getText();
         };
-        ui->callback([this](string text)
+        ui->callback(
+            [this](string text)
             {
                 if (auto v = entity.getComponent<Zone>())
                 {
@@ -5564,7 +5589,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 }
             }
         );
-        new_page->apply_functions.push_back([this, ui]()
+        new_page->apply_functions.push_back(
+            [this, ui]()
             {
                 string text = ui->getText();
                 if (!text.empty())
@@ -5668,7 +5694,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
                 {
                     if (auto v = entity.getComponent<Zone>())
                     {
-                        v->skybox = text; v->zone_dirty = true;
+                        v->skybox = text;
+                        v->zone_dirty = true;
                     }
                 }
             }
@@ -5768,7 +5795,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
             ->setSize(GuiElement::GuiSizeMax, 150.0f)
             ->setAttribute("layout", "horizontal");
 
-        (new GuiLabel(row, "", tr("tweak-text", "Outline points:"), 20.0f))
+        (new GuiLabel(row, "", tr("tweak-text", "Outline points:\nCoordinates relative to Zone center"), 20.0f))
             ->setAlignment(sp::Alignment::CenterRight)
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeMax);
 
@@ -5782,8 +5809,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         };
         ui->update_func = [this]() -> std::vector<glm::vec2>
         {
-            if (auto v = entity.getComponent<Zone>())
-                return v->outline;
+            if (auto v = entity.getComponent<Zone>()) return v->outline;
 
             return {};
         };

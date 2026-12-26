@@ -41,6 +41,7 @@
 - New `Zone` component interactions
   - Entities with both `Zone` and `NebulaRenderer` components now fill the `Zone` shape with `NebulaRenderer` clouds.
   - Entities with both `Zone` and `RadarBlock` components now set the `RadarBlock` shape by the `Zone` shape instead of a radius.
+  - Add a "Draw" mode to the `Zone` coordinates vector, to add a series of points. Left-click in draw mode to add a point, right-click to stop adding points, Ctrl-click to remove the last point in the vector.
 
 ### Changes
 

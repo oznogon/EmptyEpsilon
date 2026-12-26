@@ -1567,34 +1567,12 @@ void GameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::vec2 pos
 {
     if (click_and_drag_state != ClickAndDragState::None) return;
 
-    if (pick_position_callback || pick_entity_callback)
+    // Defer map click handling to mouse-up; onMouseDown is dispatched twice
+    // during GUI click targeting.
+    if (map_draw_add_callback || pick_position_callback || pick_entity_callback)
     {
-        if (button == sp::io::Pointer::Button::Right)
-        {
-            cancelMapPick();
-            return;
-        }
-        if (button != sp::io::Pointer::Button::Left)
-            return;
-
-        if (pick_position_callback)
-        {
-            auto callback = std::move(pick_position_callback);
-            pick_position_callback = nullptr;
-            pick_entity_callback = nullptr;
-            if (callback) callback(position);
-            finishMapPick();
-        }
-        else
-        {
-            auto picked = findEntityAt(position);
-            if (!picked) return;
-            auto callback = std::move(pick_entity_callback);
-            pick_position_callback = nullptr;
-            pick_entity_callback = nullptr;
-            if (callback) callback(picked);
-            finishMapPick();
-        }
+        map_click_button = button;
+        map_click_ctrl = (SDL_GetModState() & SDL_KMOD_CTRL) != 0;
         return;
     }
 
@@ -1717,6 +1695,57 @@ void GameMasterScreen::onMouseDrag(glm::vec2 position)
 
 void GameMasterScreen::onMouseUp(glm::vec2 position)
 {
+    if (map_draw_add_callback || pick_position_callback || pick_entity_callback)
+    {
+        const auto button = map_click_button;
+        const bool ctrl = map_click_ctrl;
+        map_click_button = sp::io::Pointer::Button::Left;
+        map_click_ctrl = false;
+
+        if (button == sp::io::Pointer::Button::Right)
+        {
+            if (map_draw_add_callback) cancelMapDraw();
+            else cancelMapPick();
+            return;
+        }
+        if (button != sp::io::Pointer::Button::Left)
+            return;
+
+        if (map_draw_add_callback)
+        {
+            if (ctrl)
+            {
+                if (map_draw_remove_last_callback)
+                    map_draw_remove_last_callback();
+            }
+            else
+            {
+                map_draw_add_callback(position);
+            }
+            return;
+        }
+
+        if (pick_position_callback)
+        {
+            auto callback = std::move(pick_position_callback);
+            pick_position_callback = nullptr;
+            pick_entity_callback = nullptr;
+            if (callback) callback(position);
+            finishMapPick();
+        }
+        else
+        {
+            auto picked = findEntityAt(position);
+            if (!picked) return;
+            auto callback = std::move(pick_entity_callback);
+            pick_position_callback = nullptr;
+            pick_entity_callback = nullptr;
+            if (callback) callback(picked);
+            finishMapPick();
+        }
+        return;
+    }
+
     // Finish waypoint drag.
     if (gm_drag_waypoint_id >= 0)
     {
@@ -2061,6 +2090,9 @@ void GameMasterScreen::pickMapPosition(std::function<void(glm::vec2)> callback)
 {
     pick_position_callback = std::move(callback);
     pick_entity_callback = nullptr;
+    map_draw_add_callback = nullptr;
+    map_draw_remove_last_callback = nullptr;
+    map_draw_exit_callback = nullptr;
     if (tweak_dialog && tweak_dialog->isVisible())
     {
         tweak_dialog->hide();
@@ -2074,6 +2106,9 @@ void GameMasterScreen::pickMapEntity(std::function<void(sp::ecs::Entity)> callba
 {
     pick_position_callback = nullptr;
     pick_entity_callback = std::move(callback);
+    map_draw_add_callback = nullptr;
+    map_draw_remove_last_callback = nullptr;
+    map_draw_exit_callback = nullptr;
     if (tweak_dialog && tweak_dialog->isVisible())
     {
         tweak_dialog->hide();
@@ -2087,6 +2122,34 @@ void GameMasterScreen::cancelMapPick()
 {
     pick_position_callback = nullptr;
     pick_entity_callback = nullptr;
+    finishMapPick();
+}
+
+void GameMasterScreen::beginMapDraw(std::function<void(glm::vec2)> add_point,
+    std::function<void()> remove_last_point,
+    std::function<void()> on_exit)
+{
+    pick_position_callback = nullptr;
+    pick_entity_callback = nullptr;
+    map_draw_add_callback = std::move(add_point);
+    map_draw_remove_last_callback = std::move(remove_last_point);
+    map_draw_exit_callback = std::move(on_exit);
+    if (tweak_dialog && tweak_dialog->isVisible())
+    {
+        tweak_dialog->hide();
+        pick_hid_tweak_dialog = true;
+    }
+    gameGlobalInfo->on_gm_click = nullptr;
+    gameGlobalInfo->on_gm_preview_trace = std::nullopt;
+}
+
+void GameMasterScreen::cancelMapDraw()
+{
+    map_draw_add_callback = nullptr;
+    map_draw_remove_last_callback = nullptr;
+    auto on_exit = std::move(map_draw_exit_callback);
+    map_draw_exit_callback = nullptr;
+    if (on_exit) on_exit();
     finishMapPick();
 }
 
