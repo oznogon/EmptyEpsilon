@@ -18,8 +18,7 @@ local nebulaPrefab = Prefab("Nebula", SpaceObjectPrefab, {
         never_radar_blocked = {},
         nebula_renderer = {
             radius = 5000.0,
-            skybox = "purple",
-            skybox_fade_distance = 2000,
+            fog_transition_distance = 2000,
             fog_color = { 0.08, 0.03, 0.10 },
             cloud_density = 1.0,
             visibility_distance = 5000.0,
@@ -40,8 +39,8 @@ local nebulaPrefab = Prefab("Nebula", SpaceObjectPrefab, {
 --- In 3D space, a Nebula resembles a dense cloud of colorful gases.
 --- If this entity also has a Zone component with at least three outline points,
 --- generated clouds are distributed across the Zone's outline instead of within the
---- NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox,
---- and the Zone's outline defines the radar obstruction shape when a RadarBlock component is present (with at least three outline points).
+--- NebulaRenderer's radius, and the Zone's outline defines the radar obstruction shape
+--- when a RadarBlock component is present (with at least three outline points).
 --- Cloud positions and textures are generated deterministically from a randomization seed,
 --- replicated across the network as just the seed, and generated locally on each client.
 --- Cloud density scales the number of generated clouds spread throughout the nebula volume.

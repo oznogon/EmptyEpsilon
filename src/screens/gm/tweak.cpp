@@ -5476,7 +5476,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // TODO: Add a custom interface to draw zones on the map.
     ADD_PAGE(tr("tweak-tab", "Zone"), Zone);
-    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.");
+    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row
@@ -6925,11 +6925,29 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_BOOL_TWEAK(tr("tweak-text", "Face camera"), BillboardRenderer, face_camera);
     addPageToGroup(rendering_group);
 
+    ADD_PAGE(tr("tweak-tab", "Singularity renderer"), SingularityRenderer);
+    new_page->description = tr("tweak-singularity-renderer", "Applies the optional shader-based rendering effect for an entity. This component is used only when shader-based black hole and wormhole effects are enabled in the Options menu.\n\nBlack holes ray-trace a gravitationally lensed event horizon with an accretion disk. Wormholes render a lensed portal.\n\nEffect radius is in world units and scales the entire effect; 5000 matches the default BlackHole/WormHole billboard size and gravity range. For black holes, the accretion disk extends to the effect radius. Ring inner/outer radii are relative to the singularity core radius. Lensing strength scales ray bending, brightness scales disk/portal emission, glow strength scales the photon-sphere halo, and spin speed scales disk/portal animation.");
+    ADD_ENUM_TWEAK(tr("tweak-text", "Type:"), SingularityRenderer, type, 0, 1,
+        [](SingularityRenderer::Type value)
+        {
+            return value == SingularityRenderer::Type::WormHole
+                ? tr("tweak-enum", "Wormhole")
+                : tr("tweak-enum", "Black hole");
+        }
+    );
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Effect radius (U):"), SingularityRenderer, radius);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring inner radius (x radius):"), SingularityRenderer, ring_inner_scale);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring outer radius (x radius):"), SingularityRenderer, ring_outer_scale);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Lensing strength:"), SingularityRenderer, lensing_strength);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Brightness:"), SingularityRenderer, brightness);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Glow strength:"), SingularityRenderer, glow_strength);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Spin speed:"), SingularityRenderer, spin_speed);
+    addPageToGroup(rendering_group);
+
     ADD_PAGE(tr("tweak-tab", "Nebula renderer"), NebulaRenderer);
-    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius. A defined Zone skybox overrides this component's skybox.\n\nclouds_dirty is an internal flag and can't be tweaked.");
+    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius.\n\nclouds_dirty is an internal flag and can't be tweaked.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Radius:"), NebulaRenderer, radius);
-    ADD_TEXT_TWEAK(tr("tweak-text", "Skybox:"), NebulaRenderer, skybox);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Skybox fade distance:"), NebulaRenderer, skybox_fade_distance);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Fog transition distance:"), NebulaRenderer, fog_transition_distance);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Fog color:"), NebulaRenderer, fog_color);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Render range:"), NebulaRenderer, render_range);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud density:"), NebulaRenderer, cloud_density);

@@ -4,6 +4,7 @@
 #include "windowManager.h"
 #include "engineThrusterEffect.h"
 #include "cosmeticShaders.h"
+#include "singularityRenderer.h"
 
 #include "menus/luaConsole.h"
 #include "menus/shipSelectionScreen.h"
@@ -74,8 +75,11 @@ bool createDisplayWindows()
         }
     }
 
-    // Shader-driven impulse engine thruster effect.
+    // Shader-driven impulse engine thruster effect. On by default.
     EngineThrusterEffect::setEnabled(PreferencesManager::get("engine_thruster_shader", "1") == "1");
+
+    // Optional shader-based black hole and wormhole rendering. Off by default.
+    SingularityRenderPass::setEnabled(PreferencesManager::get("singularity_shader", "0") == "1");
 
     new LuaConsole();
 

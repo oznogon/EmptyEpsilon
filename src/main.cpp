@@ -47,6 +47,7 @@
 #include "script/environment.h"
 #include "gpuShaderRegistry.h"
 #include "gpuRender3D.h"
+#include "singularityRenderer.h"
 #include <graphics/gpuContext.h>
 
 // Global 3D camera properties.
@@ -396,6 +397,7 @@ int main(int argc, char** argv)
 
     if (sp::gpu::isAvailable())
     {
+        SingularityRenderPass::shutdown();
         GpuShaderRegistry::shutdown(sp::gpu::getDevice());
         Gpu3D::releaseAll(sp::gpu::getDevice());
     }

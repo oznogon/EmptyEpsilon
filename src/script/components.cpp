@@ -317,6 +317,15 @@ void initComponentScriptBindings()
     BIND_MEMBER(BillboardRenderer, texture);
     BIND_MEMBER(BillboardRenderer, size);
     BIND_MEMBER(BillboardRenderer, face_camera);
+    sp::script::ComponentHandler<SingularityRenderer>::name("singularity_render");
+    BIND_MEMBER(SingularityRenderer, type);
+    BIND_MEMBER(SingularityRenderer, radius);
+    BIND_MEMBER(SingularityRenderer, ring_inner_scale);
+    BIND_MEMBER(SingularityRenderer, ring_outer_scale);
+    BIND_MEMBER(SingularityRenderer, lensing_strength);
+    BIND_MEMBER(SingularityRenderer, brightness);
+    BIND_MEMBER(SingularityRenderer, glow_strength);
+    BIND_MEMBER(SingularityRenderer, spin_speed);
     sp::script::ComponentHandler<EngineEmitter>::name("engine_emitter");
     BIND_ARRAY_DIRTY_FLAG(EngineEmitter, emitters, emitters_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER(EngineEmitter, emitters, position, emitters_dirty);
@@ -922,8 +931,7 @@ void initComponentScriptBindings()
     sp::script::ComponentHandler<NebulaRenderer>::name("nebula_renderer");
     BIND_MEMBER(NebulaRenderer, render_range);
     BIND_MEMBER(NebulaRenderer, radius);
-    BIND_MEMBER(NebulaRenderer, skybox);
-    BIND_MEMBER(NebulaRenderer, skybox_fade_distance);
+    BIND_MEMBER(NebulaRenderer, fog_transition_distance);
     BIND_MEMBER(NebulaRenderer, fog_color);
     BIND_MEMBER(NebulaRenderer, cloud_density);
     BIND_MEMBER(NebulaRenderer, visibility_distance);

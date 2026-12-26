@@ -1,8 +1,11 @@
 #include "systems/engineThruster.h"
 #include "engineThrusterEffect.h"
 #include "engine.h"
+#include "gpuRender3D.h"
+#include "singularityRenderer.h"
 
 #include "components/impulse.h"
+#include "ecs/query.h"
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
@@ -13,7 +16,7 @@ void EngineThrusterRenderSystem::update(float delta)
     (void)delta;
 }
 
-void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, EngineEmitter& ee)
+static void renderEngineThruster(sp::ecs::Entity e, sp::Transform& transform, EngineEmitter& ee)
 {
     // Don't bother if the engine effect isn't enabled.
     if (!EngineThrusterEffect::isActive()) return;
@@ -58,4 +61,19 @@ void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& tran
             thruster_scale.opacity
         );
     }
+}
+
+void EngineThrusterRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, EngineEmitter& ee)
+{
+    // Deferred to the singularity overlay pass when rendering a lensed view.
+    if (SingularityRenderPass::isPassActive()) return;
+    renderEngineThruster(e, transform, ee);
+}
+
+void renderEngineThrusterOverlay()
+{
+    if (!EngineThrusterEffect::isActive()) return;
+
+    for (auto [entity, ee, transform] : sp::ecs::Query<EngineEmitter, sp::Transform>())
+        renderEngineThruster(entity, transform, ee);
 }

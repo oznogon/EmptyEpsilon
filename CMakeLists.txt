@@ -116,7 +116,7 @@ if(WITH_SDL_GPU)
         SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
         OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
         SHADERS basic basicColor billboard billboardBatch objectShader planet shield explosion
-                starbox particles spacedust warp glitch decal skyboxLayer engineThruster
+                starbox particles spacedust warp glitch decal skyboxLayer engineThruster singularity
         PERMS "objectShader:SPECULAR"
               "objectShader:ILLUMINATION"
               "objectShader:ILLUMINATION+SPECULAR"
@@ -376,6 +376,8 @@ set(MAIN_SOURCES
     src/cosmeticShaders.h
     src/gpuRender3D.cpp
     src/gpuRender3D.h
+    src/singularityRenderer.cpp
+    src/singularityRenderer.h
     src/nebulaVolumeRenderer.cpp
     src/nebulaVolumeRenderer.h
     src/stdinLuaConsole.h

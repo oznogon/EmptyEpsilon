@@ -70,6 +70,34 @@ public:
     bool face_camera = true;
 };
 
+// Render as a singularity shader pass. An entity that uses this should
+// typically have a BillboardRenderer component as a fallback.
+class SingularityRenderer
+{
+public:
+    enum class Type
+    {
+        BlackHole,
+        WormHole
+    };
+
+    Type type = Type::BlackHole;
+    // Full effect radius in world units. For black holes this is the extent
+    // of the accretion disk from the center; defaults to 5U (5000 units).
+    float radius = 5000.0f;
+    // Accretion disk inner/outer radii relative to the scaled singularity core.
+    float ring_inner_scale = 1.45f;
+    float ring_outer_scale = 5.0f;
+    // Scales gravitational ray bending for both background lensing and the
+    // black hole ray trace.
+    float lensing_strength = 1.0f;
+    // Disk/portal color brightness and photon-sphere glow multiplier.
+    float brightness = 1.0f;
+    float glow_strength = 1.0f;
+    // Animation rate for the accretion disk streaks and wormhole swirl.
+    float spin_speed = 1.0f;
+};
+
 class Zone;
 
 class NebulaRenderer
@@ -93,8 +121,7 @@ public:
     // fade-out band at the limit prevents popping.
     float render_range = 100000.0f;
     float radius = 5000.0f;
-    string skybox;
-    float skybox_fade_distance = 1000.0f;
+    float fog_transition_distance = 1000.0f;
     glm::vec3 fog_color{0.02f, 0.01f, 0.03f};
     // Multiplier on the number of seed-generated clouds distributed through the volume.
     // 0.0 = no clouds, 1.0 = baseline (500 clouds), >1.0 = more clouds. For explicit cloud

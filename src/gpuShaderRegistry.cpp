@@ -35,6 +35,7 @@
 #include "gpu_spv_decal.h"
 #include "gpu_spv_skyboxLayer.h"
 #include "gpu_spv_engineThruster.h"
+#include "gpu_spv_singularity.h"
 // SP-owned 2D batch shaders (SeriousProton generated include dir).
 #include "gpu_spv_batch_textured.h"
 #include "gpu_spv_batch_color.h"
@@ -89,6 +90,7 @@ namespace GpuShaderRegistry
             EE_GPU_SHADER_ENTRY(decal, decal),
             EE_GPU_SHADER_ENTRY(skyboxLayer, skyboxLayer),
             EE_GPU_SHADER_ENTRY(engineThruster, engineThruster),
+            EE_GPU_SHADER_ENTRY(singularity, singularity),
         };
     }
 

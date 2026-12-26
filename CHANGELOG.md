@@ -37,6 +37,12 @@
   - Each light corresponds to a `hardware.ini` definition's `target` property
   - This both allows for easier testing of `hardware.ini` design and provides a player-facing equivalent panel as a crew-screen display
 - Added an optional toggle to distribute `NebulaRenderer` clouds across a generated irregular 3D volume instead of a flat, uniform 2D shape
+- Added optional shader-based black hole and wormhole rendering, adapted from [sirxemic/Interstellar](https://github.com/sirxemic/Interstellar)
+  - WormHole-type renderer includes a portal face that renders the view from the wormhole's target coordinates (up to two recursion levels). Portal views use an oblique near plane at the camera-facing destination point plane so objects between the translated portal camera and the destination are clipped. Outer portal targets render at half resolution, while recursive portal views render at quarter of their parent with a blur/warp filter to reduce pixelation. Portal targets are only rendered when the portal face is actually visible, and top-level portal targets are refreshed on alternating frames to limit recursive render cost. Portal and black hole rendering respect nebula visibility limits, and nebula clouds between the camera and a singularity obscure it. Lensed background sampling blends to the skybox near view edges and when deflected outside the view, and lensing fades smoothly near the perpendicular side of a singularity to avoid stretched edge-clamping artifacts and hard seams. Main-screen camera snaps across teleports for seamless passage. Foreground geometry inside a wormhole volume, including ships entering the portal radius, renders in front of the portal face. Thruster and particle overlays are composited after lensing so they are not clipped by the singularity effect.
+  - BlackHole-type renderer includes a rotating accretion disk and glow lens around a black sphere volume. Black hole rendering is subject to nebula visibility limits and remains visible when the camera is inside its accretion disk facing away from the center.
+  - Toggled by the `singularity_shader` Preference and the Options menu Graphics tab, falling back on `BillboardRenderer`
+  - Runtime-tunable `singularity_render` parameters `radius`, `ring_inner_scale`, `ring_outer_scale`, `lensing_strength`, `brightness`, `glow_strength`, `spin_speed`; a black hole's accretion disk extends to `radius` (default 5000 units).
+- New `Gravity.spiral` component toggle to make attraction force pull in an orbital spiral instead of directly toward the center
 - New Scenario Toolkit development scenario (`scripts/scenario_92_scenario_tools.lua`, #2993) with GM menus to spawn stations, fleets, and terrain, manage player ships and control codes, resupply ships, modify and destroy selections, declare victory, and export scenario Lua, plus an in-game help menu with a basic GM screen and scenario creation tutorial
 - New `Zone` component interactions
   - Entities with both `Zone` and `NebulaRenderer` components now fill the `Zone` shape with `NebulaRenderer` clouds.
@@ -81,6 +87,7 @@
 - Missile type names in weapon controls, docking bays, drone operations, and limited GM tweaks now use localized names, and fall back to internal names when no localized name is set
 - AI ships now factor their target's dimensions and weapon mount's position when attacking and defending, and better enforce standoff ranges when attacking large targets, which should reduce unnecessary collisions
 - Fog effects affect distant objects only when inside of nebulae
+- Nebulae no longer change the skybox when the camera enters them; only Zone skyboxes override the global skybox
 - Distant nebulae no longer render over billboards like black holes and wormholes
 - Lua `setSize()` now works across many types of entities to resize several other components' radii, and now correctly scales arbitrary meshes to the given radius in world units
 - Removed duplicate Lua `Entity:onCollision()` implementation from `MissileWeaponData`

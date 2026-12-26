@@ -1,21 +1,48 @@
 #pragma once
 
 #include "script/environment.h"
-#include "components/hull.h"
-#include "components/collision.h"
-#include "components/faction.h"
+
 #include "components/ai.h"
-#include "components/scanning.h"
-#include "components/docking.h"
+#include "components/collision.h"
 #include "components/comms.h"
-#include "components/player.h"
-#include "components/missiletubes.h"
 #include "components/customshipfunction.h"
+#include "components/docking.h"
+#include "components/faction.h"
+#include "components/hull.h"
+#include "components/missiletubes.h"
 #include "components/missileWeaponData.h"
 #include "components/mounts.h"
+#include "components/player.h"
+#include "components/rendering.h"
+#include "components/scanning.h"
 
+namespace sp::script
+{
+template<> struct Convert<SingularityRenderer::Type>
+{
+    static int toLua(lua_State* L, SingularityRenderer::Type value) {
+        switch(value)
+        {
+        case SingularityRenderer::Type::BlackHole: lua_pushstring(L, "blackhole"); break;
+        case SingularityRenderer::Type::WormHole: lua_pushstring(L, "wormhole"); break;
+        }
+        return 1;
+    }
+    static SingularityRenderer::Type fromLua(lua_State* L, int idx)
+    {
+        string str = string(luaL_checkstring(L, idx)).lower();
 
-namespace sp::script {
+        if (str == "blackhole" || str == "black_hole" || str == "black hole")
+            return SingularityRenderer::Type::BlackHole;
+
+        if (str == "wormhole" || str == "worm_hole" || str == "worm hole")
+            return SingularityRenderer::Type::WormHole;
+
+        luaL_error(L, "Unknown singularity type: %s", str.c_str());
+
+        return SingularityRenderer::Type::BlackHole;
+    }
+};
 template<> struct Convert<DamageType> {
     static int toLua(lua_State* L, DamageType value) {
         switch(value) {

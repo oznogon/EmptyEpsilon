@@ -16,6 +16,7 @@
 #include "multiplayer_server.h"
 #include "gameGlobalInfo.h"
 #include "engineThrusterEffect.h"
+#include "singularityRenderer.h"
 #include "featureDefs.h"
 #include "crewPosition.h"
 #include "playerInfo.h"
@@ -800,6 +801,20 @@ void OptionsMenu::setupGraphicsOptions()
             ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
             ->setAttribute("margin", "0, 0, 0, 20");
         (new GuiTextTooltip(engine_thruster_shader_toggle, "ENGINE_THRUSTER_SHADER_TIP", tr("tooltips", "Replace impulse-engine particles with an animated exhaust cone. Applies immediately.")))->setWidth();
+
+        // Shader-based black hole and wormhole rendering toggle.
+        auto* singularity_shader_toggle = new GuiToggleButton(graphics_page, "SINGULARITY_SHADER", tr("options", "Use shader-based black hole and wormhole effects"),
+            [](bool value)
+            {
+                SingularityRenderPass::setEnabled(value);
+                PreferencesManager::set("singularity_shader", value ? "1" : "0");
+            }
+        );
+        singularity_shader_toggle
+            ->setValue(SingularityRenderPass::isEnabled())
+            ->setSize(GuiElement::GuiSizeMax, GuiElement::GuiSizeRow)
+            ->setAttribute("margin", "0, 0, 0, 20");
+        (new GuiTextTooltip(singularity_shader_toggle, "SINGULARITY_SHADER_TIP", tr("tooltips", "Replace black hole and wormhole billboards with a ray-traced lensing pass, accretion disk, and wormhole portal. Applies immediately.")))->setWidth();
 
         // GM screen 3D view toggle.
         auto* gm_3d_view_toggle = new GuiToggleButton(graphics_page, "GM_3D_VIEW", tr("options", "Enable GM screen 3D view"),

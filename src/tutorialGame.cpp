@@ -168,7 +168,14 @@ void TutorialGame::update(float delta)
     glm::vec2 cameraPosition2D = (physics ? physics->getPosition() : glm::vec2{0, 0}) + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
     glm::vec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, camera_ship_height);
 
-    camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
+    // Snap instead of gliding when the ship teleports (for example via a
+    // wormhole), so the post-teleport view matches the portal face.
+    constexpr float camera_snap_distance = 2000.0f;
+    if (glm::length2(camera_position - targetCameraPosition)
+        > camera_snap_distance * camera_snap_distance)
+        camera_position = targetCameraPosition;
+    else
+        camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
     camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
 }
 

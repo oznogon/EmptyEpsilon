@@ -25,6 +25,10 @@ public:
     virtual void render3D(sp::ecs::Entity e, sp::Transform& transform, COMPONENT& component) = 0;
 };
 
+// Replace the near plane of a perspective projection with an oblique plane
+// supplied in view space as (normal.xyz, d), keeping dot(normal, view_pos)+d >= 0.
+glm::mat4 applyObliqueClipPlane(glm::mat4 projection, const glm::vec4& view_space_clip_plane, float far_plane);
+
 class RenderSystem
 {
 public:
@@ -37,7 +41,7 @@ public:
     // SDL GPU gives us a 32-bit buffer but macOS and Meta are well-designed
     // software so they crash immediately if you try to use it.
     static constexpr float near_plane = 10.0f;
-    void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f});
+    void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f}, const glm::vec4* view_space_clip_plane = nullptr, glm::mat4* out_scene_projection = nullptr);
     // Set by render3D() for the current frame; consumed by nebula LoD.
     static bool current_orthographic;
     static glm::vec2 current_viewport_pixel_size;

@@ -2,12 +2,14 @@
 
 #include "gui/gui2_element.h"
 #include "systems/rendering.h"
+#include "singularityRenderer.h"
 
 #include <glm/mat4x4.hpp>
 #include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
 
 #include <algorithm>
+#include <vector>
 
 struct SDL_GPUBuffer;
 
@@ -70,6 +72,47 @@ public:
     void setIgnoreNebulaOcclusion(bool ignore) { ignore_nebula_occlusion = ignore; }
     void setBackgroundColor(glm::u8vec4 color) { background_color = color; clear_background = true; }
 private:
+    struct SceneAtmosphere
+    {
+        struct NebulaInfo
+        {
+            glm::vec2 position;
+            float radius;
+            float fog_transition_distance;
+            glm::vec3 fog_color;
+            float visibility_distance;
+        };
+
+        std::vector<NebulaInfo> nebula_infos;
+        float nebula_fog_factor = 0.0f;
+        glm::vec3 nebula_fog_color{0.0f};
+        float in_nebula_visibility_distance = 0.0f;
+        float effective_fog_distance = 0.0f;
+        float far_plane = 25000.0f;
+    };
+
+    struct PortalClipPlane
+    {
+        glm::vec3 point{0.0f};
+        glm::vec3 normal{1.0f, 0.0f, 0.0f};
+        bool active = false;
+    };
+
+    SceneAtmosphere computeSceneAtmosphere(const glm::vec3& view_camera_position);
+    std::vector<SingularityRenderPass::VisibleSingularity> prepareSingularityView(
+        sp::RenderTarget& renderer, const SingularityRenderPass::ViewInfo& view_info,
+        const glm::mat4& view_matrix, float camera_fov, ProjectionType projection_type,
+        float ortho_height, float ortho_width, bool ignore_nebula_occlusion,
+        int view_depth, PortalClipPlane parent_clip_plane);
+    void renderSceneContents(const SceneAtmosphere& atmosphere,
+        const glm::vec3& render_camera_position, const glm::mat4& render_view_matrix,
+        const glm::mat4& render_projection_matrix, const glm::mat4& render_clip_projection_matrix,
+        float camera_fov, ProjectionType render_projection_type,
+        float ortho_height, float ortho_width, float far_plane,
+        bool ignore_nebula_occlusion, const glm::vec2& viewport_pixel_size,
+        bool allow_engine_particles, bool draw_spacedust,
+        const glm::vec4* view_space_clip_plane = nullptr);
+
     glm::vec3 worldToScreen(sp::RenderTarget& window, glm::vec3 world);
 
     ProjectionType projection_type = ProjectionType::Perspective;
