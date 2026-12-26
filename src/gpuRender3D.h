@@ -131,9 +131,10 @@ namespace Gpu3D
     const VertexInputLayout& positionLayout();
     // Particles: ParticleData @ binding 0, uv2 @ binding 1.
     // Two-stream layout of particleEffect's buffers, interleaved
-    // {pos3, color3, size} on binding 0, static quad uv on binding 1. 
-    // particles.shader declares center@0, texcoords@1, color@2, size@3, and
-    // this layout is the only mapping of buffer offsets onto those locations.
+    // {pos3, color3, size, face_camera} on binding 0, static quad uv on binding 1.
+    // particles.shader declares center@0, texcoords@1, color@2, size@3,
+    // face_camera@4, and this layout is the only mapping of buffer offsets onto
+    // those locations.
     const VertexInputLayout& particlesLayout();
     // Spacedust: vec3 @ binding 0, float @ binding 1.
     // Two-stream layout. spacedust.shader orients each spacedust line streak
@@ -155,7 +156,7 @@ namespace Gpu3D
     void pushVertexModel(SDL_GPUCommandBuffer* commands, const glm::mat4& model);
     void pushBillboard(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
-        float rotation = 0.0f);
+        float rotation = 0.0f, bool face_camera = false);
     void pushNebulaBatch(SDL_GPUCommandBuffer* commands, const glm::vec2& proximity_fade);
     void pushBasic(SDL_GPUCommandBuffer* commands, const glm::vec4& color);
     void pushObject(SDL_GPUCommandBuffer* commands, const glm::vec3& ambient_dir,
@@ -209,7 +210,7 @@ namespace Gpu3D
     void drawBillboard(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, const glm::vec3& center,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
-        float rotation, Blend blend, DepthWrite depth_write);
+        float rotation, Blend blend, DepthWrite depth_write, bool face_camera = false);
     // Batched billboard geometry (nebula clouds): caller-owned interleaved
     // vertex/index buffers, grown as needed and uploaded per flush.
     struct NebulaBatchVertex

@@ -63,6 +63,11 @@ namespace ShaderRegistry
         return camera;
     }
 
+    glm::vec3 getActiveCameraForward()
+    {
+        return glm::normalize(glm::vec3(glm::inverse(view) * glm::vec4(0.0f, 0.0f, -1.0f, 0.0f)));
+    }
+
     void setFog(glm::vec3 color, float distance, float strength)
     {
         fog_color = color;

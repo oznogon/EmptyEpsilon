@@ -6548,7 +6548,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(projectiles_group);
 
     ADD_PAGE(tr("tweak-tab", "Particle emitter"), ConstantParticleEmitter);
-    new_page->description = tr("tweak-constant-particle", "Defines a continuous particle effect that this entity emits. The color shifts from start to end colors linearly across each particle's lifetime.");
+    new_page->description = tr("tweak-constant-particle", "Defines a continuous particle effect that this entity emits. The color shifts from start to end colors linearly across each particle's lifetime. When Face camera is enabled, particles face the camera position; when disabled, they align with the camera forward vector.");
     ADD_VALUE_MAX_TWEAK(tr("tweak-text", "Delay/Interval:"), ConstantParticleEmitter, delay, interval);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Travel random range:"), ConstantParticleEmitter, travel_random_range);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Start size:"), ConstantParticleEmitter, start_size);
@@ -6556,6 +6556,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Lifetime:"), ConstantParticleEmitter, life_time);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Start color:"), ConstantParticleEmitter, start_color);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "End color:"), ConstantParticleEmitter, end_color);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Face camera"), ConstantParticleEmitter, face_camera);
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Mesh render"), MeshRenderComponent);
@@ -6793,9 +6794,10 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Billboard renderer"), BillboardRenderer);
-    new_page->description = tr("tweak-billboard-renderer", "Flat sprite billboard. Renders a 2D texture facing the camera at a configurable size.");
+    new_page->description = tr("tweak-billboard-renderer", "Flat sprite billboard. Renders a 2D texture at a configurable size. When Face camera is enabled, the billboard faces the camera position; when disabled, it aligns with the camera forward vector.");
     ADD_TEXT_TWEAK(tr("tweak-text", "Texture:"), BillboardRenderer, texture);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Size:"), BillboardRenderer, size);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Face camera"), BillboardRenderer, face_camera);
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Nebula renderer"), NebulaRenderer);

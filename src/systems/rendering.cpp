@@ -30,6 +30,8 @@
 #include "components/decals.h"
 #include "components/maneuveringthrusters.h"
 #include "components/impulse.h"
+#include "components/beamweapon.h"
+#include "components/utilityBeam.h"
 #include "math/centerOfMass.h"
 
 struct NebulaBatchEntry
@@ -281,8 +283,9 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
     if (post_opaque_render) post_opaque_render();
 
-    // Transparent effects pass, back to front (beams, explosions, shields,
-    // planet atmospheres). These remain behind nebulae, which attenuate them.
+    // Transparent effects pass, back to front (explosions, shields, planet
+    // atmospheres). These remain behind nebulae, which attenuate them. Beams
+    // and fire rings depth-sort with nebulae below.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -295,6 +298,8 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             if (info.transparent
                 && !info.entity.hasComponent<NebulaRenderer>()
                 && !info.entity.hasComponent<BillboardRenderer>()
+                && !info.entity.hasComponent<BeamEffect>()
+                && !info.entity.hasComponent<UtilityBeamEffect>()
                 // Engine thrusters render in the nebula/billboard pass, let
                 // distant nebula billboards blend over nearby plumes because
                 // the additive plume writes no depth.
@@ -331,10 +336,10 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
         return glm::length2(camera_position - glm::vec3{transform.getPosition(), 0.0f});
     };
 
-    // Nebulae, static billboards (black/wormholes) and engine thrusters are
-    // interleaved per cloud/object by depth so overlapping nebulae blend in a
-    // consistent back-to-front order instead of flickering as whole-nebula
-    // batches swap order.
+    // Nebulae, static billboards (black/wormholes), beams and engine thrusters
+    // are interleaved per cloud/object by depth so overlapping effects blend in
+    // a consistent back-to-front order instead of flickering or being covered
+    // by clouds that are actually behind them.
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
@@ -402,6 +407,30 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             else if (info.entity.hasComponent<EngineEmitter>())
             {
                 events.push_back({anchorDist2(info.entity, *info.transform), 1, {}, &info});
+            }
+            else if (auto* be = info.entity.getComponent<BeamEffect>())
+            {
+                const glm::vec3 start{info.transform->getPosition(), be->source_offset.z};
+                const glm::vec3 end{be->target_location, be->target_offset.z};
+                const glm::vec3 diff = end - start;
+                const float len2 = glm::dot(diff, diff);
+                const float t = len2 > 0.0f
+                    ? std::clamp(glm::dot(camera_position - start, diff) / len2, 0.0f, 1.0f)
+                    : 0.0f;
+                const glm::vec3 closest = start + diff * t;
+                events.push_back({glm::length2(camera_position - closest), 1, {}, &info});
+            }
+            else if (auto* ube = info.entity.getComponent<UtilityBeamEffect>())
+            {
+                const glm::vec3 start{info.transform->getPosition(), ube->source_offset.z};
+                const glm::vec3 end{ube->target_location, ube->target_offset.z};
+                const glm::vec3 diff = end - start;
+                const float len2 = glm::dot(diff, diff);
+                const float t = len2 > 0.0f
+                    ? std::clamp(glm::dot(camera_position - start, diff) / len2, 0.0f, 1.0f)
+                    : 0.0f;
+                const glm::vec3 closest = start + diff * t;
+                events.push_back({glm::length2(camera_position - closest), 1, {}, &info});
             }
         }
         std::stable_sort(events.begin(), events.end(),
@@ -1432,5 +1461,5 @@ void BillboardRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform
     Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
         glm::vec3(transform.getPosition(), 0.0f),
         glm::vec4(1.0f, 1.0f, 1.0f, bbr.size), 0.0f, {0.0f, 0.0f},
-        glm::radians(rotation), Gpu3D::Blend::Alpha, Gpu3D::currentDepthWrite());
+        glm::radians(rotation), Gpu3D::Blend::Alpha, Gpu3D::currentDepthWrite(), bbr.face_camera);
 }

@@ -55,4 +55,5 @@ BASIC_REPLICATION_IMPL(PlanetRenderReplication, PlanetRender)
 BASIC_REPLICATION_IMPL(BillboardRendererReplication, BillboardRenderer)
     BASIC_REPLICATION_FIELD(size);
     BASIC_REPLICATION_FIELD(texture);
+    BASIC_REPLICATION_FIELD(face_camera);
 }

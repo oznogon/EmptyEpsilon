@@ -398,17 +398,18 @@ namespace Gpu3D
     // otherwise particles draw with the wrong tints/sizes due to mismatches.
     const VertexInputLayout& particlesLayout()
     {
-        static const unsigned int locations[] = {0, 2, 3, 1};
-        static const unsigned int slots[] = {0, 0, 0, 1};
-        static const unsigned int offsets[] = {0, 12, 24, 0};
+        static const unsigned int locations[] = {0, 2, 3, 4, 1};
+        static const unsigned int slots[] = {0, 0, 0, 0, 1};
+        static const unsigned int offsets[] = {0, 12, 24, 28, 0};
         static const unsigned int formats[] = {
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT,
+            SDL_GPU_VERTEXELEMENTFORMAT_FLOAT,
             SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,
         };
-        static const unsigned int strides[] = {28, 8};
-        static const VertexInputLayout layout{4, locations, slots, offsets, formats, 2, strides};
+        static const unsigned int strides[] = {32, 8};
+        static const VertexInputLayout layout{5, locations, slots, offsets, formats, 2, strides};
         return layout;
     }
 
@@ -461,7 +462,7 @@ namespace Gpu3D
 
     void pushBillboard(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
-        float rotation)
+        float rotation, bool face_camera)
     {
         sp::gpu::BillboardVertexUniforms vert{};
         vert.base.model = model;
@@ -469,6 +470,8 @@ namespace Gpu3D
         vert.base.projection = ShaderRegistry::getActiveProjection();
         vert.color = color;
         vert.rotation = rotation;
+        // The first padding slot is consumed as u_face_camera by billboard.shader.
+        vert._pad0 = face_camera ? 1.0f : 0.0f;
         SDL_PushGPUVertexUniformData(commands, 0, &vert, sizeof(vert));
         sp::gpu::BillboardFragmentUniforms frag{};
         frag.color = color;
@@ -762,7 +765,7 @@ namespace Gpu3D
     void drawBillboard(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, const glm::vec3& center,
         const glm::vec4& color, float light_intensity, const glm::vec2& proximity_fade,
-        float rotation, Blend blend, DepthWrite depth_write)
+        float rotation, Blend blend, DepthWrite depth_write, bool face_camera)
     {
         SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
         SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
@@ -785,7 +788,7 @@ namespace Gpu3D
             return;
         auto model = glm::translate(glm::mat4(1.0f), center);
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
-        pushBillboard(commands, model, color, light_intensity, proximity_fade, rotation);
+        pushBillboard(commands, model, color, light_intensity, proximity_fade, rotation, face_camera);
         bindOneSampler(pass, texture, sampler);
         SDL_GPUBuffer* vbos[1] = {billboard_vertex_buffer};
         bindBuffersAndDraw(pass, vbos, 1, billboard_index_buffer, 6, 4);

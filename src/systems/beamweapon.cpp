@@ -8,6 +8,7 @@
 #include "playerInfo.h"
 #include "gpuRender3D.h"
 #include "gpuShaderRegistry.h"
+#include "shaderRegistry.h"
 #include <graphics/gpuContext.h>
 #include <graphics/gpuTexture.h>
 #include <graphics/renderTarget.h>
@@ -230,7 +231,13 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
     if (!device || !commands || !pass) return;
     glm::vec3 startPoint(transform.getPosition().x, transform.getPosition().y, be.source_offset.z);
     glm::vec3 endPoint(be.target_location.x, be.target_location.y, be.target_offset.z);
-    glm::vec3 eyeNormal = glm::normalize(glm::cross(camera_position - startPoint, endPoint - startPoint));
+    const glm::vec3 beamDir = endPoint - startPoint;
+    glm::vec3 eyeNormal = glm::cross(ShaderRegistry::getActiveCameraForward(), beamDir);
+    if (glm::length2(eyeNormal) < 1e-6f)
+        eyeNormal = glm::cross(glm::vec3(0.0f, 0.0f, 1.0f), beamDir);
+    if (glm::length2(eyeNormal) < 1e-6f)
+        eyeNormal = glm::vec3(1.0f, 0.0f, 0.0f);
+    eyeNormal = glm::normalize(eyeNormal);
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("basic");
     auto drawBeamQuad = [&](const glm::vec3 (&quad)[4], const string& texture_name,
         const glm::vec4& color, Gpu3D::Blend blend)
@@ -253,7 +260,7 @@ void BeamWeaponSystem::render3D(sp::ecs::Entity e, sp::Transform& transform, Bea
         endPoint - eyeNormal * 4.0f,
         startPoint - eyeNormal * 4.0f};
     drawBeamQuad(beam_quad, be.beam_texture,
-        glm::vec4(be.lifetime, be.lifetime, be.lifetime, 1.0f), Gpu3D::currentBlend());
+        glm::vec4(be.lifetime, be.lifetime, be.lifetime, 1.0f), Gpu3D::Blend::Additive);
 
     if (be.fire_ring)
     {

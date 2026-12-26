@@ -53,7 +53,7 @@ void ParticleEngine::cleanup()
     }
 }
 
-void ParticleEngine::spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
+void ParticleEngine::spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time, bool face_camera)
 {
     if (glm::length2(position - camera_position) / (size + end_size) < 0.1f*0.1f)
         return;
@@ -61,7 +61,7 @@ void ParticleEngine::spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3
     if (!particleEngine)
         particleEngine = new ParticleEngine();
 
-    particleEngine->doSpawn(position, end_position, color, end_color, size, end_size, life_time);
+    particleEngine->doSpawn(position, end_position, color, end_color, size, end_size, life_time, face_camera);
 }
 
 ParticleEngine::ParticleEngine()
@@ -156,6 +156,7 @@ void ParticleEngine::doRender(const glm::mat4& projection, const glm::mat4& view
                 particles_renderdata[base_vertex + v].position = position;
                 particles_renderdata[base_vertex + v].color = color;
                 particles_renderdata[base_vertex + v].size = size;
+                particles_renderdata[base_vertex + v].face_camera = p.start.face_camera;
             }
         }
 
@@ -175,7 +176,7 @@ void ParticleEngine::doRender(const glm::mat4& projection, const glm::mat4& view
     return;
 }
 
-void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time)
+void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time, bool face_camera)
 {
     if (first_expired == std::end(particles))
     {
@@ -192,6 +193,8 @@ void ParticleEngine::doSpawn(glm::vec3 position, glm::vec3 end_position, glm::ve
     first_expired->end.color = end_color;
     first_expired->start.size = size;
     first_expired->end.size = end_size;
+    first_expired->start.face_camera = face_camera ? 1.0f : 0.0f;
+    first_expired->end.face_camera = first_expired->start.face_camera;
     first_expired->life_time = 0.f;
     first_expired->max_life_time = life_time;
 
