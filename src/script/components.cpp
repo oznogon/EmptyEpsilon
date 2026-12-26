@@ -316,6 +316,7 @@ void initComponentScriptBindings()
     sp::script::ComponentHandler<BillboardRenderer>::name("billboard_render");
     BIND_MEMBER(BillboardRenderer, texture);
     BIND_MEMBER(BillboardRenderer, size);
+    BIND_MEMBER(BillboardRenderer, face_camera);
     sp::script::ComponentHandler<EngineEmitter>::name("engine_emitter");
     BIND_ARRAY_DIRTY_FLAG(EngineEmitter, emitters, emitters_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER(EngineEmitter, emitters, position, emitters_dirty);
@@ -911,6 +912,7 @@ void initComponentScriptBindings()
     BIND_MEMBER(ConstantParticleEmitter, start_size);
     BIND_MEMBER(ConstantParticleEmitter, end_size);
     BIND_MEMBER(ConstantParticleEmitter, life_time);
+    BIND_MEMBER(ConstantParticleEmitter, face_camera);
 
     sp::script::ComponentHandler<RadarBlock>::name("radar_block");
     BIND_MEMBER(RadarBlock, range);

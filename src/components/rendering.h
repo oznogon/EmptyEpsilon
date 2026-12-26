@@ -66,6 +66,8 @@ class BillboardRenderer
 public:
     string texture;
     float size = 512.0f;
+    // Face the camera position when true, or align with the camera forward vector when false.
+    bool face_camera = true;
 };
 
 class Zone;

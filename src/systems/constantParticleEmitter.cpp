@@ -28,7 +28,8 @@ void ConstantParticleEmitterSystem::update(float delta)
                 emitter.end_color,
                 emitter.start_size,
                 emitter.end_size,
-                emitter.life_time
+                emitter.life_time,
+                emitter.face_camera
             );
         }
     }

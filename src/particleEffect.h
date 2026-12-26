@@ -12,6 +12,7 @@ struct ParticleData
     glm::vec3 position{};
     glm::vec3 color{};
     float size{};
+    float face_camera = 1.0f;
 };
 class Particle
 {
@@ -35,13 +36,13 @@ public:
     static void render(const glm::mat4& projection, const glm::mat4& view);
     virtual void update(float delta) override;
 
-    static void spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
+    static void spawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time, bool face_camera = true);
     static void cleanup();
 
 private:
     ParticleEngine();
     void doRender(const glm::mat4& projection, const glm::mat4& view);
-    void doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time);
+    void doSpawn(glm::vec3 position, glm::vec3 end_position, glm::vec3 color, glm::vec3 end_color, float size, float end_size, float life_time, bool face_camera);
 
     // GPU mirrors: interleaved ParticleData block + uv block + indices.
     SDL_GPUBuffer* gpu_vertex_buffer = nullptr;

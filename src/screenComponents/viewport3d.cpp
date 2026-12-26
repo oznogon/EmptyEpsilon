@@ -459,7 +459,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
                         color,
                         thruster_scale.radius * 2.0f,
                         0.0f,
-                        thruster_scale.particle_lifetime
+                        thruster_scale.particle_lifetime,
+                        true
                     );
                 }
 

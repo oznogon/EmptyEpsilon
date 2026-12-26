@@ -7,7 +7,7 @@ layout(set = 1, binding = 0) uniform VertUBO
     mat4 u_projection;
     vec4 u_color;
     float u_rotation;
-    float _pad0;
+    float u_face_camera;
     float _pad1;
     float _pad2;
 };
@@ -30,7 +30,21 @@ void main()
     v_texcoords = a_texcoords;
     vec4 modelview_pos = u_view * u_model * vec4(a_position, 1.0);
     v_distance = length(modelview_pos.xyz);
-    gl_Position = u_projection * (modelview_pos + vec4(rotated * u_color.a, 0.0, 0.0));
+    vec3 offset = vec3(rotated * u_color.a, 0.0);
+    if (u_face_camera > 0.5)
+    {
+        bool orthographic = abs(u_projection[3][3]) > 0.5;
+        vec3 to_camera = vec3(0.0, 0.0, 1.0);
+        if (!orthographic && length(modelview_pos.xyz) > 0.001)
+            to_camera = normalize(-modelview_pos.xyz);
+        vec3 right = cross(vec3(0.0, 1.0, 0.0), to_camera);
+        if (length(right) < 0.001)
+            right = vec3(1.0, 0.0, 0.0);
+        right = normalize(right);
+        vec3 up = normalize(cross(to_camera, right));
+        offset = right * rotated.x * u_color.a + up * rotated.y * u_color.a;
+    }
+    gl_Position = u_projection * (modelview_pos + vec4(offset, 0.0));
 }
 
 [fragment]

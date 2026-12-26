@@ -14,4 +14,6 @@ public:
     float start_size = 5.0f;
     float end_size = 20.0f;
     float life_time = 5.0f;
+    // Face the camera position when true, or align with the camera forward vector when false.
+    bool face_camera = true;
 };
