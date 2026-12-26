@@ -380,6 +380,22 @@ private:
         x_entry->callback([sendUpdate](string) { sendUpdate(); });
         y_entry->callback([sendUpdate](string) { sendUpdate(); });
 
+        (new GuiButton(row, "", tr("tweak-button", "Pick"),
+            [this, x_entry, y_entry, sendUpdate]()
+            {
+                auto gm_screen = dynamic_cast<LimitedGameMasterScreen*>(getTopLevelContainer());
+                if (!gm_screen) return;
+                gm_screen->pickMapPosition([x_entry, y_entry, sendUpdate](glm::vec2 value)
+                {
+                    x_entry->setText(string(value.x, 1));
+                    y_entry->setText(string(value.y, 1));
+                    sendUpdate();
+                });
+            }
+        ))
+            ->setTextSize(16.0f)
+            ->setSize(55.0f, GuiElement::GuiSizeMax);
+
         update_funcs.push_back([x_entry, y_entry, getter]()
         {
             auto v = getter();
@@ -1768,6 +1784,23 @@ void LimitedGameMasterScreen::onMouseDown(sp::io::Pointer::Button button, glm::v
 {
     if (click_and_drag_state != ClickAndDragState::None) return;
 
+    if (pick_position_callback)
+    {
+        if (button == sp::io::Pointer::Button::Right)
+        {
+            cancelMapPick();
+            return;
+        }
+        if (button != sp::io::Pointer::Button::Left)
+            return;
+
+        auto callback = std::move(pick_position_callback);
+        pick_position_callback = nullptr;
+        if (callback) callback(position);
+        finishMapPick();
+        return;
+    }
+
     if (button == sp::io::Pointer::Button::Left && main_radar->getWaypoints())
     {
         float min_drag_distance = main_radar->getDistance() / 450.0f * 10.0f;
@@ -2105,6 +2138,32 @@ void LimitedGameMasterScreen::onMouseWheel(float value, glm::vec2 position)
     else main_radar->longRange();
 
     main_radar->setViewPosition(main_radar->getViewPosition() + world_position_before_zoom - main_radar->screenToWorld(position));
+}
+
+void LimitedGameMasterScreen::pickMapPosition(std::function<void(glm::vec2)> callback)
+{
+    pick_position_callback = std::move(callback);
+    if (tweak_dialog && tweak_dialog->isVisible())
+    {
+        tweak_dialog->hide();
+        pick_hid_tweak_dialog = true;
+    }
+}
+
+void LimitedGameMasterScreen::cancelMapPick()
+{
+    pick_position_callback = nullptr;
+    finishMapPick();
+}
+
+void LimitedGameMasterScreen::finishMapPick()
+{
+    if (pick_hid_tweak_dialog && tweak_dialog)
+    {
+        tweak_dialog->show();
+        tweak_dialog->moveToFront();
+    }
+    pick_hid_tweak_dialog = false;
 }
 
 std::vector<sp::ecs::Entity> LimitedGameMasterScreen::getSelection()

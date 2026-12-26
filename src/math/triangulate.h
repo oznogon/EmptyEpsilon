@@ -11,6 +11,7 @@ public:
 
     static bool process(const Path& input, Indices& output)
     {
+        output.clear();
         int n = static_cast<int>(input.size());
         if (n < 3) return false;
 
@@ -31,6 +32,7 @@ public:
             {
                 // Triangulate: ERROR - probable bad polygon!
                 delete[] indexes;
+                output.clear();
                 return false;
             }
 

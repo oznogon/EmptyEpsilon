@@ -7,6 +7,8 @@
 #include "screenComponents/targetsContainer.h"
 #include "Updatable.h"
 
+#include <functional>
+
 class GuiRadarView;
 class GuiRadarZoomSlider;
 class GuiOverlay;
@@ -126,6 +128,10 @@ private:
     void runScriptForEntity(const string& entity_str, const string& expression);
     string getEntityStringForLua(sp::ecs::Entity entity);
 
+    std::function<void(glm::vec2)> pick_position_callback;
+    bool pick_hid_tweak_dialog = false;
+    void finishMapPick();
+
 public:
     LimitedGameMasterScreen(RenderLayer* render_layer);
     virtual ~LimitedGameMasterScreen();
@@ -136,6 +142,9 @@ public:
     void onMouseDrag(glm::vec2 position);
     void onMouseUp(glm::vec2 position);
     void onMouseWheel(float value, glm::vec2 position);
+
+    void pickMapPosition(std::function<void(glm::vec2)> callback);
+    void cancelMapPick();
 
     std::vector<sp::ecs::Entity> getSelection();
 };

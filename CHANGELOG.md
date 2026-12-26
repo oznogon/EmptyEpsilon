@@ -13,40 +13,44 @@
     - Lacks a main menu or support for several preferences.
   - Limited-functionality HTML/CSS/JS frontends, with WebSocket-driven updates and commands driven by the WASM client.
   - Headless WASM client for driving tests.
-- Main screen features
-  - Main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`) can now toggle main screen first-person mode on a player ship
-  - Players can optionally control the split view camera, instead of synchronizing its view to main screen (`split_view_sync` Preference, Interface options)
-  - Related lists update while open, so newly created components appear and removed components disappear immediately
-- Added on-fire callback functions for mounts (`mount.on_mount_fire`) regardless of type
-- Lua APIs for missile weapon data callbacks, run for events involving missile instances of that type: `onSpawn`, `onCollision`, `onLifetimeExpire`, `onExplode`
-- Add clear target button to Tactical, Single Pilot, and keybind to those screens and Weapons
+- Added main screen features
+  - Added main screen first-person toggle to main screen controls ("Bridge" option) and scripts (`commandMainScreenFirstPerson(bool)`)
+  - Added an option to use local camera controls for the split-view camera, instead of the default behavior of synchronizing its view to the main screen direction (`split_view_sync` Preference, Interface options)
+- Added weapon features
+  - Added on-fire callback functions for mounts (`mount.on_mount_fire`) regardless of type
+  - Added Lua APIs for missile weapon data callbacks, run for events involving missile instances of that type: `onSpawn`, `onCollision`, `onLifetimeExpire`, `onExplode`
+  - Added button to clear the selected target on Tactical and Single Pilot crew screens, and a keybind to clear the target on those screens and Weapons
 - New theming options
-  - Minesweeper and lights out hacking minigames can now be themed
+  - Minesweeper and Lights Out hacking minigames can now be themed
   - `GuiButton`/`GuiToggleButton` `icon_color` can now be themed across all states
-- Automated screenshot capture, for analysis or automated testing
+- Added automated screenshot capture, for analysis or automated testing
   - `screenshot_interval` and `screenshot_prefix` preferences periodically save screenshots automatically
   - Server-side Lua `takeScreenshot(filename)` saves the current window frame to a PNG path
-- GM screen improvements
-  - GM screen database entry, missile weapon data, and faction entity editing lists now include a button that creates a blank entity with only the corresponding component
-  - GM screen now has toggle buttons for modifier-key toggled (<kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Ctrl</kbd>) pointer selection states, allowing pointer-only use of those states
-  - GM screen info sidebar now lists AI orders and weapons target if the selected entity has them
-  - GM creation panel now colors radar traces on template buttons with the selected faction's color
+- Added GM screen features
+  - Added a button to create a new Transformless entity to GM screen database entry, missile weapon data, and faction entity editing lists
+  - Added equivalent toggle buttons for modifier-key behaviors on the GM screen (<kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Ctrl</kbd> pointer selection states), allowing touch-only use of those states
+  - Added AI orders and weapons target to the GM screen info list, if the selected entity has them
+  - Added faction coloring to radar traces in the GM creation panel's template lists
   - Tweak dialog improvements
-    - New title bar displays the selected entity's faction, type, callsign, and entity ID
-    - New "Show" button centers the selected entity in the part of the GM map that's visible above the dialog
+    - Added a title bar with the selected entity's faction, type, callsign, and entity ID
+    - Added a "Show" button to the title bar that centers the selected entity in the part of the GM map that's visible above the dialog
     - Transform, Beam system, Utility beam, Missile system, and Mounts pages now preview the selected entity's radar trace, with beam and utility beam arcs and missile tube indicators on the applicable pages
-- New `Hull.targetable` property (default true, false for planets) and Lua functions `Entity:setTargetable()` / `Entity:getTargetable()`
-  - Weapons, AI targeting, and weapon targeting validation ignore non-targetable hull entities
-  - Exposed as "Targetable by weapons" in the GM tweak Hull page and limited GM screen, and included in GM Lua entity export
+- Added a `Hull.targetable` component property (default true, false for planets). Weapons, AI targeting, and weapon targeting validation ignore non-targetable hull entities
+  - Added Lua functions `Entity:set`/`getTargetable()`, including GM screen Lua export support
+  - Added "Targetable by weapons" toggle in the GM tweak panel's Hull component page
 - New hardware output and coverage
-  - New `OSCDevice` hardware output sends channel values as Open Sound Control messages over UDP, ported from the Bridge Command/Clockwork Dog fork. Configurable destination, port, channel count, address prefix or per-channel addresses, change-only sending, and primary/secondary ship channel halves
-  - Hardware hooks expanded across beam and missile mounts, missile storage, ship systems, shields, hull, impulse/warp/maneuvering/jump drives, comms, science scanners and probes, drones, docking bays, self-destruct, crew station assignments, main screen controls, and scenario state (`RunningScenario`, `ShuttingDown`, `Victory`, `GamePaused`, via gwaland's fork)
+  - Added `OSCDevice` hardware output, which sends channel values as Open Sound Control messages over UDP, ported from the Bridge Command/Clockwork Dog fork. Configurable destination, port, channel count, address prefix or per-channel addresses, change-only sending, and primary/secondary ship channel halves
+  - Expanded Hardware hooks across beam and missile mounts, missile storage, ship systems, shields, hull, impulse/warp/maneuvering/jump drives, comms, science scanners and probes, drones, docking bays, self-destruct, crew station assignments, main screen controls, and scenario state (`RunningScenario`, `ShuttingDown`, `Victory`, `GamePaused`, via gwaland's fork)
   - Added a `hardware/virtualOutputDevice_example.ini` example configuration
-- New Blinkenlights crew screen displays a grid of colored status lights defined by a VirtualOutputDevice-style `hardware.ini`, selected with the `blinkenlights` preference, labeled by target. This allows both easier testing of `hardware.ini` design and a player-facing equivalent panel as a crew-screen display
-- Optional toggle to distribute nebula clouds across a 3D volume instead of a 2D shape
+- Added a "Blinkenlights" crew screen, which displays a grid of colored status lights defined by a VirtualOutputDevice-style `hardware.ini` passed via the `blinkenlights` preference
+  - Each light corresponds to a `hardware.ini` definition's `target` property
+  - This both allows for easier testing of `hardware.ini` design and provides a player-facing equivalent panel as a crew-screen display
+- Added an optional toggle to distribute `NebulaRenderer` clouds across a generated irregular 3D volume instead of a flat, uniform 2D shape
 - New Scenario Toolkit development scenario (`scripts/scenario_92_scenario_tools.lua`, #2993) with GM menus to spawn stations, fleets, and terrain, manage player ships and control codes, resupply ships, modify and destroy selections, declare victory, and export scenario Lua, plus an in-game help menu with a basic GM screen and scenario creation tutorial
-- Entities with both Zone and NebulaRenderer components now fill the Zone shape with NebulaRenderer clouds.
-- Entities with both Zone and RadarBlock components now set the RadarBlock shape by the Zone shape instead of a radius.
+- New `Zone` component interactions
+  - Entities with both `Zone` and `NebulaRenderer` components now fill the `Zone` shape with `NebulaRenderer` clouds.
+  - Entities with both `Zone` and `RadarBlock` components now set the `RadarBlock` shape by the `Zone` shape instead of a radius.
+  - Add a "Draw" mode to the `Zone` coordinates vector, to add a series of points. Left-click in draw mode to add a point, right-click to stop adding points, Ctrl-click to remove the last point in the vector.
 
 ### Changes
 
@@ -57,27 +61,29 @@
   - GM message overlay now uses layout properties for its padding and controls, and resets its scroll position to the top when closed (new `GuiScrollFormattedText::scrollToFraction()`)
   - GM tweak UI gained getter/setter-based integer slider and progress bar helpers
   - GM tweak label "Distance from movement plane" shortened to "Distance from plane"
-- "Delete waypoint" button on Operations now appears only when a waypoint is selected
-- "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
-- Mount arc colors can now be changed on all mounts, not just beams
-- Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
+  - Planets created from the GM screen's Create menu now receive random surface and cloud textures and a random atmosphere color (upstream #3053)
+- Operations waypoint UX improvements
+  - "Delete waypoint" button on Operations now appears only when a waypoint is selected
+  - "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint
+- Mount arc UI improvements
+  - Mount arc colors can now be changed on all mounts, not just beams
+  - Missile turret arc now uses the fire color while in Firing state (i.e. HVLI volley)
 - Jump activation period reverted to always display when Jump Drive is selected on Engineering, instead of only when a jump is in progress or the drive is broken/unpowered
-- Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0
 - Localization updates
-  - French translations updated from upstream 2956
-  - Contexts, strings, labels added to resolve placeholders in 2956
-- Empty Space scenario (`scripts/scenario_90_empty_space.lua`) no longer spawns entities; its example entities and GM functions are now commented out
-- Added development test scenarios for coolant locking, nebula performance, and engine thruster screenshots (`scenario_9X_coolant_lock_test.lua`, `scenario_9X_nebula_perf.lua`, `scenario_9X_thruster_test.lua`)
-- Planets created from the GM screen's Create menu now receive random surface and cloud textures and a random atmosphere color (#3053)
-- Duplicate `MissileWeaponData` `Entity:onCollision()` implementation removed; the shared `Entity:onCollision()` handles missile weapon data directly, and `Entity:onMissileCollision()` remains as an alias
+  - French translations updated from upstream #2956
+  - Contexts, strings, labels added to resolve placeholders in upstream #2956
+- Scenario changes
+  - Empty Space scenario (`scripts/scenario_90_empty_space.lua`) no longer spawns entities; its example entities and GM functions are now commented out
+  - Added development test scenarios for coolant locking, nebula performance, and engine thruster screenshots (`scenario_9X_coolant_lock_test.lua`, `scenario_9X_nebula_perf.lua`, `scenario_9X_thruster_test.lua`)
 - Auto-connect retry delay now increases by one second per failed attempt up to 10 seconds and resets after connecting
-- Orbit position and Spin rotation are now predicted locally on clients from replicated Orbit and Spin data instead of replicating Transform changes every frame, reducing network traffic and interpolation lag while still resynchronizing when an entity is moved outside orbit or spin motion
-- Ship bank animation is now local client state in a non-replicated `MeshRenderAnimation` component, instead of being replicated on `MeshRenderComponent`; the bank angle tweak was removed from the GM MeshRender page
-- New `oscpp` dependency (commit `a62fe76`) for `OSCDevice` Open Sound Control packet construction
+- Orbit position and Spin rotation are now predicted locally on clients from replicated Orbit and Spin data, reducing network traffic and interpolation lag while still resynchronizing when an entity is moved outside of Orbit or Spin motion
+- Ship bank animation is now local client state in a non-replicated `MeshRenderAnimation` component, instead of being replicated on `MeshRenderComponent`. The bank angle tweak was removed from the GM MeshRender page
 - Dependency updates
+  - New `oscpp` dependency (commit `a62fe76`) for `OSCDevice` Open Sound Control packet construction
   - Vendored SDL updated from 3.4.20 to 3.4.22
   - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
   - GLM updated from 1.0.1 (2024) to 1.0.3 (2026)
+  - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0, following `stb_image` recommendation
 
 ### Fixed
 
@@ -86,6 +92,7 @@
 - Fog effects affect distant objects only when inside of nebulae
 - Distant nebulae no longer render over billboards like black holes and wormholes
 - Lua `setSize()` now works across many types of entities to resize several other components' radii, and now correctly scales arbitrary meshes to the given radius in world units
+- Removed duplicate Lua `Entity:onCollision()` implementation from `MissileWeaponData`
 - Added a null Hull component to Planets, made them indestructible by damage, and made them untargetable, which means missiles and other entities that collide only with hulled entities now collide with planets, and planets can't be targeted by weapons unless overridden by scripting/GM
 - Mixed- and lower-case control codes are now handled as case-insensitive, as in legacy
 - Probe View can now target waypoints

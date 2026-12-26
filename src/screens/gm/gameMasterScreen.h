@@ -3,6 +3,8 @@
 #include "engine.h"
 #include "Updatable.h"
 
+#include <functional>
+
 #include "gui/gui2_scrollcontainer.h"
 #include "gui/gui2_scrolltextcontainer.h"
 #include "gui/gui2_canvas.h"
@@ -145,6 +147,18 @@ private:
     GuiToggleButton* select_stbo_toggle;
     GuiToggleButton* select_faction_toggle;
 
+    std::function<void(glm::vec2)> pick_position_callback;
+    std::function<void(sp::ecs::Entity)> pick_entity_callback;
+    std::function<void(glm::vec2)> map_draw_add_callback;
+    std::function<void()> map_draw_remove_last_callback;
+    std::function<void()> map_draw_exit_callback;
+    sp::io::Pointer::Button map_click_button = sp::io::Pointer::Button::Left;
+    bool map_click_ctrl = false;
+    bool pick_hid_tweak_dialog = false;
+
+    void finishMapPick();
+    sp::ecs::Entity findEntityAt(glm::vec2 position);
+
     GameMasterChatDialog* getChatDialog(sp::ecs::Entity entity);
 
     void set3DViewEnabled(bool enabled);
@@ -163,6 +177,16 @@ public:
     std::vector<sp::ecs::Entity> getSelection();
     void moveMapTo(glm::vec2 position, glm::vec2 screen_mod = glm::vec2{0.0f, 0.0f});
     void modifyZoomBy(float zoom);
+
+    // Temporarily hide the tweak dialog and consume the next map click as a
+    // position or an entity selection.
+    void pickMapPosition(std::function<void(glm::vec2)> callback);
+    void pickMapEntity(std::function<void(sp::ecs::Entity)> callback);
+    void cancelMapPick();
+    void beginMapDraw(std::function<void(glm::vec2)> add_point,
+        std::function<void()> remove_last_point,
+        std::function<void()> on_exit = nullptr);
+    void cancelMapDraw();
 
     string getScriptExport(bool selected_only);
 };

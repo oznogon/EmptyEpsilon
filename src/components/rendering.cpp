@@ -66,6 +66,9 @@ void NebulaRenderer::generateCloudsFromSeed(const Zone* zone)
             static_cast<float>(max_cloud_count)));
 
     const bool has_zone_shape = zone && zone->hasShape();
+    if (zone && !zone->hasShape())
+        LOG(Debug, "[nebula-renderer] Asked to generate nebula clouds from seed for a Zone nebula, but the zone has no shape.");
+
     if (seed == last_generated_seed
         && desired_cloud_count == last_generated_cloud_count
         && has_zone_shape == last_generated_with_zone
@@ -76,6 +79,7 @@ void NebulaRenderer::generateCloudsFromSeed(const Zone* zone)
 
     std::vector<uint16_t> zone_triangles;
     std::vector<float> zone_triangle_cumulative;
+    bool use_zone = false;
     if (has_zone_shape && Triangulate::process(zone->outline, zone_triangles))
     {
         float total_area = 0.0f;
@@ -87,13 +91,17 @@ void NebulaRenderer::generateCloudsFromSeed(const Zone* zone)
             total_area += std::abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) * 0.5f;
             zone_triangle_cumulative.push_back(total_area);
         }
-        if (total_area <= 0.0f)
+
+        if (total_area > 0.0f && !zone_triangle_cumulative.empty())
+            use_zone = true;
+        else
         {
+            LOG(Debug, "[nebula-renderer] Zone shape reported with triangles, but couldn't render cumulative area. total_area=", string(total_area), ", zone_triangle_cumulative.size()=", string(static_cast<int>(zone_triangle_cumulative.size())));
             zone_triangles.clear();
             zone_triangle_cumulative.clear();
         }
     }
-    const bool use_zone = !zone_triangles.empty();
+    else zone_triangles.clear();
 
     last_generated_seed = seed;
     last_generated_cloud_count = desired_cloud_count;
