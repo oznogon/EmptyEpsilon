@@ -4136,6 +4136,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setTextSize(30.0f)
         ->setSize(100.0f, 50.0f);
 
+    description_toggle = new GuiButton(title_bar, "DESCRIPTION_TOGGLE", tr("button-help", "?"),
+        [this]() { setDescriptionVisible(!description_visible); }
+    );
+    description_toggle
+        ->setTextSize(30.0f)
+        ->setSize(50.0f, 50.0f);
+
     (new GuiButton(title_bar, "CLOSE_BUTTON", tr("button-close", "X"),
         [this]() { hide(); }
     ))
@@ -7499,12 +7506,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setTextSize(24.0f)
         ->setSize(300.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 0, 20, 0");
+    setDescriptionVisible(true);
 
     showGroups();
 }
 
 void GuiEntityTweak::open(sp::ecs::Entity e, string select_component)
 {
+    if (!description_initialized && getRootCanvas() && getRootCanvas()->getRect().size.x > 0.0f)
+        initializeDescriptionVisibility(getRootCanvas()->getRect().size.x);
+
     // Open and hide all tweak pages for this entity. If a component is
     // selected, reveal its page.
     entity = e;
@@ -7647,8 +7658,25 @@ void GuiEntityTweak::showPageDescription(int page_index)
         component_description->setText("");
 }
 
+void GuiEntityTweak::setDescriptionVisible(bool visible)
+{
+    description_visible = visible;
+    if (component_description) component_description->setVisible(visible);
+    if (description_toggle)
+        description_toggle->setStyle(visible ? "button.toggle.on" : "button.toggle.off");
+}
+
+void GuiEntityTweak::initializeDescriptionVisibility(float virtual_width)
+{
+    description_initialized = true;
+    setDescriptionVisible(virtual_width >= 1400.0f);
+}
+
 void GuiEntityTweak::onDraw(sp::RenderTarget& target)
 {
+    if (!description_initialized)
+        initializeDescriptionVisibility(target.getVirtualSize().x);
+
     GuiPanel::onDraw(target);
 
     if (entity)
