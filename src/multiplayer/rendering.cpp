@@ -50,6 +50,14 @@ BASIC_REPLICATION_IMPL(PlanetRenderReplication, PlanetRender)
     BASIC_REPLICATION_FIELD(atmosphere_texture);
     BASIC_REPLICATION_FIELD(atmosphere_color);
     BASIC_REPLICATION_FIELD(distance_from_movement_plane);
+    BASIC_REPLICATION_FIELD(ring);
+    BASIC_REPLICATION_FIELD(ring_color);
+    BASIC_REPLICATION_FIELD(ring_relative_radius);
+    BASIC_REPLICATION_FIELD(ring_width);
+    BASIC_REPLICATION_FIELD(ring_band_frequency);
+    BASIC_REPLICATION_FIELD(ring_band_contrast);
+    BASIC_REPLICATION_FIELD(ring_gaps);
+    BASIC_REPLICATION_FIELD(ring_opacity);
 }
 BASIC_REPLICATION_IMPL(BillboardRendererReplication, BillboardRenderer)
     BASIC_REPLICATION_FIELD(size);

@@ -560,6 +560,22 @@ namespace Gpu3D
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
     }
 
+    void pushPlanetRing(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
+        float inner_radius_fraction, float band_frequency, float band_contrast,
+        float gaps, float opacity)
+    {
+        sp::gpu::PlanetRingFragmentUniforms frag{};
+        frag.color = color;
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
+        frag.fogDistance = ShaderRegistry::getFogDistance();
+        frag.innerRadius = inner_radius_fraction;
+        frag.bandFrequency = band_frequency;
+        frag.bandContrast = band_contrast;
+        frag.gaps = gaps;
+        frag.opacity = opacity;
+        SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
+    }
+
     void pushShield(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
         const glm::vec3& camera_position, float shell_offset, const glm::mat4& model)
     {

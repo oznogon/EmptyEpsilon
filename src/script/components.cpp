@@ -341,6 +341,14 @@ void initComponentScriptBindings()
     BIND_MEMBER(PlanetRender, atmosphere_texture);
     BIND_MEMBER(PlanetRender, atmosphere_color);
     BIND_MEMBER(PlanetRender, distance_from_movement_plane);
+    BIND_MEMBER(PlanetRender, ring);
+    BIND_MEMBER(PlanetRender, ring_color);
+    BIND_MEMBER(PlanetRender, ring_relative_radius);
+    BIND_MEMBER(PlanetRender, ring_width);
+    BIND_MEMBER_GS(PlanetRender, "ring_band_frequency", getRingBandFrequency, setRingBandFrequency);
+    BIND_MEMBER_GS(PlanetRender, "ring_band_contrast", getRingBandContrast, setRingBandContrast);
+    BIND_MEMBER_GS(PlanetRender, "ring_gaps", getRingGaps, setRingGaps);
+    BIND_MEMBER_GS(PlanetRender, "ring_opacity", getRingOpacity, setRingOpacity);
 
     sp::script::ComponentHandler<Spin>::name("spin");
     BIND_MEMBER(Spin, rate);

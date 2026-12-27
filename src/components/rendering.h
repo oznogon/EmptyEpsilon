@@ -1,4 +1,5 @@
 #pragma once
+
 #include <memory>
 #include <random>
 
@@ -188,4 +189,41 @@ public:
     string atmosphere_texture;
     glm::vec3 atmosphere_color{};
     float distance_from_movement_plane;
+    // Optional flat planetary ring.
+    bool ring = false;
+    // Ring color.
+    glm::vec3 ring_color{};
+    // Ring radius, relative to planet radius.
+    float ring_relative_radius = 1.5f;
+    // Ring width in world units (1000 = 1U)
+    float ring_width = 1000.0f;
+    // Frequency of ring bands in the generated radial texture.
+    float ring_band_frequency = 0.4f;
+    // Contrast of ring bands in the generated radial texture.
+    float ring_band_contrast = 0.65f;
+    // Frequency of gaps between ring bands in the generated radial texture.
+    float ring_gaps = 0.5f;
+    // Opacity of the ring band's generated radial texture.
+    float ring_opacity = 0.85f;
+
+    // Returns the ring radius, relative to planet radius.
+    float getRingRelativeRadius() const { return ring_relative_radius; }
+    // Sets the ring radius, relative to planet radius. 1.0 = the planet's radius.
+    void getRingRelativeRadius(float value) { ring_relative_radius = std::max(1.0f, value); }
+    // Returns the frequency of gaps between ring bands in the generated radial texture (0-1).
+    float getRingBandFrequency() const { return ring_band_frequency; }
+    // Sets the frequency of gaps between ring bands in the generated radial texture (0-1).
+    void setRingBandFrequency(float value) { ring_band_frequency = std::clamp(value, 0.0f, 1.0f); }
+    // Returns the contrast of ring bands in the generated radial texture (0-1).
+    float getRingBandContrast() const { return ring_band_contrast; }
+    // Sets the contrast of ring bands in the generated radial texture (0-1).
+    void setRingBandContrast(float value) { ring_band_contrast = std::clamp(value, 0.0f, 1.0f); }
+    // Returns the frequency of gaps between ring bands in the generated radial texture (0-1).
+    float getRingGaps() const { return ring_gaps; }
+    // Sets the frequency of gaps between ring bands in the generated radial texture (0-1).
+    void setRingGaps(float value) { ring_gaps = std::clamp(value, 0.0f, 1.0f); }
+    // Returns the opacity of the ring band's generated radial texture (0-1).
+    float getRingOpacity() const { return ring_opacity; }
+    // Sets the opacity of the ring band's generated radial texture (0-1).
+    void setRingOpacity(float value) { ring_opacity = std::clamp(value, 0.0f, 1.0f); }
 };

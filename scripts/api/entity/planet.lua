@@ -164,6 +164,70 @@ function Entity:setDistanceFromMovementPlane(z)
     end
     return self
 end
+--- Enables or disables this Planet's planetary ring.
+--- Example: planet:setPlanetRingEnabled(true)
+function Entity:setPlanetRingEnabled(enabled)
+    if self.components.planet_render then
+        self.components.planet_render.ring = enabled and true or false
+    end
+    return self
+end
+--- Sets this Planet's planetary ring color.
+--- Example: planet:setPlanetRingColor(0.7, 0.54, 0.32)
+function Entity:setPlanetRingColor(r, g, b)
+    if self.components.planet_render then
+        self.components.planet_render.ring_color = { r, g, b }
+    end
+    return self
+end
+--- Sets this Planet's ring inner radius as a multiple of the planet's radius.
+--- Example: planet:setPlanetRingRelativeRadius(1.5)
+function Entity:setPlanetRingRelativeRadius(radius)
+    if self.components.planet_render then
+        self.components.planet_render.ring_relative_radius = radius
+    end
+    return self
+end
+--- Sets this Planet's ring width in world units.
+--- Example: planet:setPlanetRingWidth(1000)
+function Entity:setPlanetRingWidth(width)
+    if self.components.planet_render then
+        self.components.planet_render.ring_width = width
+    end
+    return self
+end
+--- Sets this Planet's ring band frequency, clamped to 0-1.
+--- Example: planet:setPlanetRingBandFrequency(0.4)
+function Entity:setPlanetRingBandFrequency(frequency)
+    if self.components.planet_render then
+        self.components.planet_render.ring_band_frequency = frequency
+    end
+    return self
+end
+--- Sets this Planet's ring band contrast, clamped to 0-1.
+--- Example: planet:setPlanetRingBandContrast(0.65)
+function Entity:setPlanetRingBandContrast(contrast)
+    if self.components.planet_render then
+        self.components.planet_render.ring_band_contrast = contrast
+    end
+    return self
+end
+--- Sets this Planet's ring gap amount, clamped to 0-1.
+--- Example: planet:setPlanetRingGaps(0.5)
+function Entity:setPlanetRingGaps(gaps)
+    if self.components.planet_render then
+        self.components.planet_render.ring_gaps = gaps
+    end
+    return self
+end
+--- Sets this Planet's ring opacity, clamped to 0-1.
+--- Example: planet:setPlanetRingOpacity(0.85)
+function Entity:setPlanetRingOpacity(opacity)
+    if self.components.planet_render then
+        self.components.planet_render.ring_opacity = opacity
+    end
+    return self
+end
 --- Sets this entity's axial rotation time, in seconds per full rotation.
 --- This uses the Spin component.
 --- Defaults to 0.

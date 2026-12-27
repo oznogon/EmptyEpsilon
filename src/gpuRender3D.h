@@ -170,6 +170,9 @@ namespace Gpu3D
         const glm::vec3& specular_dir, float time, const glm::vec4& illumination_modulation);
     void pushPlanet(SDL_GPUCommandBuffer* commands, const glm::vec3& specular_dir,
         const glm::vec4& color, const glm::vec4& atmosphere, float time);
+    void pushPlanetRing(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
+        float inner_radius_fraction, float band_frequency, float band_contrast,
+        float gaps, float opacity);
     void pushShield(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
         const glm::vec3& camera_position, float shell_offset, const glm::mat4& model);
     void pushExplosion(SDL_GPUCommandBuffer* commands, const glm::mat4& model,

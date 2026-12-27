@@ -25,6 +25,7 @@
 #include "gpu_spv_objectShader_SPECULAR_NORMAL.h"
 #include "gpu_spv_objectShader_ILLUMINATION_SPECULAR_NORMAL.h"
 #include "gpu_spv_planet.h"
+#include "gpu_spv_planetRing.h"
 #include "gpu_spv_shield.h"
 #include "gpu_spv_explosion.h"
 #include "gpu_spv_starbox.h"
@@ -80,6 +81,7 @@ namespace GpuShaderRegistry
             EE_GPU_SHADER_ENTRY(objectShader:SPECULAR:NORMAL, objectShader_SPECULAR_NORMAL),
             EE_GPU_SHADER_ENTRY(objectShader:ILLUMINATION:SPECULAR:NORMAL, objectShader_ILLUMINATION_SPECULAR_NORMAL),
             EE_GPU_SHADER_ENTRY(planet, planet),
+            EE_GPU_SHADER_ENTRY(planetRing, planetRing),
             EE_GPU_SHADER_ENTRY(shield, shield),
             EE_GPU_SHADER_ENTRY(explosion, explosion),
             EE_GPU_SHADER_ENTRY(starbox, starbox),

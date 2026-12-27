@@ -11,6 +11,8 @@
 
 
 static Mesh* planet_mesh[16];
+static SDL_GPUBuffer* planet_ring_vertex_buffer = nullptr;
+static SDL_GPUBuffer* planet_ring_index_buffer = nullptr;
 
 class PlanetMeshGenerator
 {
@@ -163,21 +165,76 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
 {
     float distance = glm::length(camera_position - glm::vec3(transform.getPosition().x, transform.getPosition().y, pr.distance_from_movement_plane));
 
-    //view_scale ~= about the size the planet is on the screen.
+    // view_scale ~= about the size the planet is on the screen.
     float view_scale = pr.size / distance;
     int level_of_detail = 4;
-    if (view_scale < 0.01f)
-        level_of_detail = 2;
-    if (view_scale < 0.1f)
-        level_of_detail = 3;
+    if (view_scale < 0.01f) level_of_detail = 2;
+    if (view_scale < 0.1f) level_of_detail = 3;
 
     auto position = transform.getPosition();
     auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{ position.x, position.y, pr.distance_from_movement_plane });
     model_matrix = glm::rotate(model_matrix, glm::radians(transform.getRotation()), glm::vec3{ 0.f, 0.f, 1.f });
 
+    // Generate a radial texture and render it as a ring around the planet, if
+    // enabled.
+    if (pr.ring)
+    {
+        const float inner_radius = std::max(0.0f, pr.size * pr.ring_relative_radius);
+        const float ring_width = std::max(0.0f, pr.ring_width);
+        const float outer_radius = inner_radius + ring_width;
+
+        SDL_GPUDevice* device = sp::gpu::getDevice();
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+        const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("planetRing");
+
+        if (outer_radius > 0.0f
+            && ring_width > 0.0f
+            && device
+            && pass
+            && commands
+            && stages
+        )
+        {
+            // Add a ring vertex buffer if we don't already have one.
+            if (!planet_ring_vertex_buffer)
+            {
+                static const float vertices[] = {
+                    -1.0f, -1.0f, 0.0f, 1.0f, -1.0f, 0.0f,
+                    1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f
+                };
+                planet_ring_vertex_buffer = Gpu3D::createStaticBuffer(
+                    device, vertices, sizeof(vertices), false);
+                static const uint16_t indices[] = {0, 2, 1, 0, 3, 2};
+                planet_ring_index_buffer = Gpu3D::createStaticBuffer(
+                    device, indices, sizeof(indices), true);
+            }
+
+            // Draw the ring around the planet's equator.
+            // TODO: Tilt the ring? Or tilt the whole planet?
+            SDL_GPUGraphicsPipeline* pipeline = Gpu3D::getPipeline(device, stages,
+                &Gpu3D::positionLayout(), Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off,
+                Gpu3D::DepthTest::On, Gpu3D::Cull::None, Gpu3D::Topology::Triangles);
+            if (pipeline && planet_ring_vertex_buffer && planet_ring_index_buffer)
+            {
+                auto ring_matrix = glm::translate(glm::identity<glm::mat4>(),
+                    glm::vec3{position.x, position.y, pr.distance_from_movement_plane});
+                ring_matrix = glm::scale(ring_matrix, glm::vec3{outer_radius, outer_radius, 1.0f});
+                SDL_BindGPUGraphicsPipeline(pass, pipeline);
+
+                Gpu3D::pushVertexModel(commands, ring_matrix);
+                Gpu3D::pushPlanetRing(commands,
+                    glm::vec4(pr.ring_color, 1.0f), inner_radius / outer_radius,
+                    pr.getRingBandFrequency(), pr.getRingBandContrast(),
+                    pr.getRingGaps(), pr.getRingOpacity());
+                SDL_GPUBuffer* vbos[] = {planet_ring_vertex_buffer};
+                Gpu3D::bindBuffersAndDraw(pass, vbos, 1, planet_ring_index_buffer, 6, 0);
+            }
+        }
+    }
+
     if (pr.cloud_texture != "" && pr.cloud_size > 0)
     {
-
         if (!planet_mesh[level_of_detail])
         {
             PlanetMeshGenerator planet_mesh_generator(level_of_detail);
@@ -193,6 +250,7 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
             Gpu3D::DepthTest::On, Gpu3D::Cull::Back, Gpu3D::Topology::Triangles) : nullptr;
         SDL_GPUTexture* gpu_texture = nullptr;
         SDL_GPUSampler* sampler = nullptr;
+
         if (pipeline && Gpu3D::resolveTexture(device, textureManager.getTexture(pr.cloud_texture), gpu_texture, sampler))
         {
             auto cloud_matrix = glm::scale(model_matrix, glm::vec3(pr.cloud_size));
@@ -206,6 +264,7 @@ void PlanetTransparentRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& t
             planet_mesh[level_of_detail]->renderGpu(pass);
         }
     }
+
     if (pr.atmosphere_texture != "" && pr.atmosphere_size > 0)
     {
         SDL_GPUDevice* device = sp::gpu::getDevice();

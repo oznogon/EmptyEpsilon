@@ -59,6 +59,7 @@
   - GM tweak UI gained getter/setter-based integer slider and progress bar helpers
   - GM tweak label "Distance from movement plane" shortened to "Distance from plane"
   - Planets created from the GM screen's Create menu now receive random surface and cloud textures and a random atmosphere color (upstream #3053)
+- `PlanetRenderer` can render an optional procedurally textured flat planetary ring using the `ring` flag, `ring_color`, `ring_relative_radius` (inner radius as a multiple of planet size), `ring_width` (world units), and ring texture parameters `ring_band_frequency`, `ring_band_contrast`, `ring_gaps`, and `ring_opacity` (clamped to 0-1, with Lua helper methods)
 - Operations waypoint UX improvements
   - "Delete waypoint" button on Operations now appears only when a waypoint is selected
   - "Place waypoint" button on Operations now changes text to "Cancel waypoint" when actively placing a waypoint

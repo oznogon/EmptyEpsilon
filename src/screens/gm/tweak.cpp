@@ -6997,7 +6997,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Planet renderer"), PlanetRender);
-    new_page->description = tr("tweak-planet-renderer", "Spherical planet rendering with surface texture, cloud layer, atmosphere glow, and size properties.");
+    new_page->description = tr("tweak-planet-renderer", "Spherical planet rendering with surface texture, cloud layer, atmosphere glow, optional flat planetary ring, and size properties.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Size:"), PlanetRender, size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud size:"), PlanetRender, cloud_size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Atmosphere size:"), PlanetRender, atmosphere_size);
@@ -7006,6 +7006,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_TEXT_TWEAK(tr("tweak-text", "Cloud texture:"), PlanetRender, cloud_texture);
     ADD_TEXT_TWEAK(tr("tweak-text", "Atmosphere texture:"), PlanetRender, atmosphere_texture);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Atmosphere color:"), PlanetRender, atmosphere_color);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Planetary ring"), PlanetRender, ring);
+    ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Ring color:"), PlanetRender, ring_color);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring relative radius:"), PlanetRender, ring_relative_radius);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring width:"), PlanetRender, ring_width);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band frequency:"), PlanetRender, getRingBandFrequency, setRingBandFrequency);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band contrast:"), PlanetRender, getRingBandContrast, setRingBandContrast);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring gaps:"), PlanetRender, getRingGaps, setRingGaps);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring opacity:"), PlanetRender, getRingOpacity, setRingOpacity);
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Explosion effect"), ExplosionEffect);
