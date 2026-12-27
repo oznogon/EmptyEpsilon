@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include "gui2_element.h"
 #include "timer.h"
 
@@ -32,6 +33,7 @@ protected:
     const float blink_rate = 0.530f;
     sp::SystemTimer blink_timer;
     bool typing_indicator{false};
+    uint32_t text_input_window_id = 0;
 
     glm::vec2 render_offset{0.0f, 0.0f};
     float content_height = 0.0f;
@@ -68,4 +70,6 @@ public:
 protected:
     int getTextOffsetForPosition(glm::vec2 position);
     void runChangeCallback();
+    void startTextInput();
+    void stopTextInput();
 };

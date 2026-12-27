@@ -15,7 +15,7 @@ GuiTextEntry::GuiTextEntry(GuiContainer* owner, string id, string text)
 
 GuiTextEntry::~GuiTextEntry()
 {
-    if (focus) SDL_StopTextInput(SDL_GetKeyboardFocus());
+    stopTextInput();
 }
 
 float GuiTextEntry::getLineSpacing() const
@@ -432,14 +432,32 @@ void GuiTextEntry::onFocusGained()
         selection_start = static_cast<int>(text.length());
     }
 
-    typing_indicator = true;
+    typing_indicator = !readonly;
     blink_timer.repeat(blink_rate);
-    SDL_StartTextInput(SDL_GetKeyboardFocus());
+    startTextInput();
 }
 
 void GuiTextEntry::onFocusLost()
 {
-    SDL_StopTextInput(SDL_GetKeyboardFocus());
+    stopTextInput();
+}
+
+void GuiTextEntry::startTextInput()
+{
+    if (readonly || text_input_window_id != 0) return;
+
+    SDL_Window* window = SDL_GetKeyboardFocus();
+    if (window && SDL_StartTextInput(window))
+        text_input_window_id = SDL_GetWindowID(window);
+}
+
+void GuiTextEntry::stopTextInput()
+{
+    if (text_input_window_id == 0) return;
+
+    if (SDL_Window* window = SDL_GetWindowFromID(text_input_window_id))
+        SDL_StopTextInput(window);
+    text_input_window_id = 0;
 }
 
 bool GuiTextEntry::setAttribute(const string& key, const string& value)
@@ -453,6 +471,11 @@ bool GuiTextEntry::setAttribute(const string& key, const string& value)
     else if (key == "readonly")
     {
         readonly = value.toBool();
+        if (focus)
+        {
+            if (readonly) stopTextInput();
+            else startTextInput();
+        }
         return true;
     }
     else return GuiElement::setAttribute(key, value);

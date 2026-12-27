@@ -87,7 +87,10 @@ bool LuaConsole::onPointerDown(sp::io::Pointer::Button button, glm::vec2 positio
     if (!top->isVisible()) return false;
 
     bool handled = GuiCanvas::onPointerDown(button, position, id);
-    if (!log->getRect().contains(position) && !entry->getRect().contains(position))
+    bool in_console = top->getRect().contains(position);
+    bool in_log = in_console && log_scroll->getRect().contains(position) && log->getRect().contains(position);
+    bool in_entry = in_console && entry->getRect().contains(position);
+    if (!in_log && !in_entry)
         focus(nullptr);
 
     return handled;
@@ -125,6 +128,7 @@ void LuaConsole::update(float delta)
         if (is_open)
         {
             is_open = false;
+            focus(nullptr);
             top->hide();
             entry->hide();
         }
