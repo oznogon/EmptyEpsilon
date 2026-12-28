@@ -25,13 +25,26 @@ namespace Gpu3D
 {
     namespace
     {
-        using PipelineKey = std::tuple<const sp::gpu::ShaderStages*, const VertexInputLayout*,
-            int, int, int, int, int, unsigned int, unsigned int, unsigned int, int, bool, bool>;
+        // Most 3D draws repeat the same pipeline state (nebula billboards,
+        // particles, etc.) so cache to avoid a tuple map lookup for every
+        // consecutive draw.
+        using PipelineKey = std::tuple<
+            const sp::gpu::ShaderStages* /* sp::gpu::ShaderStages* stages */,
+            const VertexInputLayout* /* VertexInputLayout* layout */,
+            int /* blend */,
+            int /* depth_write */,
+            int /* depth_test */,
+            int /* cull */,
+            int /* topology */,
+            unsigned int /* int color_format */,
+            unsigned int /* int depth_format */,
+            unsigned int /* int sample_count */,
+            int /* bias_key */,
+            bool /* overlay_pass */,
+            bool /* depth_clip */
+        >;
         std::map<PipelineKey, SDL_GPUGraphicsPipeline*> pipeline_cache;
 
-        // Most 3D draws repeat the same pipeline state (nebula billboards,
-        // particles, etc.). A one-entry cache avoids the expensive tuple map
-        // lookup for every consecutive draw.
         struct LastPipelineCache
         {
             const sp::gpu::ShaderStages* stages = nullptr;
@@ -95,13 +108,15 @@ namespace Gpu3D
     {
         if (!device || !stages || !stages->vertex || !stages->fragment || !layout)
             return nullptr;
+
         unsigned int color_format = sp::RenderTarget::getGpuTargetFormat();
         unsigned int depth_format = sp::RenderTarget::getGpuDepthFormat();
-        if (!color_format)
-            return nullptr;
+        if (!color_format) return nullptr;
+
         int bias_key = depth_bias == 0.0f ? 0 : 1;
         const unsigned int sample_count = sp::RenderTarget::getGpuSampleCount();
         const bool depth_clip = sp::gpu::depthClampDisabled() || depth_clip_enabled;
+
         if (last_pipeline.pipeline
             && last_pipeline.stages == stages
             && last_pipeline.layout == layout
@@ -115,15 +130,15 @@ namespace Gpu3D
             && last_pipeline.sample_count == sample_count
             && last_pipeline.bias_key == bias_key
             && last_pipeline.overlay_pass == overlay_pass_mode
-            && last_pipeline.depth_clip == depth_clip)
-            return last_pipeline.pipeline;
+            && last_pipeline.depth_clip == depth_clip
+        ) return last_pipeline.pipeline;
 
         PipelineKey key{stages, layout, static_cast<int>(blend), static_cast<int>(depth_write),
             static_cast<int>(depth_test), static_cast<int>(cull), static_cast<int>(topology),
             color_format, depth_format, sample_count, bias_key, overlay_pass_mode, depth_clip};
+
         auto it = pipeline_cache.find(key);
-        if (it != pipeline_cache.end())
-            return it->second;
+        if (it != pipeline_cache.end()) return it->second;
 
         SDL_GPUVertexBufferDescription buffer_descs[2];
         for (unsigned int b = 0; b < layout->buffer_count && b < 2; b++)
@@ -133,16 +148,17 @@ namespace Gpu3D
             buffer_descs[b].input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX;
             buffer_descs[b].instance_step_rate = 0;
         }
+
         SDL_GPUVertexAttribute attributes[5];
         for (unsigned int n = 0; n < layout->attribute_count && n < 5; n++)
         {
             attributes[n].location = layout->locations[n];
             attributes[n].buffer_slot = layout->buffer_slots[n];
-            attributes[n].format =
-                static_cast<SDL_GPUVertexElementFormat>(layout->formats[n]);
+            attributes[n].format = static_cast<SDL_GPUVertexElementFormat>(layout->formats[n]);
             attributes[n].offset = layout->offsets[n];
         }
 
+        // Define blend states as SDL GPU blendfactors
         SDL_GPUColorTargetBlendState blend_state{};
         blend_state.color_blend_op = SDL_GPU_BLENDOP_ADD;
         blend_state.alpha_blend_op = SDL_GPU_BLENDOP_ADD;
@@ -175,11 +191,11 @@ namespace Gpu3D
             break;
         }
 
+        // Additive overlays are composited by adding their color, so keep the
+        // alpha channel clear, otherwise the shader alpha-blends the background
+        // away.
         if (overlay_pass_mode && blend == Blend::Additive)
         {
-            // Additive overlays are composited by adding their color; keep
-            // their alpha channel clear so the shader does not alpha-blend
-            // the background away.
             blend_state.src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO;
             blend_state.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE;
         }
@@ -195,6 +211,8 @@ namespace Gpu3D
         info.vertex_input_state.vertex_buffer_descriptions = buffer_descs;
         info.vertex_input_state.num_vertex_attributes = layout->attribute_count;
         info.vertex_input_state.vertex_attributes = attributes;
+
+        // Define shape types as SDL GPU primitivetypes
         switch (topology)
         {
         case Topology::Lines:
@@ -208,6 +226,7 @@ namespace Gpu3D
             info.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
             break;
         }
+
         info.rasterizer_state.fill_mode = SDL_GPU_FILLMODE_FILL;
         info.rasterizer_state.cull_mode =
             cull == Cull::Back ? SDL_GPU_CULLMODE_BACK : SDL_GPU_CULLMODE_NONE;
@@ -215,26 +234,27 @@ namespace Gpu3D
         // Depth clipping is required on Android (depthClamp device feature
         // disabled) and for portal views with oblique near planes.
         info.rasterizer_state.enable_depth_clip = depth_clip;
+
         if (bias_key)
         {
             info.rasterizer_state.enable_depth_bias = true;
             info.rasterizer_state.depth_bias_constant_factor = depth_bias;
             info.rasterizer_state.depth_bias_slope_factor = depth_bias;
         }
-        info.multisample_state.sample_count = static_cast<SDL_GPUSampleCount>(
-            sp::RenderTarget::getGpuSampleCount());
+
+        info.multisample_state.sample_count = static_cast<SDL_GPUSampleCount>(sp::RenderTarget::getGpuSampleCount());
         info.depth_stencil_state.enable_depth_test = depth_test == DepthTest::On;
         info.depth_stencil_state.compare_op = sp::gpu::isReversedDepthFormat(depth_format)
-            ? SDL_GPU_COMPAREOP_GREATER : SDL_GPU_COMPAREOP_LESS;
-        info.depth_stencil_state.enable_depth_write =
-            depth_test == DepthTest::On && depth_write == DepthWrite::On;
+            ? SDL_GPU_COMPAREOP_GREATER
+            : SDL_GPU_COMPAREOP_LESS;
+        info.depth_stencil_state.enable_depth_write = depth_test == DepthTest::On && depth_write == DepthWrite::On;
         info.target_info.num_color_targets = 1;
         info.target_info.color_target_descriptions = &color_target;
+
         if (depth_format)
         {
             info.target_info.has_depth_stencil_target = true;
-            info.target_info.depth_stencil_format =
-                static_cast<SDL_GPUTextureFormat>(depth_format);
+            info.target_info.depth_stencil_format = static_cast<SDL_GPUTextureFormat>(depth_format);
         }
 
         SDL_GPUGraphicsPipeline* pipeline = SDL_CreateGPUGraphicsPipeline(device, &info);
@@ -243,20 +263,26 @@ namespace Gpu3D
             LOG(Error, "[gpu-3d] Pipeline creation failed: ", SDL_GetError());
             return nullptr;
         }
+
         pipeline_cache[key] = pipeline;
-        last_pipeline = {stages, layout, static_cast<int>(blend),
+        last_pipeline = {
+            stages, layout, static_cast<int>(blend),
             static_cast<int>(depth_write), static_cast<int>(depth_test),
             static_cast<int>(cull), static_cast<int>(topology), color_format,
-            depth_format, sample_count, bias_key, overlay_pass_mode, depth_clip, pipeline};
+            depth_format, sample_count, bias_key, overlay_pass_mode, depth_clip,
+            pipeline
+        };
+
         return pipeline;
     }
 
     void releaseAll(SDL_GPUDevice* device)
     {
-        if (!device)
-            return;
+        if (!device) return;
+
         for (auto& [key, pipeline] : pipeline_cache)
             SDL_ReleaseGPUGraphicsPipeline(device, pipeline);
+
         pipeline_cache.clear();
         last_pipeline.pipeline = nullptr;
     }
@@ -264,26 +290,30 @@ namespace Gpu3D
     SDL_GPUBuffer* createStaticBuffer(SDL_GPUDevice* device, const void* data,
         unsigned int bytes, bool index_buffer)
     {
-        if (!device || !data || !bytes)
-            return nullptr;
+        if (!device || !data || !bytes) return nullptr;
+
         SDL_GPUBufferCreateInfo info{};
         info.usage = index_buffer ? SDL_GPU_BUFFERUSAGE_INDEX : SDL_GPU_BUFFERUSAGE_VERTEX;
         info.size = bytes;
+
         SDL_GPUBuffer* buffer = SDL_CreateGPUBuffer(device, &info);
         if (!buffer)
         {
             LOG(Error, "[gpu-3d] Static buffer creation failed: ", SDL_GetError());
             return nullptr;
         }
+
         SDL_GPUTransferBufferCreateInfo transfer_info{};
         transfer_info.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
         transfer_info.size = bytes;
+
         SDL_GPUTransferBuffer* transfer = SDL_CreateGPUTransferBuffer(device, &transfer_info);
         if (!transfer)
         {
             SDL_ReleaseGPUBuffer(device, buffer);
             return nullptr;
         }
+
         void* mapped = SDL_MapGPUTransferBuffer(device, transfer, false);
         if (!mapped)
         {
@@ -291,6 +321,7 @@ namespace Gpu3D
             SDL_ReleaseGPUBuffer(device, buffer);
             return nullptr;
         }
+
         std::memcpy(mapped, data, bytes);
         SDL_UnmapGPUTransferBuffer(device, transfer);
         SDL_GPUCommandBuffer* commands = SDL_AcquireGPUCommandBuffer(device);
@@ -300,6 +331,7 @@ namespace Gpu3D
             SDL_ReleaseGPUBuffer(device, buffer);
             return nullptr;
         }
+
         SDL_GPUCopyPass* pass = SDL_BeginGPUCopyPass(commands);
         SDL_GPUTransferBufferLocation source{};
         source.transfer_buffer = transfer;
@@ -308,8 +340,9 @@ namespace Gpu3D
         dest.size = bytes;
         SDL_UploadToGPUBuffer(pass, &source, &dest, false);
         SDL_EndGPUCopyPass(pass);
+
         // Mesh buffers are immutable and uploaded before their draw. Submit
-        // asynchronously so loading new meshes does not block the render loop.
+        // asynchronously so loading new meshes doesn't block the render loop.
         bool ok = SDL_SubmitGPUCommandBuffer(commands);
         SDL_ReleaseGPUTransferBuffer(device, transfer);
         if (!ok)
@@ -317,14 +350,14 @@ namespace Gpu3D
             SDL_ReleaseGPUBuffer(device, buffer);
             return nullptr;
         }
+
         return buffer;
     }
 
     // MeshVertex buffer format shared by ships, planets, shields, decals and
-    // shader-based thrusters (object-shader variants consume all four
-    // attributes). Shared home for offset/format declaration, otherwise each
-    // mesh draw would carry its own copy, and a wrong offset would misbind
-    // uv/normal/tangent or cause SDL to reject and not draw the pipeline.
+    // shader-based thrusters. Source of truth for offset/format declaration,
+    // otherwise each mesh draw would carry its own copy, potentially misbind
+    // uv/normal/tangent, or cause SDL to reject and not draw the pipeline.
     const VertexInputLayout& meshLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3};
@@ -341,6 +374,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Explosion shader layout.
     const VertexInputLayout& explosionLayout()
     {
         static const unsigned int locations[] = {0, 2};
@@ -416,6 +450,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Generic particle layouts.
     const VertexInputLayout& particlesLayout()
     {
         static const unsigned int locations[] = {0, 2, 3, 4, 1};
@@ -433,6 +468,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Spacedust shader layouts.
     const VertexInputLayout& spacedustLayout()
     {
         static const unsigned int locations[] = {0, 1};
@@ -447,6 +483,7 @@ namespace Gpu3D
         return layout;
     }
 
+    // Nebula cloud layouts.
     const VertexInputLayout& nebulaLayout()
     {
         static const unsigned int locations[] = {0, 1, 2, 3, 4};
@@ -721,6 +758,7 @@ namespace Gpu3D
             vertex_bindings[n].buffer = vertex_buffers[n];
             vertex_bindings[n].offset = 0;
         }
+
         SDL_BindGPUVertexBuffers(pass, 0, vertex_bindings, vertex_buffer_count);
         if (index_buffer && index_count > 0)
         {
@@ -728,10 +766,7 @@ namespace Gpu3D
             SDL_BindGPUIndexBuffer(pass, &index_binding, SDL_GPU_INDEXELEMENTSIZE_16BIT);
             SDL_DrawGPUIndexedPrimitives(pass, index_count, 1, 0, 0, 0);
         }
-        else
-        {
-            SDL_DrawGPUPrimitives(pass, vertex_count, 1, 0, 0);
-        }
+        else SDL_DrawGPUPrimitives(pass, vertex_count, 1, 0, 0);
     }
 
     void setViewportFromPixels(int x, int y, int w, int h)
@@ -750,8 +785,8 @@ namespace Gpu3D
 
         bool ensureQuadBuffers(SDL_GPUDevice* device)
         {
-            if (quad_vertex_buffer && quad_index_buffer)
-                return true;
+            if (quad_vertex_buffer && quad_index_buffer) return true;
+
             if (!quad_vertex_buffer)
             {
                 SDL_GPUBufferCreateInfo info{};
@@ -759,11 +794,13 @@ namespace Gpu3D
                 info.size = 4 * 20;
                 quad_vertex_buffer = SDL_CreateGPUBuffer(device, &info);
             }
+
             if (!quad_index_buffer)
             {
                 static const uint16_t indices[6] = {0, 2, 1, 0, 3, 2};
                 quad_index_buffer = createStaticBuffer(device, indices, sizeof(indices), true);
             }
+
             return quad_vertex_buffer && quad_index_buffer;
         }
     }
@@ -800,21 +837,25 @@ namespace Gpu3D
         SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
         if (!device || !pass || !commands || !stages || !texture || !sampler)
             return;
+
         struct BillboardVert { glm::vec3 position; glm::vec2 uv; };
         static const BillboardVert vertices[4] = {
-            {{0, 0, 0}, {0, 1}}, {{0, 0, 0}, {1, 1}},
-            {{0, 0, 0}, {1, 0}}, {{0, 0, 0}, {0, 0}}};
+            {{0, 0, 0}, {0, 1}},
+            {{0, 0, 0}, {1, 1}},
+            {{0, 0, 0}, {1, 0}},
+            {{0, 0, 0}, {0, 0}}
+        };
         static const uint16_t indices[6] = {0, 2, 1, 0, 3, 2};
         if (!billboard_vertex_buffer)
             billboard_vertex_buffer = createStaticBuffer(device, vertices, sizeof(vertices), false);
         if (!billboard_index_buffer)
             billboard_index_buffer = createStaticBuffer(device, indices, sizeof(indices), true);
-        if (!billboard_vertex_buffer || !billboard_index_buffer)
-            return;
+        if (!billboard_vertex_buffer || !billboard_index_buffer) return;
+
         SDL_GPUGraphicsPipeline* pipeline = getPipeline(device, stages, &quadLayout(),
             blend, depth_write, DepthTest::On, Cull::None, Topology::Triangles);
-        if (!pipeline)
-            return;
+        if (!pipeline) return;
+
         auto model = glm::translate(glm::mat4(1.0f), center);
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
         pushBillboard(commands, model, color, light_intensity, proximity_fade, rotation, face_camera);
@@ -834,45 +875,57 @@ namespace Gpu3D
         if (!device || !pass || !commands || !stages || !texture || !sampler
             || !verts || !vertex_count || !indices || !index_count)
             return;
+
         const unsigned int vertex_bytes = vertex_count * static_cast<unsigned int>(sizeof(NebulaBatchVertex));
         const unsigned int index_bytes = index_count * sizeof(uint16_t);
-        auto ensure = [device](SDL_GPUBuffer*& buffer, unsigned int& capacity,
-            unsigned int needed, bool index_buffer) {
-            if (buffer && capacity >= needed)
-                return true;
+        auto ensure = [device](SDL_GPUBuffer*& buffer, unsigned int& capacity, unsigned int needed, bool index_buffer)
+        {
+            // Release buffer if already held but not large enough for the batch
             if (buffer)
-                SDL_ReleaseGPUBuffer(device, buffer);
+            {
+                if (capacity >= needed) return true;
+                SDL_ReleaseGPUBuffer(device, buffer)
+            };
             buffer = nullptr;
             capacity = 0;
+
             SDL_GPUBufferCreateInfo info{};
-            info.usage = index_buffer ? SDL_GPU_BUFFERUSAGE_INDEX : SDL_GPU_BUFFERUSAGE_VERTEX;
+            info.usage = index_buffer
+                ? SDL_GPU_BUFFERUSAGE_INDEX
+                : SDL_GPU_BUFFERUSAGE_VERTEX;
             info.size = needed;
+
             buffer = SDL_CreateGPUBuffer(device, &info);
-            if (!buffer)
-                return false;
+            if (!buffer) return false;
+
             capacity = needed;
+
             return true;
         };
         if (!ensure(buffers.vertex_buffer, buffers.vertex_bytes, vertex_bytes, false)
-            || !ensure(buffers.index_buffer, buffers.index_bytes, index_bytes, true))
-            return;
-        // Each upload suspends/resumes the render pass; (re)bind everything
+            || !ensure(buffers.index_buffer, buffers.index_bytes, index_bytes, true)
+        ) return;
+
+        // Each upload suspends/resumes the render pass. Re-bind everything
         // after both uploads, on the resumed pass.
         if (!sp::gpu::uploadBufferDynamic(device, buffers.vertex_buffer, 0, verts, vertex_bytes)
-            || !sp::gpu::uploadBufferDynamic(device, buffers.index_buffer, 0, indices, index_bytes))
-            return;
+            || !sp::gpu::uploadBufferDynamic(device, buffers.index_buffer, 0, indices, index_bytes)
+        ) return;
         pass = sp::RenderTarget::getGpuPass();
         commands = sp::RenderTarget::getGpuCommands();
-        if (!pass || !commands)
-            return;
+
+        if (!pass || !commands) return;
+
         SDL_GPUGraphicsPipeline* pipeline = getPipeline(device, stages, &nebulaLayout(),
-            blend, depth_write, DepthTest::On, Cull::None, Topology::Triangles);
-        if (!pipeline)
-            return;
+            blend, depth_write, DepthTest::On, Cull::None, Topology::Triangles
+        );
+        if (!pipeline) return;
+
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
         pushNebulaBatch(commands, proximity_fade);
         bindOneSampler(pass, texture, sampler);
         SDL_GPUBuffer* vbos[1] = {buffers.vertex_buffer};
+
         bindBuffersAndDraw(pass, vbos, 1, buffers.index_buffer, index_count, 0);
     }
 
@@ -885,8 +938,24 @@ namespace Gpu3D
         if (!device || !pass || !commands || !stages || !texture || !sampler)
             return;
         struct PostVert { glm::vec2 position; glm::vec2 uv; };
+#ifdef SP_WITH_WEBGPU
+        // WebGPU's Y axis is opposite to the native SDL backends, so WGSL
+        // conversion flips gl_Position.y. Flip V so the post-processed scene
+        // isn't presented upside down.
         static const PostVert vertices[4] = {
-            {{-1, -1}, {0, 1}}, {{-1, 1}, {0, 0}}, {{1, -1}, {1, 1}}, {{1, 1}, {1, 0}}};
+            {{-1, -1}, {0, 0}},
+            {{-1,  1}, {0, 1}},
+            {{ 1, -1}, {1, 0}},
+            {{ 1,  1}, {1, 1}}
+        };
+#else
+        static const PostVert vertices[4] = {
+            {{-1, -1}, {0, 1}},
+            {{-1,  1}, {0, 0}},
+            {{ 1, -1}, {1, 1}},
+            {{ 1,  1}, {1, 0}}
+        };
+#endif
         static const uint16_t indices[6] = {0, 1, 2, 1, 3, 2};
         if (!post_vertex_buffer)
         {
@@ -897,22 +966,25 @@ namespace Gpu3D
         }
         if (!post_index_buffer)
             post_index_buffer = createStaticBuffer(device, indices, sizeof(indices), true);
-        if (!post_vertex_buffer || !post_index_buffer)
-            return;
+
+        if (!post_vertex_buffer || !post_index_buffer) return;
+
         SDL_GPUGraphicsPipeline* pipeline = getPipeline(device, stages, &postLayout(),
             Blend::Opaque, DepthWrite::Off, DepthTest::Off, Cull::None, Topology::Triangles);
         if (!pipeline || !sp::gpu::uploadBufferDynamic(device, post_vertex_buffer, 0,
                 vertices, sizeof(vertices)))
             return;
+
         pass = sp::RenderTarget::getGpuPass();
-        if (!pass)
-            return;
+        if (!pass) return;
+
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
         bindOneSampler(pass, texture, sampler);
-        if (glitch)
-            pushGlitch(commands, value0, value1);
-        else
-            pushWarp(commands, value0);
+
+        // Select a full-screen shader to apply.
+        if (glitch) pushGlitch(commands, value0, value1);
+        else pushWarp(commands, value0);
+
         SDL_GPUBuffer* vbos[1] = {post_vertex_buffer};
         bindBuffersAndDraw(pass, vbos, 1, post_index_buffer, 6, 4);
     }
@@ -940,6 +1012,18 @@ namespace Gpu3D
 
         // Draw a big quad.
         struct PostVert { glm::vec2 position; glm::vec2 uv; };
+#ifdef SP_WITH_WEBGPU
+        // WebGPU's Y axis is opposite to the native SDL backends, so WGSL
+        // conversion flips gl_Position.y. Flip V so the post-processed scene
+        // isn't presented upside down.
+        static const PostVert vertices[4] =
+        {
+            {{-1, -1}, {0, 0}},
+            {{-1,  1}, {0, 1}},
+            {{ 1, -1}, {1, 0}},
+            {{ 1,  1}, {1, 1}}
+        };
+#else
         static const PostVert vertices[4] =
         {
             {{-1, -1}, {0, 1}},
@@ -947,6 +1031,7 @@ namespace Gpu3D
             {{ 1, -1}, {1, 1}},
             {{ 1,  1}, {1, 0}}
         };
+#endif
 
         // Build a buffer.
         static const uint16_t indices[6] = {0, 1, 2, 1, 3, 2};
@@ -987,23 +1072,26 @@ namespace Gpu3D
     bool ensureSplitBuffers(SDL_GPUDevice* device, DynamicSplitDraw& buffers,
         unsigned int position_bytes, unsigned int uv_bytes, unsigned int index_bytes)
     {
-        auto ensure = [&](SDL_GPUBuffer*& slot, unsigned int& cap, unsigned int need, bool index) {
-            if (slot && cap >= need)
-                return true;
+        auto ensure = [&](SDL_GPUBuffer*& slot, unsigned int& cap, unsigned int need, bool index)
+        {
+            if (slot && cap >= need) return true;
+
             if (slot)
             {
                 SDL_ReleaseGPUBuffer(device, slot);
                 slot = nullptr;
                 cap = 0;
             }
-            if (!need)
-                return true;
+
+            if (!need) return true;
+
             SDL_GPUBufferCreateInfo info{};
             info.usage = index ? SDL_GPU_BUFFERUSAGE_INDEX : SDL_GPU_BUFFERUSAGE_VERTEX;
             info.size = need;
             slot = SDL_CreateGPUBuffer(device, &info);
-            if (slot)
-                cap = need;
+
+            if (slot) cap = need;
+
             return slot != nullptr;
         };
         return ensure(buffers.positions, buffers.position_bytes, position_bytes, false)
@@ -1046,16 +1134,18 @@ namespace Gpu3D
         Blend blend, DepthWrite depth_write, Topology topology)
     {
         SDL_GPUDevice* device = sp::gpu::getDevice();
-        if (!device || !pass || !stages)
-            return;
+        if (!device || !pass || !stages) return;
+
         SDL_GPUGraphicsPipeline* pipeline = getPipeline(device, stages, layout,
             blend, depth_write, DepthTest::On, Cull::Back, topology);
-        if (!pipeline)
-            return;
+        if (!pipeline) return;
+
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
         SDL_GPUBuffer* vbos[2] = {buffers.positions, buffers.uvs};
         bindBuffersAndDraw(pass, vbos, 2,
-            index_count ? buffers.indices : nullptr, index_count, vertex_count);
+            index_count ? buffers.indices : nullptr,
+            index_count, vertex_count
+        );
     }
 
     GpuCubemap::GpuCubemap(const char* directory)
@@ -1098,6 +1188,7 @@ namespace Gpu3D
         info.layer_count_or_depth = 6;
         info.num_levels = 1;
         info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+
         texture = SDL_CreateGPUTexture(device, &info);
         if (!texture)
         {
@@ -1105,9 +1196,11 @@ namespace Gpu3D
             return;
         }
         size_t face_bytes = static_cast<size_t>(face_size.x * face_size.y) * sizeof(glm::u8vec4);
+
         SDL_GPUTransferBufferCreateInfo transfer_info{};
         transfer_info.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
         transfer_info.size = static_cast<Uint32>(face_bytes * 6);
+
         SDL_GPUTransferBuffer* transfer = SDL_CreateGPUTransferBuffer(device, &transfer_info);
         if (!transfer)
         {
@@ -1115,6 +1208,7 @@ namespace Gpu3D
             texture = nullptr;
             return;
         }
+
         void* mapped = SDL_MapGPUTransferBuffer(device, transfer, false);
         if (!mapped)
         {
@@ -1123,8 +1217,10 @@ namespace Gpu3D
             texture = nullptr;
             return;
         }
+
         std::memcpy(mapped, pixels.data(), face_bytes * 6);
         SDL_UnmapGPUTransferBuffer(device, transfer);
+
         SDL_GPUCommandBuffer* commands = SDL_AcquireGPUCommandBuffer(device);
         if (!commands)
         {
@@ -1133,7 +1229,9 @@ namespace Gpu3D
             texture = nullptr;
             return;
         }
+
         SDL_GPUCopyPass* pass = SDL_BeginGPUCopyPass(commands);
+
         for (int face = 0; face < 6; face++)
         {
             SDL_GPUTextureTransferInfo source{};
@@ -1150,12 +1248,15 @@ namespace Gpu3D
             SDL_UploadToGPUTexture(pass, &source, &dest, false);
         }
         SDL_EndGPUCopyPass(pass);
+
         if (!SDL_SubmitGPUCommandBuffer(commands))
         {
             SDL_ReleaseGPUTexture(device, texture);
             texture = nullptr;
         }
+
         SDL_ReleaseGPUTransferBuffer(device, transfer);
+
         LOG(Info, "[gpu-cubemap] Loaded cubemap: ", directory);
     }
 

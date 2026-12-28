@@ -121,8 +121,9 @@ vec3 fixSkyboxSeam(vec3 direction)
 vec4 sampleSkybox(vec3 direction)
 {
     vec3 cubemap_dir = fixSkyboxSeam(vec3(direction.x, direction.z, -direction.y));
-    vec4 global_color = texture(u_skyboxGlobal, cubemap_dir);
-    vec4 local_color = texture(u_skyboxLocal, cubemap_dir);
+    // Must explicitly specify LOD 0 for WebGPU
+    vec4 global_color = textureLod(u_skyboxGlobal, cubemap_dir, 0.0);
+    vec4 local_color = textureLod(u_skyboxLocal, cubemap_dir, 0.0);
     return mix(global_color, local_color, clamp(u_backgroundParams.x, 0.0, 1.0));
 }
 
@@ -283,14 +284,16 @@ vec4 samplePortalViewRaw(float slot, vec2 uv)
 {
     if (slot < -0.5)
         return vec4(0.0);
+    // Must explicitly specify LOD 0 for WebGPU
     if (slot < 0.5)
-        return texture(u_portalView0, uv);
+        return textureLod(u_portalView0, uv, 0.0);
     if (slot < 1.5)
-        return texture(u_portalView1, uv);
+        return textureLod(u_portalView1, uv, 0.0);
     if (slot < 2.5)
-        return texture(u_portalView2, uv);
+        return textureLod(u_portalView2, uv, 0.0);
     if (slot < 3.5)
-        return texture(u_portalView3, uv);
+        return textureLod(u_portalView3, uv, 0.0);
+
     return vec4(0.0);
 }
 
@@ -338,7 +341,8 @@ vec3 applyAnalyticLens(vec3 ray_direction, vec3 to_center, float t_ca,
 void main()
 {
     vec2 uv = v_texcoords;
-    vec4 original = texture(u_sceneColor, uv);
+    // Must explicitly specify LOD 0 for WebGPU
+    vec4 original = textureLod(u_sceneColor, uv, 0.0);
     int count = int(u_counts.x + 0.5);
     float tan_half_fov = u_cameraRight.w;
     float aspect = u_cameraUp.w;
@@ -351,7 +355,8 @@ void main()
         + u_cameraUp.xyz * (ndc.y * tan_half_fov));
     vec3 ray_pos = u_cameraPosition.xyz;
 
-    float raw_scene_depth = texture(u_sceneDepth, uv).r;
+    // Must explicitly specify LOD 0 for WebGPU
+    float raw_scene_depth = textureLod(u_sceneDepth, uv, 0.0).r;
     bool is_background = false;
     float scene_ray_distance = 1e30;
     if (u_backgroundParams.z > 0.5)
@@ -640,8 +645,9 @@ void main()
         // translucent scene content such as nebula edges does not fade out.
         float scene_weight = smoothstep(-0.02, 0.0, edge)
             * smoothstep(0.02, 0.25, forward);
-        vec4 scene_color = texture(u_sceneColor,
-            clamp(projectDirectionToUv(lensed_dir), vec2(0.0), vec2(1.0)));
+        // Must explicitly specify LOD 0 for WebGPU
+        vec4 scene_color = textureLod(u_sceneColor,
+            clamp(projectDirectionToUv(lensed_dir), vec2(0.0), vec2(1.0)), 0.0);
         color = scene_color;
         if (scene_weight < 0.9999)
         {
@@ -670,7 +676,8 @@ void main()
 
     if (u_counts.y > 0.5)
     {
-        vec4 overlay = texture(u_overlayColor, uv);
+        // Must explicitly specify LOD 0 for WebGPU
+        vec4 overlay = textureLod(u_overlayColor, uv, 0.0);
         float overlay_alpha = clamp(overlay.a, 0.0, 1.0);
         color.rgb = color.rgb * (1.0 - overlay_alpha) + overlay.rgb;
         color.a = color.a * (1.0 - overlay_alpha) + overlay_alpha;
