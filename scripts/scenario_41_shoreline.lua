@@ -1722,6 +1722,13 @@ function addPatrol(delta)
         print("-----     Patrol fleet larger than available formations")
     end
     local form_index = math.random(1, 4)
+    -- formation_groups defines 2 to 7 followers, remove surplus ships
+    while #patrol_fleet > 7 do
+        local surplus = table.remove(patrol_fleet)
+        if surplus ~= nil and surplus:isValid() then
+            surplus:destroy()
+        end
+    end
     for pfi, ship in ipairs(patrol_fleet) do
         local form_x, form_y = vectorFromAngleNorth(
             (
