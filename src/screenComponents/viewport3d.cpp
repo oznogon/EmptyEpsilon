@@ -243,6 +243,12 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
     camera_position = render_camera_position;
     view_matrix = render_view_matrix;
     projection_matrix = render_projection_matrix;
+    // Systems queried by RenderSystem still read the legacy global camera.
+    // Point them at this viewport for the duration of this scene render.
+    ::camera_position = render_camera_position;
+    ::camera_yaw = camera_yaw;
+    ::camera_pitch = camera_pitch;
+    ::camera_roll = camera_roll;
     const glm::mat4& clip_projection_matrix = render_clip_projection_matrix;
     glm::mat4 scene_clip_projection = render_clip_projection_matrix;
     const float render_aspect = viewport_pixel_size.x / std::max(viewport_pixel_size.y, 1.0f);
@@ -647,6 +653,9 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
     camera_position = saved_camera_position;
     view_matrix = saved_view_matrix;
     projection_matrix = saved_projection_matrix;
+    // Leave the globals pointing at the last rendered camera; renderers and
+    // particle systems outside the pass consume them after this function.
+    ::camera_position = render_camera_position;
 }
 
 std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSingularityView(

@@ -43,6 +43,14 @@ protected:
     bool spacedust_camera_history_valid = false;
 
 public:
+    // Per-view camera state. The renderer still consumes the legacy global
+    // camera variables during a draw, but renderSceneContents synchronizes
+    // them from the active viewport so multiple windows do not share a camera.
+    glm::vec3 camera_position{0.0f};
+    float camera_yaw = 0.0f;
+    float camera_pitch = 0.0f;
+    float camera_roll = 0.0f;
+
     GuiViewport3D(GuiContainer* owner, string id);
 
     virtual void onDraw(sp::RenderTarget& target) override;

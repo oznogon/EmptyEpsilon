@@ -54,17 +54,18 @@ void WindowScreen::update(float delta)
 
     if (auto transform = my_spaceship.getComponent<sp::Transform>())
     {
-        camera_yaw = transform->getRotation() + angle;
-        camera_pitch = 0.0f;
+        viewport->camera_yaw = transform->getRotation() + angle;
+        viewport->camera_pitch = 0.0f;
+        viewport->camera_roll = 0.0f;
 
         auto physics = my_spaceship.getComponent<sp::Physics>();
         auto radius = 300.0f;
         if (physics)
             radius = physics->getSize().x;
-        auto position = transform->getPosition() + rotateVec2(glm::vec2(radius, 0), camera_yaw);
+        auto position = transform->getPosition() + rotateVec2(glm::vec2(radius, 0), viewport->camera_yaw);
 
-        camera_position.x = position.x + 1.0f; // small offset to prevent camera glitches on some models
-        camera_position.y = position.y;
-        camera_position.z = 0.0;
+        viewport->camera_position.x = position.x + 1.0f; // small offset to prevent camera glitches on some models
+        viewport->camera_position.y = position.y;
+        viewport->camera_position.z = 0.0;
     }
 }

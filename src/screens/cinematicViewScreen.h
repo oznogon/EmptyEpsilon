@@ -21,6 +21,12 @@ private:
     GuiViewport3D* viewport;
     sp::ecs::Entity target;
 
+    // Per-screen camera state, copied to the viewport before rendering.
+    glm::vec3 camera_position{0.0f};
+    float camera_yaw = 0.0f;
+    float camera_pitch = 0.0f;
+    float camera_roll = 0.0f;
+
     GuiElement* camera_controls;
     GuiSelector* camera_lock_selector;
     GuiSelector* camera_mode_selector;
@@ -215,6 +221,8 @@ private:
 public:
     explicit CinematicViewScreen(RenderLayer* render_layer);
     virtual ~CinematicViewScreen();
+
+    virtual void render(sp::RenderTarget& window) override;
 
     void setTargetTransform(sp::Transform* transform, float delta);
     void updateCamera(sp::Transform* main_transform, sp::Transform* tot_transform, float delta);

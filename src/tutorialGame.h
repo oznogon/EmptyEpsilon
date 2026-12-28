@@ -4,16 +4,18 @@
 #include "script/environment.h"
 #include "script/callback.h"
 #include "gui/gui2_canvas.h"
+#include <glm/vec3.hpp>
 
 class GuiRadarView;
 class GuiPanel;
 class GuiButton;
 class GuiScrollFormattedText;
+class GuiViewport3D;
 
 class TutorialGame : public Updatable, public GuiCanvas
 {
     static P<TutorialGame> instance;
-    GuiElement* viewport;
+    GuiViewport3D* viewport;
     GuiRadarView* tactical_radar;
     GuiRadarView* long_range_radar;
     GuiElement* station_screen[8];
@@ -24,12 +26,17 @@ class TutorialGame : public Updatable, public GuiCanvas
 
     bool repeated_tutorial;
     string filename;
+    glm::vec3 camera_position{0.0f};
+    float camera_yaw = 0.0f;
+    float camera_pitch = 0.0f;
+    float camera_roll = 0.0f;
 public:
     sp::script::Callback _onNext;
 
     TutorialGame(bool repeated_tutorial = false, string filename = "tutorial.lua");
 
     virtual void update(float delta) override;
+    virtual void render(sp::RenderTarget& window) override;
 
     static void setPlayerShip(sp::ecs::Entity ship);
 

@@ -7,6 +7,7 @@
 #include "gameGlobalInfo.h"
 
 #include "components/collision.h"
+#include "screenComponents/viewport3d.h"
 
 #include "screens/crew6/helmsScreen.h"
 #include "screens/crew6/weaponsScreen.h"
@@ -138,6 +139,18 @@ void TutorialGame::createScreens()
     hideAllScreens();
 
     engine->setGameSpeed(1.0f);
+}
+
+void TutorialGame::render(sp::RenderTarget& window)
+{
+    if (viewport)
+    {
+        viewport->camera_position = camera_position;
+        viewport->camera_yaw = camera_yaw;
+        viewport->camera_pitch = camera_pitch;
+        viewport->camera_roll = camera_roll;
+    }
+    GuiCanvas::render(window);
 }
 
 void TutorialGame::update(float delta)

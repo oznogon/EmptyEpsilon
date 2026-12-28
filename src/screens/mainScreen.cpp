@@ -222,12 +222,12 @@ void ScreenMainScreen::update(float delta)
 
                 if (cam && transform)
                 {
-                    // Apply camera position and orientation to global camera.
-                    camera_position = {transform->getPosition(), cam->z_position};
+                    // Apply camera position and orientation to this viewport.
+                    viewport->camera_position = {transform->getPosition(), cam->z_position};
                     // Yaw comes from Transform rotation.
-                    camera_yaw = transform->getRotation();
-                    camera_pitch = cam->pitch;
-                    camera_roll = cam->roll;
+                    viewport->camera_yaw = transform->getRotation();
+                    viewport->camera_pitch = cam->pitch;
+                    viewport->camera_roll = cam->roll;
 
                     // Apply field of view.
                     viewport->modifyFoV(cam->field_of_view - viewport->getBaseFoV());

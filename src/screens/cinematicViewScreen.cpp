@@ -276,6 +276,15 @@ CinematicViewScreen::~CinematicViewScreen()
     SDL_SetWindowRelativeMouseMode(SDL_GetKeyboardFocus(), false);
 }
 
+void CinematicViewScreen::render(sp::RenderTarget& window)
+{
+    viewport->camera_position = camera_position;
+    viewport->camera_yaw = camera_yaw;
+    viewport->camera_pitch = camera_pitch;
+    viewport->camera_roll = camera_roll;
+    GuiCanvas::render(window);
+}
+
 void CinematicViewScreen::update(float delta)
 {
     // If this is a client and it is disconnected, exit.

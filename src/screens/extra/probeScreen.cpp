@@ -86,11 +86,12 @@ void ProbeScreen::onDraw(sp::RenderTarget& renderer)
             auto probe_transform = rl->linked_entity.getComponent<sp::Transform>();
             if (probe_transform)
             {
-                camera_position.x = probe_transform->getPosition().x;
-                camera_position.y = probe_transform->getPosition().y;
-                camera_position.z = 0.0f;
-                camera_yaw = probe_transform->getRotation();
-                camera_pitch = 0.0f;
+                viewport->camera_position.x = probe_transform->getPosition().x;
+                viewport->camera_position.y = probe_transform->getPosition().y;
+                viewport->camera_position.z = 0.0f;
+                viewport->camera_yaw = probe_transform->getRotation();
+                viewport->camera_pitch = 0.0f;
+                viewport->camera_roll = 0.0f;
             }
         }
         else
