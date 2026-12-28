@@ -7,6 +7,7 @@
 #include "gameGlobalInfo.h"
 
 #include "components/collision.h"
+#include "screenComponents/viewport3d.h"
 
 #include "screens/crew6/helmsScreen.h"
 #include "screens/crew6/weaponsScreen.h"
@@ -140,6 +141,18 @@ void TutorialGame::createScreens()
     engine->setGameSpeed(1.0f);
 }
 
+void TutorialGame::render(sp::RenderTarget& window)
+{
+    if (viewport)
+    {
+        viewport->camera_position = camera_position;
+        viewport->camera_yaw = camera_yaw;
+        viewport->camera_pitch = camera_pitch;
+        viewport->camera_roll = camera_roll;
+    }
+    GuiCanvas::render(window);
+}
+
 void TutorialGame::update(float delta)
 {
     // quit(), don't finish(); finish can choose to loop
@@ -167,9 +180,26 @@ void TutorialGame::update(float delta)
     const float camera_ship_height = 420.0f;
     glm::vec2 cameraPosition2D = (physics ? physics->getPosition() : glm::vec2{0, 0}) + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
     glm::vec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, camera_ship_height);
+    constexpr float camera_snap_distance = 2000.0f;
+    const bool target_jumped = has_last_camera_target
+        && glm::length2(last_camera_target - targetCameraPosition)
+            > camera_snap_distance * camera_snap_distance;
+    const bool first_frame_jump = !has_last_camera_target
+        && glm::length2(camera_position - targetCameraPosition)
+            > camera_snap_distance * camera_snap_distance;
+    last_camera_target = targetCameraPosition;
+    has_last_camera_target = true;
 
-    camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
-    camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
+    if (target_jumped || first_frame_jump)
+    {
+        camera_position = targetCameraPosition;
+        camera_yaw = target_camera_yaw;
+    }
+    else
+    {
+        camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
+        camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
+    }
 }
 
 void TutorialGame::setPlayerShip(sp::ecs::Entity ship)

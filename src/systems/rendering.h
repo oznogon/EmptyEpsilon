@@ -37,7 +37,15 @@ public:
     // SDL GPU gives us a 32-bit buffer but macOS and Meta are well-designed
     // software so they crash immediately if you try to use it.
     static constexpr float near_plane = 10.0f;
-    void render3D(float aspect, float camera_fov, ProjectionType projection_type = ProjectionType::Perspective, float far_plane = 25000.0f, float orthographic_height = 0.0f, bool ignore_nebula_occlusion = false, glm::vec2 viewport_pixel_size = {0.0f, 0.0f});
+    void render3D(float aspect, float camera_fov,
+        ProjectionType projection_type = ProjectionType::Perspective,
+        float far_plane = 25000.0f, float orthographic_height = 0.0f,
+        bool ignore_nebula_occlusion = false,
+        glm::vec2 viewport_pixel_size = {0.0f, 0.0f},
+        const glm::vec4* view_space_clip_plane = nullptr,
+        glm::mat4* out_scene_projection = nullptr,
+        float* out_scene_far_plane = nullptr,
+        bool* out_oblique_clip_applied = nullptr);
     // Set by render3D() for the current frame; consumed by nebula LoD.
     static bool current_orthographic;
     static glm::vec2 current_viewport_pixel_size;
@@ -54,6 +62,9 @@ public:
     static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target);
     static bool isOccludedByNebula(glm::vec2 source, glm::vec2 target,
                                    const std::vector<NebulaOccluder>& occluders);
+    // Draws nebula clouds that lie between the camera and a singularity into
+    // the singularity overlay target so they composite in front of lensing.
+    static void renderNebulaOverlay();
     static std::function<void()> post_opaque_render;
 private:
     // Cotangents of the steepest (bottom-edge) and shallowest (top-edge) view

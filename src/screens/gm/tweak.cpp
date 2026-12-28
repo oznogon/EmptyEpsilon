@@ -4136,6 +4136,13 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setTextSize(30.0f)
         ->setSize(100.0f, 50.0f);
 
+    description_toggle = new GuiButton(title_bar, "DESCRIPTION_TOGGLE", tr("button-help", "?"),
+        [this]() { setDescriptionVisible(!description_visible); }
+    );
+    description_toggle
+        ->setTextSize(30.0f)
+        ->setSize(50.0f, 50.0f);
+
     (new GuiButton(title_bar, "CLOSE_BUTTON", tr("button-close", "X"),
         [this]() { hide(); }
     ))
@@ -5469,7 +5476,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
 
     // TODO: Add a custom interface to draw zones on the map.
     ADD_PAGE(tr("tweak-tab", "Zone"), Zone);
-    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. A defined Zone skybox overrides the NebulaRenderer's skybox. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.");
+    new_page->description = tr("tweak-zone", "A named region, typically visible on radar as a colored region with a label, defined by a list of coordinates connected in order. Scripts can determine whether an entity is within a Zone's bounds. Used for mission areas, hazard zones, map regions, and special effects.\n\nA Zone can optionally change the skybox texture while within the zone, with an optional transitional border to crossfade the skybox textures.\n\nIf this entity also has a NebulaRenderer component and the Zone has at least three outline points, the Zone distributes the generated clouds across its outline instead of within the NebulaRenderer's radius. If this entity also has a RadarBlock component, the Zone's outline defines the radar obstruction shape instead of the RadarBlock's radius.");
     {
         auto row = new GuiElement(new_page->tweaks, "");
         row
@@ -6480,10 +6487,11 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(sensors_group);
 
     ADD_PAGE(tr("tweak-tab", "Gravity"), Gravity);
-    new_page->description = tr("tweak-gravity", "Defines this entity's gravitational attraction, which pulls nearby entities toward this one. Can optionally deal damage like a black hole.\n\nThe on_singularity callback fires when an entity reaches the center of the gravity well and can be defined through Lua scripting. The deprecated wormhole_target and on_teleportation fields are no longer used by the engine; use a Teleporter component instead.");
+    new_page->description = tr("tweak-gravity", "Defines this entity's gravitational attraction, which pulls nearby entities toward this one. Can optionally deal damage like a black hole.\n\nWhen Spiral force is enabled, entities are pulled into orbit around the center with a strong tangential force and a weak inward pull instead of directly toward the center.\n\nThe on_singularity callback fires when an entity reaches the center of the gravity well and can be defined through Lua scripting. The deprecated wormhole_target and on_teleportation fields are no longer used by the engine; use a Teleporter component instead.");
     ADD_NUM_SLIDER_TWEAK_SCALED(tr("tweak-text", "Radius (U):"), Gravity, 0.0f, 50000.0f, range, 0.001f, 3);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Attraction force:"), Gravity, force);
     ADD_BOOL_TWEAK(tr("tweak-text", "Damages affected hulls within radius"), Gravity, damage);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Spiral force (orbit)"), Gravity, spiral);
     addPageToGroup(world_group);
 
     ADD_PAGE(tr("tweak-tab", "Teleporter"), Teleporter);
@@ -6917,11 +6925,29 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_BOOL_TWEAK(tr("tweak-text", "Face camera"), BillboardRenderer, face_camera);
     addPageToGroup(rendering_group);
 
+    ADD_PAGE(tr("tweak-tab", "Singularity renderer"), SingularityRenderer);
+    new_page->description = tr("tweak-singularity-renderer", "Applies the optional shader-based rendering effect for an entity. This component is used only when shader-based black hole and wormhole effects are enabled in the Options menu.\n\nBlack holes ray-trace a gravitationally lensed event horizon with an accretion disk. Wormholes render a lensed portal.\n\nEffect radius is in world units and scales the entire effect; 5000 matches the default BlackHole/WormHole billboard size and gravity range. For black holes, the accretion disk extends to the effect radius. Ring inner/outer radii are relative to the singularity core radius. Lensing strength scales ray bending, brightness scales disk/portal emission, glow strength scales the photon-sphere halo, and spin speed scales disk/portal animation.");
+    ADD_ENUM_TWEAK(tr("tweak-text", "Type:"), SingularityRenderer, type, 0, 1,
+        [](SingularityRenderer::Type value)
+        {
+            return value == SingularityRenderer::Type::WormHole
+                ? tr("tweak-enum", "Wormhole")
+                : tr("tweak-enum", "Black hole");
+        }
+    );
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Effect radius (U):"), SingularityRenderer, radius);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring inner radius (x radius):"), SingularityRenderer, ring_inner_scale);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring outer radius (x radius):"), SingularityRenderer, ring_outer_scale);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Lensing strength:"), SingularityRenderer, lensing_strength);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Brightness:"), SingularityRenderer, brightness);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Glow strength:"), SingularityRenderer, glow_strength);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Spin speed:"), SingularityRenderer, spin_speed);
+    addPageToGroup(rendering_group);
+
     ADD_PAGE(tr("tweak-tab", "Nebula renderer"), NebulaRenderer);
-    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius. A defined Zone skybox overrides this component's skybox.\n\nclouds_dirty is an internal flag and can't be tweaked.");
+    new_page->description = tr("tweak-nebula-renderer", "Nebula cloud rendering. Defines how far from the nebula it should be visible in 3D views. Cloud density scales the number of seed-generated clouds distributed throughout the volume; for explicit cloud lists with seed 0 it scales cloud and fog alpha instead.\n\nIf this entity also has a Zone component with at least three outline points, generated clouds are distributed across the Zone's outline instead of within the radius.\n\nclouds_dirty is an internal flag and can't be tweaked.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Radius:"), NebulaRenderer, radius);
-    ADD_TEXT_TWEAK(tr("tweak-text", "Skybox:"), NebulaRenderer, skybox);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Skybox fade distance:"), NebulaRenderer, skybox_fade_distance);
+    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Fog transition distance:"), NebulaRenderer, fog_transition_distance);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Fog color:"), NebulaRenderer, fog_color);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Render range:"), NebulaRenderer, render_range);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud density:"), NebulaRenderer, cloud_density);
@@ -6971,7 +6997,7 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Planet renderer"), PlanetRender);
-    new_page->description = tr("tweak-planet-renderer", "Spherical planet rendering with surface texture, cloud layer, atmosphere glow, and size properties.");
+    new_page->description = tr("tweak-planet-renderer", "Spherical planet rendering with surface texture, cloud layer, atmosphere glow, optional flat planetary ring, and size properties.");
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Size:"), PlanetRender, size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Cloud size:"), PlanetRender, cloud_size);
     ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Atmosphere size:"), PlanetRender, atmosphere_size);
@@ -6980,6 +7006,14 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_TEXT_TWEAK(tr("tweak-text", "Cloud texture:"), PlanetRender, cloud_texture);
     ADD_TEXT_TWEAK(tr("tweak-text", "Atmosphere texture:"), PlanetRender, atmosphere_texture);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Atmosphere color:"), PlanetRender, atmosphere_color);
+    ADD_BOOL_TWEAK(tr("tweak-text", "Planetary ring"), PlanetRender, ring);
+    ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Ring color:"), PlanetRender, ring_color);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring relative radius:"), PlanetRender, getRingRelativeRadius, setRingRelativeRadius);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring width:"), PlanetRender, getRingWidth, setRingWidth);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band frequency:"), PlanetRender, getRingBandFrequency, setRingBandFrequency);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band contrast:"), PlanetRender, getRingBandContrast, setRingBandContrast);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring gaps:"), PlanetRender, getRingGaps, setRingGaps);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring opacity:"), PlanetRender, getRingOpacity, setRingOpacity);
     addPageToGroup(rendering_group);
 
     ADD_PAGE(tr("tweak-tab", "Explosion effect"), ExplosionEffect);
@@ -7499,12 +7533,16 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
         ->setTextSize(24.0f)
         ->setSize(300.0f, GuiElement::GuiSizeMax)
         ->setAttribute("margin", "0, 0, 20, 0");
+    setDescriptionVisible(true);
 
     showGroups();
 }
 
 void GuiEntityTweak::open(sp::ecs::Entity e, string select_component)
 {
+    if (!description_initialized && getRootCanvas() && getRootCanvas()->getRect().size.x > 0.0f)
+        initializeDescriptionVisibility(getRootCanvas()->getRect().size.x);
+
     // Open and hide all tweak pages for this entity. If a component is
     // selected, reveal its page.
     entity = e;
@@ -7647,8 +7685,25 @@ void GuiEntityTweak::showPageDescription(int page_index)
         component_description->setText("");
 }
 
+void GuiEntityTweak::setDescriptionVisible(bool visible)
+{
+    description_visible = visible;
+    if (component_description) component_description->setVisible(visible);
+    if (description_toggle)
+        description_toggle->setStyle(visible ? "button.toggle.on" : "button.toggle.off");
+}
+
+void GuiEntityTweak::initializeDescriptionVisibility(float virtual_width)
+{
+    description_initialized = true;
+    setDescriptionVisible(virtual_width >= 1400.0f);
+}
+
 void GuiEntityTweak::onDraw(sp::RenderTarget& target)
 {
+    if (!description_initialized)
+        initializeDescriptionVisibility(target.getVirtualSize().x);
+
     GuiPanel::onDraw(target);
 
     if (entity)

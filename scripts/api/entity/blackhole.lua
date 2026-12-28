@@ -27,6 +27,16 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
         billboard_render = {
             texture = "blackHole3d.png",
             size = 5000,
+            face_camera = false,
+        },
+        singularity_render = {
+            type = "blackhole",
+            radius = 5000,
+            lensing_strength = 0.33,
+            ring_inner_scale = 1.15,
+            ring_outer_scale = 2.50,
+            brightness = 0.50,
+            glow_strength = 3.00,
         },
     },
 })
@@ -35,6 +45,7 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
 --- An entity capable of taking damage is dealt an increasing amount of damage as it approaches the BlackHole's center.
 --- Upon reaching the center, any entity is instantly destroyed even if it's otherwise incapable of taking damage.
 --- AI behaviors avoid BlackHoles by a 2U margin.
+--- With the optional shader-based singularity renderer enabled, a BlackHole renders as a gravitationally lensed event horizon with an accretion disk. Otherwise its billboard texture is used.
 --- In 3D space, a BlackHole resembles a black sphere with blue horizon.
 --- Example: black_hole = BlackHole():setPosition(1000,2000)
 --- @type creation

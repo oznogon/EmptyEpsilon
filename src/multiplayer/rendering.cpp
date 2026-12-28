@@ -27,8 +27,7 @@ BASIC_REPLICATION_IMPL(EngineEmitterReplication, EngineEmitter)
 BASIC_REPLICATION_IMPL(NebulaRendererReplication, NebulaRenderer)
     BASIC_REPLICATION_FIELD(render_range);
     BASIC_REPLICATION_FIELD(radius);
-    BASIC_REPLICATION_FIELD(skybox);
-    BASIC_REPLICATION_FIELD(skybox_fade_distance);
+    BASIC_REPLICATION_FIELD(fog_transition_distance);
     BASIC_REPLICATION_FIELD(fog_color);
     BASIC_REPLICATION_FIELD(cloud_density);
     BASIC_REPLICATION_FIELD(visibility_distance);
@@ -51,9 +50,27 @@ BASIC_REPLICATION_IMPL(PlanetRenderReplication, PlanetRender)
     BASIC_REPLICATION_FIELD(atmosphere_texture);
     BASIC_REPLICATION_FIELD(atmosphere_color);
     BASIC_REPLICATION_FIELD(distance_from_movement_plane);
+    BASIC_REPLICATION_FIELD(ring);
+    BASIC_REPLICATION_FIELD(ring_color);
+    BASIC_REPLICATION_FIELD(ring_relative_radius);
+    BASIC_REPLICATION_FIELD(ring_width);
+    BASIC_REPLICATION_FIELD(ring_band_frequency);
+    BASIC_REPLICATION_FIELD(ring_band_contrast);
+    BASIC_REPLICATION_FIELD(ring_gaps);
+    BASIC_REPLICATION_FIELD(ring_opacity);
 }
 BASIC_REPLICATION_IMPL(BillboardRendererReplication, BillboardRenderer)
     BASIC_REPLICATION_FIELD(size);
     BASIC_REPLICATION_FIELD(texture);
     BASIC_REPLICATION_FIELD(face_camera);
+}
+BASIC_REPLICATION_IMPL(SingularityRendererReplication, SingularityRenderer)
+    BASIC_REPLICATION_FIELD(type);
+    BASIC_REPLICATION_FIELD(radius);
+    BASIC_REPLICATION_FIELD(ring_inner_scale);
+    BASIC_REPLICATION_FIELD(ring_outer_scale);
+    BASIC_REPLICATION_FIELD(lensing_strength);
+    BASIC_REPLICATION_FIELD(brightness);
+    BASIC_REPLICATION_FIELD(glow_strength);
+    BASIC_REPLICATION_FIELD(spin_speed);
 }

@@ -317,6 +317,15 @@ void initComponentScriptBindings()
     BIND_MEMBER(BillboardRenderer, texture);
     BIND_MEMBER(BillboardRenderer, size);
     BIND_MEMBER(BillboardRenderer, face_camera);
+    sp::script::ComponentHandler<SingularityRenderer>::name("singularity_render");
+    BIND_MEMBER(SingularityRenderer, type);
+    BIND_MEMBER_GS(SingularityRenderer, "radius", getRadius, setRadius);
+    BIND_MEMBER_GS(SingularityRenderer, "ring_inner_scale", getRingInnerScale, setRingInnerScale);
+    BIND_MEMBER_GS(SingularityRenderer, "ring_outer_scale", getRingOuterScale, setRingOuterScale);
+    BIND_MEMBER_GS(SingularityRenderer, "lensing_strength", getLensingStrength, setLensingStrength);
+    BIND_MEMBER_GS(SingularityRenderer, "brightness", getBrightness, setBrightness);
+    BIND_MEMBER_GS(SingularityRenderer, "glow_strength", getGlowStrength, setGlowStrength);
+    BIND_MEMBER_GS(SingularityRenderer, "spin_speed", getSpinSpeed, setSpinSpeed);
     sp::script::ComponentHandler<EngineEmitter>::name("engine_emitter");
     BIND_ARRAY_DIRTY_FLAG(EngineEmitter, emitters, emitters_dirty);
     BIND_ARRAY_DIRTY_FLAG_MEMBER(EngineEmitter, emitters, position, emitters_dirty);
@@ -332,6 +341,14 @@ void initComponentScriptBindings()
     BIND_MEMBER(PlanetRender, atmosphere_texture);
     BIND_MEMBER(PlanetRender, atmosphere_color);
     BIND_MEMBER(PlanetRender, distance_from_movement_plane);
+    BIND_MEMBER(PlanetRender, ring);
+    BIND_MEMBER(PlanetRender, ring_color);
+    BIND_MEMBER_GS(PlanetRender, "ring_relative_radius", getRingRelativeRadius, setRingRelativeRadius);
+    BIND_MEMBER_GS(PlanetRender, "ring_width", getRingWidth, setRingWidth);
+    BIND_MEMBER_GS(PlanetRender, "ring_band_frequency", getRingBandFrequency, setRingBandFrequency);
+    BIND_MEMBER_GS(PlanetRender, "ring_band_contrast", getRingBandContrast, setRingBandContrast);
+    BIND_MEMBER_GS(PlanetRender, "ring_gaps", getRingGaps, setRingGaps);
+    BIND_MEMBER_GS(PlanetRender, "ring_opacity", getRingOpacity, setRingOpacity);
 
     sp::script::ComponentHandler<Spin>::name("spin");
     BIND_MEMBER(Spin, rate);
@@ -922,8 +939,7 @@ void initComponentScriptBindings()
     sp::script::ComponentHandler<NebulaRenderer>::name("nebula_renderer");
     BIND_MEMBER(NebulaRenderer, render_range);
     BIND_MEMBER(NebulaRenderer, radius);
-    BIND_MEMBER(NebulaRenderer, skybox);
-    BIND_MEMBER(NebulaRenderer, skybox_fade_distance);
+    BIND_MEMBER(NebulaRenderer, fog_transition_distance);
     BIND_MEMBER(NebulaRenderer, fog_color);
     BIND_MEMBER(NebulaRenderer, cloud_density);
     BIND_MEMBER(NebulaRenderer, visibility_distance);
@@ -940,6 +956,7 @@ void initComponentScriptBindings()
     BIND_MEMBER(Gravity, range);
     BIND_MEMBER(Gravity, force);
     BIND_MEMBER(Gravity, damage);
+    BIND_MEMBER(Gravity, spiral);
     BIND_MEMBER(Gravity, on_singularity);
     // Deprecated: use teleporter.target_coordinates and
     // teleporter.on_teleportation instead.

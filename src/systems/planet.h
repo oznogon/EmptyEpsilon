@@ -4,6 +4,9 @@
 #include "systems/radar.h"
 
 
+// Releases GPU buffers and cached ring profile textures.
+void shutdownPlanetRenderer();
+
 class PlanetRenderSystem : public sp::ecs::System, public Render3DInterface<PlanetRender, false>, public RenderRadarInterface<PlanetRender, 11, RadarRenderSystem::FlagNone>
 {
 public:

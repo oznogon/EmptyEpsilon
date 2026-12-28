@@ -78,6 +78,8 @@ private:
     void showSearchResults(const string& query);
     // Show the description for the given tweak page.
     void showPageDescription(int page_index);
+    void setDescriptionVisible(bool visible);
+    void initializeDescriptionVisibility(float virtual_width);
 
     // Entity selected for tweaking.
     sp::ecs::Entity entity;
@@ -101,6 +103,9 @@ private:
     GuiListbox* component_list;
     // A text area to display the component's description.
     GuiScrollFormattedText* component_description;
+    GuiButton* description_toggle;
+    bool description_visible = true;
+    bool description_initialized = false;
     // Tweak page indices that match the search result.
     std::vector<int> search_result_indices;
     // Tweak page indices filtered by "Show only existing components" in group

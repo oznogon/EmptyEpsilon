@@ -11,3 +11,4 @@ BASIC_REPLICATION_CLASS(NebulaRendererReplication, NebulaRenderer);
 BASIC_REPLICATION_CLASS(ExplosionEffectReplication, ExplosionEffect);
 BASIC_REPLICATION_CLASS(PlanetRenderReplication, PlanetRender);
 BASIC_REPLICATION_CLASS(BillboardRendererReplication, BillboardRenderer);
+BASIC_REPLICATION_CLASS(SingularityRendererReplication, SingularityRenderer);

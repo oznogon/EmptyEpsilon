@@ -212,11 +212,20 @@ function __spawnPlanet()
         "planets/clouds-2.png",
         "planets/clouds-3.png",
     }
+    local has_ring = random(0.0, 1.0) < 0.15
     return Planet()
         :setPlanetSurfaceTexture(surface_textures[math.random(1, #surface_textures)])
         :setPlanetCloudTexture(cloud_textures[math.random(1, #cloud_textures)])
         :setPlanetAtmosphereTexture("planets/atmosphere.png")
         :setPlanetAtmosphereColor(random(0.1, 1.0), random(0.1, 1.0), random(0.1, 1.0))
+        :setPlanetRingEnabled(has_ring)
+        :setPlanetRingColor(random(0.0, 1.0), random(0.0, 1.0), random(0.0, 1.0))
+        :setPlanetRingRelativeRadius(random(1.1, 1.5))
+        :setPlanetRingWidth(random(500, 1500))
+        :setPlanetRingBandFrequency(random(0.2, 0.6))
+        :setPlanetRingBandContrast(random(0.2, 1.0))
+        :setPlanetRingGaps(random(0.2, 1.0))
+        :setPlanetRingOpacity(random(0.6, 0.9))
 end
 
 function __spawnStationFunc(key)

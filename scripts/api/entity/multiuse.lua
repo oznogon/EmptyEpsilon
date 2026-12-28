@@ -65,7 +65,7 @@ end
 --- - physics.size: Sets a circular collider to the given radius.
 --- - avoid_object.range: Sets the avoidance range to 1.2x the given radius.
 --- - mesh_render.scale: Attempts to convert the given radius to a mesh scale value that results in that world-space radius.
---- - billboard_render.size, gravity.range, radar_trace.radius, explosion_effect.size, explode_on_touch.blast_range: Sets to the given radius.
+--- - billboard_render.size, singularity_render.radius, gravity.range, radar_trace.radius, explosion_effect.size, explode_on_touch.blast_range: Sets to the given radius.
 --- - planet_renderer: Equivalent to Entity:setPlanetRadius(radius)
 --- To change the radius of only a specific component, instead modify its component member directly.
 --- Examples: obj:setSize(150) -- sets the entity's size to 150
@@ -98,6 +98,7 @@ function Entity:setSize(radius)
     end
 
     if comp.billboard_render then comp.billboard_render.size = radius end
+    if comp.singularity_render then comp.singularity_render.radius = radius end
     if comp.gravity then comp.gravity.range = radius end
     if comp.radar_trace then comp.radar_trace.radius = radius end
     if comp.physics then comp.physics.size = radius end

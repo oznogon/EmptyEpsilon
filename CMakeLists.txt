@@ -92,7 +92,6 @@ set(SERIOUS_PROTON_DIR "../SeriousProton" CACHE PATH "Path to SeriousProton")
 # web builds disable it.
 option(WITH_SDL_GPU "Enable SDL3 GPU rendering" ON)
 option(WITH_SSL "Enable SSL/TLS support via OpenSSL (required for Hue V2 hardware)" OFF)
-option(WITH_GPU_TESTS "Build headless GPU test executables (gpu_shader_smoke, gpu_asteroid_sweep)" OFF)
 if(NOT ANDROID)
     option(WITH_DISCORD "Build with Discord support" ${WITH_DISCORD_DEFAULT})
 else()
@@ -137,8 +136,8 @@ if(WITH_SDL_GPU)
     sp_gpu_shaders(ee_gpu_headers
         SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/shaders/gpu"
         OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
-        SHADERS basic basicColor billboard billboardBatch objectShader planet shield explosion
-                starbox particles spacedust warp glitch decal skyboxLayer engineThruster
+        SHADERS basic basicColor billboard billboardBatch objectShader planet planetRing shield explosion
+                starbox particles spacedust warp glitch decal skyboxLayer engineThruster singularity
         PERMS ${EE_GPU_SHADER_PERMS}
     )
     list(APPEND MAIN_SOURCES ${ee_gpu_headers})
@@ -541,6 +540,8 @@ set(MAIN_SOURCES
     src/cosmeticShaders.h
     src/gpuRender3D.cpp
     src/gpuRender3D.h
+    src/singularityRenderer.cpp
+    src/singularityRenderer.h
     src/nebulaVolumeRenderer.cpp
     src/nebulaVolumeRenderer.h
     src/stdinLuaConsole.h
@@ -766,6 +767,7 @@ set(MAIN_SOURCES
     src/systems/pathworker.h
     src/systems/pathworker.cpp
     src/systems/rendering.h
+    src/systems/sceneProjection.h
     src/systems/rendering.cpp
     src/systems/engineThruster.h
     src/systems/engineThruster.cpp
@@ -1127,36 +1129,6 @@ target_include_directories(${PROJECT_NAME}
     PRIVATE
         "${oscpp_SOURCE_DIR}/include"
 )
-
-# Headless GPU test executables (WITH_GPU_TESTS): device + compile-all + fence
-# smoke test (no window), plus the asteroid angle-sweep repro.
-if(WITH_SDL_GPU AND NOT ANDROID AND WITH_GPU_TESTS)
-    add_executable(gpu_shader_smoke src/gpuShaderSmoke.cpp src/gpuShaderRegistry.cpp
-        src/gpuRender3D.cpp src/shaderRegistry.cpp ${ee_gpu_headers})
-    target_include_directories(gpu_shader_smoke PRIVATE
-        "${PROJECT_SOURCE_DIR}/src"
-        "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
-    )
-    target_link_libraries(gpu_shader_smoke PRIVATE seriousproton
-        "$<$<PLATFORM_ID:Darwin>:-framework Foundation>"
-    )
-    target_compile_features(gpu_shader_smoke PRIVATE cxx_std_17)
-    add_dependencies(gpu_shader_smoke ee_gpu_headers_target)
-
-    # Headless asteroid angle-sweep repro: renders a real asteroid mesh through
-    # the objectShader:SPECULAR:NORMAL pipeline at fine camera steps.
-    add_executable(gpu_asteroid_sweep src/gpuAsteroidSweep.cpp src/gpuShaderRegistry.cpp
-        src/gpuRender3D.cpp src/shaderRegistry.cpp ${ee_gpu_headers})
-    target_include_directories(gpu_asteroid_sweep PRIVATE
-        "${PROJECT_SOURCE_DIR}/src"
-        "${CMAKE_CURRENT_BINARY_DIR}/generated/ee_gpu_spv"
-    )
-    target_link_libraries(gpu_asteroid_sweep PRIVATE seriousproton
-        "$<$<PLATFORM_ID:Darwin>:-framework Foundation>"
-    )
-    target_compile_features(gpu_asteroid_sweep PRIVATE cxx_std_17)
-    add_dependencies(gpu_asteroid_sweep ee_gpu_headers_target)
-endif()
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC

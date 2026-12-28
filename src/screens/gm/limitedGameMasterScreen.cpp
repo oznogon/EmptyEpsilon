@@ -120,6 +120,15 @@ public:
             ->setSize(300.0f, GuiElement::GuiSizeMax)
             ->setAttribute("margin", "0, 0, 20, 0");
 
+        description_toggle = new GuiButton(this, "TWEAK_DESCRIPTION_TOGGLE", tr("tweak-button", "Description"),
+            [this]() { setDescriptionVisible(!description_visible); }
+        );
+        description_toggle
+            ->setTextSize(16.0f)
+            ->setPosition(90.0f, -20.0f, sp::Alignment::TopRight)
+            ->setSize(120.0f, 30.0f);
+        setDescriptionVisible(true);
+
         createTransformPage();
         createPhysicsPage();
         createCallSignPage();
@@ -150,6 +159,9 @@ public:
 
     void open(sp::ecs::Entity target)
     {
+        if (!description_initialized && getRootCanvas() && getRootCanvas()->getRect().size.x > 0.0f)
+            initializeDescriptionVisibility(getRootCanvas()->getRect().size.x);
+
         entity = target;
         visible_pages.clear();
         component_list->setOptions({});
@@ -178,12 +190,32 @@ public:
 
     virtual void onUpdate() override
     {
+        if (!description_initialized)
+        {
+            auto canvas = getRootCanvas();
+            if (canvas && canvas->getRect().size.x > 0.0f)
+                initializeDescriptionVisibility(canvas->getRect().size.x);
+        }
         if (entity && !drag_active)
         {
             for (auto& page : visible_pages)
                 for (auto& fn : page->update_funcs) fn();
         }
         GuiPanel::onUpdate();
+    }
+
+    void setDescriptionVisible(bool visible)
+    {
+        description_visible = visible;
+        if (component_description) component_description->setVisible(visible);
+        if (description_toggle)
+            description_toggle->setStyle(visible ? "button.toggle.on" : "button.toggle.off");
+    }
+
+    void initializeDescriptionVisibility(float virtual_width)
+    {
+        description_initialized = true;
+        setDescriptionVisible(virtual_width >= 1400.0f);
     }
 private:
     sp::ecs::Entity entity;
@@ -192,6 +224,9 @@ private:
 
     GuiListbox* component_list;
     GuiScrollFormattedText* component_description;
+    GuiButton* description_toggle;
+    bool description_visible = true;
+    bool description_initialized = false;
     GuiElement* middle_container;
 
     struct PageInfo

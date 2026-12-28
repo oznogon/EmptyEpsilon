@@ -49,4 +49,6 @@ private:
     const float linger_period = 3.0f;
     float linger_timer = 0.0f;
     float previous_draw = 0.0f;
+    glm::vec3 last_camera_target{0.0f};
+    bool has_last_camera_target = false;
 };

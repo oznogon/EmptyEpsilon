@@ -26,7 +26,7 @@ namespace Gpu3D
     namespace
     {
         using PipelineKey = std::tuple<const sp::gpu::ShaderStages*, const VertexInputLayout*,
-            int, int, int, int, int, unsigned int, unsigned int, unsigned int, int>;
+            int, int, int, int, int, unsigned int, unsigned int, unsigned int, int, bool, bool>;
         std::map<PipelineKey, SDL_GPUGraphicsPipeline*> pipeline_cache;
 
         // Most 3D draws repeat the same pipeline state (nebula billboards,
@@ -45,18 +45,37 @@ namespace Gpu3D
             unsigned int depth_format = 0;
             unsigned int sample_count = 0;
             int bias_key = -1;
+            bool overlay_pass = false;
+            bool depth_clip = false;
             SDL_GPUGraphicsPipeline* pipeline = nullptr;
         };
         LastPipelineCache last_pipeline;
 
         Blend pass_blend = Blend::Opaque;
         DepthWrite pass_depth_write = DepthWrite::On;
+        bool overlay_pass_mode = false;
+        bool depth_clip_enabled = false;
     }
 
     void setPassState(Blend blend, DepthWrite depth_write)
     {
         pass_blend = blend;
         pass_depth_write = depth_write;
+    }
+
+    void setOverlayPassEnabled(bool enabled)
+    {
+        overlay_pass_mode = enabled;
+    }
+
+    void setDepthClipEnabled(bool enabled)
+    {
+        depth_clip_enabled = enabled;
+    }
+
+    bool isDepthClipEnabled()
+    {
+        return depth_clip_enabled;
     }
 
     Blend currentBlend()
@@ -82,6 +101,7 @@ namespace Gpu3D
             return nullptr;
         int bias_key = depth_bias == 0.0f ? 0 : 1;
         const unsigned int sample_count = sp::RenderTarget::getGpuSampleCount();
+        const bool depth_clip = sp::gpu::depthClampDisabled() || depth_clip_enabled;
         if (last_pipeline.pipeline
             && last_pipeline.stages == stages
             && last_pipeline.layout == layout
@@ -93,12 +113,14 @@ namespace Gpu3D
             && last_pipeline.color_format == color_format
             && last_pipeline.depth_format == depth_format
             && last_pipeline.sample_count == sample_count
-            && last_pipeline.bias_key == bias_key)
+            && last_pipeline.bias_key == bias_key
+            && last_pipeline.overlay_pass == overlay_pass_mode
+            && last_pipeline.depth_clip == depth_clip)
             return last_pipeline.pipeline;
 
         PipelineKey key{stages, layout, static_cast<int>(blend), static_cast<int>(depth_write),
             static_cast<int>(depth_test), static_cast<int>(cull), static_cast<int>(topology),
-            color_format, depth_format, sample_count, bias_key};
+            color_format, depth_format, sample_count, bias_key, overlay_pass_mode, depth_clip};
         auto it = pipeline_cache.find(key);
         if (it != pipeline_cache.end())
             return it->second;
@@ -153,6 +175,15 @@ namespace Gpu3D
             break;
         }
 
+        if (overlay_pass_mode && blend == Blend::Additive)
+        {
+            // Additive overlays are composited by adding their color; keep
+            // their alpha channel clear so the shader does not alpha-blend
+            // the background away.
+            blend_state.src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO;
+            blend_state.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE;
+        }
+
         SDL_GPUColorTargetDescription color_target{};
         color_target.format = static_cast<SDL_GPUTextureFormat>(color_format);
         color_target.blend_state = blend_state;
@@ -181,8 +212,9 @@ namespace Gpu3D
         info.rasterizer_state.cull_mode =
             cull == Cull::Back ? SDL_GPU_CULLMODE_BACK : SDL_GPU_CULLMODE_NONE;
         info.rasterizer_state.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE;
-        // Required when the depthClamp device feature is disabled (Android).
-        info.rasterizer_state.enable_depth_clip = sp::gpu::depthClampDisabled();
+        // Depth clipping is required on Android (depthClamp device feature
+        // disabled) and for portal views with oblique near planes.
+        info.rasterizer_state.enable_depth_clip = depth_clip;
         if (bias_key)
         {
             info.rasterizer_state.enable_depth_bias = true;
@@ -215,7 +247,7 @@ namespace Gpu3D
         last_pipeline = {stages, layout, static_cast<int>(blend),
             static_cast<int>(depth_write), static_cast<int>(depth_test),
             static_cast<int>(cull), static_cast<int>(topology), color_format,
-            depth_format, sample_count, bias_key, pipeline};
+            depth_format, sample_count, bias_key, overlay_pass_mode, depth_clip, pipeline};
         return pipeline;
     }
 
@@ -506,6 +538,22 @@ namespace Gpu3D
         frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
         frag.fogDistance = ShaderRegistry::getFogDistance();
         frag.time = time;
+        SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
+    }
+
+    void pushPlanetRing(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
+        float inner_radius_fraction, float band_frequency, float band_contrast,
+        float gaps, float opacity)
+    {
+        sp::gpu::PlanetRingFragmentUniforms frag{};
+        frag.color = color;
+        frag.fogColor = glm::vec4(ShaderRegistry::getFogColor(), ShaderRegistry::getFogStrength());
+        frag.fogDistance = ShaderRegistry::getFogDistance();
+        frag.innerRadius = inner_radius_fraction;
+        frag.bandFrequency = band_frequency;
+        frag.bandContrast = band_contrast;
+        frag.gaps = gaps;
+        frag.opacity = opacity;
         SDL_PushGPUFragmentUniformData(commands, 0, &frag, sizeof(frag));
     }
 
@@ -867,6 +915,73 @@ namespace Gpu3D
             pushWarp(commands, value0);
         SDL_GPUBuffer* vbos[1] = {post_vertex_buffer};
         bindBuffersAndDraw(pass, vbos, 1, post_index_buffer, 6, 4);
+    }
+
+    bool drawPostQuadCustom(
+        SDL_GPUDevice* device,
+        const sp::gpu::ShaderStages* stages,
+        SDL_GPUTexture* const* textures,
+        SDL_GPUSampler* const* samplers,
+        unsigned int texture_count,
+        const void* fragment_uniforms,
+        unsigned int fragment_uniform_size,
+        Blend blend,
+        DepthWrite depth_write
+    )
+    {
+        SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+        SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
+
+        // If we don't have anything or anywhere to process, don't bother.
+        if (!device || !pass || !commands || !stages || !textures || !samplers
+            || texture_count == 0 || texture_count > 16
+            || !fragment_uniforms || fragment_uniform_size == 0)
+            return false;
+
+        // Draw a big quad.
+        struct PostVert { glm::vec2 position; glm::vec2 uv; };
+        static const PostVert vertices[4] =
+        {
+            {{-1, -1}, {0, 1}},
+            {{-1,  1}, {0, 0}},
+            {{ 1, -1}, {1, 1}},
+            {{ 1,  1}, {1, 0}}
+        };
+
+        // Build a buffer.
+        static const uint16_t indices[6] = {0, 1, 2, 1, 3, 2};
+        if (!post_vertex_buffer)
+            post_vertex_buffer = createStaticBuffer(device, vertices, sizeof(vertices), false);
+        if (!post_index_buffer)
+            post_index_buffer = createStaticBuffer(device, indices, sizeof(indices), true);
+
+        // If we don't have buffers to process, don't bother.
+        if (!post_vertex_buffer || !post_index_buffer) return false;
+
+        SDL_GPUGraphicsPipeline* pipeline = getPipeline(
+            device, stages, &postLayout(), blend, depth_write, DepthTest::Off,
+            Cull::None, Topology::Triangles
+        );
+
+        // If we still don't have a pipeline, don't bother.
+        if (!pipeline) return false;
+
+        // Install the quad into the pass.
+        SDL_BindGPUGraphicsPipeline(pass, pipeline);
+        SDL_GPUTextureSamplerBinding bindings[16];
+        for (unsigned int n = 0; n < texture_count; n++)
+        {
+            bindings[n].texture = textures[n];
+            bindings[n].sampler = samplers[n];
+        }
+        SDL_BindGPUFragmentSamplers(pass, 0, bindings, texture_count);
+        SDL_PushGPUFragmentUniformData(commands, 0, fragment_uniforms, fragment_uniform_size);
+        SDL_GPUBufferBinding vb{post_vertex_buffer, 0};
+        SDL_BindGPUVertexBuffers(pass, 0, &vb, 1);
+        SDL_GPUBufferBinding ib{post_index_buffer, 0};
+        SDL_BindGPUIndexBuffer(pass, &ib, SDL_GPU_INDEXELEMENTSIZE_16BIT);
+        SDL_DrawGPUIndexedPrimitives(pass, 6, 1, 0, 0, 0);
+        return true;
     }
 
     bool ensureSplitBuffers(SDL_GPUDevice* device, DynamicSplitDraw& buffers,

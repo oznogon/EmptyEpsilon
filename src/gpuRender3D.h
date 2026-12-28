@@ -88,6 +88,13 @@ namespace Gpu3D
     void setPassState(Blend blend, DepthWrite depth_write);
     Blend currentBlend();
     DepthWrite currentDepthWrite();
+    // Adjust pipeline blending for rendering transparent overlays into a
+    // separate transparent target to be composited by the singularity pass.
+    void setOverlayPassEnabled(bool enabled);
+    // Use depth-clipping pipeline variants for the current pass. Used by
+    // portal views with oblique near planes; other passes keep the default.
+    void setDepthClipEnabled(bool enabled);
+    bool isDepthClipEnabled();
 
     // Static buffer upload (own command buffer + wait; safe inside passes).
     SDL_GPUBuffer* createStaticBuffer(SDL_GPUDevice* device, const void* data,
@@ -163,6 +170,9 @@ namespace Gpu3D
         const glm::vec3& specular_dir, float time, const glm::vec4& illumination_modulation);
     void pushPlanet(SDL_GPUCommandBuffer* commands, const glm::vec3& specular_dir,
         const glm::vec4& color, const glm::vec4& atmosphere, float time);
+    void pushPlanetRing(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
+        float inner_radius_fraction, float band_frequency, float band_contrast,
+        float gaps, float opacity);
     void pushShield(SDL_GPUCommandBuffer* commands, const glm::vec4& color,
         const glm::vec3& camera_position, float shell_offset, const glm::mat4& model);
     void pushExplosion(SDL_GPUCommandBuffer* commands, const glm::mat4& model,
@@ -240,6 +250,11 @@ namespace Gpu3D
     void drawPostQuad(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, bool glitch,
         float value0, float value1);
+    // Fullscreen quad with an arbitrary sampler set and fragment uniform block.
+    bool drawPostQuadCustom(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+        SDL_GPUTexture* const* textures, SDL_GPUSampler* const* samplers,
+        unsigned int texture_count, const void* fragment_uniforms,
+        unsigned int fragment_uniform_size, Blend blend, DepthWrite depth_write);
 
     // Split-buffer dynamic geometry (particles, fire ring, spacedust):
     // caller-owned buffers, grown as needed, uploaded per draw.

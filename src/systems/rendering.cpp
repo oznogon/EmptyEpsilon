@@ -11,6 +11,8 @@
 #include "gpuRender3D.h"
 #include "gpuShaderRegistry.h"
 #include "preferenceManager.h"
+#include "singularityRenderer.h"
+#include "systems/sceneProjection.h"
 
 #include <graphics/gpuContext.h>
 #include <graphics/gpuTexture.h>
@@ -68,6 +70,17 @@ struct GlobalNebulaDraw
     bool use_atlas = false;
 };
 
+struct OverlayNebulaEntry
+{
+    NebulaBatchEntry entry;
+    glm::vec2 proximity_fade{0.0f};
+    sp::Texture* texture = nullptr;
+    bool use_atlas = false;
+    float key = 0.0f;
+};
+
+static std::vector<OverlayNebulaEntry> pending_overlay_nebulae;
+
 namespace { sp::Texture* getNebulaAtlasTexture(); }
 PreparedNebula prepareNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer& nr, Gpu3D::NebulaBatchBuffer& batch_buffer);
 void flushNebulaSegment(const PreparedNebula& prepared, size_t begin, size_t end);
@@ -106,8 +119,8 @@ void RenderSystem::refreshNebulaCache()
 
         if (auto nr = entity.getComponent<NebulaRenderer>())
         {
-            const float fade_zone = nr->skybox_fade_distance > 0.0f
-                ? nr->skybox_fade_distance
+            const float fade_zone = nr->fog_transition_distance > 0.0f
+                ? nr->fog_transition_distance
                 : 1000.0f;
             const float camera_dist = glm::length(source - occ.position);
             const float transition_start = nr->radius + 1.5f * fade_zone;
@@ -174,11 +187,18 @@ bool RenderSystem::isOccludedByNebula(glm::vec2 source, glm::vec2 target, const 
     return false;
 }
 
-void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType projection_type, float far_plane, float orthographic_height, bool ignore_nebula_occlusion, glm::vec2 viewport_pixel_size)
+void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType projection_type,
+    float far_plane, float orthographic_height, bool ignore_nebula_occlusion,
+    glm::vec2 viewport_pixel_size, const glm::vec4* view_space_clip_plane,
+    glm::mat4* out_scene_projection, float* out_scene_far_plane,
+    bool* out_oblique_clip_applied)
 {
+    bool oblique_clip_applied = false;
     current_orthographic = projection_type == ProjectionType::Orthographic;
     current_viewport_pixel_size = viewport_pixel_size;
     current_ignore_nebula_occlusion = ignore_nebula_occlusion;
+    if (SingularityRenderPass::isPassActive())
+        pending_overlay_nebulae.clear();
     refreshNebulaCache();
 
     // A top-down orthographic view sees the entire X/Y plane at once. The
@@ -237,21 +257,29 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     // depth values incomparable, letting far transparent objects render
     // over nearer opaque ones. The unified far plane preserves the maximum
     // visibility the per-bucket planes allowed.
-    const float unified_far_plane = far_plane * static_cast<float>(std::max<size_t>(render_lists.size(), 1));
-    auto make_projection = [&](float /*list_far_plane*/) -> glm::mat4
+    const float unified_far_plane = SceneProjection::effectiveFarPlane(far_plane, render_lists.size());
+    glm::mat4 scene_projection;
+    if (projection_type == ProjectionType::Orthographic)
     {
-        if (projection_type == ProjectionType::Orthographic)
-        {
-            // Use an explicit half-height when provided (top-down map views),
-            // otherwise derive it from the camera distance and field of view.
-            const float height = orthographic_height > 0.0f
-                ? orthographic_height
-                : std::max(100.0f, camera_position.z) * glm::tan(glm::radians(camera_fov * 0.5f));
-            const float width = height * aspect;
-            return glm::ortho(-width, width, -height, height, 1.0f, unified_far_plane);
-        }
-        return glm::perspective(glm::radians(camera_fov), aspect, near_plane, unified_far_plane);
-    };
+        // Use an explicit half-height when provided (top-down map views),
+        // otherwise derive it from the camera distance and field of view.
+        const float height = orthographic_height > 0.0f
+            ? orthographic_height
+            : std::max(100.0f, camera_position.z) * glm::tan(glm::radians(camera_fov * 0.5f));
+        const float width = height * aspect;
+        scene_projection = glm::ortho(-width, width, -height, height, 1.0f, unified_far_plane);
+    }
+    else
+    {
+        scene_projection = glm::perspective(glm::radians(camera_fov), aspect, near_plane, unified_far_plane);
+        if (view_space_clip_plane)
+            scene_projection = SceneProjection::applyObliqueClipPlane(scene_projection,
+                *view_space_clip_plane, unified_far_plane, &oblique_clip_applied);
+    }
+    if (out_scene_projection) *out_scene_projection = scene_projection;
+    if (out_scene_far_plane) *out_scene_far_plane = unified_far_plane;
+    if (out_oblique_clip_applied) *out_oblique_clip_applied = oblique_clip_applied;
+    ShaderRegistry::updateProjectionView(scene_projection, {});
 
     // Sort all render lists back-to-front once
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
@@ -267,9 +295,6 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
-        glm::mat4 projection = make_projection(far_plane * (n + 1));
-        // Update projection matrix in shaders.
-        ShaderRegistry::updateProjectionView(projection, {});
 
         Gpu3D::setPassState(Gpu3D::Blend::Opaque, Gpu3D::DepthWrite::On);
         for (auto info : render_list)
@@ -289,8 +314,6 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
-        glm::mat4 projection = make_projection(far_plane * (n + 1));
-        ShaderRegistry::updateProjectionView(projection, {});
 
         Gpu3D::setPassState(Gpu3D::Blend::Additive, Gpu3D::DepthWrite::Off);
         for (auto info : render_list)
@@ -343,8 +366,6 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
     for (int n = static_cast<int>(render_lists.size()) - 1; n >= 0; n--)
     {
         auto& render_list = render_lists[n];
-        glm::mat4 projection = make_projection(far_plane * (n + 1));
-        ShaderRegistry::updateProjectionView(projection, {});
 
         Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
 
@@ -385,21 +406,28 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             for (size_t i = 0; i < prepared.entries.size(); i++)
             {
                 const auto& entry = prepared.entries[i];
+                const bool shell = static_cast<int>(i) < prepared.shell_count;
+                const float key = shell ? std::numeric_limits<float>::infinity() : entry.dist2;
+                if (SingularityRenderPass::isInFrontOfSingularity(entry.position))
+                {
+                    pending_overlay_nebulae.push_back({entry, prepared.proximity_fade,
+                        use_atlas ? atlas_texture : entry.texture, use_atlas, key});
+                    continue;
+                }
                 GlobalNebulaDraw draw;
                 draw.entry = &entry;
                 draw.proximity_fade = prepared.proximity_fade;
                 draw.texture = use_atlas ? atlas_texture : entry.texture;
                 draw.use_atlas = use_atlas;
-                const bool shell = static_cast<int>(i) < prepared.shell_count;
-                events.push_back({shell ? std::numeric_limits<float>::infinity() : entry.dist2,
-                    0, draw, nullptr});
+                events.push_back({key, 0, draw, nullptr});
             }
         }
         for (auto& info : render_list)
         {
             if (!info.transparent || info.entity.hasComponent<NebulaRenderer>())
                 continue;
-            if (info.entity.hasComponent<BillboardRenderer>())
+            if (info.entity.hasComponent<BillboardRenderer>()
+                && !SingularityRenderPass::isSuppressed(info.entity))
             {
                 const float key = glm::length2(camera_position - glm::vec3{info.transform->getPosition(), 0.0f});
                 events.push_back({key, 1, {}, &info});
@@ -867,7 +895,8 @@ void flushGlobalNebulaDraw(const std::vector<GlobalNebulaDraw>& run, Gpu3D::Nebu
         Gpu3D::drawNebulaBatch(device, stages, batch_buffer, verts.data(),
             static_cast<unsigned int>(verts.size()), indices.data(),
             static_cast<unsigned int>(indices.size()), gpu_texture, sampler,
-            run[offset].proximity_fade, Gpu3D::currentBlend(), Gpu3D::currentDepthWrite());
+            run[offset].proximity_fade, Gpu3D::currentBlend(),
+            Gpu3D::currentDepthWrite());
     }
 }
 
@@ -1200,6 +1229,37 @@ void renderNebulaGpu(sp::ecs::Entity e, sp::Transform& transform, NebulaRenderer
         flushNebulaSegment(prepared, 0, prepared.entries.size());
 }
 
+void RenderSystem::renderNebulaOverlay()
+{
+    if (!SingularityRenderPass::isPassActive() || pending_overlay_nebulae.empty())
+        return;
+    SDL_GPUDevice* device = sp::gpu::getDevice();
+    SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
+    const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("billboardBatch");
+    if (!device || !pass || !stages) return;
+
+    std::stable_sort(pending_overlay_nebulae.begin(), pending_overlay_nebulae.end(),
+        [](const OverlayNebulaEntry& a, const OverlayNebulaEntry& b) { return a.key > b.key; });
+
+    static Gpu3D::NebulaBatchBuffer overlay_batch_buffer;
+    Gpu3D::setPassState(Gpu3D::Blend::Alpha, Gpu3D::DepthWrite::Off);
+    std::vector<GlobalNebulaDraw> run;
+    auto flush = [&]() {
+        if (!run.empty())
+            flushGlobalNebulaDraw(run, overlay_batch_buffer);
+        run.clear();
+    };
+    for (const auto& draw : pending_overlay_nebulae)
+    {
+        if (!run.empty()
+            && (run.back().texture != draw.texture || run.back().use_atlas != draw.use_atlas))
+            flush();
+        run.push_back({&draw.entry, draw.proximity_fade, draw.texture, draw.use_atlas});
+    }
+    flush();
+    pending_overlay_nebulae.clear();
+}
+
 void ExplosionRenderSystem::update(float delta)
 {
     for (auto [entity, ee] : sp::ecs::Query<ExplosionEffect>())
@@ -1454,17 +1514,23 @@ void BillboardRenderSystem::render3D(sp::ecs::Entity e, sp::Transform& transform
     SDL_GPURenderPass* pass = sp::RenderTarget::getGpuPass();
     SDL_GPUCommandBuffer* commands = sp::RenderTarget::getGpuCommands();
     const sp::gpu::ShaderStages* stages = GpuShaderRegistry::get("billboard");
-    if (!device || !pass || !commands || !stages)
-        return;
-    auto position = transform.getPosition();
-    auto rotation = transform.getRotation();
-    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{position.x, position.y, 0.f});
-    model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.f});
 
+    // If there's nowhere to render, don't bother.
+    if (!device || !pass || !commands || !stages) return;
+
+    // If there's no texture to render, don't bother.
     SDL_GPUTexture* gpu_texture = nullptr;
     SDL_GPUSampler* sampler = nullptr;
-    if (!Gpu3D::resolveTexture(device, textureManager.getTexture(bbr.texture), gpu_texture, sampler))
-        return;
+    if (!Gpu3D::resolveTexture(
+        device, textureManager.getTexture(bbr.texture), gpu_texture, sampler)
+    ) return;
+
+    // Place and rotate per the Transform.
+    auto position = transform.getPosition();
+    auto rotation = transform.getRotation();
+    auto model_matrix = glm::translate(glm::identity<glm::mat4>(), glm::vec3{position.x, position.y, 0.0f});
+    model_matrix = glm::rotate(model_matrix, glm::radians(rotation), glm::vec3{0.0f, 0.0f, 1.0f});
+
     Gpu3D::drawBillboard(device, stages, gpu_texture, sampler,
         glm::vec3(transform.getPosition(), 0.0f),
         glm::vec4(1.0f, 1.0f, 1.0f, bbr.size), 0.0f, {0.0f, 0.0f},

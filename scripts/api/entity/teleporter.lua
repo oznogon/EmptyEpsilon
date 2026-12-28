@@ -17,11 +17,12 @@ local function defaultWormHoleOnSingularity(self, entity)
     self:teleport(entity)
 end
 
+local wormhole_radius = 2500
 local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
     components = {
         never_radar_blocked = {},
         gravity = {
-            range = 2500,
+            range = wormhole_radius,
             damage = false,
             on_singularity = defaultWormHoleOnSingularity,
         },
@@ -29,23 +30,29 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
             on_teleportation = defaultOnTeleportation,
             teleport_on_collision = false,
         },
-        avoid_object = { range = 2500 * 1.2 },
+        avoid_object = { range = wormhole_radius * 1.2 },
         radar_signature = { gravitational = 0.9 },
         radar_trace = {
             icon = "radar/wormHole.png",
             min_size = 0,
             max_size = 2048,
-            radius = 2500,
+            radius = wormhole_radius,
         },
         billboard_render = {
             texture = "wormHole3d.png",
-            size = 5000,
+            size = wormhole_radius * 2,
+        },
+        singularity_render = {
+            type = "wormhole",
+            radius = wormhole_radius,
+            lensing_strength = 0.15,
         },
     },
 })
 
 --- A WormHole is a piece of space terrain that pulls all nearby entities within a 2.5U radius, including otherwise immobile entities like stations, toward its center.
 --- Any entity that reaches its center is teleported to another point in space by its Teleporter component.
+--- With the optional shader-based singularity renderer enabled, a WormHole renders as a gravitationally lensed portal. Otherwise its billboard texture is used.
 --- AI behaviors avoid WormHoles by a 0.5U margin.
 --- Example: wormhole = WormHole():setPosition(1000,1000):setTargetPosition(10000,10000)
 --- @type creation

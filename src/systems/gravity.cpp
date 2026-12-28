@@ -9,25 +9,37 @@
 #include "menus/luaConsole.h"
 #include <glm/gtx/norm.hpp>
 
-
 void GravitySystem::update(float delta)
 {
     static constexpr float max_force = 10000.0f;
     if (delta <= 0.0f) return;
 
-    for(auto [source, grav, source_transform] : sp::ecs::Query<Gravity, sp::Transform>()) {
-        for(auto target : sp::CollisionSystem::queryArea(source_transform.getPosition() - glm::vec2(grav.range, grav.range), source_transform.getPosition() + glm::vec2(grav.range, grav.range))) {
+    for (auto [source, grav, source_transform] : sp::ecs::Query<Gravity, sp::Transform>())
+    {
+        for (auto target : sp::CollisionSystem::queryArea(source_transform.getPosition() - glm::vec2(grav.range, grav.range), source_transform.getPosition() + glm::vec2(grav.range, grav.range)))
+        {
             if (target == source) continue;
+
             auto tt = target.getComponent<sp::Transform>();
             if (!tt) continue;
+
             auto diff = source_transform.getPosition() - tt->getPosition();
             float dist2 = std::max(1.0f, glm::length2(diff));
-            if (dist2 > grav.range * grav.range)
-                continue;
-            float force = (grav.range * grav.range * grav.force) / dist2;
-            if (force >= max_force)
-                force = max_force;
-            tt->setPosition(tt->getPosition() + diff / std::sqrt(dist2) * delta * force);
+            if (dist2 > grav.range * grav.range) continue;
+
+            float force = std::min(max_force, (grav.range * grav.range * grav.force) / dist2);
+
+            glm::vec2 direction = diff / std::sqrt(dist2);
+            if (grav.spiral)
+            {
+                // Strong tangential pull into orbit and weak inward pull.
+                glm::vec2 tangent(-direction.y, direction.x);
+                tt->setPosition(tt->getPosition() + (tangent + direction * 0.2f) * (delta * force));
+            }
+            else
+            {
+                tt->setPosition(tt->getPosition() + direction * (delta * force));
+            }
 
             if (game_server.isAlive())
             {
