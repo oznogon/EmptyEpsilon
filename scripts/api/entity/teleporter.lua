@@ -45,6 +45,7 @@ local wormHolePrefab = Prefab("WormHole", SpaceObjectPrefab, {
         singularity_render = {
             type = "wormhole",
             radius = wormhole_radius,
+            lensing_strength = 0.15,
         },
     },
 })
