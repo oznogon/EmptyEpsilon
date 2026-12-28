@@ -81,7 +81,7 @@ static glm::vec3 wrapCameraPosition(const glm::vec3& position)
 
 
 GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
-: GuiElement(owner, id)
+: GuiElement(owner, id), singularity_context(SingularityRenderPass::createContext())
 {
     // Guard against invalid pref values.
     base_fov = PreferencesManager::get("main_screen_camera_fov", "60").toFloat();
@@ -171,6 +171,12 @@ GuiViewport3D::GuiViewport3D(GuiContainer* owner, string id)
     }
 }
 
+GuiViewport3D::~GuiViewport3D()
+{
+    SingularityRenderPass::destroyContext(singularity_context);
+    singularity_context = nullptr;
+}
+
 GuiViewport3D::SceneAtmosphere GuiViewport3D::computeSceneAtmosphere(const glm::vec3& view_camera_position)
 {
     SceneAtmosphere atmosphere;
@@ -249,8 +255,6 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
     ::camera_yaw = camera_yaw;
     ::camera_pitch = camera_pitch;
     ::camera_roll = camera_roll;
-    const glm::mat4& clip_projection_matrix = render_clip_projection_matrix;
-    glm::mat4 scene_clip_projection = render_clip_projection_matrix;
     const float render_aspect = viewport_pixel_size.x / std::max(viewport_pixel_size.y, 1.0f);
 
     // Draw starbox.
@@ -304,7 +308,7 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
             Gpu3D::DepthWrite::Off, Gpu3D::DepthTest::On, Gpu3D::Cull::Back,
             Gpu3D::Topology::Triangles) : nullptr;
         float skybox_scale = 100.0f;
-        if (projection_type == ProjectionType::Orthographic)
+        if (render_projection_type == ProjectionType::Orthographic)
         {
             skybox_scale = orthographic_view_height > 0.0f
                 ? std::max(ortho_width, ortho_height)
@@ -314,7 +318,7 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
         {
             glm::mat4 skybox_view = glm::mat4(glm::mat3(view_matrix));
             SDL_BindGPUGraphicsPipeline(pass, pipeline);
-            Gpu3D::pushStarbox(commands, clip_projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
+            Gpu3D::pushStarbox(commands, render_clip_projection_matrix, skybox_view, skybox_scale, local_skybox_factor);
             SDL_GPUTexture* skyboxes[] = {global_cubemap, local_cubemap};
             Gpu3D::bindSamplers(pass, skyboxes, sp::gpu::linearClampSampler(device), 2);
             SDL_GPUBuffer* vbos[] = {gpu_starbox_vertex};
@@ -325,7 +329,7 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
         if (gameGlobalInfo)
         {
             DecalRenderer::renderBackgroundSkyboxLayers(
-                clip_projection_matrix,
+                render_clip_projection_matrix,
                 view_matrix,
                 skybox_scale,
                 gameGlobalInfo->background_skybox_layers
@@ -564,15 +568,18 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
         if (!SingularityRenderPass::isPassActive())
             ParticleEngine::render(ShaderRegistry::getActiveProjection(), this->view_matrix);
     };
-    glm::mat4 scene_projection = render_projection_matrix;
+    glm::mat4 scene_projection;
+    float scene_far_plane = far_plane;
+    bool oblique_clip_applied = false;
     RenderSystem render_system;
     render_system.render3D(render_aspect, camera_fov, render_projection_type, far_plane,
         ortho_height, ignore_nebula_occlusion, viewport_pixel_size,
-        view_space_clip_plane, &scene_projection);
+        view_space_clip_plane, &scene_projection, &scene_far_plane, &oblique_clip_applied);
     RenderSystem::post_opaque_render = nullptr;
-    scene_clip_projection = ShaderRegistry::getActiveProjection();
-    if (SingularityRenderPass::isPassActive() && view_space_clip_plane)
-        SingularityRenderPass::setPassObliqueProjection(glm::inverse(scene_clip_projection));
+    const glm::mat4 scene_clip_projection = ShaderRegistry::getActiveProjection();
+    if (SingularityRenderPass::isPassActive())
+        SingularityRenderPass::setPassDepthInfo(scene_far_plane,
+            glm::inverse(scene_clip_projection), oblique_clip_applied);
 
     bool spacedust_drawn = false;
     auto renderSpacedust = [&]()
@@ -642,6 +649,7 @@ void GuiViewport3D::renderSceneContents(const SceneAtmosphere& atmosphere,
         ParticleEngine::render(scene_clip_projection, view_matrix);
         renderEngineThrusterOverlay();
         renderSpacedust();
+        RenderSystem::renderNebulaOverlay();
         Gpu3D::setOverlayPassEnabled(false);
         SingularityRenderPass::endOverlayPass();
     }
@@ -678,30 +686,28 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
     if (child_depth > static_cast<int>(SingularityRenderPass::MAX_PORTAL_RECURSION))
         return visible;
 
-    struct TopPortalSlot
-    {
-        sp::ecs::Entity entity;
-        bool has_image = false;
-        uint64_t last_refresh = 0;
-    };
-    static const GuiViewport3D* cache_owner = nullptr;
-    static TopPortalSlot top_slots[SingularityRenderPass::MAX_PORTAL_VIEWS];
-    static uint64_t cache_frame = 0;
     static constexpr int MAX_VIEWS = static_cast<int>(SingularityRenderPass::MAX_PORTAL_VIEWS);
+    auto& context = *singularity_context;
+    auto makeKey = [&](const SingularityRenderPass::VisibleSingularity& singularity)
+    {
+        PortalCacheKey key;
+        key.camera_position = view_info.camera_position;
+        key.camera_right = view_info.camera_right;
+        key.camera_up = view_info.camera_up;
+        key.camera_forward = view_info.camera_forward;
+        key.tan_half_fov = view_info.tan_half_fov;
+        key.aspect = view_info.aspect;
+        key.near_plane = view_info.near_plane;
+        key.viewport_size = view_info.viewport_size;
+        key.target_position = singularity.target_position;
+        key.radius = singularity.radius;
+        return key;
+    };
 
     bool refresh_slot[SingularityRenderPass::MAX_PORTAL_VIEWS] = {};
     if (view_depth == 0)
     {
-        if (cache_owner != this)
-        {
-            cache_owner = this;
-            for (int n = 0; n < MAX_VIEWS; n++)
-            {
-                top_slots[n] = {};
-                SingularityRenderPass::resetPortalView(1, n);
-            }
-        }
-        cache_frame++;
+        portal_cache_frame++;
         bool used[SingularityRenderPass::MAX_PORTAL_VIEWS] = {};
         for (auto& singularity : visible)
         {
@@ -712,7 +718,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
             for (int n = 0; n < MAX_VIEWS; n++)
             {
                 if (used[n]) continue;
-                if (top_slots[n].entity == singularity.entity)
+                if (portal_slots[n].entity == singularity.entity)
                 {
                     slot = n;
                     break;
@@ -723,7 +729,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
                 for (int n = 0; n < MAX_VIEWS; n++)
                 {
                     if (used[n]) continue;
-                    if (!top_slots[n].has_image)
+                    if (!portal_slots[n].has_image)
                     {
                         slot = n;
                         break;
@@ -740,10 +746,9 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
                 }
                 if (slot >= 0)
                 {
-                    top_slots[slot].entity = singularity.entity;
-                    top_slots[slot].has_image = false;
-                    top_slots[slot].last_refresh = 0;
-                    SingularityRenderPass::resetPortalView(1, slot);
+                    portal_slots[slot] = {};
+                    portal_slots[slot].entity = singularity.entity;
+                    SingularityRenderPass::resetPortalView(context, 1, slot);
                 }
             }
             if (slot >= 0)
@@ -752,12 +757,27 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
                 singularity.portal_slot = slot;
             }
         }
+        for (auto& singularity : visible)
+        {
+            if (singularity.portal_slot < 0 || singularity.type != 1) continue;
+            auto& slot = portal_slots[singularity.portal_slot];
+            const PortalCacheKey key = makeKey(singularity);
+            if (!slot.key_valid || !(slot.key == key)
+                || !SingularityRenderPass::isPortalReady(context, 1, singularity.portal_slot))
+            {
+                slot.key = key;
+                slot.key_valid = true;
+                slot.has_image = false;
+                slot.last_refresh = 0;
+                SingularityRenderPass::resetPortalView(context, 1, singularity.portal_slot);
+            }
+        }
         for (int n = 0; n < MAX_VIEWS; n++)
         {
-            if (!used[n] && top_slots[n].has_image)
+            if (!used[n])
             {
-                top_slots[n] = {};
-                SingularityRenderPass::resetPortalView(1, n);
+                portal_slots[n] = {};
+                SingularityRenderPass::resetPortalView(context, 1, n);
             }
         }
         int active_count = 0;
@@ -766,7 +786,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
         {
             if (!used[n]) continue;
             active_count++;
-            if (!top_slots[n].has_image)
+            if (!portal_slots[n].has_image)
             {
                 refresh_slot[n] = true;
                 refresh_count++;
@@ -780,7 +800,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
             for (int n = 0; n < MAX_VIEWS; n++)
             {
                 if (!used[n] || refresh_slot[n]) continue;
-                if (oldest < 0 || top_slots[n].last_refresh < top_slots[oldest].last_refresh)
+                if (oldest < 0 || portal_slots[n].last_refresh < portal_slots[oldest].last_refresh)
                     oldest = n;
             }
             if (oldest < 0) break;
@@ -790,7 +810,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
     }
     else
     {
-        SingularityRenderPass::resetPortalViews(child_depth);
+        SingularityRenderPass::resetPortalViews(context, child_depth);
         int portal_slot_count = 0;
         for (auto& singularity : visible)
         {
@@ -806,10 +826,15 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
         if (singularity.portal_slot < 0)
             continue;
         if (view_depth == 0 && !refresh_slot[singularity.portal_slot])
+        {
+            auto& slot = portal_slots[singularity.portal_slot];
+            if (slot.has_image && SingularityRenderPass::isPortalReady(context, 1, singularity.portal_slot))
+                SingularityRenderPass::markPortalUsed(context, 1, singularity.portal_slot);
             continue;
+        }
         bool rendered = false;
         if (view_depth == 0)
-            SingularityRenderPass::resetPortalView(1, singularity.portal_slot);
+            SingularityRenderPass::resetPortalView(context, 1, singularity.portal_slot);
         const glm::vec2 delta = singularity.target_position
             - glm::vec2(singularity.position.x, singularity.position.y);
         const glm::vec3 portal_camera_position = view_info.camera_position
@@ -843,8 +868,7 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
                 glm::mat3(portal_view_matrix) * normal_world);
             const float plane_d = -glm::dot(normal_view, point_view);
             const glm::vec4 candidate(normal_view, plane_d);
-            const glm::vec4 far_center(0.0f, 0.0f, -portal_far_plane, 1.0f);
-            if (plane_d < -1e-3f && glm::dot(candidate, far_center) > 1e-3f)
+            if (plane_d < -1e-3f)
             {
                 view_space_clip_plane = candidate;
                 portal_clip_plane.point = point_world;
@@ -883,38 +907,40 @@ std::vector<SingularityRenderPass::VisibleSingularity> GuiViewport3D::prepareSin
                 portal_view_matrix, camera_fov, projection_type, ortho_height, ortho_width,
                 ignore_nebula_occlusion, child_depth, portal_clip_plane);
             if (!nested_visible.empty()
-                && SingularityRenderPass::beginPass(renderer, nested_visible, portal_view,
+                && SingularityRenderPass::beginPass(context, renderer, nested_visible, portal_view,
                     child_depth, singularity.portal_slot))
             {
                 renderSceneContents(portal_atmosphere, portal_camera_position,
                     portal_view_matrix, portal_projection_matrix, portal_clip_projection_matrix,
                     camera_fov, projection_type, ortho_height, ortho_width, portal_far_plane,
                     ignore_nebula_occlusion, portal_pixel_size, false, false, clip_plane_ptr);
-                SingularityRenderPass::finishPass();
-                rendered = true;
-                if (view_depth == 0)
+                if (SingularityRenderPass::finishPass())
                 {
-                    top_slots[singularity.portal_slot].has_image = true;
-                    top_slots[singularity.portal_slot].last_refresh = cache_frame;
+                    rendered = true;
+                    if (view_depth == 0)
+                    {
+                        portal_slots[singularity.portal_slot].has_image = true;
+                        portal_slots[singularity.portal_slot].last_refresh = portal_cache_frame;
+                    }
+                    continue;
                 }
-                continue;
             }
         }
 
-        if (SingularityRenderPass::beginPortalView(renderer, child_depth,
+        if (SingularityRenderPass::beginPortalView(context, renderer, child_depth,
                 singularity.portal_slot, portal_view))
         {
             renderSceneContents(portal_atmosphere, portal_camera_position,
                 portal_view_matrix, portal_projection_matrix, portal_clip_projection_matrix,
                 camera_fov, projection_type, ortho_height, ortho_width, portal_far_plane,
                 ignore_nebula_occlusion, portal_pixel_size, false, false, clip_plane_ptr);
-            SingularityRenderPass::endPortalView(renderer, child_depth, singularity.portal_slot);
+            SingularityRenderPass::endPortalView(child_depth, singularity.portal_slot);
             rendered = true;
         }
         if (view_depth == 0)
         {
-            top_slots[singularity.portal_slot].has_image = rendered;
-            top_slots[singularity.portal_slot].last_refresh = rendered ? cache_frame : 0;
+            portal_slots[singularity.portal_slot].has_image = rendered;
+            portal_slots[singularity.portal_slot].last_refresh = rendered ? portal_cache_frame : 0;
         }
     }
 
@@ -930,7 +956,11 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     // will try to render with a computed empty rect.
     // Since some render paths don't support an empty viewport, just ignore the
     // draw.
-    if (rect.size.x <= 0.0f || rect.size.y <= 0.0f) return;
+    if (rect.size.x <= 0.0f || rect.size.y <= 0.0f)
+    {
+        SingularityRenderPass::releaseContextResources(*singularity_context);
+        return;
+    }
 
     renderer.finish();
 
@@ -944,7 +974,18 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
     const glm::ivec2 viewport_pixel_origin = renderer.virtualToPixelPosition(rect.position);
     const glm::ivec2 viewport_pixel_end = renderer.virtualToPixelPosition(rect.position + rect.size);
     const glm::ivec2 viewport_pixel_extent = viewport_pixel_end - viewport_pixel_origin;
+    if (viewport_pixel_extent.x <= 0 || viewport_pixel_extent.y <= 0)
+    {
+        SingularityRenderPass::releaseContextResources(*singularity_context);
+        return;
+    }
     const glm::vec2 viewport_pixel_size(viewport_pixel_extent);
+    if (last_viewport_pixel_size != viewport_pixel_extent)
+    {
+        for (auto& slot : portal_slots) slot = {};
+        last_viewport_pixel_size = viewport_pixel_extent;
+    }
+    SingularityRenderPass::beginViewportFrame(*singularity_context, viewport_pixel_extent);
 
     SceneAtmosphere atmosphere = computeSceneAtmosphere(camera_position);
     float far_plane = atmosphere.far_plane;
@@ -1004,7 +1045,8 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
             camera_fov, projection_type, ortho_height, ortho_width,
             ignore_nebula_occlusion, 0, PortalClipPlane{});
 
-        if (!visible.empty() && SingularityRenderPass::beginPass(renderer, visible, view_info))
+        if (!visible.empty()
+            && SingularityRenderPass::beginPass(*singularity_context, renderer, visible, view_info))
         {
             use_singularity_pass = true;
             render_origin = {0, 0};
@@ -1041,8 +1083,23 @@ void GuiViewport3D::onDraw(sp::RenderTarget& renderer)
         clip_projection_matrix, camera_fov, projection_type, ortho_height, ortho_width,
         far_plane, ignore_nebula_occlusion, viewport_pixel_size, true, true, nullptr);
 
-    if (use_singularity_pass)
-        SingularityRenderPass::finishPass();
+    if (use_singularity_pass && !SingularityRenderPass::finishPass())
+    {
+        // The offscreen scene could not be composited. Render directly into
+        // the restored outer target so this frame is not left blank.
+        Gpu3D::setViewportFromPixels(viewport_pixel_origin.x, viewport_pixel_origin.y,
+            viewport_pixel_extent.x, viewport_pixel_extent.y);
+        if (clear_background)
+            sp::RenderTarget::clearGpuColorDepthRect(viewport_pixel_origin.x, viewport_pixel_origin.y,
+                viewport_pixel_extent.x, viewport_pixel_extent.y, background_color);
+        else
+            sp::RenderTarget::clearGpuDepthRect(viewport_pixel_origin.x, viewport_pixel_origin.y,
+                viewport_pixel_extent.x, viewport_pixel_extent.y);
+        renderSceneContents(atmosphere, camera_position, view_matrix, projection_matrix,
+            clip_projection_matrix, camera_fov, projection_type, ortho_height, ortho_width,
+            far_plane, ignore_nebula_occlusion, viewport_pixel_size, false, true, nullptr);
+    }
+    SingularityRenderPass::endViewportFrame(*singularity_context);
 
     auto target_comp = my_spaceship.getComponent<Target>();
     if (target_comp && target_comp->entity)

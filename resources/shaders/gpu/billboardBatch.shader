@@ -57,6 +57,7 @@ void main()
     vec4 tex = texture(u_textureMap, v_texcoords.st);
     if (tex.a < 0.02)
         discard;
+    float alpha = tex.a * v_data.w;
     vec3 final_rgb = tex.rgb * (v_data.x + v_data.y * 0.5) * (tex.a * v_data.z);
-    o_color = vec4(final_rgb, tex.a * v_data.w);
+    o_color = vec4(final_rgb, alpha);
 }

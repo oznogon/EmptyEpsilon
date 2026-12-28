@@ -72,7 +72,7 @@ void main()
 [fragment]
 #version 450
 // Shader constants
-const vec4 color = vec4(0.7, 0.5, 0.35, 1.0);
+const vec4 color = vec4(0.7, 0.5, 0.35, 0.5);
 
 layout(set = 3, binding = 0) uniform FragUBO
 {

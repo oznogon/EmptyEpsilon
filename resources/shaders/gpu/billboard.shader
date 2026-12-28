@@ -20,7 +20,8 @@ layout(location = 1) out float v_distance;
 
 void main()
 {
-    vec2 corner = a_texcoords - vec2(0.5);
+    // Texture V increases downward, while world +Y is up.
+    vec2 corner = vec2(a_texcoords.x - 0.5, 0.5 - a_texcoords.y);
     float c = cos(u_rotation);
     float s = sin(u_rotation);
     vec2 rotated = vec2(c * corner.x - s * corner.y, s * corner.x + c * corner.y);

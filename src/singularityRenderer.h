@@ -25,8 +25,21 @@ namespace SingularityRenderPass
     // Cap portal recursion (portal pointed at portal), after which fall back
     // to BillboardRender if present.
     constexpr unsigned int MAX_PORTAL_RECURSION = 2;
-    // Scale at which black hole influence extends past the effect.
+    // Scales shared with singularity.shader. Keep in sync with the shader
+    // constants of the same names.
     constexpr float INFLUENCE_RADIUS_SCALE = 13.0f;
+    constexpr float WORMHOLE_INFLUENCE_RADIUS_SCALE = 4.0f;
+    constexpr float BLACK_HOLE_CORE_RADIUS_SCALE = 0.2f;
+    constexpr float WORMHOLE_CORE_RADIUS_SCALE = 0.5f;
+    constexpr float PORTAL_RADIUS_SCALE = 0.93f;
+
+    // Per-viewport target banks, portal cache, and in-flight pass state.
+    struct Context;
+    Context* createContext();
+    void destroyContext(Context* context);
+    void beginViewportFrame(Context& context, glm::ivec2 viewport_size);
+    void endViewportFrame(Context& context);
+    void releaseContextResources(Context& context);
 
     struct ViewInfo
     {
@@ -79,14 +92,15 @@ namespace SingularityRenderPass
     // when the caller should render directly instead. When
     // destination_portal_slot is set, write the composite to that portal target
     // bank entry instead of the main render target.
-    bool beginPass(sp::RenderTarget& target,
+    bool beginPass(Context& context, sp::RenderTarget& target,
         const std::vector<VisibleSingularity>& singularities, const ViewInfo& view,
         int view_depth = 0, int destination_portal_slot = -1);
     // Composite the offscreen target into the current render target through
-    // the lensing shader, then restore the caller's viewport.
-    void finishPass();
+    // the lensing shader. Returns false if compositing failed.
+    bool finishPass();
     bool isPassActive();
-    void setPassObliqueProjection(const glm::mat4& inverse_clip_projection);
+    void setPassDepthInfo(float far_plane, const glm::mat4& inverse_clip_projection,
+        bool oblique_clipped);
 
     // Render transparent overlays (engine thrusters, particles) into a
     // separate target so the singularity shader can composite them on top of
@@ -97,11 +111,17 @@ namespace SingularityRenderPass
     // Offscreen targets used for wormholes' target-coordinate views.
     // Portal views at each recursion depth are rendered before the pass that
     // samples them. Depth is the portal recursion level (1..max_portal_recursion).
-    void resetPortalViews(int depth);
-    void resetPortalView(int depth, int slot);
-    bool beginPortalView(sp::RenderTarget& target, int depth, int slot, const ViewInfo& view);
-    void endPortalView(sp::RenderTarget& target, int depth, int slot);
+    void resetPortalViews(Context& context, int depth);
+    void resetPortalView(Context& context, int depth, int slot);
+    bool beginPortalView(Context& context, sp::RenderTarget& target, int depth, int slot,
+        const ViewInfo& view);
+    void endPortalView(int depth, int slot);
+    void markPortalUsed(Context& context, int depth, int slot);
+    bool isPortalReady(Context& context, int depth, int slot);
 
     bool isSuppressed(sp::ecs::Entity entity);
+    // True when a world-space point (e.g. a nebula cloud billboard) lies
+    // between the active camera and any visible singularity.
+    bool isInFrontOfSingularity(const glm::vec3& position);
     void shutdown();
 }

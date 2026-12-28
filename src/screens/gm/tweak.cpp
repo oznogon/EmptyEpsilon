@@ -7008,8 +7008,8 @@ GuiEntityTweak::GuiEntityTweak(GuiContainer* owner)
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Atmosphere color:"), PlanetRender, atmosphere_color);
     ADD_BOOL_TWEAK(tr("tweak-text", "Planetary ring"), PlanetRender, ring);
     ADD_VEC3_COLOR_TWEAK(tr("tweak-text", "Ring color:"), PlanetRender, ring_color);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring relative radius:"), PlanetRender, ring_relative_radius);
-    ADD_NUM_TEXT_TWEAK(tr("tweak-text", "Ring width:"), PlanetRender, ring_width);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring relative radius:"), PlanetRender, getRingRelativeRadius, setRingRelativeRadius);
+    ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring width:"), PlanetRender, getRingWidth, setRingWidth);
     ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band frequency:"), PlanetRender, getRingBandFrequency, setRingBandFrequency);
     ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring band contrast:"), PlanetRender, getRingBandContrast, setRingBandContrast);
     ADD_NUM_TEXT_TWEAK_GS(tr("tweak-text", "Ring gaps:"), PlanetRender, getRingGaps, setRingGaps);

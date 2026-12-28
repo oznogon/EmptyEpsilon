@@ -1,5 +1,8 @@
 #pragma once
 
+#include <algorithm>
+#include <cstdint>
+#include <cstring>
 #include <memory>
 #include <random>
 
@@ -10,6 +13,22 @@
 #include "nebulaVolumeRenderer.h"
 
 struct SDL_GPUBuffer;
+
+namespace rendering_sanitize
+{
+    inline bool is_finite(float value)
+    {
+        uint32_t bits = 0;
+        std::memcpy(&bits, &value, sizeof(bits));
+        return (bits & 0x7f800000u) != 0x7f800000u;
+    }
+    inline float finite(float value, float fallback) { return is_finite(value) ? value : fallback; }
+    inline float range(float value, float min_value, float max_value, float fallback)
+    {
+        value = finite(value, fallback);
+        return std::clamp(value, min_value, max_value);
+    }
+}
 
 struct MeshRef
 {
@@ -97,6 +116,25 @@ public:
     float glow_strength = 1.0f;
     // Animation rate for the accretion disk streaks and wormhole swirl.
     float spin_speed = 1.0f;
+
+    float getRadius() const { return radius; }
+    void setRadius(float value) { radius = rendering_sanitize::range(value, 0.0f, 1000000.0f, radius); }
+    float getRingInnerScale() const { return ring_inner_scale; }
+    void setRingInnerScale(float value) { ring_inner_scale = rendering_sanitize::range(value, 0.05f, 100.0f, ring_inner_scale); }
+    float getRingOuterScale() const { return ring_outer_scale; }
+    void setRingOuterScale(float value)
+    {
+        value = rendering_sanitize::range(value, 0.05f, 100.0f, ring_outer_scale);
+        ring_outer_scale = std::max(value, ring_inner_scale + 0.05f);
+    }
+    float getLensingStrength() const { return lensing_strength; }
+    void setLensingStrength(float value) { lensing_strength = rendering_sanitize::range(value, 0.0f, 100.0f, lensing_strength); }
+    float getBrightness() const { return brightness; }
+    void setBrightness(float value) { brightness = rendering_sanitize::range(value, 0.0f, 100.0f, brightness); }
+    float getGlowStrength() const { return glow_strength; }
+    void setGlowStrength(float value) { glow_strength = rendering_sanitize::range(value, 0.0f, 100.0f, glow_strength); }
+    float getSpinSpeed() const { return spin_speed; }
+    void setSpinSpeed(float value) { spin_speed = rendering_sanitize::range(value, -100.0f, 100.0f, spin_speed); }
 };
 
 class Zone;
@@ -209,21 +247,43 @@ public:
     // Returns the ring radius, relative to planet radius.
     float getRingRelativeRadius() const { return ring_relative_radius; }
     // Sets the ring radius, relative to planet radius. 1.0 = the planet's radius.
-    void getRingRelativeRadius(float value) { ring_relative_radius = std::max(1.0f, value); }
+    void setRingRelativeRadius(float value)
+    {
+        ring_relative_radius = rendering_sanitize::range(value, 1.0f, 100.0f, ring_relative_radius);
+    }
+    // Returns the ring width in world units.
+    float getRingWidth() const { return ring_width; }
+    // Sets the ring width in world units.
+    void setRingWidth(float value)
+    {
+        ring_width = rendering_sanitize::range(value, 0.0f, 1000000.0f, ring_width);
+    }
     // Returns the frequency of gaps between ring bands in the generated radial texture (0-1).
     float getRingBandFrequency() const { return ring_band_frequency; }
     // Sets the frequency of gaps between ring bands in the generated radial texture (0-1).
-    void setRingBandFrequency(float value) { ring_band_frequency = std::clamp(value, 0.0f, 1.0f); }
+    void setRingBandFrequency(float value)
+    {
+        ring_band_frequency = rendering_sanitize::range(value, 0.0f, 1.0f, ring_band_frequency);
+    }
     // Returns the contrast of ring bands in the generated radial texture (0-1).
     float getRingBandContrast() const { return ring_band_contrast; }
     // Sets the contrast of ring bands in the generated radial texture (0-1).
-    void setRingBandContrast(float value) { ring_band_contrast = std::clamp(value, 0.0f, 1.0f); }
+    void setRingBandContrast(float value)
+    {
+        ring_band_contrast = rendering_sanitize::range(value, 0.0f, 1.0f, ring_band_contrast);
+    }
     // Returns the frequency of gaps between ring bands in the generated radial texture (0-1).
     float getRingGaps() const { return ring_gaps; }
     // Sets the frequency of gaps between ring bands in the generated radial texture (0-1).
-    void setRingGaps(float value) { ring_gaps = std::clamp(value, 0.0f, 1.0f); }
+    void setRingGaps(float value)
+    {
+        ring_gaps = rendering_sanitize::range(value, 0.0f, 1.0f, ring_gaps);
+    }
     // Returns the opacity of the ring band's generated radial texture (0-1).
     float getRingOpacity() const { return ring_opacity; }
     // Sets the opacity of the ring band's generated radial texture (0-1).
-    void setRingOpacity(float value) { ring_opacity = std::clamp(value, 0.0f, 1.0f); }
+    void setRingOpacity(float value)
+    {
+        ring_opacity = rendering_sanitize::range(value, 0.0f, 1.0f, ring_opacity);
+    }
 };

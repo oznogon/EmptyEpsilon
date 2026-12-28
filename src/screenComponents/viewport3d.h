@@ -9,6 +9,7 @@
 #include <glm/vec4.hpp>
 
 #include <algorithm>
+#include <cstdint>
 #include <vector>
 
 struct SDL_GPUBuffer;
@@ -21,6 +22,7 @@ class GuiViewport3D : public GuiElement
 
     glm::mat4 projection_matrix;
     glm::mat4 view_matrix;
+    SingularityRenderPass::Context* singularity_context = nullptr;
 
     float base_fov; // set by main_screen_camera_fov preference on init
     float fov_modifier = 0.0f;
@@ -52,6 +54,7 @@ public:
     float camera_roll = 0.0f;
 
     GuiViewport3D(GuiContainer* owner, string id);
+    virtual ~GuiViewport3D();
 
     virtual void onDraw(sp::RenderTarget& target) override;
 
@@ -105,6 +108,47 @@ private:
         glm::vec3 normal{1.0f, 0.0f, 0.0f};
         bool active = false;
     };
+
+    struct PortalCacheKey
+    {
+        glm::vec3 camera_position{0.0f};
+        glm::vec3 camera_right{0.0f};
+        glm::vec3 camera_up{0.0f};
+        glm::vec3 camera_forward{0.0f};
+        float tan_half_fov = 0.0f;
+        float aspect = 0.0f;
+        float near_plane = 0.0f;
+        glm::ivec2 viewport_size{0};
+        glm::vec2 target_position{0.0f};
+        float radius = 0.0f;
+
+        bool operator==(const PortalCacheKey& other) const
+        {
+            return camera_position == other.camera_position
+                && camera_right == other.camera_right
+                && camera_up == other.camera_up
+                && camera_forward == other.camera_forward
+                && tan_half_fov == other.tan_half_fov
+                && aspect == other.aspect
+                && near_plane == other.near_plane
+                && viewport_size == other.viewport_size
+                && target_position == other.target_position
+                && radius == other.radius;
+        }
+    };
+
+    struct TopPortalSlot
+    {
+        sp::ecs::Entity entity;
+        bool has_image = false;
+        bool key_valid = false;
+        PortalCacheKey key;
+        uint64_t last_refresh = 0;
+    };
+
+    TopPortalSlot portal_slots[SingularityRenderPass::MAX_PORTAL_VIEWS];
+    uint64_t portal_cache_frame = 0;
+    glm::ivec2 last_viewport_pixel_size{0};
 
     SceneAtmosphere computeSceneAtmosphere(const glm::vec3& view_camera_position);
     std::vector<SingularityRenderPass::VisibleSingularity> prepareSingularityView(

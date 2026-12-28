@@ -251,7 +251,7 @@ namespace Gpu3D
         SDL_GPUTexture* texture, SDL_GPUSampler* sampler, bool glitch,
         float value0, float value1);
     // Fullscreen quad with an arbitrary sampler set and fragment uniform block.
-    void drawPostQuadCustom(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
+    bool drawPostQuadCustom(SDL_GPUDevice* device, const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* const* textures, SDL_GPUSampler* const* samplers,
         unsigned int texture_count, const void* fragment_uniforms,
         unsigned int fragment_uniform_size, Blend blend, DepthWrite depth_write);

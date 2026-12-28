@@ -224,7 +224,7 @@ function __spawnPlanet()
         :setPlanetRingWidth(random(500, 1500))
         :setPlanetRingBandFrequency(random(0.2, 0.6))
         :setPlanetRingBandContrast(random(0.2, 1.0))
-        :setPlanetRingBandContrast(random(0.2, 1.0))
+        :setPlanetRingGaps(random(0.2, 1.0))
         :setPlanetRingOpacity(random(0.6, 0.9))
 end
 

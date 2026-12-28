@@ -122,22 +122,32 @@ void GuiViewportMainScreen::onDraw(sp::RenderTarget& renderer)
 
         auto cameraPosition2D = transform->getPosition() + vec2FromAngle(target_camera_yaw) * -camera_ship_distance;
         glm::vec3 targetCameraPosition(cameraPosition2D.x, cameraPosition2D.y, camera_ship_height);
+        constexpr float camera_snap_distance = 2000.0f;
+        const bool target_jumped = has_last_camera_target
+            && glm::length2(last_camera_target - targetCameraPosition)
+                > camera_snap_distance * camera_snap_distance;
+        const bool first_frame_jump = !has_last_camera_target
+            && glm::length2(camera_position - targetCameraPosition)
+                > camera_snap_distance * camera_snap_distance;
+        last_camera_target = targetCameraPosition;
+        has_last_camera_target = true;
 
         if (first_person)
         {
             camera_position = targetCameraPosition;
             camera_yaw = target_camera_yaw;
         }
+        else if (target_jumped || first_frame_jump)
+        {
+            // Snap only when the camera target itself jumps (teleport,
+            // scripted ship move, or initial placement), not when ordinary
+            // movement or camera-lag smoothing changes the distance.
+            camera_position = targetCameraPosition;
+            camera_yaw = target_camera_yaw;
+        }
         else
         {
-            // Snap instead of gliding when the ship teleports (for example via
-            // a wormhole), so the post-teleport view matches the portal face.
-            constexpr float camera_snap_distance = 2000.0f;
-            if (glm::length2(camera_position - targetCameraPosition)
-                > camera_snap_distance * camera_snap_distance)
-                camera_position = targetCameraPosition;
-            else
-                camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
+            camera_position = camera_position * 0.9f + targetCameraPosition * 0.1f;
             camera_yaw += angleDifference(camera_yaw, target_camera_yaw) * 0.1f;
         }
     }

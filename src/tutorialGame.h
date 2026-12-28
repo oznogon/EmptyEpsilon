@@ -30,6 +30,8 @@ class TutorialGame : public Updatable, public GuiCanvas
     float camera_yaw = 0.0f;
     float camera_pitch = 0.0f;
     float camera_roll = 0.0f;
+    glm::vec3 last_camera_target{0.0f};
+    bool has_last_camera_target = false;
 public:
     sp::script::Callback _onNext;
 

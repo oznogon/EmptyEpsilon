@@ -94,7 +94,11 @@ void main()
     vec4 specular = spec_tex * 0.0;
 #endif
 
-    o_color = ((base - illumination) * intensity) + specular + illumination;
+    // Lighting must not alter material coverage/alpha; otherwise dark shaded
+    // pixels lose opacity when meshes are composited through an offscreen
+    // target (for example, the singularity pass).
+    o_color.rgb = ((base.rgb - illumination.rgb) * intensity) + specular.rgb + illumination.rgb;
+    o_color.a = base.a;
 
     if (u_fogDistance > 0.0)
     {

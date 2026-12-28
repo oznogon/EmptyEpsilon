@@ -27,6 +27,8 @@ layout(set = 2, binding = 6) uniform sampler2D u_overlayColor;
 layout(set = 2, binding = 7) uniform samplerCube u_skyboxGlobal;
 layout(set = 2, binding = 8) uniform samplerCube u_skyboxLocal;
 
+// Cross-reference SingularityRenderPass::MAX_SINGULARITIES and
+// sp::gpu::max_singularities.
 const int MAX_SINGULARITIES = 8;
 
 layout(set = 3, binding = 0) uniform FragUBO
@@ -35,13 +37,13 @@ layout(set = 3, binding = 0) uniform FragUBO
     vec4 u_cameraRight; // xyz right, w tan(half fov)
     vec4 u_cameraUp; // xyz up, w aspect
     vec4 u_cameraForward; // xyz forward, w near plane
-    vec4 u_depthParams; // x far plane, y reversed depth, zw viewport pixels
-    vec4 u_counts; // x singularity count, y overlay present
-    vec4 u_backgroundParams; // x skybox blend, y has skybox, z oblique clip
+    vec4 u_depthParams; // x effective far plane, y reversed depth, zw reserved
+    vec4 u_counts; // x singularity count, y overlay present, zw nested portal blur
+    vec4 u_backgroundParams; // x skybox blend, y has skybox, z oblique clip, w reserved
     mat4 u_inverseClipProjection;
     vec4 u_positionRadius[MAX_SINGULARITIES]; // xyz world position, w radius
     vec4 u_params[MAX_SINGULARITIES]; // x type, y lensing, zw ring inner/outer
-    vec4 u_params2[MAX_SINGULARITIES]; // x brightness, y glow, z spin speed
+    vec4 u_params2[MAX_SINGULARITIES]; // x brightness, y glow, z spin speed, w portal slot
 };
 
 layout(location = 0) in vec2 v_texcoords;
@@ -49,6 +51,7 @@ layout(location = 0) out vec4 o_color;
 
 const float LIGHT_SPEED = 0.2;
 const float BLACK_HOLE_STEP = 0.05;
+// Cross-reference cpp constants in singularityRenderer.h.
 const float BLACK_HOLE_INFLUENCE_SCALE = 13.0;
 const float WORMHOLE_INFLUENCE_SCALE = 4.0;
 const float BLACK_HOLE_HORIZON_SCALE = 0.93;
@@ -631,13 +634,21 @@ void main()
             dot(lensed_dir, u_cameraUp.xyz) / (safe_forward * tan_half_fov));
         float edge = min(min(ndc.x + 1.0, 1.0 - ndc.x),
             min(ndc.y + 1.0, 1.0 - ndc.y));
-        float scene_weight = smoothstep(0.0, 0.25, edge)
+        // Keep full scene color for directions still inside the viewport,
+        // including its edges. Only blend to the skybox once the lensed
+        // direction leaves the view (or points behind the camera), so
+        // translucent scene content such as nebula edges does not fade out.
+        float scene_weight = smoothstep(-0.02, 0.0, edge)
             * smoothstep(0.02, 0.25, forward);
         vec4 scene_color = texture(u_sceneColor,
-            clamp(projectDirectionToUv(lensed_dir), vec2(0.001), vec2(0.999)));
-        vec4 fallback_color = u_backgroundParams.y > 0.5
-            ? sampleSkybox(lensed_dir) : original;
-        color = mix(fallback_color, scene_color, clamp(scene_weight, 0.0, 1.0));
+            clamp(projectDirectionToUv(lensed_dir), vec2(0.0), vec2(1.0)));
+        color = scene_color;
+        if (scene_weight < 0.9999)
+        {
+            vec4 fallback_color = u_backgroundParams.y > 0.5
+                ? sampleSkybox(lensed_dir) : original;
+            color = mix(fallback_color, scene_color, clamp(scene_weight, 0.0, 1.0));
+        }
     }
 
     for (int a = 0; a < MAX_SINGULARITIES; a++)
@@ -647,12 +658,13 @@ void main()
         if (layer_alpha[a] > 0.5)
         {
             color.rgb = mix(color.rgb, layer_color[a], layer_alpha[a]);
-            color.a = max(color.a, layer_alpha[a]);
+            color.a = color.a * (1.0 - layer_alpha[a]) + layer_alpha[a];
         }
         else
         {
+            // Additive emission must not make a transparent viewport occlude
+            // whatever is behind it.
             color.rgb += layer_color[a];
-            color.a = max(color.a, 0.75);
         }
     }
 
@@ -661,7 +673,7 @@ void main()
         vec4 overlay = texture(u_overlayColor, uv);
         float overlay_alpha = clamp(overlay.a, 0.0, 1.0);
         color.rgb = color.rgb * (1.0 - overlay_alpha) + overlay.rgb;
-        color.a = max(color.a, overlay.a);
+        color.a = color.a * (1.0 - overlay_alpha) + overlay_alpha;
     }
 
     o_color = color;

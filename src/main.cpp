@@ -48,6 +48,7 @@
 #include "gpuShaderRegistry.h"
 #include "gpuRender3D.h"
 #include "singularityRenderer.h"
+#include "systems/planet.h"
 #include <graphics/gpuContext.h>
 
 // Global 3D camera properties.
@@ -398,6 +399,7 @@ int main(int argc, char** argv)
     if (sp::gpu::isAvailable())
     {
         SingularityRenderPass::shutdown();
+        shutdownPlanetRenderer();
         GpuShaderRegistry::shutdown(sp::gpu::getDevice());
         Gpu3D::releaseAll(sp::gpu::getDevice());
     }

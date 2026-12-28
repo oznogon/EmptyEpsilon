@@ -936,7 +936,7 @@ namespace Gpu3D
         bindBuffersAndDraw(pass, vbos, 1, post_index_buffer, 6, 4);
     }
 
-    void drawPostQuadCustom(
+    bool drawPostQuadCustom(
         SDL_GPUDevice* device,
         const sp::gpu::ShaderStages* stages,
         SDL_GPUTexture* const* textures,
@@ -955,7 +955,7 @@ namespace Gpu3D
         if (!device || !pass || !commands || !stages || !textures || !samplers
             || texture_count == 0 || texture_count > 16
             || !fragment_uniforms || fragment_uniform_size == 0)
-            return;
+            return false;
 
         // Draw a big quad.
         struct PostVert { glm::vec2 position; glm::vec2 uv; };
@@ -975,7 +975,7 @@ namespace Gpu3D
             post_index_buffer = createStaticBuffer(device, indices, sizeof(indices), true);
 
         // If we don't have buffers to process, don't bother.
-        if (!post_vertex_buffer || !post_index_buffer) return;
+        if (!post_vertex_buffer || !post_index_buffer) return false;
 
         SDL_GPUGraphicsPipeline* pipeline = getPipeline(
             device, stages, &postLayout(), blend, depth_write, DepthTest::Off,
@@ -983,7 +983,7 @@ namespace Gpu3D
         );
 
         // If we still don't have a pipeline, don't bother.
-        if (!pipeline) return;
+        if (!pipeline) return false;
 
         // Install the quad into the pass.
         SDL_BindGPUGraphicsPipeline(pass, pipeline);
@@ -1000,6 +1000,7 @@ namespace Gpu3D
         SDL_GPUBufferBinding ib{post_index_buffer, 0};
         SDL_BindGPUIndexBuffer(pass, &ib, SDL_GPU_INDEXELEMENTSIZE_16BIT);
         SDL_DrawGPUIndexedPrimitives(pass, 6, 1, 0, 0, 0);
+        return true;
     }
 
     bool ensureSplitBuffers(SDL_GPUDevice* device, DynamicSplitDraw& buffers,

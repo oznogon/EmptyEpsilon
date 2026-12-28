@@ -16,15 +16,17 @@ void EngineThrusterRenderSystem::update(float delta)
     (void)delta;
 }
 
-static void renderEngineThruster(sp::ecs::Entity e, sp::Transform& transform, EngineEmitter& ee)
+static void renderEngineThruster(sp::ecs::Entity e, sp::Transform& transform, EngineEmitter& ee,
+    ImpulseEngine* impulse_override = nullptr,
+    MeshRenderComponent* mrc_override = nullptr)
 {
     // Don't bother if the engine effect isn't enabled.
     if (!EngineThrusterEffect::isActive()) return;
 
     // Don't bother if the impuluse engine doesn't exist or mesh rendering isn't
     // occuring.
-    const auto impulse = e.getComponent<ImpulseEngine>();
-    const auto mrc = e.getComponent<MeshRenderComponent>();
+    const auto impulse = impulse_override ? impulse_override : e.getComponent<ImpulseEngine>();
+    const auto mrc = mrc_override ? mrc_override : e.getComponent<MeshRenderComponent>();
     if (!impulse || !mrc || ee.emitters.empty()) return;
 
     // Don't bother if the impulse engine isn't engaged.
@@ -74,6 +76,7 @@ void renderEngineThrusterOverlay()
 {
     if (!EngineThrusterEffect::isActive()) return;
 
-    for (auto [entity, ee, transform] : sp::ecs::Query<EngineEmitter, sp::Transform>())
-        renderEngineThruster(entity, transform, ee);
+    for (auto [entity, ee, transform, impulse, mrc] :
+        sp::ecs::Query<EngineEmitter, sp::Transform, ImpulseEngine, MeshRenderComponent>())
+        renderEngineThruster(entity, transform, ee, &impulse, &mrc);
 }

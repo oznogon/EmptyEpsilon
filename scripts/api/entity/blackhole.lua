@@ -27,10 +27,16 @@ local blackHolePrefab = Prefab("BlackHole", SpaceObjectPrefab, {
         billboard_render = {
             texture = "blackHole3d.png",
             size = 5000,
+            face_camera = false,
         },
         singularity_render = {
             type = "blackhole",
             radius = 5000,
+            lensing_strength = 0.33,
+            ring_inner_scale = 1.15,
+            ring_outer_scale = 2.50,
+            brightness = 0.50,
+            glow_strength = 3.00,
         },
     },
 })
