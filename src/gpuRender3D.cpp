@@ -884,7 +884,7 @@ namespace Gpu3D
             if (buffer)
             {
                 if (capacity >= needed) return true;
-                SDL_ReleaseGPUBuffer(device, buffer)
+                SDL_ReleaseGPUBuffer(device, buffer);
             };
             buffer = nullptr;
             capacity = 0;
