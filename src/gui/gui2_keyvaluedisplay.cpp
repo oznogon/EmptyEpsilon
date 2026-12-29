@@ -33,6 +33,13 @@ void GuiKeyValueDisplay::onDraw(sp::RenderTarget& renderer)
                 sp::RenderTarget::StretchedRotation::Rotate0
             );
         }
+        const float icon_space = icon_texture != "" ? rect.size.y : 0.0f;
+        sp::Rect text_rect(
+            rect.position.x + icon_space,
+            rect.position.y,
+            std::max(0.0f, rect.size.x - icon_space),
+            rect.size.y
+        );
         sp::Rect key_rect(
             rect.position.x,
             rect.position.y,
@@ -45,8 +52,21 @@ void GuiKeyValueDisplay::onDraw(sp::RenderTarget& renderer)
             rect.size.x * (1.0f - div_distance) - div_size,
             rect.size.y
         );
-        key_rect = gui_text_fit::constrainToMiddleSegment(key_rect, rect, corner_size, false);
-        value_rect = gui_text_fit::constrainToMiddleSegment(value_rect, rect, corner_size, false);
+
+        // Constrain a text rect's size if necessary.
+        auto constrain = [&](sp::Rect candidate)
+        {
+            candidate = gui_text_fit::constrainToMiddleSegment(candidate, rect, corner_size, false);
+            const float left = std::max(candidate.position.x, text_rect.position.x);
+            const float right = std::min(candidate.position.x + candidate.size.x, text_rect.position.x + text_rect.size.x);
+            candidate.position.x = left;
+            candidate.size.x = std::max(0.0f, right - left);
+
+            return candidate;
+        };
+
+        key_rect = constrain(key_rect);
+        value_rect = constrain(value_rect);
         sp::Font* key_font = key.font ? key.font : sp::RenderTarget::getDefaultFont();
         sp::Font* value_font = value.font ? value.font : sp::RenderTarget::getDefaultFont();
         const string key_text = gui_text_fit::truncateToWidth(key_font, this->key, text_size, key_rect.size.x);
