@@ -354,8 +354,8 @@ namespace SingularityRenderPass
         std::vector<VisibleSingularity> result;
         if (!enabled
             || view.viewport_size.x <= 0 || view.viewport_size.y <= 0
-            || !rendering_sanitize::is_finite(view.tan_half_fov) || view.tan_half_fov <= 0.0f
-            || !rendering_sanitize::is_finite(view.aspect) || view.aspect <= 0.0f
+            || !std::isfinite(view.tan_half_fov) || view.tan_half_fov <= 0.0f
+            || !std::isfinite(view.aspect) || view.aspect <= 0.0f
         ) return result;
 
         const glm::vec2 viewport_size(view.viewport_size);
