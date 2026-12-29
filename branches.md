@@ -289,6 +289,11 @@ fork-expand-hardware-integration 20261221 -- supplants system-status-blinkenligh
 fix-aicontroller-type 20261222 -- mostly already addressed, adapt to refactored tweaks
 
 3053-planet-generation 20261223
-reverse-z-32-bit-depth-buffer 20261223 -- guess what, the branch name is what you _can't_ do on macOS. increase near plane distance instead
+reverse-z-32-bit-depth-buffer 20261223 -- guess what, the branch name is what you _can't_ do on macOS/Metal. increase near plane distance instead
 
-oz-fork-volumetric-nebula 20261225
+oz-fork-volumetric-nebula 20261225 -- cloud distribution only, raymarching crashes WebGPU
+
+oz-fork-singularityrenderer 20261227
+dj803:drowa/scen-57 20261227 -- patrol_fleet cap only
+
+oz-fork-singularityrenderer 20261228 -- WebGPU fixes
