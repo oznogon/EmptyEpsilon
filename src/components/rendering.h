@@ -1,8 +1,8 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
-#include <cstring>
 #include <memory>
 #include <random>
 
@@ -16,13 +16,7 @@ struct SDL_GPUBuffer;
 
 namespace rendering_sanitize
 {
-    inline bool is_finite(float value)
-    {
-        uint32_t bits = 0;
-        std::memcpy(&bits, &value, sizeof(bits));
-        return (bits & 0x7f800000u) != 0x7f800000u;
-    }
-    inline float finite(float value, float fallback) { return is_finite(value) ? value : fallback; }
+    inline float finite(float value, float fallback) { return std::isfinite(value) ? value : fallback; }
     inline float range(float value, float min_value, float max_value, float fallback)
     {
         value = finite(value, fallback);
@@ -86,7 +80,8 @@ class BillboardRenderer
 public:
     string texture;
     float size = 512.0f;
-    // Face the camera position when true, or align with the camera forward vector when false.
+    // Face the camera position when true, or align with the camera forward
+    // vector when false.
     bool face_camera = true;
 };
 

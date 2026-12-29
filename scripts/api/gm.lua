@@ -341,7 +341,9 @@ function getEntityExportString(entity)
         and entity.components.billboard_render
         and entity.components.gravity.damage
     then
-        return "BlackHole()" .. __exportBasics(entity)
+        return "BlackHole()"
+            .. __exportBasics(entity)
+            .. __exportSingularityRenderer(entity)
     end
     -- WormHole has gravity with damage=false and a Teleporter component
     if
@@ -1039,6 +1041,116 @@ function __exportPlanet(entity)
     return extras
 end
 
+local singularity_render_defaults = {
+    type = "blackhole",
+    radius = 5000.0,
+    ring_inner_scale = 1.45,
+    ring_outer_scale = 5.0,
+    lensing_strength = 1.0,
+    brightness = 1.0,
+    glow_strength = 1.0,
+    spin_speed = 1.0,
+}
+
+local function singularityRenderDefaults(entity)
+    local defaults = {}
+    for key, value in pairs(singularity_render_defaults) do
+        defaults[key] = value
+    end
+    local prefab_name = entity:getPrefabName()
+    local prefab = prefab_name and Prefab.registry[prefab_name]
+    if prefab then
+        for _, level in ipairs(prefab:getChain()) do
+            local sr = level.components and level.components.singularity_render
+            if sr then
+                for key, value in pairs(sr) do
+                    defaults[key] = value
+                end
+            end
+        end
+    end
+    return defaults
+end
+
+function __exportSingularityRenderer(entity)
+    local extras = ""
+    local sr = entity.components.singularity_render
+    if not sr then return extras end
+
+    local defaults = singularityRenderDefaults(entity)
+    if sr.type and sr.type ~= defaults.type then
+        extras = extras
+            .. ":setSingularityType('"
+            .. tostring(sr.type)
+            .. "')"
+    end
+    if sr.radius and math.abs(sr.radius - defaults.radius) > 0.5 then
+        extras = extras
+            .. string.format(":setSingularityRadius(%.0f)", sr.radius)
+    end
+    if
+        sr.ring_inner_scale
+        and math.abs(sr.ring_inner_scale - defaults.ring_inner_scale) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularityRingInnerScale(%.2f)",
+                sr.ring_inner_scale
+            )
+    end
+    if
+        sr.ring_outer_scale
+        and math.abs(sr.ring_outer_scale - defaults.ring_outer_scale) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularityRingOuterScale(%.2f)",
+                sr.ring_outer_scale
+            )
+    end
+    if
+        sr.lensing_strength
+        and math.abs(sr.lensing_strength - defaults.lensing_strength) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularityLensingStrength(%.2f)",
+                sr.lensing_strength
+            )
+    end
+    if
+        sr.brightness
+        and math.abs(sr.brightness - defaults.brightness) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularityBrightness(%.2f)",
+                sr.brightness
+            )
+    end
+    if
+        sr.glow_strength
+        and math.abs(sr.glow_strength - defaults.glow_strength) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularityGlowStrength(%.2f)",
+                sr.glow_strength
+            )
+    end
+    if
+        sr.spin_speed
+        and math.abs(sr.spin_speed - defaults.spin_speed) > 0.005
+    then
+        extras = extras
+            .. string.format(
+                ":setSingularitySpinSpeed(%.2f)",
+                sr.spin_speed
+            )
+    end
+    return extras
+end
+
 function __exportWormHole(entity)
     local extras = __exportBasics(entity)
     local t = entity.components.teleporter
@@ -1049,6 +1161,7 @@ function __exportWormHole(entity)
                 .. string.format(":setTargetPosition(%.0f, %.0f)", tx, ty)
         end
     end
+    extras = extras .. __exportSingularityRenderer(entity)
     return extras
 end
 
