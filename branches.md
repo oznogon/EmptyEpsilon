@@ -293,7 +293,8 @@ reverse-z-32-bit-depth-buffer 20261223 -- guess what, the branch name is what yo
 
 oz-fork-volumetric-nebula 20261225 -- cloud distribution only, raymarching crashes WebGPU
 
-oz-fork-singularityrenderer 20261227
+oz-fork-singularityrenderer 20261227 -- major changes to rendering, incl. offscreen texture post-processing
 dj803:drowa/scen-57 20261227 -- patrol_fleet cap only
 
 oz-fork-singularityrenderer 20261228 -- WebGPU fixes
+gui-textfit 20261228 -- adapted from fork version to upstream PR
