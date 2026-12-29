@@ -443,6 +443,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_element.cpp
     src/gui/gui2_blinkenlight.cpp
     src/gui/gui2_keyvaluedisplay.cpp
+    src/gui/gui2_textfit.cpp
     src/gui/gui2_listbox.cpp
     src/gui/gui2_scrollbar.cpp
     src/gui/gui2_container.cpp
@@ -467,6 +468,7 @@ set(GUI_LIB_SOURCES
     src/gui/gui2_entrylist.h
     src/gui/gui2_image.h
     src/gui/gui2_keyvaluedisplay.h
+    src/gui/gui2_textfit.h
     src/gui/gui2_label.h
     src/gui/gui2_listbox.h
     src/gui/gui2_overlay.h

@@ -373,9 +373,11 @@ Mesh* Mesh::getMesh(const string& filename)
                         parsing_ok = false;
                     }
                 }
-                else LOG(Error, "[mesh] Ignored: ", line);
+                else if (parts[0] == "g" || parts[0] == "o" || parts[0] == "s" || parts[0] == "mtllib" || parts[0] == "usemtl")
+                    LOG(Debug, "[mesh] OBJ grouping part ignored: ", line);
+                else LOG(Error, "[mesh] OBJ unrecognized part ignored: ", line);
             }
-        } while(parsing_ok && stream->tell() < stream->getSize());
+        } while (parsing_ok && stream->tell() < stream->getSize());
 
         if (parsing_ok)
         {

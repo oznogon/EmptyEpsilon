@@ -1,4 +1,5 @@
 #include "gui2_keyvaluedisplay.h"
+#include "gui2_textfit.h"
 #include "textureManager.h"
 #include "theme.h"
 
@@ -18,6 +19,7 @@ void GuiKeyValueDisplay::onDraw(sp::RenderTarget& renderer)
     const auto& value = value_style->get(getState());
 
     const float div_size = 5.0f;
+    const float corner_size = is_background_visible ? 8.0f : 0.0f;
 
     if (rect.size.x >= rect.size.y)
     {
@@ -31,30 +33,58 @@ void GuiKeyValueDisplay::onDraw(sp::RenderTarget& renderer)
                 sp::RenderTarget::StretchedRotation::Rotate0
             );
         }
+        const float icon_space = icon_texture != "" ? rect.size.y : 0.0f;
+        sp::Rect text_rect(
+            rect.position.x + icon_space,
+            rect.position.y,
+            std::max(0.0f, rect.size.x - icon_space),
+            rect.size.y
+        );
+        sp::Rect key_rect(
+            rect.position.x,
+            rect.position.y,
+            rect.size.x * div_distance - div_size,
+            rect.size.y
+        );
+        sp::Rect value_rect(
+            rect.position.x + rect.size.x * div_distance + div_size,
+            rect.position.y,
+            rect.size.x * (1.0f - div_distance) - div_size,
+            rect.size.y
+        );
+
+        // Constrain a text rect's size if necessary.
+        auto constrain = [&](sp::Rect candidate)
+        {
+            candidate = gui_text_fit::constrainToMiddleSegment(candidate, rect, corner_size, false);
+            const float left = std::max(candidate.position.x, text_rect.position.x);
+            const float right = std::min(candidate.position.x + candidate.size.x, text_rect.position.x + text_rect.size.x);
+            candidate.position.x = left;
+            candidate.size.x = std::max(0.0f, right - left);
+
+            return candidate;
+        };
+
+        key_rect = constrain(key_rect);
+        value_rect = constrain(value_rect);
+        sp::Font* key_font = key.font ? key.font : sp::RenderTarget::getDefaultFont();
+        sp::Font* value_font = value.font ? value.font : sp::RenderTarget::getDefaultFont();
+        const string key_text = gui_text_fit::truncateToWidth(key_font, this->key, text_size, key_rect.size.x);
+        const string value_text = gui_text_fit::truncateToWidth(value_font, this->value, text_size, value_rect.size.x);
         renderer.drawText(
-            sp::Rect(
-                rect.position.x,
-                rect.position.y,
-                rect.size.x * div_distance - div_size,
-                rect.size.y
-            ),
-            this->key,
+            key_rect,
+            key_text,
             sp::Alignment::CenterRight,
             text_size,
-            key.font,
+            key_font,
             key_color
         );
         renderer.drawText(
-            sp::Rect(
-                rect.position.x + rect.size.x * div_distance + div_size,
-                rect.position.y,
-                rect.size.x * (1.0f - div_distance),
-                rect.size.y
-            ),
-            this->value,
+            value_rect,
+            value_text,
             sp::Alignment::CenterLeft,
             text_size,
-            value.font,
+            value_font,
             value_color
         );
         if (icon_texture != "")
@@ -82,31 +112,39 @@ void GuiKeyValueDisplay::onDraw(sp::RenderTarget& renderer)
                 sp::RenderTarget::StretchedRotation::Rotate270
             );
         }
+        sp::Rect key_rect(
+            rect.position.x,
+            rect.position.y + rect.size.y * (1.0f - div_distance) + div_size,
+            rect.size.x,
+            rect.size.y * div_distance - div_size
+        );
+        sp::Rect value_rect(
+            rect.position.x,
+            rect.position.y,
+            rect.size.x,
+            rect.size.y * (1.0f - div_distance) - div_size
+        );
+        key_rect = gui_text_fit::constrainToMiddleSegment(key_rect, rect, corner_size, true);
+        value_rect = gui_text_fit::constrainToMiddleSegment(value_rect, rect, corner_size, true);
+        sp::Font* key_font = key.font ? key.font : sp::RenderTarget::getDefaultFont();
+        sp::Font* value_font = value.font ? value.font : sp::RenderTarget::getDefaultFont();
+        const string key_text = gui_text_fit::truncateToWidth(key_font, this->key, text_size, key_rect.size.y);
+        const string value_text = gui_text_fit::truncateToWidth(value_font, this->value, text_size, value_rect.size.y);
         renderer.drawText(
-            sp::Rect(
-                rect.position.x,
-                rect.position.y + rect.size.y * (1.0f - div_distance) + div_size,
-                rect.size.x,
-                rect.size.y * div_distance - div_size
-            ),
-            this->key,
+            key_rect,
+            key_text,
             sp::Alignment::TopCenter,
             text_size,
-            key.font,
+            key_font,
             key_color,
             sp::Font::FlagVertical
         );
         renderer.drawText(
-            sp::Rect(
-                rect.position.x,
-                rect.position.y,
-                rect.size.x,
-                rect.size.y * (1.0f - div_distance) - div_size
-            ),
-            this->value,
+            value_rect,
+            value_text,
             sp::Alignment::BottomCenter,
             text_size,
-            value.font,
+            value_font,
             value_color,
             sp::Font::FlagVertical
         );

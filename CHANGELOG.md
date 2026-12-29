@@ -85,6 +85,7 @@
 - Auto-connect retry delay now increases by one second per failed attempt up to 10 seconds and resets after connecting
 - Orbit position and Spin rotation are now predicted locally on clients from replicated Orbit and Spin data, reducing network traffic and interpolation lag while still resynchronizing when an entity is moved outside of Orbit or Spin motion
 - Ship bank animation is now local client state in a non-replicated `MeshRenderAnimation` component, instead of being replicated on `MeshRenderComponent`. The bank angle tweak was removed from the GM MeshRender page
+- Key/value, button, label, and selector text resizes and/or truncates if the text contents overflow the boundaries
 - Dependency updates
   - New `oscpp` dependency (commit `a62fe76`) for `OSCDevice` Open Sound Control packet construction
   - Vendored SDL updated from 3.4.20 to 3.4.22
@@ -120,7 +121,9 @@
     - Float depth increased from 24 to 32 bits where supported, and if 32-bit is supported this also uses reversed-Z depth more accurate depth cutoffs at long range
     - World-rendering near plane increased from 1.0 to 10.0, to preserve 24-bit depth precision at long distances
   - Resizing the window on macOS should log an error about 0-sized windows or prevent a crash to desktop
-- Nebula cloud density now distributes more clouds throughout the nebula shape, instead of stacking more clouds on existing cloud locations
+- Nebula cloud density values greater than 1.0 now correctly distribute more clouds throughout the nebula shape, instead of stacking more clouds on existing cloud locations
+- Scenario fixes
+  - Shoreline: Patrol fleets of more than 7 ships no longer throw warnings and enforce a 7-ship cap (upstream 2938, dj803)
 
 ## [2026-11]
 
