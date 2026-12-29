@@ -1,4 +1,5 @@
 #include "gui2_label.h"
+#include "gui2_textfit.h"
 #include "theme.h"
 
 GuiLabel::GuiLabel(GuiContainer* owner, string id, string text, float text_size)
@@ -15,7 +16,26 @@ void GuiLabel::onDraw(sp::RenderTarget& renderer)
 
     if (background) renderer.drawStretchedHV(rect, 8.0f, back.texture, override_bg_color ? bg_color : back.color);
 
-    renderer.drawText(rect, text, text_alignment, text_size, front.font, text_color, font_flag);
+    sp::Font* font = front.font ? front.font : sp::RenderTarget::getDefaultFont();
+    sp::Rect text_rect = rect;
+    const bool is_vertical = (font_flag & sp::Font::FlagVertical) != 0;
+    if (background)
+        text_rect = gui_text_fit::constrainToMiddleSegment(text_rect, rect, 8.0f, is_vertical);
+
+    string draw_text = text;
+    float draw_size = text_size;
+    if (text.find('\n') < 0 && !(font_flag & sp::Font::FlagLineWrap)
+        && text_rect.size.x > 0.0f && text_rect.size.y > 0.0f)
+    {
+        const float max_width = is_vertical ? text_rect.size.y : text_rect.size.x;
+        const float max_height = is_vertical ? text_rect.size.x : text_rect.size.y;
+        const auto layout = gui_text_fit::layoutButtonText(font, text, text_size, max_width, max_height);
+        draw_text = layout.text;
+        draw_size = layout.text_size;
+    }
+
+    if (!draw_text.empty())
+        renderer.drawText(text_rect, draw_text, text_alignment, draw_size, font, text_color, font_flag);
 }
 
 GuiLabel* GuiLabel::setText(string text)

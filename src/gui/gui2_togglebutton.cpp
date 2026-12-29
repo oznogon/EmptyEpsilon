@@ -16,38 +16,7 @@ void GuiToggleButton::onDraw(sp::RenderTarget& renderer)
 {
     const auto& back = value ? back_on_style->get(getState()) : back_style->get(getState());
     const auto& front = value ? front_on_style->get(getState()) : front_style->get(getState());
-    const glm::u8vec4 front_color = color_set ? color : front.color;
-    const glm::u8vec4 icon_draw_color = icon_color_set ? icon_color : (front.icon_color_set ? front.icon_color : front_color);
-
-    renderer.drawStretched(rect, back.texture, back.color);
-    if (icon_name != "")
-    {
-        sp::Rect text_rect = rect;
-        sp::Alignment text_align = sp::Alignment::CenterLeft;
-        float icon_x;
-        switch(icon_alignment)
-        {
-        case sp::Alignment::Center:
-            icon_x = rect.position.x + rect.size.x * 0.5f;
-            text_rect = rect;
-            text_align = sp::Alignment::Center;
-            break;
-        case sp::Alignment::CenterLeft:
-        case sp::Alignment::TopLeft:
-        case sp::Alignment::BottomLeft:
-            icon_x = rect.position.x + rect.size.y * 0.5f;
-            text_rect.position.x = rect.position.x + rect.size.y;
-            break;
-        default:
-            icon_x = rect.position.x + rect.size.x - rect.size.y * 0.5f;
-            text_rect.size.x = rect.size.x - rect.size.y;
-            text_align = sp::Alignment::CenterRight;
-        }
-        renderer.drawRotatedSprite(icon_name, glm::vec2(icon_x, rect.position.y + rect.size.y * 0.5f), rect.size.y * icon_size, icon_rotation, icon_draw_color);
-        renderer.drawText(text_rect, text, text_align, text_size > 0 ? text_size : front.size, front.font, front_color);
-    }else{
-        renderer.drawText(rect, text, sp::Alignment::Center, text_size > 0 ? text_size : front.size, front.font, front_color);
-    }
+    drawButton(renderer, back, front);
 }
 
 bool GuiToggleButton::getValue() const

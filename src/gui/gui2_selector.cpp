@@ -1,4 +1,5 @@
 #include "gui2_selector.h"
+#include "gui2_textfit.h"
 #include "soundManager.h"
 #include "theme.h"
 
@@ -78,7 +79,12 @@ void GuiSelector::onDraw(sp::RenderTarget& renderer)
     // Fit selector text between the arrow buttons.
     sp::Rect text_rect(rect.position.x + rect.size.y * 0.5f, rect.position.y, rect.size.x - rect.size.y, rect.size.y);
     if (selection_index >= 0 && selection_index < static_cast<int>(entries.size()))
-        renderer.drawText(text_rect, entries[selection_index].name, sp::Alignment::Center, text_size, nullptr, front.color, sp::Font::FlagClip);
+    {
+        sp::Font* font = front.font ? front.font : sp::RenderTarget::getDefaultFont();
+        const auto layout = gui_text_fit::layoutButtonText(font, entries[selection_index].name, text_size, text_rect.size.x, text_rect.size.y);
+        if (!layout.text.empty())
+            renderer.drawText(text_rect, layout.text, sp::Alignment::Center, layout.text_size, font, front.color, sp::Font::FlagClip);
+    }
 
     // rect.position is already in screen space (scroll offset applied during
     // layout), so use it directly to position the popup.

@@ -1,6 +1,7 @@
 #include "soundManager.h"
 #include "theme.h"
 #include "gui2_button.h"
+#include "gui2_textfit.h"
 #include "preferenceManager.h"
 
 GuiButton::GuiButton(GuiContainer* owner, string id, string text, func_t func)
@@ -16,14 +17,21 @@ void GuiButton::onDraw(sp::RenderTarget& renderer)
 {
     const auto& back = back_style->get(getState());
     const auto& front = front_style->get(getState());
+    drawButton(renderer, back, front);
+}
+
+void GuiButton::drawButton(sp::RenderTarget& renderer, const GuiThemeStyle::StateStyle& back, const GuiThemeStyle::StateStyle& front)
+{
+    constexpr float corner_size = 8.0f;
     const glm::u8vec4 front_color = color_set ? color : front.color;
     const glm::u8vec4 icon_draw_color = icon_color_set ? icon_color : (front.icon_color_set ? front.icon_color : front_color);
     renderer.drawStretched(rect, back.texture, back.color);
 
+    sp::Rect text_rect = rect;
+    sp::Alignment text_align = sp::Alignment::Center;
     if (icon_name != "")
     {
-        sp::Rect text_rect = rect;
-        sp::Alignment text_align = sp::Alignment::CenterLeft;
+        text_align = sp::Alignment::CenterLeft;
         float icon_x;
         switch(icon_alignment)
         {
@@ -44,10 +52,14 @@ void GuiButton::onDraw(sp::RenderTarget& renderer)
             text_align = sp::Alignment::CenterRight;
         }
         renderer.drawRotatedSprite(icon_name, glm::vec2(icon_x, rect.position.y + rect.size.y * 0.5f), rect.size.y * icon_size, icon_rotation, icon_draw_color);
-        renderer.drawText(text_rect, text, text_align, text_size > 0 ? text_size : front.size, front.font, front_color);
-    }else{
-        renderer.drawText(rect, text, sp::Alignment::Center, text_size > 0 ? text_size : front.size, front.font, front_color);
     }
+
+    text_rect = gui_text_fit::constrainToMiddleSegment(text_rect, rect, corner_size, false);
+    sp::Font* font = front.font ? front.font : sp::RenderTarget::getDefaultFont();
+    const float font_size = text_size > 0 ? text_size : front.size;
+    const auto layout = gui_text_fit::layoutButtonText(font, text, font_size, text_rect.size.x, text_rect.size.y);
+    if (!layout.text.empty())
+        renderer.drawText(text_rect, layout.text, text_align, layout.text_size, font, front_color);
 }
 
 bool GuiButton::onMouseDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id)
