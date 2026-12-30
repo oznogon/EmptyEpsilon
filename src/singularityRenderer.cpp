@@ -360,7 +360,6 @@ namespace SingularityRenderPass
 
         const glm::vec2 viewport_size(view.viewport_size);
         const float near_plane = view.near_plane;
-        const float far_plane = view.far_plane;
 
         for (auto [entity, singularity, transform] : sp::ecs::Query<SingularityRenderer, sp::Transform>())
         {
@@ -388,7 +387,10 @@ namespace SingularityRenderPass
             const glm::vec3 position(transform.getPosition(), 0.0f);
             const glm::vec3 rel = position - view.camera_position;
             const float depth = glm::dot(rel, view.camera_forward);
-            if (depth + bound <= near_plane || depth - bound >= far_plane)
+            // Don't far-cull here: render buckets extend the scene far plane
+            // with distance, so a distant billboard fallback would still render
+            // and flip between the shader effect and the billboard.
+            if (depth + bound <= near_plane)
                 continue;
 
             // Conservatively test the projected bounding sphere by projecting
@@ -487,7 +489,6 @@ namespace SingularityRenderPass
                     };
                     portal_visible =
                         visible_plane(-forward, -near_plane)
-                        && visible_plane(forward, far_plane)
                         && visible_plane(right - forward * tx, 0.0f)
                         && visible_plane(-right - forward * tx, 0.0f)
                         && visible_plane(up - forward * ty, 0.0f)

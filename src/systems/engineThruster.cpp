@@ -78,5 +78,13 @@ void renderEngineThrusterOverlay()
 
     for (auto [entity, ee, transform, impulse, mrc] :
         sp::ecs::Query<EngineEmitter, sp::Transform, ImpulseEngine, MeshRenderComponent>())
+    {
+        if (!RenderSystem::current_ignore_nebula_occlusion
+            && !entity.hasComponent<NeverRadarBlocked>()
+            && !entity.hasComponent<RadarBlock>()
+            && RenderSystem::isOccludedByNebula(
+                glm::vec2(camera_position.x, camera_position.y), transform.getPosition()))
+            continue;
         renderEngineThruster(entity, transform, ee, &impulse, &mrc);
+    }
 }
