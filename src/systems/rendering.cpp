@@ -241,6 +241,7 @@ void RenderSystem::render3D(float aspect, float camera_fov, ProjectionType proje
             {
                 if (!it->entity.hasComponent<NeverRadarBlocked>()
                     && !it->entity.hasComponent<RadarBlock>()
+                    && !it->entity.hasComponent<SingularityRenderer>()
                     && isOccludedByNebula(glm::vec2(camera_position.x, camera_position.y),
                                           it->transform->getPosition(),
                                           nebula_occluder_cache))
