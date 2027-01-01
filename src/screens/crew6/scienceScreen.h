@@ -102,4 +102,14 @@ private:
     float previous_short_range_radar = 0.0f;
     sp::ecs::Entity previous_target;
     string previous_description;
+
+    uint32_t target_request_sequence = 0;
+    uint32_t pending_target_request = 0;
+    uint32_t last_server_target_revision = 0;
+    float pending_scan_until = 0.0f;
+
+    // Handle local scan target selection.
+    void selectScanTarget(sp::ecs::Entity target);
+    // Handle local scan target synchronization with the server.
+    void syncScanTarget();
 };

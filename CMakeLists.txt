@@ -630,6 +630,7 @@ set(MAIN_SOURCES
     src/systems/dronecontrolsystem.cpp
     src/multiplayer/beamweapon.h
     src/multiplayer/beamweapon.cpp
+    src/multiplayer/weaponTargetSync.cpp
     src/multiplayer/utilityBeam.h
     src/multiplayer/utilityBeam.cpp
     src/multiplayer/shields.h

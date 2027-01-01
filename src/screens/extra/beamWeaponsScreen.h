@@ -2,6 +2,7 @@
 
 #include "gui/gui2_overlay.h"
 #include "screenComponents/targetsContainer.h"
+#include "multiplayer/weaponTargetSync.h"
 
 class GuiCustomShipFunctions;
 class GuiImage;
@@ -23,6 +24,7 @@ private:
 
     GuiRadarView* radar;
     TargetsContainer targets;
+    WeaponTargetSync weapon_target_sync;
     GuiKeyValueDisplay* energy_display;
     GuiKeyValueDisplay* front_shield_display;
     GuiKeyValueDisplay* rear_shield_display;

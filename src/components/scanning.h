@@ -62,4 +62,14 @@ public:
     // Cached target for in-progress scan.
     sp::ecs::Entity scan_target;
     sp::ecs::Entity source;
+    // Incremented on the server whenever the selected target changes.
+    uint32_t target_revision = 0;
+
+    sp::ecs::Entity getTarget() const { return target; }
+    void setTarget(sp::ecs::Entity new_target)
+    {
+        if (target == new_target) return;
+        target = new_target;
+        target_revision++;
+    }
 };

@@ -4,6 +4,7 @@
 #include "gameGlobalInfo.h"
 #include "preferenceManager.h"
 #include "multiplayer_client.h"
+#include "engine.h"
 #include "featureDefs.h"
 #include "crewPositionRequirements.h"
 #include "random.h"
@@ -123,14 +124,12 @@ ScienceScreen::ScienceScreen(GuiContainer* owner, CrewPosition crew_position)
         ->setCallbacks(
             [this](sp::io::Pointer::Button button, glm::vec2 position)
             { // down
+                if (pending_scan_until > 0.0f) return;
                 if (auto scanner = my_spaceship.getComponent<ScienceScanner>())
                     if (scanner->delay > 0.0f) return;
 
                 targets.setToClosestTo(position, 1000.0f, TargetsContainer::Selectable);
-                if (my_spaceship && targets.get())
-                    my_player_info->commandSetScanTarget(targets.get());
-                else if (my_spaceship)
-                    my_player_info->commandSetScanTarget({});
+                if (my_spaceship) selectScanTarget(targets.get());
             }, nullptr, nullptr,
             [this](float value, glm::vec2 position)
             { // wheel
@@ -156,14 +155,12 @@ ScienceScreen::ScienceScreen(GuiContainer* owner, CrewPosition crew_position)
         ->setCallbacks(
             [this](sp::io::Pointer::Button button, glm::vec2 position)
             {
+                if (pending_scan_until > 0.0f) return;
                 if (auto scanner = my_spaceship.getComponent<ScienceScanner>())
                     if (scanner->delay > 0.0f) return;
 
                 targets.setToClosestTo(position, 1000.0f, TargetsContainer::Selectable);
-                if (my_spaceship && targets.get())
-                    my_player_info->commandSetScanTarget(targets.get());
-                else if (my_spaceship)
-                    my_player_info->commandSetScanTarget({});
+                if (my_spaceship) selectScanTarget(targets.get());
             }, nullptr, nullptr, nullptr
         )
         ->setPosition(120.0f, 0.0f, sp::Alignment::CenterLeft)
@@ -548,6 +545,45 @@ void ScienceScreen::doRadarZoom(float value)
     zoom_slider->setValue(view_distance);
 }
 
+void ScienceScreen::selectScanTarget(sp::ecs::Entity target)
+{
+    targets.set(target);
+    if (!my_player_info) return;
+
+    target_request_sequence++;
+    if (target_request_sequence == 0) target_request_sequence = 1;
+    pending_target_request = target_request_sequence;
+    my_player_info->commandSetScanTarget(target, pending_target_request);
+}
+
+void ScienceScreen::syncScanTarget()
+{
+    auto scanner = my_spaceship.getComponent<ScienceScanner>();
+    if (!scanner) return;
+
+    if (pending_target_request != 0)
+    {
+        if (!my_player_info) return;
+
+        uint32_t ack_sequence = my_player_info->scan_target_ack_sequence;
+        uint32_t ack_revision = my_player_info->scan_target_ack_revision;
+        if (static_cast<int32_t>(ack_sequence - pending_target_request) >= 0
+            && static_cast<int32_t>(scanner->target_revision - ack_revision) >= 0)
+        {
+            pending_target_request = 0;
+            targets.set(scanner->target);
+            last_server_target_revision = scanner->target_revision;
+        }
+        return;
+    }
+
+    if (scanner->target_revision != last_server_target_revision || scanner->target != targets.get())
+    {
+        targets.set(scanner->target);
+        last_server_target_revision = scanner->target_revision;
+    }
+}
+
 void ScienceScreen::onDraw(sp::RenderTarget& renderer)
 {
     GuiOverlay::onDraw(renderer);
@@ -641,14 +677,6 @@ void ScienceScreen::onDraw(sp::RenderTarget& renderer)
         science_radar->show();
         zoom_slider->show();
         scan_button->enable();
-    }
-
-    // Sync local target selection with replicated scanner target so all
-    // Science and Operations clients show the same selected target.
-    if (auto scanner = my_spaceship.getComponent<ScienceScanner>())
-    {
-        if (scanner->target != targets.get())
-            targets.set(scanner->target);
     }
 
     if (lrr)
@@ -1210,6 +1238,17 @@ void ScienceScreen::onUpdate()
     auto science_scanner = my_spaceship.getComponent<ScienceScanner>();
     auto my_transform = my_spaceship.getComponent<sp::Transform>();
 
+    syncScanTarget();
+
+    if (pending_scan_until > 0.0f)
+    {
+        if ((science_scanner && science_scanner->delay > 0.0f) || engine->getElapsedTime() >= pending_scan_until)
+        {
+            pending_scan_until = 0.0f;
+            scan_button->setPendingScan(false);
+        }
+    }
+
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;
     if (mounts_comp) {
@@ -1260,7 +1299,7 @@ void ScienceScreen::onUpdate()
     if (science_scanner && science_scanner->delay == 0.0f)
     {
         // Initiate a scan on scannable objects.
-        if (keys.science_scan_object.isDiscreteStepDown() || keys.science_scan_toggle.isDiscreteStepDown())
+        if ((keys.science_scan_object.isDiscreteStepDown() || keys.science_scan_toggle.isDiscreteStepDown()) && pending_scan_until == 0.0f)
         {
             auto obj = targets.get();
 
@@ -1270,6 +1309,9 @@ void ScienceScreen::onUpdate()
 
             if (scanstate && scanstate->getStateFor(my_spaceship) != ScanState::State::FullScan)
             {
+                pending_scan_until = engine->getElapsedTime() + 1.5f;
+                scan_button->setPendingScan(true);
+
                 // Check for active radar link and validate the linked entity
                 auto rl = my_spaceship.getComponent<RadarLink>();
                 if (rl && rl->linked_entity && rl->linked_entity.hasComponent<AllowRadarLink>() && probe_radar->isVisible())
@@ -1365,7 +1407,7 @@ void ScienceScreen::onUpdate()
             }
         }
 
-        if (science_scanner && science_scanner->delay == 0.0f && (lrr || use_probe_view))
+        if (science_scanner && science_scanner->delay == 0.0f && pending_scan_until == 0.0f && (lrr || use_probe_view))
         {
             float effective_short_range = -1.0f;
             if (!use_probe_view && lrr)
@@ -1375,44 +1417,41 @@ void ScienceScreen::onUpdate()
                     effective_short_range = sensorsScaleShortRange(effective_short_range, sensors->getSystemEffectiveness());
             }
 
+            auto select_next = [this, scanner_position, scanner_range, effective_short_range](
+                TargetsContainer::ESelectionType selection_type, TargetsContainer::KnownFriendOrFoe known_fof)
+            {
+                auto previous_target = targets.get();
+                targets.setNextTarget(scanner_position, scanner_range, selection_type, known_fof, effective_short_range, false);
+                if (targets.get() != previous_target) selectScanTarget(targets.get());
+            };
+            auto select_prev = [this, scanner_position, scanner_range, effective_short_range](
+                TargetsContainer::ESelectionType selection_type, TargetsContainer::KnownFriendOrFoe known_fof)
+            {
+                auto previous_target = targets.get();
+                targets.setPrevTarget(scanner_position, scanner_range, selection_type, known_fof, effective_short_range, false);
+                if (targets.get() != previous_target) selectScanTarget(targets.get());
+            };
+
             // Select previous/next scannable entity.
             if (keys.science_select_next_scannable.isDiscreteStepDown() || keys.science_select_next_scannable.isRepeatReady())
-            {
-                targets.setNextTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Scannable, TargetsContainer::KnownFriendOrFoe::Any, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_next(TargetsContainer::ESelectionType::Scannable, TargetsContainer::KnownFriendOrFoe::Any);
 
             if (keys.science_select_prev_scannable.isDiscreteStepDown() || keys.science_select_prev_scannable.isRepeatReady())
-            {
-                targets.setPrevTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Scannable, TargetsContainer::KnownFriendOrFoe::Any, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_prev(TargetsContainer::ESelectionType::Scannable, TargetsContainer::KnownFriendOrFoe::Any);
 
             // Select previous/next hostile entity.
             if (keys.science_enemy_next_target.isDiscreteStepDown() || keys.science_enemy_next_target.isRepeatReady())
-            {
-                targets.setNextTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::KnownHostile, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_next(TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::KnownHostile);
 
             if (keys.science_enemy_prev_target.isDiscreteStepDown() || keys.science_enemy_prev_target.isRepeatReady())
-            {
-                targets.setPrevTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::KnownHostile, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_prev(TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::KnownHostile);
 
             // Select previous/next selectable entity.
             if (keys.science_next_target.isDiscreteStepDown() || keys.science_next_target.isRepeatReady())
-            {
-                targets.setNextTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::Any, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_next(TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::Any);
 
             if (keys.science_prev_target.isDiscreteStepDown() || keys.science_prev_target.isRepeatReady())
-            {
-                targets.setPrevTarget(scanner_position, scanner_range, TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::Any, effective_short_range);
-                if (targets.get()) my_player_info->commandSetScanTarget(targets.get());
-            }
+                select_prev(TargetsContainer::ESelectionType::Selectable, TargetsContainer::KnownFriendOrFoe::Any);
         }
     }
 }

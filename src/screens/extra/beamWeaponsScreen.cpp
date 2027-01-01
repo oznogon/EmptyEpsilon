@@ -72,10 +72,8 @@ BeamWeaponsScreen::BeamWeaponsScreen(GuiContainer* owner)
                 if (!my_spaceship) return;
                 targets.setToClosestTo(position, 250.0f, TargetsContainer::Targetable);
 
-                if (targets.get())
-                    my_player_info->commandSetBeamTarget(targets.get());
-                else
-                    my_player_info->commandSetBeamTarget({});
+                uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam);
+                my_player_info->commandSetBeamTarget(targets.get(), sequence);
             }, nullptr, nullptr, nullptr
         )
         ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
@@ -249,14 +247,6 @@ void BeamWeaponsScreen::onDraw(sp::RenderTarget& renderer)
         }
         else rear_shield_display->hide();
 
-        // Get the beam weapons target. If none, check for a legacy target.
-        if (auto tg = my_spaceship.getComponent<BeamWeaponTarget>())
-            targets.set(tg->entity);
-        else if (auto tg = my_spaceship.getComponent<Target>())
-            targets.set(tg->entity);
-        else
-            targets.set(sp::ecs::Entity{});
-
         beam_info_box->setVisible(beam_sys && (gameGlobalInfo->use_beam_shield_frequencies || gameGlobalInfo->use_system_damage));
     }
 
@@ -266,6 +256,16 @@ void BeamWeaponsScreen::onDraw(sp::RenderTarget& renderer)
 void BeamWeaponsScreen::onUpdate()
 {
     if (!my_spaceship || !isVisible()) return;
+
+    sp::ecs::Entity authoritative_target;
+    if (weapon_target_sync.update(WeaponTargetSync::Priority::BeamThenGeneric, targets.get(), authoritative_target))
+        targets.set(authoritative_target);
+
+    auto set_beam_target = [this](sp::ecs::Entity target)
+    {
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam);
+        my_player_info->commandSetBeamTarget(target, sequence);
+    };
 
     // Target selection cycle keybinds.
     // Select hostile targets.
@@ -283,7 +283,7 @@ void BeamWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetBeamTarget(targets.get());
+            set_beam_target(targets.get());
         }
     }
     if (keys.weapons_enemy_prev_target.getDown())
@@ -300,7 +300,7 @@ void BeamWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetBeamTarget(targets.get());
+            set_beam_target(targets.get());
         }
     }
 
@@ -319,7 +319,7 @@ void BeamWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetBeamTarget(targets.get());
+            set_beam_target(targets.get());
         }
     }
     if (keys.weapons_prev_target.getDown())
@@ -336,7 +336,7 @@ void BeamWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetBeamTarget(targets.get());
+            set_beam_target(targets.get());
         }
     }
 

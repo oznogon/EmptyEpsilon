@@ -28,6 +28,15 @@ public:
     sp::ecs::Entity ship;
     string name;
     string last_ship_password = "";
+    // Server acknowledgement of this client's latest target requests.
+    uint32_t scan_target_ack_sequence = 0;
+    uint32_t scan_target_ack_revision = 0;
+    uint32_t target_ack_sequence = 0;
+    uint32_t target_ack_revision = 0;
+    uint32_t beam_target_ack_sequence = 0;
+    uint32_t beam_target_ack_revision = 0;
+    uint32_t missile_target_ack_sequence = 0;
+    uint32_t missile_target_ack_revision = 0;
 
     PlayerInfo();
 
@@ -44,13 +53,13 @@ public:
     void commandWarp(int target);
     void commandJump(float distance);
     void commandAbortJump();
-    void commandSetTarget(sp::ecs::Entity target);
+    void commandSetTarget(sp::ecs::Entity target, uint32_t request_sequence = 0);
     void commandSetAnalysisTarget(sp::ecs::Entity target);
-    void commandSetBeamTarget(sp::ecs::Entity target);
-    void commandSetMissileTarget(sp::ecs::Entity target);
+    void commandSetBeamTarget(sp::ecs::Entity target, uint32_t request_sequence = 0);
+    void commandSetMissileTarget(sp::ecs::Entity target, uint32_t request_sequence = 0);
     void commandSetCommsTarget(sp::ecs::Entity target);
     void commandSetHackingTarget(sp::ecs::Entity target);
-    void commandSetScanTarget(sp::ecs::Entity target);
+    void commandSetScanTarget(sp::ecs::Entity target, uint32_t request_sequence = 0);
     void commandSetUtilityBeamTarget(sp::ecs::Entity target);
     void commandSetScienceLink(sp::ecs::Entity probe);
     void commandClearScienceLink();

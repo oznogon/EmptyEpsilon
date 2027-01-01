@@ -202,6 +202,14 @@ PlayerInfo::PlayerInfo()
     registerMemberReplication(&name);
     registerMemberReplication(&main_screen);
     registerMemberReplication(&main_screen_control);
+    registerMemberReplication(&scan_target_ack_sequence);
+    registerMemberReplication(&scan_target_ack_revision);
+    registerMemberReplication(&target_ack_sequence);
+    registerMemberReplication(&target_ack_revision);
+    registerMemberReplication(&beam_target_ack_sequence);
+    registerMemberReplication(&beam_target_ack_revision);
+    registerMemberReplication(&missile_target_ack_sequence);
+    registerMemberReplication(&missile_target_ack_revision);
 
     player_info_list.push_back(this);
 }
@@ -297,12 +305,12 @@ void PlayerInfo::commandAbortJump()
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandSetTarget(sp::ecs::Entity target)
+void PlayerInfo::commandSetTarget(sp::ecs::Entity target, uint32_t request_sequence)
 {
     sp::io::DataBuffer packet;
 
-    if (target) packet << CMD_SET_TARGET << target;
-    else packet << CMD_SET_TARGET << sp::ecs::Entity();
+    if (target) packet << CMD_SET_TARGET << target << request_sequence;
+    else packet << CMD_SET_TARGET << sp::ecs::Entity() << request_sequence;
 
     sendClientCommand(packet);
 }
@@ -317,22 +325,22 @@ void PlayerInfo::commandSetAnalysisTarget(sp::ecs::Entity target)
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandSetBeamTarget(sp::ecs::Entity target)
+void PlayerInfo::commandSetBeamTarget(sp::ecs::Entity target, uint32_t request_sequence)
 {
     sp::io::DataBuffer packet;
 
-    if (target) packet << CMD_SET_BEAM_TARGET << target;
-    else packet << CMD_SET_BEAM_TARGET << sp::ecs::Entity();
+    if (target) packet << CMD_SET_BEAM_TARGET << target << request_sequence;
+    else packet << CMD_SET_BEAM_TARGET << sp::ecs::Entity() << request_sequence;
 
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandSetMissileTarget(sp::ecs::Entity target)
+void PlayerInfo::commandSetMissileTarget(sp::ecs::Entity target, uint32_t request_sequence)
 {
     sp::io::DataBuffer packet;
 
-    if (target) packet << CMD_SET_MISSILE_TARGET << target;
-    else packet << CMD_SET_MISSILE_TARGET << sp::ecs::Entity();
+    if (target) packet << CMD_SET_MISSILE_TARGET << target << request_sequence;
+    else packet << CMD_SET_MISSILE_TARGET << sp::ecs::Entity() << request_sequence;
 
     sendClientCommand(packet);
 }
@@ -357,12 +365,12 @@ void PlayerInfo::commandSetHackingTarget(sp::ecs::Entity target)
     sendClientCommand(packet);
 }
 
-void PlayerInfo::commandSetScanTarget(sp::ecs::Entity target)
+void PlayerInfo::commandSetScanTarget(sp::ecs::Entity target, uint32_t request_sequence)
 {
     sp::io::DataBuffer packet;
 
-    if (target) packet << CMD_SET_SCAN_TARGET << target;
-    else packet << CMD_SET_SCAN_TARGET << sp::ecs::Entity();
+    if (target) packet << CMD_SET_SCAN_TARGET << target << request_sequence;
+    else packet << CMD_SET_SCAN_TARGET << sp::ecs::Entity() << request_sequence;
 
     sendClientCommand(packet);
 }
@@ -1091,12 +1099,25 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
     case CMD_SET_TARGET:
         {
             sp::ecs::Entity target;
-            packet >> target;
+            uint32_t request_sequence;
+            packet >> target >> request_sequence;
             target = sanitizeWeaponTarget(target);
 
-            ship.getOrAddComponent<Target>().entity = target;
-            ship.getOrAddComponent<BeamWeaponTarget>().entity = target;
-            ship.getOrAddComponent<MissileWeaponTarget>().entity = target;
+            auto& generic_target = ship.getOrAddComponent<Target>();
+            generic_target.setEntity(target);
+            auto& beam_target = ship.getOrAddComponent<BeamWeaponTarget>();
+            beam_target.setEntity(target);
+            auto& missile_target = ship.getOrAddComponent<MissileWeaponTarget>();
+            missile_target.setEntity(target);
+            if (request_sequence != 0)
+            {
+                target_ack_sequence = request_sequence;
+                target_ack_revision = generic_target.revision;
+                beam_target_ack_sequence = request_sequence;
+                beam_target_ack_revision = beam_target.revision;
+                missile_target_ack_sequence = request_sequence;
+                missile_target_ack_revision = missile_target.revision;
+            }
         }
         break;
     case CMD_SET_ANALYSIS_TARGET:
@@ -1110,17 +1131,31 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
     case CMD_SET_BEAM_TARGET:
         {
             sp::ecs::Entity target;
-            packet >> target;
+            uint32_t request_sequence;
+            packet >> target >> request_sequence;
 
-            ship.getOrAddComponent<BeamWeaponTarget>().entity = sanitizeWeaponTarget(target);
+            auto& beam_target = ship.getOrAddComponent<BeamWeaponTarget>();
+            beam_target.setEntity(sanitizeWeaponTarget(target));
+            if (request_sequence != 0)
+            {
+                beam_target_ack_sequence = request_sequence;
+                beam_target_ack_revision = beam_target.revision;
+            }
         }
         break;
     case CMD_SET_MISSILE_TARGET:
         {
             sp::ecs::Entity target;
-            packet >> target;
+            uint32_t request_sequence;
+            packet >> target >> request_sequence;
 
-            ship.getOrAddComponent<MissileWeaponTarget>().entity = sanitizeWeaponTarget(target);
+            auto& missile_target = ship.getOrAddComponent<MissileWeaponTarget>();
+            missile_target.setEntity(sanitizeWeaponTarget(target));
+            if (request_sequence != 0)
+            {
+                missile_target_ack_sequence = request_sequence;
+                missile_target_ack_revision = missile_target.revision;
+            }
         }
         break;
     case CMD_SET_COMMS_TARGET:
@@ -1157,10 +1192,18 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
     case CMD_SET_SCAN_TARGET:
         {
             sp::ecs::Entity target;
-            packet >> target;
+            uint32_t request_sequence;
+            packet >> target >> request_sequence;
 
             if (auto scanner = ship.getComponent<ScienceScanner>())
-                scanner->target = target;
+            {
+                scanner->setTarget(target);
+                if (request_sequence != 0)
+                {
+                    scan_target_ack_sequence = request_sequence;
+                    scan_target_ack_revision = scanner->target_revision;
+                }
+            }
         }
         break;
     case CMD_SET_UTILITY_BEAM_TARGET:
@@ -1420,7 +1463,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             if (auto scanner = ship.getComponent<ScienceScanner>())
             {
                 scanner->delay = scanner->max_scanning_delay;
-                scanner->target = e;
+                scanner->setTarget(e);
                 scanner->scan_target = e;
 
                 if (source) scanner->source = source;
@@ -2137,7 +2180,7 @@ void PlayerInfo::onReceiveClientCommand(int32_t client_id, sp::io::DataBuffer& p
             packet >> target;
 
             if (auto dl = ship.getComponent<DroneLink>())
-                dl->linked_drone.getOrAddComponent<Target>().entity = sanitizeWeaponTarget(target);
+                dl->linked_drone.getOrAddComponent<Target>().setEntity(sanitizeWeaponTarget(target));
         }
         break;
     case CMD_DRONE_SET_SHIELDS:

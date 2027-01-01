@@ -1711,7 +1711,7 @@ void luaCommandSetTarget(sp::ecs::Entity ship, sp::ecs::Entity target)
 
     if (auto hull = target.getComponent<Hull>())
         if (!hull->targetable) target = {};
-    ship.getOrAddComponent<Target>().entity = target;
+    ship.getOrAddComponent<Target>().setEntity(target);
 }
 
 void luaCommandSetScienceTarget(sp::ecs::Entity ship, sp::ecs::Entity target)
@@ -1911,7 +1911,7 @@ void luaCommandScan(sp::ecs::Entity ship, sp::ecs::Entity target)
     if (auto scanner = ship.getComponent<ScienceScanner>())
     {
         scanner->delay = scanner->max_scanning_delay;
-        scanner->target = target;
+        scanner->setTarget(target);
         scanner->scan_target = target;
     }
 }

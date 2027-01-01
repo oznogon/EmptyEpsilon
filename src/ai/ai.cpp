@@ -629,7 +629,7 @@ void ShipAI::updateTarget()
     // If we still don't have a target, set that on the owner.
     if (!target) owner.removeComponent<Target>();
     // Otherwise, set the new target on the owner.
-    else owner.getOrAddComponent<Target>().entity = target;
+    else owner.getOrAddComponent<Target>().setEntity(target);
 }
 
 void ShipAI::runOrders()

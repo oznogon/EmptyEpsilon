@@ -666,11 +666,11 @@ void initComponentScriptBindings()
     BIND_MEMBER(BeamWeaponSys, system_target);
 
     sp::script::ComponentHandler<Target>::name("weapons_target");
-    BIND_MEMBER(Target, entity);
+    BIND_MEMBER_GS(Target, "entity", getEntity, setEntity);
     sp::script::ComponentHandler<BeamWeaponTarget>::name("beam_weapon_target");
-    BIND_MEMBER(BeamWeaponTarget, entity);
+    BIND_MEMBER_GS(BeamWeaponTarget, "entity", getEntity, setEntity);
     sp::script::ComponentHandler<MissileWeaponTarget>::name("missile_weapon_target");
-    BIND_MEMBER(MissileWeaponTarget, entity);
+    BIND_MEMBER_GS(MissileWeaponTarget, "entity", getEntity, setEntity);
     sp::script::ComponentHandler<HackTarget>::name("hack_target");
     BIND_MEMBER(HackTarget, entity);
 
@@ -862,7 +862,7 @@ void initComponentScriptBindings()
     sp::script::ComponentHandler<ScienceScanner>::name("science_scanner");
     BIND_MEMBER(ScienceScanner, delay);
     BIND_MEMBER(ScienceScanner, max_scanning_delay);
-    BIND_MEMBER(ScienceScanner, target);
+    BIND_MEMBER_GS(ScienceScanner, "target", getTarget, setTarget);
     BIND_MEMBER(ScienceScanner, scan_target);
     sp::script::ComponentHandler<ScanState>::name("scan_state");
     BIND_MEMBER(ScanState, allow_simple_scan);
