@@ -39,7 +39,7 @@ See this repository's wiki for guidance on [building EmptyEpsilon from source](h
 
 ## Known issues
 
-- **Linux / PipeWire audio device changes:** Disconnecting then reconnecting a Bluetooth audio device while EmptyEpsilon is running can deadlock SDL3's audio device migration, causing EmptyEpsilon to hang when quitting. This affects the pinned SDL3 3.4.22 release and is fixed by later upstream SDL3 commits ([PipeWire post-open change](https://github.com/libsdl-org/SDL/commit/064723062def5eabd1c13c20fdaef1c5d9b81868), [device lock fix](https://github.com/libsdl-org/SDL/commit/a7d62f06fb3f1266f2ff9d455aff9b7f833c3521)). Until SDL3 is updated, avoid changing the default PipeWire output device while playing, or quit and relaunch EmptyEpsilon after reconnecting the Bluetooth device.
+- **Linux / PipeWire audio device changes:** Disconnecting then reconnecting a Bluetooth audio device while EmptyEpsilon is running can deadlock SDL3's audio device migration, causing EmptyEpsilon to hang when quitting. This affects the pinned SDL3 3.5.2 release and is fixed by later upstream SDL3 commits ([device lock fix](https://github.com/libsdl-org/SDL/commit/a7d62f06fb3f1266f2ff9d455aff9b7f833c3521)). Until SDL3 is updated, avoid changing the default PipeWire output device while playing, or quit and relaunch EmptyEpsilon after reconnecting the Bluetooth device.
 
 ## Community and contribution
 
