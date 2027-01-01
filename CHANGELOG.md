@@ -88,8 +88,8 @@
 - Key/value, button, label, and selector text resizes and/or truncates if the text contents overflow the boundaries
 - Dependency updates
   - New `oscpp` dependency (commit `a62fe76`) for `OSCDevice` Open Sound Control packet construction
-  - Vendored SDL updated from 3.4.20 to 3.4.22
-  - `basis_universal` updated from 1.15 (2021) to 2.50 (2026)
+  - Vendored SDL updated from 3.4.20 to 3.5.6 (preview)
+  - `basis_universal` updated from 1.15 (2021) to 3.0 (2026)
   - GLM updated from 1.0.1 (2024) to 1.0.3 (2026)
   - Image loading backend moved from `stb_image` to [Wuffs](https://github.com/google/wuffs/) 0.4.0, following `stb_image` recommendation
 

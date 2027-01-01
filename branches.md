@@ -298,3 +298,5 @@ dj803:drowa/scen-57 20261227 -- patrol_fleet cap only
 
 oz-fork-singularityrenderer 20261228 -- WebGPU fixes
 gui-textfit 20261228 -- adapted from fork version to upstream PR
+
+oz-fork-emscripten 20261231 -- implemented by SDL3 3.5.2
