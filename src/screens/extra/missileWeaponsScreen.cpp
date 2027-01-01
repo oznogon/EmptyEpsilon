@@ -72,10 +72,8 @@ MissileWeaponsScreen::MissileWeaponsScreen(GuiContainer* owner)
                 if (!my_spaceship) return;
 
                 targets.setToClosestTo(position, 250.0f, TargetsContainer::Targetable);
-                if (targets.get())
-                    my_player_info->commandSetMissileTarget(targets.get());
-                else
-                    my_player_info->commandSetMissileTarget({});
+                uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Missile);
+                my_player_info->commandSetMissileTarget(targets.get(), sequence);
             }, nullptr, nullptr, nullptr
         )
         ->setPosition(0.0f, 0.0f, sp::Alignment::Center)
@@ -233,13 +231,6 @@ void MissileWeaponsScreen::onDraw(sp::RenderTarget& renderer)
         }
         else rear_shield_display->hide();
 
-        if (auto tg = my_spaceship.getComponent<MissileWeaponTarget>())
-            targets.set(tg->entity);
-        else if (auto tg = my_spaceship.getComponent<Target>())
-            targets.set(tg->entity);
-        else
-            targets.set(sp::ecs::Entity{});
-
         lock_aim->setVisible(true);
         missile_aim->setVisible(tube_controls->getManualAim());
     }
@@ -250,6 +241,16 @@ void MissileWeaponsScreen::onDraw(sp::RenderTarget& renderer)
 void MissileWeaponsScreen::onUpdate()
 {
     if (!my_spaceship || !isVisible()) return;
+
+    sp::ecs::Entity authoritative_target;
+    if (weapon_target_sync.update(WeaponTargetSync::Priority::MissileThenGeneric, targets.get(), authoritative_target))
+        targets.set(authoritative_target);
+
+    auto setMissileTarget = [this](sp::ecs::Entity target)
+    {
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Missile);
+        my_player_info->commandSetMissileTarget(target, sequence);
+    };
 
     // Target selection cycle keybinds.
     // Select hostile targets.
@@ -267,7 +268,7 @@ void MissileWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetMissileTarget(targets.get());
+            setMissileTarget(targets.get());
         }
     }
     if (keys.weapons_enemy_prev_target.getDown())
@@ -284,7 +285,7 @@ void MissileWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetMissileTarget(targets.get());
+            setMissileTarget(targets.get());
         }
     }
 
@@ -303,7 +304,7 @@ void MissileWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetMissileTarget(targets.get());
+            setMissileTarget(targets.get());
         }
     }
     if (keys.weapons_prev_target.getDown())
@@ -320,7 +321,7 @@ void MissileWeaponsScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetMissileTarget(targets.get());
+            setMissileTarget(targets.get());
         }
     }
 

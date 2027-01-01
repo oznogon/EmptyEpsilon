@@ -66,12 +66,12 @@ public:
     // Select next/previous target by selection type, and optionally also by
     // friend-or-foe state. Set short_range >= 0 to filter out entities masked
     // on radar (e.g., behind a nebula).
-    void setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof = KnownFriendOrFoe::Any, float short_range = -1.0f);
-    void setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof = KnownFriendOrFoe::Any, float short_range = -1.0f);
+    void setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof = KnownFriendOrFoe::Any, float short_range = -1.0f, bool send_command = true);
+    void setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof = KnownFriendOrFoe::Any, float short_range = -1.0f, bool send_command = true);
     // Select next/previous target by selection type and a function-defined
     // filter.
-    void setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range = -1.0f);
-    void setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range = -1.0f);
+    void setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range = -1.0f, bool send_command = true);
+    void setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range = -1.0f, bool send_command = true);
 
 private:
     std::vector<sp::ecs::Entity> entries;
@@ -86,6 +86,6 @@ private:
     std::vector<sp::ecs::Entity> populateEntities(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range);
     std::vector<sp::ecs::Entity> populateEntities(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range);
     void setTarget(ESelectionType selection_type);
-    void setNextTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type = ESelectionType::Targetable);
-    void setPrevTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type = ESelectionType::Targetable);
+    void setNextTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type = ESelectionType::Targetable, bool send_command = true);
+    void setPrevTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type = ESelectionType::Targetable, bool send_command = true);
 };

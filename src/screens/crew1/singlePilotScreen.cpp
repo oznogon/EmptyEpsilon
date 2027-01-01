@@ -85,9 +85,10 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
                 if (!targets.get()) targets.set(last_target);
                 if (my_spaceship && targets.get() && (targets.get() != last_target))
                 {
+                    uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam | WeaponTargetSync::Missile);
                     my_player_info->commandSetCommsTarget(targets.get());
-                    my_player_info->commandSetBeamTarget(targets.get());
-                    my_player_info->commandSetMissileTarget(targets.get());
+                    my_player_info->commandSetBeamTarget(targets.get(), sequence);
+                    my_player_info->commandSetMissileTarget(targets.get(), sequence);
                     drag_rotate = false;
                 }
                 else if (auto transform = my_spaceship.getComponent<sp::Transform>())
@@ -213,9 +214,11 @@ SinglePilotScreen::SinglePilotScreen(GuiContainer* owner)
 
     // Button to clear the currently selected target.
     clear_target = new GuiToggleButton(this, "CLEAR_TARGET", tr("clear-target", "Clear"),
-        [](bool value)
+        [this](bool value)
         {
-            my_player_info->commandSetTarget(sp::ecs::Entity());
+            targets.clear();
+            uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::All);
+            my_player_info->commandSetTarget(sp::ecs::Entity(), sequence);
         }
     );
     clear_target
@@ -323,11 +326,6 @@ void SinglePilotScreen::onDraw(sp::RenderTarget& renderer)
         else
             missile_aim->setVisible(has_tubes && tube_controls->getManualAim());
 
-        sp::ecs::Entity target_entity;
-        if (auto t = my_spaceship.getComponent<Target>()) target_entity = t->entity;
-        else if (auto t = my_spaceship.getComponent<BeamWeaponTarget>()) target_entity = t->entity;
-        else if (auto t = my_spaceship.getComponent<MissileWeaponTarget>()) target_entity = t->entity;
-        targets.set(target_entity);
     }
     GuiOverlay::onDraw(renderer);
 }
@@ -335,6 +333,18 @@ void SinglePilotScreen::onDraw(sp::RenderTarget& renderer)
 void SinglePilotScreen::onUpdate()
 {
     if (!my_spaceship || !isVisible()) return;
+
+    sp::ecs::Entity authoritative_target;
+    if (weapon_target_sync.update(WeaponTargetSync::Priority::GenericThenBeamThenMissile, targets.get(), authoritative_target))
+        targets.set(authoritative_target);
+
+    auto set_weapon_target = [this](sp::ecs::Entity target)
+    {
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam | WeaponTargetSync::Missile);
+        my_player_info->commandSetCommsTarget(target);
+        my_player_info->commandSetBeamTarget(target, sequence);
+        my_player_info->commandSetMissileTarget(target, sequence);
+    };
 
     // Copied and pasted from Helms screen.
     auto thrusters = my_spaceship.getComponent<ManeuveringThrusters>();
@@ -380,9 +390,7 @@ void SinglePilotScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetCommsTarget(targets.get());
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     if (keys.weapons_enemy_prev_target.getDown())
@@ -399,9 +407,7 @@ void SinglePilotScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetCommsTarget(targets.get());
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
 
@@ -420,9 +426,7 @@ void SinglePilotScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetCommsTarget(targets.get());
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     if (keys.weapons_prev_target.getDown())
@@ -439,14 +443,16 @@ void SinglePilotScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetCommsTarget(targets.get());
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     // Clear selected target.
     if (keys.weapons_clear_target.getDown())
-        my_player_info->commandSetTarget(sp::ecs::Entity());
+    {
+        targets.clear();
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::All);
+        my_player_info->commandSetTarget(sp::ecs::Entity(), sequence);
+    }
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;

@@ -44,11 +44,11 @@ void GuiScanTargetButton::onDraw(sp::RenderTarget& target)
     if (!ss)
         return;
 
-    if (ss->delay > 0.0f)
+    if (ss->delay > 0.0f || pending_scan)
     {
         progress->show();
         progress->setRange(0, ss->max_scanning_delay);
-        progress->setValue(ss->delay);
+        progress->setValue(ss->delay > 0.0f ? ss->delay : ss->max_scanning_delay);
         button->hide();
     }
     else

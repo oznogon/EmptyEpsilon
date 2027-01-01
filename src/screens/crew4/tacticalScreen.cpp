@@ -98,8 +98,9 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
                 if (!targets.get()) targets.set(last_target);
                 if (my_spaceship && targets.get() && (targets.get() != last_target))
                 {
-                    my_player_info->commandSetBeamTarget(targets.get());
-                    my_player_info->commandSetMissileTarget(targets.get());
+                    uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam | WeaponTargetSync::Missile);
+                    my_player_info->commandSetBeamTarget(targets.get(), sequence);
+                    my_player_info->commandSetMissileTarget(targets.get(), sequence);
                     drag_rotate = false;
                 }
                 else if (auto transform = my_spaceship.getComponent<sp::Transform>())
@@ -192,9 +193,11 @@ TacticalScreen::TacticalScreen(GuiContainer* owner)
 
     // Clear target button.
     clear_target = new GuiToggleButton(this, "CLEAR_TARGET", tr("clear-target", "Clear"),
-        [](bool value)
+        [this](bool value)
         {
-            my_player_info->commandSetTarget(sp::ecs::Entity());
+            targets.clear();
+            uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::All);
+            my_player_info->commandSetTarget(sp::ecs::Entity(), sequence);
         }
     );
     clear_target
@@ -334,12 +337,6 @@ void TacticalScreen::onDraw(sp::RenderTarget& renderer)
         lock_aim->setVisible(missile_tubes);
         missile_aim->setVisible(missile_tubes && tube_controls->getManualAim());
 
-        sp::ecs::Entity target_entity;
-        if (auto t = my_spaceship.getComponent<BeamWeaponTarget>()) target_entity = t->entity;
-        else if (auto t = my_spaceship.getComponent<MissileWeaponTarget>()) target_entity = t->entity;
-        else if (auto t = my_spaceship.getComponent<Target>()) target_entity = t->entity;
-        targets.set(target_entity);
-
         if (utility_beam_dial->isVisible())
             missile_aim->hide();
         else
@@ -360,6 +357,17 @@ void TacticalScreen::onUpdate()
     no_controls_label->setVisible(!has_any_ability);
 
     if (!has_any_ability) return;
+
+    sp::ecs::Entity authoritative_target;
+    if (weapon_target_sync.update(WeaponTargetSync::Priority::BeamThenMissileThenGeneric, targets.get(), authoritative_target))
+        targets.set(authoritative_target);
+
+    auto set_weapon_target = [this](sp::ecs::Entity target)
+    {
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::Beam | WeaponTargetSync::Missile);
+        my_player_info->commandSetBeamTarget(target, sequence);
+        my_player_info->commandSetMissileTarget(target, sequence);
+    };
 
     // Copied and pasted from Helms screen.
     auto thrusters = my_spaceship.getComponent<ManeuveringThrusters>();
@@ -405,8 +413,7 @@ void TacticalScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     if (keys.weapons_enemy_prev_target.getDown())
@@ -423,8 +430,7 @@ void TacticalScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::KnownHostile
             );
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
 
@@ -443,8 +449,7 @@ void TacticalScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     if (keys.weapons_prev_target.getDown())
@@ -461,13 +466,16 @@ void TacticalScreen::onUpdate()
                 TargetsContainer::ESelectionType::Targetable,
                 TargetsContainer::KnownFriendOrFoe::NotKnownFriendly
             );
-            my_player_info->commandSetBeamTarget(targets.get());
-            my_player_info->commandSetMissileTarget(targets.get());
+            set_weapon_target(targets.get());
         }
     }
     // Clear selected target.
     if (keys.weapons_clear_target.getDown())
-        my_player_info->commandSetTarget(sp::ecs::Entity());
+    {
+        targets.clear();
+        uint32_t sequence = weapon_target_sync.beginRequest(WeaponTargetSync::All);
+        my_player_info->commandSetTarget(sp::ecs::Entity(), sequence);
+    }
 
     auto mounts_comp = my_spaceship.getComponent<Mounts>();
     const Mount* ub_mount = nullptr;

@@ -266,24 +266,24 @@ bool TargetsContainer::isFoFKnown(sp::ecs::Entity entity)
     return ss->getStateFor(my_spaceship) >= ScanState::State::FriendOrFoeIdentified;
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
+void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range, bool send_command)
 {
-    setNextTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type);
+    setNextTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type, send_command);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range)
+void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, KnownFriendOrFoe known_fof, float short_range, bool send_command)
 {
-    setPrevTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type);
+    setPrevTarget(position, populateEntities(position, max_range, selection_type, known_fof, short_range), selection_type, send_command);
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
+void TargetsContainer::setNextTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range, bool send_command)
 {
-    setNextTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type);
+    setNextTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type, send_command);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range)
+void TargetsContainer::setPrevTarget(glm::vec2 position, float max_range, ESelectionType selection_type, std::function<bool(sp::ecs::Entity)> filter, float short_range, bool send_command)
 {
-    setPrevTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type);
+    setPrevTarget(position, populateEntities(position, max_range, selection_type, filter, short_range), selection_type, send_command);
 }
 
 void TargetsContainer::setTarget(ESelectionType selection_type)
@@ -312,7 +312,7 @@ void TargetsContainer::setTarget(ESelectionType selection_type)
     }
 }
 
-void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
+void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type, bool send_command)
 {
     // Find the first valid entity (closest in the distance-sorted list) for
     // wrap-around.
@@ -336,7 +336,7 @@ void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::e
         if (found_current)
         {
             set(entity);
-            setTarget(selection_type);
+            if (send_command) setTarget(selection_type);
             return;
         }
 
@@ -345,10 +345,10 @@ void TargetsContainer::setNextTarget(glm::vec2 position, const std::vector<sp::e
 
     // Current target not in list or at end: select the first/closest entity.
     set(first_valid);
-    setTarget(selection_type);
+    if (send_command) setTarget(selection_type);
 }
 
-void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type)
+void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::ecs::Entity>& entities, ESelectionType selection_type, bool send_command)
 {
     // Find the last valid entity (furthest in the distance-sorted list) for
     // wrap-around.
@@ -371,7 +371,7 @@ void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::e
         if (get() == entity)
         {
             set(prev_entity ? prev_entity : last_valid);
-            setTarget(selection_type);
+            if (send_command) setTarget(selection_type);
             return;
         }
         prev_entity = entity;
@@ -379,7 +379,7 @@ void TargetsContainer::setPrevTarget(glm::vec2 position, const std::vector<sp::e
 
     // Current target not in list: select the furthest entity.
     set(last_valid);
-    setTarget(selection_type);
+    if (send_command) setTarget(selection_type);
 }
 
 void TargetsContainer::sortByDistance(glm::vec2 position, std::vector<sp::ecs::Entity>& entities)

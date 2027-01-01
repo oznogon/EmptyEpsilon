@@ -3,6 +3,7 @@
 #include "gui/gui2_overlay.h"
 #include "gui/joystickConfig.h"
 #include "screenComponents/targetsContainer.h"
+#include "multiplayer/weaponTargetSync.h"
 
 class AimLock;
 class AimLockButton;
@@ -27,6 +28,7 @@ private:
     GuiElement* jump_controls;
 
     TargetsContainer targets;
+    WeaponTargetSync weapon_target_sync;
     GuiRadarView* radar;
     AimLock* missile_aim;
     AimLockButton* lock_aim;
